@@ -4,11 +4,15 @@
   "main": "Gruntfile.js",
   "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build:less && npm run build:css",
+    "build:less": "lessc style.less style.css",
+    "build:css": "node bin/build-css.mjs",
+    "watch:css": "node --watch-path=src/css bin/build-css.mjs"
   },
   "author": "Early Adopter",
   "license": "ISC",
   "devDependencies": {
+    "browserslist": "^4.29.6",
     "grunt": "^1.4.1",
     "grunt-contrib-concat": "^1.0.1",
     "grunt-contrib-less": "^3.0.0",
@@ -16,7 +20,12 @@
     "grunt-contrib-watch": "^1.1.0",
     "grunt-htmlclean": "^2.7.18",
     "jcarousellite": "^1.9.2",
-    "jit-grunt": "^0.10.0"
+    "jit-grunt": "^0.10.0",
+    "less": "4.1.1",
+    "lightningcss": "^1.33.0"
   },
+  "browserslist": [
+    "defaults"
+  ],
   "description": ""
 }

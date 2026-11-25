@@ -7648,7 +7648,7 @@ button.oplb-bs .close {
   padding: 0;
 }
 .oplb-bs#openlab-footer .container-fluid {
-  max-width: 1155px;
+  max-width: var(--openlab-width-max, 1155px);
 }
 .oplb-bs#openlab-footer .semibold {
   font-weight: 600;

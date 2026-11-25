@@ -1007,7 +1007,7 @@ button.navbar-flyout-toggle:hover,
 
 /**structural**/
 .container-fluid{
-    max-width: 1155px;
+    max-width: var(--openlab-width-max);
 }
 [class*="col-"]{
     border-radius: @border-radius-base;
@@ -3731,7 +3731,7 @@ ul.sidebar-nav{
 .mobile-group-site-links {
   margin-top: 30px;
   .portfolio-site-link {
-    font-size: 1.75rem;
+    font-size: var(--openlab-font-size-large);
   }
 }
 .show-admin-bar-on-site-setting {
@@ -3946,7 +3946,7 @@ a.external-link {
 	.form-group {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.5rem 1rem; /* row gap, column gap */
+		gap: var(--openlab-space-1) var(--openlab-space-2); /* row gap, column gap */
 	}
 }
 
@@ -5710,7 +5710,7 @@ body{
     }
     .timestamp{
         font-size: 10px;
-        margin-bottom: .8rem;
+        margin-bottom: var(--openlab-space-2);
     }
     .group-list{
         .group-item-wrapper{
@@ -5723,7 +5723,7 @@ body{
     }
     .message-actions {
         bottom: 8px;
-        font-size: 1rem;
+        font-size: 0.625rem;
         position: absolute;
         right: 8px;
 

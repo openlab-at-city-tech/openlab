@@ -1,0 +1,37 @@
+/*
+ * Design tokens for OpenLab.
+ *
+ * Sizes are in rem, so they follow the root font size. The root is the
+ * browser default: 16px unless the user changes it. Do not set the root in
+ * px, because that overrides the user's setting.
+ *
+ * Keep tokens out of LESS. LESS does the math inside clamp(), min(), and
+ * max(), also in custom property values:
+ * clamp(1rem, 0.9rem + 0.5vw, 2rem) becomes clamp(1rem, 1.4rem, 2rem).
+ */
+:root {
+	--openlab-width-max: 90rem; /* 1440px */
+
+	--openlab-font-size-x-small: 0.75rem; /* 12px */
+	--openlab-font-size-small: 0.8125rem; /* 13px */
+	--openlab-font-size-base: 0.875rem; /* 14px */
+	--openlab-font-size-medium: 1rem; /* 16px */
+	--openlab-font-size-large: 1.125rem; /* 18px */
+	--openlab-font-size-x-large: 1.5rem; /* 24px */
+	--openlab-font-size-xx-large: 2rem; /* 32px */
+
+	--openlab-line-height-base: calc(20 / 14);
+	--openlab-line-height-heading: 1.25;
+
+	/* Step n is n × 0.25rem (4px). */
+	--openlab-space-1: 0.25rem;
+	--openlab-space-2: 0.5rem;
+	--openlab-space-3: 0.75rem;
+	--openlab-space-4: 1rem;
+	--openlab-space-5: 1.25rem;
+	--openlab-space-6: 1.5rem;
+	--openlab-space-8: 2rem;
+	--openlab-space-10: 2.5rem;
+	--openlab-space-12: 3rem;
+	--openlab-space-16: 4rem;
+}
