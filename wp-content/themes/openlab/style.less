@@ -1,7 +1,7 @@
 /*
 Theme Name: OpenLab
 Theme URL: http://openlab.early-adopter.com
-Description: OpenLab Bootstrap based theme
+Description: OpenLab theme
 Author: CityTech OpenLab Dev Team
 Author URI:http://openlab.early-adopter.com
 Version: 0.1
@@ -10,9 +10,7 @@ Text Domain: openlab
 
 @import "less/variables.less";
 
-/*
-Direct Bootstrap overrides
-*/
+// Overrides of the base rules in src/css/foundation.
 
 // Headings
 // -------------------------
@@ -1904,7 +1902,6 @@ h1.entry-title{
 	/**
 	 * DEPRECATED: .direct-toggle styles
 	 * These styles are being phased out in favor of .drawer-toggle.
-	 * The .direct-toggle class is used with Bootstrap collapse-based sidebars.
 	 * New code should use .drawer-toggle with the unified drawer system.
 	 * @see lib/drawer-funcs.php for the new drawer API.
 	 */
@@ -1956,7 +1953,6 @@ h1.entry-title{
     }
 
 	// Drawer toggle button - extends direct-toggle with drawer-specific behavior.
-	// This button opens a drawer instead of a Bootstrap collapse.
 	.drawer-toggle {
 		background: transparent;
 		width: 26px;
@@ -3561,8 +3557,7 @@ body form{
  * DEPRECATED: .mobile-dropdown styles
  * These styles are being phased out in favor of the unified drawer system.
  * The drawer system uses .openlab-drawer-container and .drawer-toggle classes.
- * These styles are kept for backwards compatibility with help pages and
- * any remaining Bootstrap collapse-based sidebars.
+ * These styles are kept for backwards compatibility with help pages.
  * @see lib/drawer-funcs.php for the new drawer API.
  */
 .mobile-dropdown{

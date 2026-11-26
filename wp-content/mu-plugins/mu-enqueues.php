@@ -277,7 +277,7 @@ function admin_bar_device_width_detection() {
 	}
 
     /**
-     * Adds divs that can be used for client-side detection of bootstrap breakpoints
+     * Adds divs that OpenLab.nav.isBreakpoint() reads to detect the current breakpoint.
      */
     ?>
     <div class = "oplb-bs">
