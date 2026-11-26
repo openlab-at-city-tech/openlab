@@ -109,7 +109,7 @@ ol li ol {
 blockquote {
   padding: 30px;
   margin: 10px 0 15px 0;
-  /**take out bootstrap left border first**/
+  /**remove the base left border first**/
   border-left: none;
   border: 1px solid #dddddd;
   border-radius: 4px;

@@ -11,6 +11,29 @@
  */
 :root {
 	--openlab-width-max: 90rem; /* 1440px */
+	--openlab-gutter: 7.5px;
+
+	--openlab-color-text: #333;
+	--openlab-color-text-muted: #777;
+	--openlab-color-text-input: #555;
+	--openlab-color-link-hover: #0d0d0d;
+	--openlab-color-accent: #63dfd2;
+	--openlab-color-focus: #005fcc;
+	--openlab-color-surface: #fff;
+	--openlab-color-surface-muted: #f5f5f5;
+	--openlab-color-surface-disabled: #eee;
+	--openlab-color-border: #ddd;
+	--openlab-color-border-light: #eee;
+	--openlab-color-border-input: #ccc;
+	--openlab-color-button-primary: #444;
+	--openlab-color-highlight: #428bca;
+
+	--openlab-focus-outline: 2px solid var(--openlab-color-focus);
+	--openlab-radius: 4px;
+	--openlab-radius-small: 3px;
+
+	--openlab-font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+	--openlab-font-family-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
 
 	--openlab-font-size-x-small: 0.75rem; /* 12px */
 	--openlab-font-size-small: 0.8125rem; /* 13px */

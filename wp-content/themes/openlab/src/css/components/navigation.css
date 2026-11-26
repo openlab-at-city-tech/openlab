@@ -1,0 +1,145 @@
+/*
+ * Link lists: .nav, the .navbar-header and .navbar-nav pieces of the
+ * sitewide header, and .pagination.
+ */
+.nav {
+	padding-left: 0;
+	margin-bottom: 0;
+	list-style: none;
+}
+
+.nav > li {
+	position: relative;
+	display: block;
+}
+
+.nav > li > a {
+	position: relative;
+	display: block;
+	padding: 10px 15px;
+}
+
+.nav > li > a:hover,
+.nav > li > a:focus {
+	text-decoration: none;
+	background-color: transparent;
+}
+
+.nav > li.disabled > a {
+	color: var(--openlab-color-text-muted);
+}
+
+.nav > li.disabled > a:hover,
+.nav > li.disabled > a:focus {
+	color: var(--openlab-color-text-muted);
+	text-decoration: none;
+	cursor: not-allowed;
+	background-color: transparent;
+}
+
+.nav > li > a > img {
+	max-width: none;
+}
+
+.container > .navbar-header,
+.container-fluid > .navbar-header {
+	margin-right: -7px;
+	margin-left: -7px;
+}
+
+.navbar-nav {
+	padding-left: 28px;
+	margin: 15px -7px;
+}
+
+.navbar-nav > li > a {
+	padding: 0 var(--openlab-space-1);
+}
+
+@media (min-width: 768px) {
+	.navbar-header {
+		float: left;
+	}
+
+	.container > .navbar-header,
+	.container-fluid > .navbar-header {
+		margin-right: 0;
+		margin-left: 0;
+	}
+
+	.navbar-nav {
+		float: left;
+		margin: 0;
+	}
+}
+
+.pagination {
+	display: inline-block;
+	padding-left: 0;
+	margin: var(--openlab-space-5) 0;
+	border-radius: var(--openlab-radius);
+}
+
+.pagination > li {
+	display: inline;
+}
+
+.pagination > li > a,
+.pagination > li > span {
+	position: relative;
+	float: left;
+	padding: 6px var(--openlab-space-3);
+	margin-left: -1px;
+	line-height: var(--openlab-line-height-base);
+	color: var(--openlab-color-text);
+	text-decoration: none;
+	background-color: var(--openlab-color-surface);
+	border: 1px solid var(--openlab-color-border);
+}
+
+.pagination > li:first-child > a,
+.pagination > li:first-child > span {
+	margin-left: 0;
+	border-top-left-radius: var(--openlab-radius);
+	border-bottom-left-radius: var(--openlab-radius);
+}
+
+.pagination > li:last-child > a,
+.pagination > li:last-child > span {
+	border-top-right-radius: var(--openlab-radius);
+	border-bottom-right-radius: var(--openlab-radius);
+}
+
+.pagination > li > a:hover,
+.pagination > li > span:hover,
+.pagination > li > a:focus,
+.pagination > li > span:focus {
+	color: var(--openlab-color-link-hover);
+	background-color: var(--openlab-color-surface-disabled);
+	border-color: var(--openlab-color-border);
+}
+
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > .active > a:hover,
+.pagination > .active > span:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span:focus {
+	z-index: 2;
+	color: #fff;
+	cursor: default;
+	background-color: var(--openlab-color-highlight);
+	border-color: var(--openlab-color-highlight);
+}
+
+.pagination > .disabled > span,
+.pagination > .disabled > span:hover,
+.pagination > .disabled > span:focus,
+.pagination > .disabled > a,
+.pagination > .disabled > a:hover,
+.pagination > .disabled > a:focus {
+	color: var(--openlab-color-text-muted);
+	cursor: not-allowed;
+	background-color: var(--openlab-color-surface);
+	border-color: var(--openlab-color-border);
+}

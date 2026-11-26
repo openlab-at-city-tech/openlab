@@ -1,0 +1,339 @@
+/*
+ * Styles for HTML elements and the heading classes .h1 to .h6.
+ */
+body {
+	font-family: var(--openlab-font-family);
+	font-size: var(--openlab-font-size-base);
+	line-height: var(--openlab-line-height-base);
+	color: var(--openlab-color-text);
+	background-color: var(--openlab-color-surface);
+}
+
+a {
+	color: var(--openlab-color-text);
+	text-decoration: none;
+}
+
+a:active,
+a:hover {
+	outline: 0;
+}
+
+a:hover,
+a:focus {
+	color: var(--openlab-color-link-hover);
+	text-decoration: underline;
+}
+
+a:focus {
+	outline: var(--openlab-focus-outline);
+	outline-offset: 0;
+}
+
+img {
+	vertical-align: middle;
+}
+
+figure {
+	margin: 0;
+}
+
+hr {
+	box-sizing: content-box;
+	height: 0;
+	margin-top: var(--openlab-space-5);
+	margin-bottom: var(--openlab-space-5);
+	border: 0;
+	border-top: 1px solid var(--openlab-color-border-light);
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+	font-family: inherit;
+	font-weight: 600;
+	line-height: var(--openlab-line-height-heading);
+	color: inherit;
+}
+
+h1 small, h2 small, h3 small, h4 small, h5 small, h6 small,
+.h1 small, .h2 small, .h3 small, .h4 small, .h5 small, .h6 small,
+h1 .small, h2 .small, h3 .small, h4 .small, h5 .small, h6 .small,
+.h1 .small, .h2 .small, .h3 .small, .h4 .small, .h5 .small, .h6 .small {
+	font-weight: normal;
+	line-height: 1;
+	color: var(--openlab-color-text-muted);
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3 {
+	margin-top: var(--openlab-space-5);
+	margin-bottom: 10px;
+}
+
+h1 small, .h1 small, h2 small, .h2 small, h3 small, .h3 small,
+h1 .small, .h1 .small, h2 .small, .h2 .small, h3 .small, .h3 .small {
+	font-size: 65%;
+}
+
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+h4 small, .h4 small, h5 small, .h5 small, h6 small, .h6 small,
+h4 .small, .h4 .small, h5 .small, .h5 .small, h6 .small, .h6 .small {
+	font-size: 75%;
+}
+
+h1, .h1 {
+	font-size: var(--openlab-font-size-large);
+}
+
+h2, .h2 {
+	font-size: var(--openlab-font-size-large);
+}
+
+h3, .h3 {
+	font-size: var(--openlab-font-size-x-large);
+}
+
+h4, .h4 {
+	font-size: var(--openlab-font-size-large);
+}
+
+h5, .h5 {
+	font-size: var(--openlab-font-size-medium);
+}
+
+h6, .h6 {
+	font-size: var(--openlab-font-size-x-small);
+}
+
+/* Text */
+
+p {
+	margin: 0 0 10px;
+}
+
+small,
+.small {
+	font-size: 85%;
+}
+
+cite {
+	font-style: normal;
+}
+
+mark {
+	padding: 0.2em;
+	color: #000;
+	background-color: #fcf8e3;
+}
+
+abbr[title],
+abbr[data-original-title] {
+	cursor: help;
+	border-bottom: 1px dotted var(--openlab-color-text-muted);
+}
+
+address {
+	margin-bottom: var(--openlab-space-5);
+	font-style: normal;
+	line-height: var(--openlab-line-height-base);
+}
+
+.page-header {
+	padding-bottom: 9px;
+	margin: var(--openlab-space-10) 0 var(--openlab-space-5);
+	border-bottom: 1px solid var(--openlab-color-border-light);
+}
+
+/* Lists */
+
+ul,
+ol {
+	margin-top: 0;
+	margin-bottom: 10px;
+}
+
+ul ul,
+ol ul,
+ul ol,
+ol ol {
+	margin-bottom: 0;
+}
+
+.list-unstyled {
+	padding-left: 0;
+	list-style: none;
+}
+
+dl {
+	margin-top: 0;
+	margin-bottom: var(--openlab-space-5);
+}
+
+dt,
+dd {
+	line-height: var(--openlab-line-height-base);
+}
+
+dt {
+	font-weight: bold;
+}
+
+dd {
+	margin-left: 0;
+}
+
+/* Quotes */
+
+blockquote {
+	padding: 10px var(--openlab-space-5);
+	margin: 0 0 var(--openlab-space-5);
+	font-size: var(--openlab-font-size-base);
+	border-left: 5px solid var(--openlab-color-border);
+}
+
+blockquote p:last-child,
+blockquote ul:last-child,
+blockquote ol:last-child {
+	margin-bottom: 0;
+}
+
+blockquote footer,
+blockquote small,
+blockquote .small {
+	display: block;
+	font-size: 80%;
+	line-height: var(--openlab-line-height-base);
+	color: var(--openlab-color-text-muted);
+}
+
+blockquote footer::before,
+blockquote small::before,
+blockquote .small::before {
+	content: "\2014 \00A0";
+}
+
+blockquote::before,
+blockquote::after {
+	content: "";
+}
+
+/* Code */
+
+code,
+kbd,
+pre,
+samp {
+	font-family: var(--openlab-font-family-mono);
+	font-size: 1em;
+}
+
+code {
+	padding: 2px var(--openlab-space-1);
+	font-size: 90%;
+	color: #c7254e;
+	background-color: #f9f2f4;
+	border-radius: var(--openlab-radius);
+}
+
+kbd {
+	padding: 2px var(--openlab-space-1);
+	font-size: 90%;
+	color: #fff;
+	background-color: #333;
+	border-radius: var(--openlab-radius-small);
+	box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+kbd kbd {
+	padding: 0;
+	font-size: 100%;
+	box-shadow: none;
+}
+
+pre {
+	display: block;
+	padding: 9.5px;
+	margin: 0 0 10px;
+	font-size: var(--openlab-font-size-small);
+	line-height: var(--openlab-line-height-base);
+	word-break: break-all;
+	overflow-wrap: break-word;
+	color: var(--openlab-color-text);
+	background-color: var(--openlab-color-surface-muted);
+	border: 1px solid var(--openlab-color-border-input);
+	border-radius: var(--openlab-radius);
+}
+
+pre code {
+	padding: 0;
+	font-size: inherit;
+	color: inherit;
+	white-space: pre-wrap;
+	background-color: transparent;
+	border-radius: 0;
+}
+
+/* Form elements */
+
+legend {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin-bottom: var(--openlab-space-5);
+	font-size: 21px;
+	line-height: inherit;
+	color: var(--openlab-color-text);
+	border: 0;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+label {
+	display: inline-block;
+	max-width: 100%;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+	margin: var(--openlab-space-1) 0 0;
+	line-height: normal;
+}
+
+input[type="file"] {
+	display: block;
+}
+
+input[type="range"] {
+	display: block;
+	width: 100%;
+}
+
+select[multiple],
+select[size] {
+	height: auto;
+}
+
+input[type="file"]:focus,
+input[type="radio"]:focus,
+input[type="checkbox"]:focus {
+	outline: var(--openlab-focus-outline);
+	outline-offset: 0;
+}
+
+output {
+	display: block;
+	padding-top: 7px;
+	font-size: var(--openlab-font-size-base);
+	line-height: var(--openlab-line-height-base);
+	color: var(--openlab-color-text-input);
+}

@@ -1,0 +1,61 @@
+/*
+ * .table: full-width table with ruled rows. .table-striped shades odd rows.
+ */
+.table {
+	width: 100%;
+	max-width: 100%;
+	margin-bottom: var(--openlab-space-5);
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+	padding: var(--openlab-space-2);
+	line-height: var(--openlab-line-height-base);
+	vertical-align: top;
+	border-top: 1px solid var(--openlab-color-border);
+}
+
+.table > thead > tr > th {
+	vertical-align: bottom;
+	border-bottom: 2px solid var(--openlab-color-border);
+}
+
+.table > caption + thead > tr:first-child > th,
+.table > colgroup + thead > tr:first-child > th,
+.table > thead:first-child > tr:first-child > th,
+.table > caption + thead > tr:first-child > td,
+.table > colgroup + thead > tr:first-child > td,
+.table > thead:first-child > tr:first-child > td {
+	border-top: 0;
+}
+
+.table > tbody + tbody {
+	border-top: 2px solid var(--openlab-color-border);
+}
+
+.table .table {
+	background-color: var(--openlab-color-surface);
+}
+
+.table-striped > tbody > tr:nth-child(odd) > td,
+.table-striped > tbody > tr:nth-child(odd) > th {
+	background-color: #f0f0f0;
+}
+
+/* Column classes on table parts are names, not grid columns. */
+table col[class*="col-"] {
+	position: static;
+	display: table-column;
+	float: none;
+}
+
+table td[class*="col-"],
+table th[class*="col-"] {
+	position: static;
+	display: table-cell;
+	float: none;
+}
