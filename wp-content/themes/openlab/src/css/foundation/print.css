@@ -54,8 +54,7 @@
   .table th {
     background-color: #fff !important;
   }
-  .btn > .caret,
-  .dropup > .btn > .caret {
+  .btn > .caret {
     border-top-color: #000 !important;
   }
   .label {
@@ -63,9 +62,5 @@
   }
   .table {
     border-collapse: collapse !important;
-  }
-  .table-bordered th,
-  .table-bordered td {
-    border: 1px solid #ddd !important;
   }
 }

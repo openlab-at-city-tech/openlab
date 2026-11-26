@@ -49,33 +49,13 @@ img {
 }
 .img-responsive,
 .thumbnail > img,
-.thumbnail a > img,
-.carousel-inner > .item > img,
-.carousel-inner > .item > a > img {
+.thumbnail a > img {
   display: block;
-  width: 100% \9;
   height: auto;
   max-width: 100%;
 }
 .img-rounded {
   border-radius: 4px;
-}
-.img-thumbnail {
-  padding: 4px;
-  line-height: var(--openlab-line-height-base);
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  -webkit-transition: all 0.2s ease-in-out;
-  -o-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
-  display: inline-block;
-  width: 100% \9;
-  max-width: 100%;
-  height: auto;
-}
-.img-circle {
-  border-radius: 50%;
 }
 hr {
   margin-top: 20px;

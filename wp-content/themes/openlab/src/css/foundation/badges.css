@@ -29,11 +29,7 @@ a.badge:focus {
   text-decoration: none;
   cursor: pointer;
 }
-a.list-group-item.active > .badge,
-.nav-pills > .active > a > .badge {
+a.list-group-item.active > .badge {
   color: #333333;
   background-color: #fff;
-}
-.nav-pills > li > a > .badge {
-  margin-left: 3px;
 }

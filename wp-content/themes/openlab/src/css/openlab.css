@@ -1,3 +1,4 @@
+/*! Rules in foundation/ derive from Bootstrap 3.2.0 (c) 2011-2014 Twitter, Inc., MIT License. */
 @import "tokens.css";
 @import "foundation/normalize.css";
 @import "foundation/print.css";
@@ -11,7 +12,6 @@
 @import "foundation/component-animations.css";
 @import "foundation/dropdowns.css";
 @import "foundation/button-groups.css";
-@import "foundation/input-groups.css";
 @import "foundation/navs.css";
 @import "foundation/navbar.css";
 @import "foundation/breadcrumbs.css";
@@ -19,14 +19,12 @@
 @import "foundation/pager.css";
 @import "foundation/labels.css";
 @import "foundation/badges.css";
-@import "foundation/jumbotron.css";
 @import "foundation/thumbnails.css";
 @import "foundation/alerts.css";
 @import "foundation/progress-bars.css";
 @import "foundation/media.css";
 @import "foundation/list-group.css";
 @import "foundation/panels.css";
-@import "foundation/responsive-embed.css";
 @import "foundation/wells.css";
 @import "foundation/close.css";
 @import "foundation/modals.css";

@@ -12,11 +12,3 @@
   border-color: #ddd;
   border-color: rgba(0, 0, 0, 0.15);
 }
-.well-lg {
-  padding: 24px;
-  border-radius: 4px;
-}
-.well-sm {
-  padding: 9px;
-  border-radius: 3px;
-}
