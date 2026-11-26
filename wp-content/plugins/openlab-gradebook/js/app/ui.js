@@ -1,9 +1,8 @@
 /**
  * Adds modal, tooltip, and dropdown behavior for the Gradebook app.
  *
- * The markup, classes, and timing are the same as Bootstrap 3's plugins, so
- * the styles in css/base.css apply: .modal.in, .modal-backdrop, .tooltip.top.in,
- * and .open on a dropdown's parent.
+ * It adds the markup and classes that css/base.css styles: .modal.in,
+ * .modal-backdrop, .tooltip.top.in, and .open on a dropdown's parent.
  */
 define( [ 'jquery' ], function( $ ) {
 	var MODAL_FADE = 300;

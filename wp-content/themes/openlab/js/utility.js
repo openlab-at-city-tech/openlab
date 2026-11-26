@@ -1666,7 +1666,7 @@ OpenLab.utility = (function ($) {
 				);
 			}
 
-			//member notificatoins page - injecting Bootstrap classes
+			//member notificatoins page - adding OpenLab form classes
 			if ($( 'table.notification-settings' ).length) {
 				$( 'table.notification-settings' ).each(
 					function () {

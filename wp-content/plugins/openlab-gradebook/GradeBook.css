@@ -33,7 +33,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-/**bootstrap-style callouts**/
+/**callout boxes**/
 .bs-callout {
   padding: 20px;
   margin: 20px 0;

@@ -648,7 +648,7 @@ $group_label_uc = openlab_get_group_type_label( 'case=upper' );
 
 		<?php
 		/**
-		 * This is a quick and dirty solution for injecting Bootstrap markup into the bp group email subscription edit screens
+		 * This is a quick and dirty solution for adding OpenLab form markup to the bp group email subscription edit screens
 		 * Basically it opts out of the action call to groups_custom_edit_steps and instead uses custom functions pulled from the bp group email subscription core
 		 * This functionality is definitely a candidate for a better solution
 		 */

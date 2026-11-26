@@ -54,7 +54,7 @@ require_once $stylesheet_path . '/lib/plugin-mods/email-funcs.php';
 /**
  * Plugin: BuddyPress Group Email Subscription
  * This function overwrites the email status output from the buddypress group email subscription plugin
- * Allows for layout control and Bootstrap injection
+ * Allows for layout control and OpenLab form classes
  * @global type $members_template
  * @global type $groups_template
  * @param type $user_id
@@ -132,7 +132,7 @@ add_action( 'bbp_before_group_forum_display', 'openlab_forum_tabs_output' );
 
 /**
  * Plugin: BBPress
- * Injectiong bootstrap classes into BBPress comment textarea field
+ * Adds OpenLab form classes to the bbPress comment textarea
  * @param type $output
  * @param type $args
  * @param type $post_content
@@ -182,7 +182,7 @@ add_filter( 'bbp_get_forum_pagination_links', 'openlab_bbp_paginatin_custom_mark
 
 /**
  * Plugin: BBpress
- * Injecting bootstrap and site standard button classes into subscription toggle button
+ * Adds OpenLab button classes to the subscription toggle button
  * @param type $html
  * @param type $r
  * @param type $user_id
