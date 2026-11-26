@@ -8,9 +8,6 @@ Version: 0.1
 Text Domain: openlab
 */
 
-/**import bootstrap**/
-@import "less/bootstrap/bootstrap.less";
-/**import boostrap overrides**/
 @import "less/variables.less";
 
 /*
@@ -158,7 +155,9 @@ blockquote {
     }
 }
 
-.btn {
+.btn,
+#bbpress-forums #bbp-cancel-reply-to-link,
+.bp-docs #comments .comment-respond #submit {
 	position: relative;
 }
 
@@ -1075,7 +1074,11 @@ input[type="submit"]{
     }
 }
 .entry-content img,
-.img-responsive{
+.img-responsive,
+.thumbnail > img,
+.thumbnail a > img,
+.carousel-inner > .item > img,
+.carousel-inner > .item > a > img{
     max-width: 100%;
 }
 .disabled-label,
@@ -1089,8 +1092,11 @@ input:disabled+label {
 .is-disabled label {
 	opacity: .7;
 }
-.form-control{
+.form-control,
+.bp-docs #comments .comment-respond .comment-form-comment textarea{
     margin-bottom: 15px;
+}
+.form-control{
     &[type='file']{
         padding: 6px 12px;
     }
@@ -5320,8 +5326,6 @@ a.delete-doc-button {
     }
 
     #bbp-cancel-reply-to-link {
-        &:extend(.btn);
-        &:extend(.btn-default);
         text-decoration: none;
         border: 1px solid #eee !important;
 
@@ -5532,16 +5536,21 @@ body.invite-new-members {
             margin-bottom: 40px
         }
         .postbox{
-            .panel;
-            .panel-default;
             margin-bottom: 40px;
+            background-color: #fff;
+            border: 1px solid @panel-default-border;
+            border-radius: @border-radius-base;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
             h3.hndle{
-                .panel-heading;
+                color: @panel-default-text;
+                background-color: @panel-default-heading-bg;
+                border-color: @panel-default-border;
                 font-size: 18px;
                 padding: 14px 12px;
             }
             .inside{
-                .panel-body;
+                .clearfix();
+                padding: 15px;
                 font-size: 13.5px;
                 .eo-grid {
                     padding-left: 10px;
@@ -6453,8 +6462,6 @@ p.private-membership-indicator {
 
         // Reply Form
         .comment-respond {
-            &:extend(.panel);
-            &:extend(.panel-default);
 
             .comment-reply-title {
                 display: flex;
@@ -6493,7 +6500,6 @@ p.private-membership-indicator {
 
                     textarea {
                         width: 100%;
-                        &:extend(.form-control);
                         height: auto;
                         margin-bottom: 0;
                     }
@@ -6547,8 +6553,6 @@ p.private-membership-indicator {
             }
 
             #submit {
-                &:extend(.btn);
-                &:extend(.btn-primary);
             }
         }
     }

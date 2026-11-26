@@ -185,23 +185,24 @@ function openlab_load_scripts_high_priority() {
     $stylesheet_dir_uri = get_stylesheet_directory_uri();
 
     global $post;
+	// style.css builds on these rules, so they load first.
+	wp_register_style(
+		'openlab-styles',
+		$stylesheet_dir_uri . '/build/openlab.css',
+		array(),
+		filemtime( get_stylesheet_directory() . '/build/openlab.css' )
+	);
+
     //less compliation via js so we can check styles in firebug via fireless - local dev only
     //@to-do: way to enqueue as last item?
     if (CSS_DEBUG) {
-        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.less', array(), '1.7.0.5', 'all');
+        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.less', array( 'openlab-styles' ), '1.7.0.5', 'all');
         wp_enqueue_style('main-styles');
     } else {
 
-        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.css', array(), '1.7.0.5', 'all');
+        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.css', array( 'openlab-styles' ), '1.7.0.5', 'all');
         wp_enqueue_style('main-styles');
     }
-
-	wp_enqueue_style(
-		'openlab-styles',
-		$stylesheet_dir_uri . '/build/openlab.css',
-		array( 'main-styles' ),
-		filemtime( get_stylesheet_directory() . '/build/openlab.css' )
-	);
 
     if (isset($post->post_type) && $post->post_type == 'help') {
         wp_register_style('print-styles', $stylesheet_dir_uri . '/css/print.css', array(), '2015', 'print');
