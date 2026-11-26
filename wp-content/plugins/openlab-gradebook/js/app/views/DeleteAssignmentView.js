@@ -3,7 +3,7 @@ define(["jquery", "backbone", "underscore"], function ($, Backbone, _) {
 		id: "base-modal",
 		className: "modal fade",
 		events: {
-			"hidden.bs.modal": "deleteCancel",
+			"hidden.modal": "deleteCancel",
 			"keyup": "keyPressHandler",
 			"click #delete-assignment-delete": "submitForm",
 			"submit #delete-assignment-form": "deleteSave",

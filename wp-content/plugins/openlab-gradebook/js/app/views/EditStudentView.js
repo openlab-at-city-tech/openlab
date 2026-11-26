@@ -1,11 +1,11 @@
-define(['jquery', 'backbone', 'underscore', 'models/User', 'models/UserList', 'bootstrap3-typeahead'],
-        function ($, Backbone, _, User, UserList, typeahead) {
+define(['jquery', 'backbone', 'underscore', 'models/User', 'models/UserList'],
+        function ($, Backbone, _, User, UserList) {
             var EditStudentView = Backbone.View.extend({
                 id: 'base-modal',
                 className: 'modal fade',
                 events: {
-                    'hidden.bs.modal': 'editCancel',
-                    'shown.bs.modal': 'populateStudentDropdown',
+                    'hidden.modal': 'editCancel',
+                    'shown.modal': 'populateStudentDropdown',
                     'click #edit-student-save': 'submitForm',
                     'submit #edit-student-form': 'editSave',
                     'change #selectStudentRange': 'handleStudentRangeSelection'

@@ -4,8 +4,8 @@ define(['jquery', 'backbone', 'underscore', 'chart'],
                 id: 'base-modal',
                 className: 'modal fade',
                 events: {
-                    'hidden.bs.modal': 'editCancel',
-                    'shown.bs.modal': 'displayChart',
+                    'hidden.modal': 'editCancel',
+                    'shown.modal': 'displayChart',
                     'keyup': 'keyPressHandler'
                 },
                 initialize: function () {

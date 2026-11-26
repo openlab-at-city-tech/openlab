@@ -4,7 +4,7 @@ define(['jquery', 'backbone', 'underscore'],
                 id: 'base-modal',
                 className: 'modal fade',
                 events: {
-                    'hidden.bs.modal': 'deleteCancel',
+                    'hidden.modal': 'deleteCancel',
                     'keyup': 'keyPressHandler',
                     'click #delete-gradebook-delete': 'submitForm',
                     'submit #delete-gradebook-form': 'deleteSave'

@@ -4,14 +4,13 @@ define([
 	"underscore",
 	"models/User",
 	"models/UserList",
-	"views/uploadCSV",
-	"bootstrap3-typeahead"
-], function($, Backbone, _, User, UserList, uploadCSV, typeahead) {
+	"views/uploadCSV"
+], function($, Backbone, _, User, UserList, uploadCSV) {
 	var uploadModal = Backbone.View.extend({
 		id: "upload-modal",
 		className: "modal fade",
 		events: {
-			"hidden.bs.modal": "editCancel",
+			"hidden.modal": "editCancel",
 			"click button#modal-download-csv": "downloadCSV",
 			"click button#modal-upload-csv": "uploadCSV"
 		},

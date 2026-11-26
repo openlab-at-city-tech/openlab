@@ -4,9 +4,8 @@ define([
 	"underscore",
 	"views/CommentModalView",
 	"models/User",
-	"models/UserList",
-	"bootstrap3-typeahead"
-], function($, Backbone, _, CommentModalView, User, UserList, typeahead) {
+	"models/UserList"
+], function($, Backbone, _, CommentModalView, User, UserList) {
 	var CommentView = Backbone.View.extend({
 		tagName: "span",
 		className: "comment-icon",

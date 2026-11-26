@@ -715,24 +715,53 @@ span.twitter-typeahead {
   padding: 0.2rem;
   font-size: 11px;
 }
-#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper .glyphicon-triangle-bottom,
-#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper .glyphicon-triangle-bottom {
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-up,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper span.gb-sort-up,
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-down,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper span.gb-sort-down {
+  position: relative;
+  top: 1px;
+  width: 15px;
+  height: 15px;
+}
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-up:before,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper span.gb-sort-up:before,
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-down:before,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper span.gb-sort-down:before {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+}
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-up:before,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper span.gb-sort-up:before {
+  top: 5px;
+  border-bottom: 5.5px solid currentColor;
+}
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-down:before,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper span.gb-sort-down:before {
+  top: 4.5px;
+  border-top: 5.5px solid currentColor;
+}
+#gradebookWrapper .table-wrapper #students-header-pinned th .arrow-placement .arrow-wrapper .gb-sort-down,
+#gradebookWrapper .table-wrapper #students-header th .arrow-placement .arrow-wrapper .gb-sort-down {
   margin-top: -5px;
 }
 #gradebookWrapper .table-wrapper #students-header-pinned th .sort-down .arrow-wrapper span,
 #gradebookWrapper .table-wrapper #students-header th .sort-down .arrow-wrapper span {
   color: #0073aa;
 }
-#gradebookWrapper .table-wrapper #students-header-pinned th .sort-down .arrow-wrapper .glyphicon-triangle-top,
-#gradebookWrapper .table-wrapper #students-header th .sort-down .arrow-wrapper .glyphicon-triangle-top {
+#gradebookWrapper .table-wrapper #students-header-pinned th .sort-down .arrow-wrapper .gb-sort-up,
+#gradebookWrapper .table-wrapper #students-header th .sort-down .arrow-wrapper .gb-sort-up {
   visibility: hidden;
 }
 #gradebookWrapper .table-wrapper #students-header-pinned th .sort-up .arrow-wrapper span,
 #gradebookWrapper .table-wrapper #students-header th .sort-up .arrow-wrapper span {
   color: #0073aa;
 }
-#gradebookWrapper .table-wrapper #students-header-pinned th .sort-up .arrow-wrapper .glyphicon-triangle-bottom,
-#gradebookWrapper .table-wrapper #students-header th .sort-up .arrow-wrapper .glyphicon-triangle-bottom {
+#gradebookWrapper .table-wrapper #students-header-pinned th .sort-up .arrow-wrapper .gb-sort-down,
+#gradebookWrapper .table-wrapper #students-header th .sort-up .arrow-wrapper .gb-sort-down {
   visibility: hidden;
 }
 #gradebookWrapper .table-wrapper #students-header th .arrow-placement {
@@ -800,19 +829,42 @@ span.twitter-typeahead {
   padding: 0.2rem;
   font-size: 11px;
 }
-#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper .glyphicon-triangle-bottom {
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-up,
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-down {
+  position: relative;
+  top: 1px;
+  width: 15px;
+  height: 15px;
+}
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-up:before,
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-down:before {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+}
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-up:before {
+  top: 5px;
+  border-bottom: 5.5px solid currentColor;
+}
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper span.gb-sort-down:before {
+  top: 4.5px;
+  border-top: 5.5px solid currentColor;
+}
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .arrow-placement .arrow-wrapper .gb-sort-down {
   margin-top: -5px;
 }
 #gradebookWrapper .table-wrapper .pinned #students-header-pinned th .sort-down .arrow-wrapper span {
   color: #0073aa;
 }
-#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .sort-down .arrow-wrapper .glyphicon-triangle-top {
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .sort-down .arrow-wrapper .gb-sort-up {
   visibility: hidden;
 }
 #gradebookWrapper .table-wrapper .pinned #students-header-pinned th .sort-up .arrow-wrapper span {
   color: #0073aa;
 }
-#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .sort-up .arrow-wrapper .glyphicon-triangle-bottom {
+#gradebookWrapper .table-wrapper .pinned #students-header-pinned th .sort-up .arrow-wrapper .gb-sort-down {
   visibility: hidden;
 }
 #gradebookWrapper .table-wrapper .pinned #students-header-pinned th.gradebook-student-column-interactive,
@@ -1057,14 +1109,11 @@ span.twitter-typeahead {
 #upload-modal .download-buttons.success #modal-download-csv-success {
   display: inline-flex;
 }
-#upload-csv .file-drop-zone-title {
-  padding: 42px 10px;
+#upload-csv .file-input {
+  padding: 10px 0;
 }
-#upload-csv .progress {
-  height: 19px;
-}
-#upload-csv .progress .progress-bar {
-  height: 19px;
+#upload-csv .upload-csv-progress {
+  margin: 10px 0 0;
 }
 #upload-csv #upload-csv-success-message {
   background: #efefef;
@@ -1079,18 +1128,14 @@ span.twitter-typeahead {
 #upload-csv #uploadExternal {
   display: none;
 }
+#upload-csv #uploadExternal .dashicons {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  vertical-align: -2px;
+}
 #upload-csv .modal-content.upload-active #uploadExternal {
   display: inline-block;
-}
-#upload-csv .modal-content.upload-active .input-group-btn .btn-primary {
-  background: #6b6b6b;
-  border-color: #636363;
-}
-#upload-csv .modal-content.upload-successful .file-preview {
-  display: none;
-}
-#upload-csv .modal-content.upload-successful .input-group.file-caption-main {
-  display: none;
 }
 #upload-csv .modal-content.upload-successful #uploadExternal {
   display: none;

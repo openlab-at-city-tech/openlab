@@ -787,8 +787,31 @@ span.twitter-typeahead {
 						color: #000;
 						padding: 0.2rem;
 						font-size: 11px;
+						// Draws the sort arrows that Glyphicons used to provide.
+						&.gb-sort-up,
+						&.gb-sort-down {
+							position: relative;
+							top: 1px;
+							width: 15px;
+							height: 15px;
+							&:before {
+								content: "";
+								position: absolute;
+								left: 2.5px;
+								border-right: 5px solid transparent;
+								border-left: 5px solid transparent;
+							}
+						}
+						&.gb-sort-up:before {
+							top: 5px;
+							border-bottom: 5.5px solid currentColor;
+						}
+						&.gb-sort-down:before {
+							top: 4.5px;
+							border-top: 5.5px solid currentColor;
+						}
 					}
-					.glyphicon-triangle-bottom {
+					.gb-sort-down {
 						margin-top: -5px;
 					}
 				}
@@ -798,7 +821,7 @@ span.twitter-typeahead {
 					span {
 						color: #0073aa;
 					}
-					.glyphicon-triangle-top {
+					.gb-sort-up {
 						visibility: hidden;
 					}
 				}
@@ -808,7 +831,7 @@ span.twitter-typeahead {
 					span {
 						color: #0073aa;
 					}
-					.glyphicon-triangle-bottom {
+					.gb-sort-down {
 						visibility: hidden;
 					}
 				}
@@ -877,8 +900,31 @@ span.twitter-typeahead {
 							color: #000;
 							padding: 0.2rem;
 							font-size: 11px;
+							// Draws the sort arrows that Glyphicons used to provide.
+							&.gb-sort-up,
+							&.gb-sort-down {
+								position: relative;
+								top: 1px;
+								width: 15px;
+								height: 15px;
+								&:before {
+									content: "";
+									position: absolute;
+									left: 2.5px;
+									border-right: 5px solid transparent;
+									border-left: 5px solid transparent;
+								}
+							}
+							&.gb-sort-up:before {
+								top: 5px;
+								border-bottom: 5.5px solid currentColor;
+							}
+							&.gb-sort-down:before {
+								top: 4.5px;
+								border-top: 5.5px solid currentColor;
+							}
 						}
-						.glyphicon-triangle-bottom {
+						.gb-sort-down {
 							margin-top: -5px;
 						}
 					}
@@ -888,7 +934,7 @@ span.twitter-typeahead {
 						span {
 							color: #0073aa;
 						}
-						.glyphicon-triangle-top {
+						.gb-sort-up {
 							visibility: hidden;
 						}
 					}
@@ -898,7 +944,7 @@ span.twitter-typeahead {
 						span {
 							color: #0073aa;
 						}
-						.glyphicon-triangle-bottom {
+						.gb-sort-down {
 							visibility: hidden;
 						}
 					}
@@ -1165,14 +1211,11 @@ span.twitter-typeahead {
 }
 
 #upload-csv {
-	.file-drop-zone-title {
-		padding: 42px 10px;
+	.file-input {
+		padding: 10px 0;
 	}
-	.progress {
-		height: 19px;
-		.progress-bar {
-			height: 19px;
-		}
+	.upload-csv-progress {
+		margin: 10px 0 0;
 	}
 	#upload-csv-success-message {
 		background: #efefef;
@@ -1186,26 +1229,20 @@ span.twitter-typeahead {
 	}
 	#uploadExternal {
 		display: none;
+		.dashicons {
+			width: 14px;
+			height: 14px;
+			font-size: 14px;
+			vertical-align: -2px;
+		}
 	}
 	.modal-content {
 		&.upload-active {
 			#uploadExternal {
 				display: inline-block;
 			}
-			.input-group-btn {
-				.btn-primary {
-					background: #6b6b6b;
-					border-color: #636363;
-				}
-			}
 		}
 		&.upload-successful {
-			.file-preview {
-				display: none;
-			}
-			.input-group.file-caption-main {
-				display: none;
-			}
 			#uploadExternal {
 				display: none;
 			}
