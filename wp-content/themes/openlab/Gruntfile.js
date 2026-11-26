@@ -7,8 +7,7 @@ module.exports = function (grunt) {
                 separator: ';'
             },
             vendor: {
-                src: ['js/bootstrap.min.js',
-                    'js/jcarousellite.js',
+                src: ['js/jcarousellite.js',
                     'js/easyaccordion.js',
                     'js/jquery.easing.1.4.1.js',
                     'js/camera.mod.js',

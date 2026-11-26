@@ -87,7 +87,7 @@ function openlab_load_scripts() {
             wp_enqueue_script('less-js');
         }
 
-        wp_register_script('vendor-js', $stylesheet_dir_uri . '/js/dist/vendor.js', array('jquery'), '1.6.8', true);
+        wp_register_script('vendor-js', $stylesheet_dir_uri . '/js/dist/vendor.js', array('jquery'), '1.8.0', true);
         wp_enqueue_script('vendor-js');
 
         wp_register_script( 'openlab-academic-units', $stylesheet_dir_uri . '/js/academic-units.js', array( 'jquery' ) );
@@ -98,7 +98,7 @@ function openlab_load_scripts() {
         } else {
             $utility_deps[] = 'openlab-smoothscroll';
         }
-        wp_register_script('utility', $stylesheet_dir_uri . '/js/utility.js', $utility_deps, '1.7.0.2', true);
+        wp_register_script('utility', $stylesheet_dir_uri . '/js/utility.js', $utility_deps, '1.8.0', true);
         wp_enqueue_script('utility');
         wp_localize_script('utility', 'localVars', array(
             'nonce' => wp_create_nonce('request-nonce'),

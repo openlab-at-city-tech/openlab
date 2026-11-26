@@ -26,7 +26,6 @@ OpenLab.utility = (function ($) {
 			OpenLab.utility.initClickableCards();
 			OpenLab.utility.initAvatarUploadCustomizations();
 			OpenLab.utility.setUpNav();
-			OpenLab.utility.setUpDirectoryToggle();
 			OpenLab.utility.accessibilityFixes();
 
 			//EO Calendar JS filtering
@@ -1378,72 +1377,6 @@ OpenLab.utility = (function ($) {
 				e.stopPropagation();
 			});
 		},
-		setUpDirectoryToggle: function() {
-			// Set up focus and accessibility for directory sidebar toggles (e.g., people-archive, group-archive)
-			// These use Bootstrap collapse but need proper focus management and z-index to remain accessible
-			const directToggles = document.querySelectorAll('.direct-toggle');
-
-			if (directToggles.length === 0) {
-				return;
-			}
-
-			directToggles.forEach(toggle => {
-				const targetId = toggle.getAttribute('data-target');
-				if (!targetId) {
-					return;
-				}
-
-				const sidebar = document.querySelector(targetId);
-				if (!sidebar) {
-					return;
-				}
-
-				// Guard against duplicate event listeners by checking if already initialized
-				if (sidebar.hasAttribute('data-directory-toggle-initialized')) {
-					return;
-				}
-				sidebar.setAttribute('data-directory-toggle-initialized', 'true');
-
-				// Listen for Bootstrap collapse events to manage focus and accessibility
-				$(sidebar).on('shown.bs.collapse', function() {
-					// Remove aria-hidden from sidebar (Bootstrap handles aria-expanded on toggle)
-					sidebar.removeAttribute('aria-hidden');
-
-					// Move focus to the first focusable element in the sidebar
-					// Use requestAnimationFrame to ensure sidebar is fully visible
-					requestAnimationFrame(() => {
-						// Comprehensive selector for focusable elements, excluding disabled and negative tabindex
-						const firstFocusable = sidebar.querySelector(
-							'input:not([disabled]):not([tabindex="-1"]), ' +
-							'select:not([disabled]):not([tabindex="-1"]), ' +
-							'textarea:not([disabled]):not([tabindex="-1"]), ' +
-							'a[href]:not([tabindex="-1"]), ' +
-							'button:not([disabled]):not([tabindex="-1"]), ' +
-							'[tabindex]:not([tabindex="-1"])'
-						);
-						if (firstFocusable) {
-							firstFocusable.focus();
-						}
-					});
-				});
-
-				$(sidebar).on('hidden.bs.collapse', function() {
-					// Add aria-hidden back to sidebar (Bootstrap handles aria-expanded on toggle)
-					sidebar.setAttribute('aria-hidden', 'true');
-
-					// Return focus to the toggle button
-					toggle.focus();
-				});
-
-				// Handle Escape key to close sidebar
-				sidebar.addEventListener('keydown', function(e) {
-					if (e.key === 'Escape' || e.key === 'Esc') {
-						$(sidebar).collapse('hide');
-					}
-				});
-			});
-		},
-
 		/**
 		 * Misc accessibility functions that have to happen when content is loaded.
 		 */
