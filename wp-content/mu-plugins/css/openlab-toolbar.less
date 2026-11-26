@@ -6,6 +6,16 @@
 @adminbar-light-text-color: #f0f0f1;
 @adminbar-dark-text-color: #a7aaad;
 
+@screen-xxs-max: 479px;
+@screen-xs-max: 767px;
+@screen-sm-max: 991px;
+@focusOutline: 2px solid #005fcc;
+@border-radius-no-top-right: 4px 0 4px 4px;
+@80gray: #333333;
+@70gray: #444444;
+@30gray: #bbbbbb;
+@10gray: #dddddd;
+
 /**importing bootstrap inside of a wrapper class to avoid conflicts with admin and group site styles**/
 
 /**vendor**/
@@ -360,10 +370,9 @@ body.wp-admin #wpadminbar {
     }
 }
 
+@import (inline) "openlab-toolbar-base.css";
+
 .oplb-bs {
-	@import "../less/bootstrap/bootstrap.less";
-	/**import boostrap overrides**/
-	@import "../less/variables.less";
 	/**sitewide header**/
 	a:focus {
         outline: @focusOutline;

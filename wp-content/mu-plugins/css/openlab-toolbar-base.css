@@ -1,0 +1,658 @@
+/*
+ * Rules in this file derive from Bootstrap 3.2.0 (c) 2011-2014 Twitter, Inc.,
+ * MIT License. They cover the markup inside .oplb-bs: the sitewide footer and
+ * the breakpoint divs that OpenLab.nav.isBreakpoint() reads.
+ */
+.oplb-bs article,
+.oplb-bs aside,
+.oplb-bs details,
+.oplb-bs figcaption,
+.oplb-bs figure,
+.oplb-bs footer,
+.oplb-bs header,
+.oplb-bs hgroup,
+.oplb-bs main,
+.oplb-bs nav,
+.oplb-bs section,
+.oplb-bs summary {
+  display: block;
+}
+.oplb-bs audio,
+.oplb-bs canvas,
+.oplb-bs progress,
+.oplb-bs video {
+  display: inline-block;
+  vertical-align: baseline;
+}
+.oplb-bs audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+.oplb-bs [hidden],
+.oplb-bs template {
+  display: none;
+}
+.oplb-bs a {
+  background: transparent;
+}
+.oplb-bs a:active,
+.oplb-bs a:hover {
+  outline: 0;
+}
+.oplb-bs abbr[title] {
+  border-bottom: 1px dotted;
+}
+.oplb-bs b,
+.oplb-bs strong {
+  font-weight: bold;
+}
+.oplb-bs dfn {
+  font-style: italic;
+}
+.oplb-bs h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+.oplb-bs mark {
+  background: #ff0;
+  color: #000;
+}
+.oplb-bs small {
+  font-size: 80%;
+}
+.oplb-bs sub,
+.oplb-bs sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+.oplb-bs sup {
+  top: -0.5em;
+}
+.oplb-bs sub {
+  bottom: -0.25em;
+}
+.oplb-bs img {
+  border: 0;
+}
+.oplb-bs svg:not(:root) {
+  overflow: hidden;
+}
+.oplb-bs figure {
+  margin: 1em 40px;
+}
+.oplb-bs hr {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+  height: 0;
+}
+.oplb-bs pre {
+  overflow: auto;
+}
+.oplb-bs code,
+.oplb-bs kbd,
+.oplb-bs pre,
+.oplb-bs samp {
+  font-family: monospace, monospace;
+  font-size: 1em;
+}
+.oplb-bs button,
+.oplb-bs input,
+.oplb-bs optgroup,
+.oplb-bs select,
+.oplb-bs textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+.oplb-bs button {
+  overflow: visible;
+}
+.oplb-bs button,
+.oplb-bs select {
+  text-transform: none;
+}
+.oplb-bs button,
+.oplb-bs input[type="reset"],
+.oplb-bs input[type="submit"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+.oplb-bs button[disabled] {
+  cursor: default;
+}
+.oplb-bs button::-moz-focus-inner,
+.oplb-bs input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+.oplb-bs input {
+  line-height: normal;
+}
+.oplb-bs input[type="checkbox"],
+.oplb-bs input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+.oplb-bs input[type="number"]::-webkit-inner-spin-button,
+.oplb-bs input[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+.oplb-bs input[type="search"] {
+  -webkit-appearance: textfield;
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+}
+.oplb-bs input[type="search"]::-webkit-search-cancel-button,
+.oplb-bs input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+.oplb-bs fieldset {
+  border: 1px solid #c0c0c0;
+  margin: 0 2px;
+  padding: 0.35em 0.625em 0.75em;
+}
+.oplb-bs legend {
+  border: 0;
+  padding: 0;
+}
+.oplb-bs textarea {
+  overflow: auto;
+}
+.oplb-bs optgroup {
+  font-weight: bold;
+}
+.oplb-bs table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.oplb-bs td,
+.oplb-bs th {
+  padding: 0;
+}
+@media print {
+  .oplb-bs * {
+    text-shadow: none !important;
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .oplb-bs a,
+  .oplb-bs a:visited {
+    text-decoration: underline;
+  }
+  .oplb-bs a[href]:after {
+    content: " (" attr(href) ")";
+  }
+  .oplb-bs abbr[title]:after {
+    content: " (" attr(title) ")";
+  }
+  .oplb-bs a[href^="javascript:"]:after,
+  .oplb-bs a[href^="#"]:after {
+    content: "";
+  }
+  .oplb-bs pre,
+  .oplb-bs blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+  .oplb-bs thead {
+    display: table-header-group;
+  }
+  .oplb-bs tr,
+  .oplb-bs img {
+    page-break-inside: avoid;
+  }
+  .oplb-bs img {
+    max-width: 100% !important;
+  }
+  .oplb-bs p,
+  .oplb-bs h2,
+  .oplb-bs h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  .oplb-bs h2,
+  .oplb-bs h3 {
+    page-break-after: avoid;
+  }
+  .oplb-bs select {
+    background: #fff !important;
+  }
+}
+.oplb-bs * {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.oplb-bs *:before,
+.oplb-bs *:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.oplb-bs input,
+.oplb-bs button,
+.oplb-bs select,
+.oplb-bs textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.oplb-bs a {
+  color: #333333;
+  text-decoration: none;
+}
+.oplb-bs a:hover,
+.oplb-bs a:focus {
+  color: #0d0d0d;
+  text-decoration: underline;
+}
+.oplb-bs a:focus {
+  outline: thin dotted;
+  outline: 5px auto -webkit-focus-ring-color;
+  outline-offset: -2px;
+}
+.oplb-bs figure {
+  margin: 0;
+}
+.oplb-bs img {
+  vertical-align: middle;
+}
+.oplb-bs .img-responsive {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.oplb-bs hr {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border: 0;
+  border-top: 1px solid #eeeeee;
+}
+.oplb-bs h1,
+.oplb-bs h2,
+.oplb-bs h3,
+.oplb-bs h4,
+.oplb-bs h5,
+.oplb-bs h6 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.1em;
+  color: inherit;
+}
+.oplb-bs h1 small,
+.oplb-bs h2 small,
+.oplb-bs h3 small,
+.oplb-bs h4 small,
+.oplb-bs h5 small,
+.oplb-bs h6 small {
+  font-weight: normal;
+  line-height: 1;
+  color: #777777;
+}
+.oplb-bs h1,
+.oplb-bs h2,
+.oplb-bs h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+.oplb-bs h1 small,
+.oplb-bs h2 small,
+.oplb-bs h3 small {
+  font-size: 65%;
+}
+.oplb-bs h4,
+.oplb-bs h5,
+.oplb-bs h6 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.oplb-bs h4 small,
+.oplb-bs h5 small,
+.oplb-bs h6 small {
+  font-size: 75%;
+}
+.oplb-bs h1 {
+  font-size: 18px;
+}
+.oplb-bs h2 {
+  font-size: 18px;
+}
+.oplb-bs h3 {
+  font-size: 24px;
+}
+.oplb-bs h4 {
+  font-size: 18px;
+}
+.oplb-bs h5 {
+  font-size: 16px;
+}
+.oplb-bs h6 {
+  font-size: 12px;
+}
+.oplb-bs p {
+  margin: 0 0 10px;
+}
+.oplb-bs small {
+  font-size: 85%;
+}
+.oplb-bs cite {
+  font-style: normal;
+}
+.oplb-bs mark {
+  background-color: #fcf8e3;
+  padding: 0.2em;
+}
+.oplb-bs ul,
+.oplb-bs ol {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+.oplb-bs ul ul,
+.oplb-bs ol ul,
+.oplb-bs ul ol,
+.oplb-bs ol ol {
+  margin-bottom: 0;
+}
+.oplb-bs dl {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.oplb-bs dt,
+.oplb-bs dd {
+  line-height: 1.42857143;
+}
+.oplb-bs dt {
+  font-weight: bold;
+}
+.oplb-bs dd {
+  margin-left: 0;
+}
+.oplb-bs abbr[title],
+.oplb-bs abbr[data-original-title] {
+  cursor: help;
+  border-bottom: 1px dotted #777777;
+}
+.oplb-bs blockquote {
+  padding: 10px 20px;
+  margin: 0 0 20px;
+  font-size: 14px;
+  border-left: 5px solid #dddddd;
+}
+.oplb-bs blockquote p:last-child,
+.oplb-bs blockquote ul:last-child,
+.oplb-bs blockquote ol:last-child {
+  margin-bottom: 0;
+}
+.oplb-bs blockquote footer,
+.oplb-bs blockquote small {
+  display: block;
+  font-size: 80%;
+  line-height: 1.42857143;
+  color: #777777;
+}
+.oplb-bs blockquote footer:before,
+.oplb-bs blockquote small:before {
+  content: '\2014 \00A0';
+}
+.oplb-bs blockquote:before,
+.oplb-bs blockquote:after {
+  content: "";
+}
+.oplb-bs address {
+  margin-bottom: 20px;
+  font-style: normal;
+  line-height: 1.42857143;
+}
+.oplb-bs code,
+.oplb-bs kbd,
+.oplb-bs pre,
+.oplb-bs samp {
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+.oplb-bs code {
+  padding: 2px 4px;
+  font-size: 90%;
+  color: #c7254e;
+  background-color: #f9f2f4;
+  border-radius: 4px;
+}
+.oplb-bs kbd {
+  padding: 2px 4px;
+  font-size: 90%;
+  color: #fff;
+  background-color: #333;
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+.oplb-bs kbd kbd {
+  padding: 0;
+  font-size: 100%;
+  box-shadow: none;
+}
+.oplb-bs pre {
+  display: block;
+  padding: 9.5px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.42857143;
+  word-break: break-all;
+  word-wrap: break-word;
+  color: #333333;
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.oplb-bs pre code {
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  background-color: transparent;
+  border-radius: 0;
+}
+.oplb-bs .container-fluid {
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: 7.5px;
+  padding-right: 7.5px;
+}
+.oplb-bs .col-sm-3,
+.oplb-bs .col-sm-8,
+.oplb-bs .col-sm-12,
+.oplb-bs .col-sm-24 {
+  position: relative;
+  min-height: 1px;
+  padding-left: 7.5px;
+  padding-right: 7.5px;
+}
+@media (min-width: 768px) {
+  .oplb-bs .col-sm-3,
+  .oplb-bs .col-sm-8,
+  .oplb-bs .col-sm-12,
+  .oplb-bs .col-sm-24 {
+    float: left;
+  }
+  .oplb-bs .col-sm-24 {
+    width: 100%;
+  }
+  .oplb-bs .col-sm-12 {
+    width: 50%;
+  }
+  .oplb-bs .col-sm-8 {
+    width: 33.33333333%;
+  }
+  .oplb-bs .col-sm-3 {
+    width: 12.5%;
+  }
+}
+.oplb-bs table {
+  background-color: transparent;
+}
+.oplb-bs th {
+  text-align: left;
+}
+.oplb-bs table col[class*="col-"] {
+  position: static;
+  float: none;
+  display: table-column;
+}
+.oplb-bs table td[class*="col-"],
+.oplb-bs table th[class*="col-"] {
+  position: static;
+  float: none;
+  display: table-cell;
+}
+.oplb-bs fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.oplb-bs legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 20px;
+  font-size: 21px;
+  line-height: inherit;
+  color: #333333;
+  border: 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+.oplb-bs label {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+.oplb-bs input[type="search"] {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.oplb-bs input[type="radio"],
+.oplb-bs input[type="checkbox"] {
+  margin: 4px 0 0;
+  line-height: normal;
+}
+.oplb-bs input[type="file"] {
+  display: block;
+}
+.oplb-bs input[type="range"] {
+  display: block;
+  width: 100%;
+}
+.oplb-bs select[multiple],
+.oplb-bs select[size] {
+  height: auto;
+}
+.oplb-bs input[type="file"]:focus,
+.oplb-bs input[type="radio"]:focus,
+.oplb-bs input[type="checkbox"]:focus {
+  outline: thin dotted;
+  outline: 5px auto -webkit-focus-ring-color;
+  outline-offset: -2px;
+}
+.oplb-bs output {
+  display: block;
+  padding-top: 7px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555555;
+}
+.oplb-bs input[type="search"] {
+  -webkit-appearance: none;
+}
+.oplb-bs input[type="date"],
+.oplb-bs input[type="time"],
+.oplb-bs input[type="datetime-local"],
+.oplb-bs input[type="month"] {
+  line-height: 34px;
+}
+.oplb-bs input[type="radio"][disabled],
+.oplb-bs input[type="checkbox"][disabled],
+fieldset[disabled] .oplb-bs input[type="radio"],
+fieldset[disabled] .oplb-bs input[type="checkbox"] {
+  cursor: not-allowed;
+}
+.oplb-bs .clearfix:before,
+.oplb-bs .clearfix:after,
+.oplb-bs .oplb-bs .container-fluid:before,
+.oplb-bs .oplb-bs .container-fluid:after {
+  content: " ";
+  display: table;
+}
+.oplb-bs .clearfix:after,
+.oplb-bs .oplb-bs .container-fluid:after {
+  clear: both;
+}
+.oplb-bs .pull-left {
+  float: left !important;
+}
+@-ms-viewport {
+  width: device-width;
+}
+.oplb-bs .visible-xs,
+.oplb-bs .visible-sm,
+.oplb-bs .visible-md,
+.oplb-bs .visible-lg {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  .oplb-bs .visible-xs {
+    display: block !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .oplb-bs .visible-sm {
+    display: block !important;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .oplb-bs .visible-md {
+    display: block !important;
+  }
+}
+@media (min-width: 1200px) {
+  .oplb-bs .visible-lg {
+    display: block !important;
+  }
+}
+@media (max-width: 767px) {
+  .oplb-bs .hidden-xs {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .oplb-bs .hidden-sm {
+    display: none !important;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .oplb-bs .hidden-md {
+    display: none !important;
+  }
+}
+@media (min-width: 1200px) {
+  .oplb-bs .hidden-lg {
+    display: none !important;
+  }
+}
+.oplb-bs .device-xxs,
+.oplb-bs .device-xs {
+  display: none !important;
+}
+@media (min-width: 480px) and (max-width: 767px) {
+  .oplb-bs .device-xs {
+    display: block !important;
+  }
+}
+@media (max-width: 479px) {
+  .oplb-bs .device-xxs {
+    display: block !important;
+  }
+}
