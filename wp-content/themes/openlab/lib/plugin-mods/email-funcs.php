@@ -64,12 +64,12 @@ function openlab_ass_admin_notice_form() {
 
                         <p class="ass-welcome-email-field<?php if ($welcome_email_enabled != 'yes') echo ' hide-if-js'; ?>">
                             <label for="ass-welcome-email-subject"><?php _e('Email Subject:', 'bp-ass'); ?></label>
-                            <input value="<?php echo isset($welcome_email['subject']) ? $welcome_email['subject'] : ''; ?>" type="text" name="ass_welcome_email[subject]" id="ass-welcome-email-subject" class="form-control" />
+                            <input value="<?php echo isset( $welcome_email['subject'] ) ? esc_attr( $welcome_email['subject'] ) : ''; ?>" type="text" name="ass_welcome_email[subject]" id="ass-welcome-email-subject" class="form-control" />
                         </p>
 
                         <p class="ass-welcome-email-field<?php if ($welcome_email_enabled != 'yes') echo ' hide-if-js'; ?>">
                             <label for="ass-welcome-email-content"><?php _e('Email Content:', 'bp-ass'); ?></label>
-                            <textarea name="ass_welcome_email[content]" id="ass-welcome-email-content" class="form-control"><?php echo isset($welcome_email['content']) ? $welcome_email['content'] : ''; ?></textarea>
+                            <textarea name="ass_welcome_email[content]" id="ass-welcome-email-content" class="form-control"><?php echo isset( $welcome_email['content'] ) ? esc_textarea( $welcome_email['content'] ) : ''; ?></textarea>
                         </p>
                     </div>
                 </div>
