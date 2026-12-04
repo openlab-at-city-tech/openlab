@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-10 20:08+0000\n"
+"POT-Creation-Date: 2026-10-30 14:04+0000\n"
 "PO-Revision-Date: 2017-04-14T22:58:58+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -292,7 +292,7 @@ msgstr "Sastajlišta"
 msgid "Select Venue"
 msgstr ""
 
-#: classes/class-eventorganiser-shortcodes.php:472
+#: classes/class-eventorganiser-shortcodes.php:474
 msgid "There is no excerpt because this is a protected post."
 msgstr "Nema izvadka jer je ovo zaštičen post"
 
