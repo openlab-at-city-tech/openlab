@@ -113,14 +113,14 @@ function link_library_link_submission_popup_form( $LLPluginClass ) {
 	<?php 
 		if ( isset( $genoptions['fullstylesheet'] ) ) {
 			echo "<style id='LinkLibraryStyle' type='text/css'>\n";
-			echo esc_html( stripslashes( $genoptions['fullstylesheet'] ) );
+			echo wp_strip_all_tags( stripslashes( $genoptions['fullstylesheet'] ) );
 			echo "</style>\n";
 		}
 	?>
 	
 	</head>
 	<body style="margin: 10%">
-	<?php echo esc_html( RenderLinkLibraryAddLinkForm( $LLPluginClass, $genoptions, $options, $settings, 'link-library-addlink' ) ); ?>
+	<?php echo RenderLinkLibraryAddLinkForm( $LLPluginClass, $genoptions, $options, $settings, 'link-library-addlink' ); ?>
 	</body>
 
 	<?php 

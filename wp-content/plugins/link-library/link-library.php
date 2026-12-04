@@ -1060,7 +1060,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$genoptions = get_option( 'LinkLibraryGeneral' );
 				if ( isset( $genoptions['fullstylesheet'] ) ) {
 					echo "<style id='LinkLibraryStyle' type='text/css'>\n";
-					echo esc_html( stripslashes( sanitize_text_field( $genoptions['fullstylesheet'] ) ) );
+					echo wp_strip_all_tags( stripslashes( sanitize_text_field( $genoptions['fullstylesheet'] ) ) );
 					echo "</style>\n";
 				}
 			}
@@ -1077,7 +1077,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 						if ( !empty( $options['stylesheet'] ) ) {
 							echo "<style id='LinkLibrarySettings" . intval( $setting ) . "Style' type='text/css'>\n";
-							echo esc_html( stripslashes( sanitize_text_field( $options['stylesheet'] ) ) ) . "\n";
+							echo wp_strip_all_tags( stripslashes( sanitize_text_field( $options['stylesheet'] ) ) ) . "\n";
 							echo "</style>\n";
 						}
 					}
@@ -1951,7 +1951,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			$linklibraryoutput .= RenderLinkLibrary( $linkcount, $this, $genoptions, $options, intval( $settings ), false, 0, 0, true, false );
 
 			if ( isset( $_POST['ajaxupdate'] ) ) {
-				echo esc_html( $linklibraryoutput );
+				echo $linklibraryoutput;
 
 				if ( $genoptions['debugmode'] ) {
 					echo "\n<!-- Execution Time: " . esc_html( microtime( true ) - $mainoutputstarttime ) . "-->\n";
@@ -2580,9 +2580,9 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			$category_list_override = ( !empty( $instance['cat_list_override'] ) ? esc_attr( $instance['cat_list_override'] ) : '' );
 
 			// Display widget title
-			echo esc_html( $before_widget . $before_title );
+			echo $before_widget . $before_title;
 			echo esc_html( apply_filters( 'widget_title', $widget_title ) );
-			echo esc_html( $after_title );
+			echo $after_title;
 
 			$shortcode_string = '[link-library settings="' . $selected_library . '"';
 
@@ -2594,7 +2594,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 			echo do_shortcode( $shortcode_string );
 
-			echo esc_html( $after_widget );
+			echo $after_widget;
 		}
 	}
 
