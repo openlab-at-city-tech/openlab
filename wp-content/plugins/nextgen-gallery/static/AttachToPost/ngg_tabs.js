@@ -40,8 +40,22 @@ jQuery(function ($) {
 		}, 0);
 	};
 
+	// A tab's iframe carries its URL in data-src and is loaded the first time the tab is
+	// shown. Loading every tab up front meant opening the window also rendered Manage
+	// Albums, which builds a node per gallery. See #1275.
+	$.fn.ngg_tabs.load_frames = function (tab) {
+		$(tab)
+			.find('iframe[data-src]')
+			.each(function () {
+				this.src = this.getAttribute('data-src');
+				this.removeAttribute('data-src');
+			});
+	};
+
 	$.fn.ngg_tabs.show_tab = function (tab, cb) {
 		tab = $(tab);
+
+		$.fn.ngg_tabs.load_frames(tab);
 
 		setTimeout(function () {
 			var iframe = tab.find('iframe')[0];

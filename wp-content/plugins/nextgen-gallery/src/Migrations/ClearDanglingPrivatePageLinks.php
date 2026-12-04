@@ -36,6 +36,27 @@ class ClearDanglingPrivatePageLinks {
 
 		global $wpdb;
 
+		// is_private is not in the gallery table's CREATE TABLE; the data mapper adds it lazily on
+		// first construction, which has not happened yet at this point in the install. Reading the
+		// column before then raises a database error, so resolve it from the live schema instead.
+		// The existence check runs first because SHOW COLUMNS errors on a missing table.
+		if ( true !== \Imagely\NGG\Util\Schema::table_exists( $wpdb->nggallery ) ) {
+			$settings->set( self::SETTING, true );
+
+			return false;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Schema probe, one-time upgrade step.
+		$columns = $wpdb->get_col( 'SHOW COLUMNS FROM `' . \esc_sql( $wpdb->nggallery ) . '`' );
+
+		// No column means no gallery can carry the private flag, so there is no dangling link to
+		// clear. Recorded as done either way, for the reason given at the marker below.
+		if ( ! in_array( 'is_private', (array) $columns, true ) ) {
+			$settings->set( self::SETTING, true );
+
+			return false;
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time upgrade step.
 		$gallery_ids = $wpdb->get_col(
 			"SELECT g.gid FROM {$wpdb->nggallery} g LEFT JOIN {$wpdb->posts} p ON p.ID = g.pageid
@@ -52,6 +73,10 @@ class ClearDanglingPrivatePageLinks {
 			$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->nggallery} SET pageid = 0 WHERE gid IN ( {$placeholders} )", array_values( $gallery_ids ) ) );
 		}
 
+		// Recorded as done even if a query above failed, on purpose: this clears links only while
+		// none of them can be a real client page yet, and the marker is the only thing holding it
+		// to that one upgrade. A later run would zero the pageid of a private gallery whose page
+		// row is gone, dropping it out of Registry::rebuild()'s `pageid > 0` and unhiding it.
 		$settings->set( self::SETTING, true );
 
 		Registry::rebuild();

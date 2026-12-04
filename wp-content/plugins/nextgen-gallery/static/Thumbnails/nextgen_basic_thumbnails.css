@@ -19,6 +19,11 @@
 	max-width: 100% !important;
 }
 
+/* The column breaks are hidden while the gallery is too narrow for the column count (column_breaks.js). */
+.ngg-galleryoverview.ngg-columns-wrapped > br {
+	display: none;
+}
+
 .ngg-template-caption .ngg-gallery-thumbnail-box {
 	margin-right: 0px;
 }

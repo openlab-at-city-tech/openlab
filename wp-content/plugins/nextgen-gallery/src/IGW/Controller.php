@@ -16,7 +16,6 @@ use Imagely\NGG\Display\StaticPopeAssets;
 use Imagely\NGG\Display\View;
 use Imagely\NGG\DisplayedGallery\Renderer;
 use Imagely\NGG\DisplayedGallery\SourceManager;
-use Imagely\NGG\PrivateGalleries\ClientPage;
 use Imagely\NGG\Settings\Settings;
 use Imagely\NGG\Util\Router;
 use Imagely\NGG\Util\Security;
@@ -325,6 +324,40 @@ class Controller {
 		return false;
 	}
 
+	/**
+	 * Id + label rows for a picker drop-down.
+	 *
+	 * Full rows carry each container's display_type_settings blob (~3.5KB each),
+	 * which the picker never reads. See #1275.
+	 *
+	 * @param object   $mapper  Gallery or album mapper.
+	 * @param string[] $columns Label columns, primary key is always included.
+	 * @return array
+	 */
+	private function get_picker_rows( $mapper, array $columns ) {
+		$table  = $mapper->get_table_name();
+		$key    = $mapper->get_primary_key_column();
+		$fields = [];
+		$picker = [];
+
+		foreach ( array_merge( [ $key ], $columns ) as $column ) {
+			$fields[] = $table . '.' . $column;
+		}
+
+		// $no_entities: raw rows only. Hydrated entities re-add every default and extra.
+		foreach ( $mapper->select( implode( ', ', $fields ) )->run_query( false, false, true ) as $row ) {
+			$picked = [ $key => (int) $row->$key ];
+
+			foreach ( $columns as $column ) {
+				$picked[ $column ] = isset( $row->$column ) ? (string) $row->$column : '';
+			}
+
+			$picker[] = $picked;
+		}
+
+		return $picker;
+	}
+
 	public function enqueue_display_tab_js() {
 		// Enqueue backbone.js library, required by the Attach to Post display tab.
 		wp_enqueue_script( 'backbone' ); // provided by WP.
@@ -434,8 +467,8 @@ class Controller {
 				'displayed_gallery'             => $this->displayed_gallery->get_entity(),
 				'sources'                       => $sources->get_all(),
 				'gallery_primary_key'           => $gallery_mapper->get_primary_key_column(),
-				'galleries'                     => array_map( [ ClientPage::class, 'without_secrets' ], $gallery_mapper->find_all() ),
-				'albums'                        => $album_mapper->find_all(),
+				'galleries'                     => $this->get_picker_rows( $gallery_mapper, [ 'title', 'name' ] ),
+				'albums'                        => $this->get_picker_rows( $album_mapper, [ 'name' ] ),
 				'tags'                          => $tags,
 				'display_types'                 => $display_types,
 				'nonce'                         => wp_create_nonce( 'wp_rest' ),
@@ -468,6 +501,8 @@ class Controller {
 					'select_gallery'      => \__( 'Select a Gallery', 'nggallery' ),
 					'galleries'           => \__( 'Select one or more galleries (click in box to see available galleries).', 'nggallery' ),
 					'albums'              => \__( 'Select one album (click in box to see available albums).', 'nggallery' ),
+					'entities_failed'     => \__( 'The images could not be loaded.', 'nggallery' ),
+					'retry'               => \__( 'Try again', 'nggallery' ),
 
 				],
 			]
@@ -642,7 +677,10 @@ class Controller {
 			$tab_id = " id='ngg-iframe-{$tab_id}'";
 		}
 
-		return "<iframe name='{$page}' frameBorder='0'{$tab_id} class='ngg-attach-to-post ngg-iframe-page-{$page}' scrolling='yes' src='{$frame_url}'></iframe>";
+		// data-src, not src: ngg_tabs.show_tab() loads the frame when its tab is first opened.
+		// With src here every tab loaded at once, and Manage Albums renders a node per gallery,
+		// so opening the window locked the renderer for minutes on a large site. See #1275.
+		return "<iframe name='{$page}' frameBorder='0'{$tab_id} class='ngg-attach-to-post ngg-iframe-page-{$page}' scrolling='yes' data-src='{$frame_url}'></iframe>";
 	}
 
 	/**

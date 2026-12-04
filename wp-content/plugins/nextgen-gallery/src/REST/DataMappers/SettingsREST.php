@@ -1507,6 +1507,15 @@ class SettingsREST {
 				$image_mapper,
 				function ( $image ) use ( $storage_manager, &$success_count, &$error_count ) {
 					try {
+						// Deliberately no dynamic-size purge here (#905). This sweep runs over
+						// every image on the site, so purging would wipe the whole install's
+						// cache/ - the site-wide clear #905 was filed to avoid - and on a server
+						// whose config answers the gallery's static files itself the dynamic
+						// route those URLs then fall back to may not resolve (pro#137), turning
+						// a stale gallery into a broken one. Each delete_image() also re-reads
+						// the gallery table uncached, which is what f5b8d540 bounded this sweep
+						// to stop. Bulk actions -> Generate Thumbnails, the per-image route #905
+						// names, flushes in ImageOperationsREST::create_thumbnail().
 						if ( $storage_manager->generate_thumbnail( $image ) ) {
 							++$success_count;
 						} else {

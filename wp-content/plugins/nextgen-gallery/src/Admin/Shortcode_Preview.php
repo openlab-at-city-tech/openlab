@@ -20,6 +20,16 @@ use Imagely\NGG\REST\DataMappers\AddonsREST;
  */
 class Shortcode_Preview {
 	/**
+	 * Query args the preview endpoint reads itself, never passed to the shortcode as attributes.
+	 *
+	 * `_cache` is the token the admin app adds to every preview load so URL-keyed page caches and CDNs miss
+	 * (GitHub #1164).
+	 *
+	 * @var string[]
+	 */
+	const RESERVED_QUERY_ARGS = [ 'ngg-preview', 'nonce_preview', '_cache' ];
+
+	/**
 	 * Register hooks for the shortcode preview functionality.
 	 *
 	 * @return void
@@ -61,6 +71,9 @@ class Shortcode_Preview {
 			wp_die( esc_html__( 'Security check failed.', 'nggallery' ) );
 		}
 
+		// The preview must always reflect the gallery as it is now (GitHub #1164).
+		self::prevent_caching();
+
 		// Check if gallery has an external source addon that is not enabled.
 		$gallery_ids = isset( $_GET['gallery_ids'] ) ? sanitize_text_field( wp_unslash( $_GET['gallery_ids'] ) ) : '';
 		if ( $gallery_ids ) {
@@ -76,13 +89,7 @@ class Shortcode_Preview {
 		add_filter( 'show_admin_bar', '__return_false' );
 
 		// Get shortcode parameters from URL and build the shortcode.
-		$params = [];
-
-		foreach ( $_GET as $key => $value ) {
-			if ( 'ngg-preview' !== $key && 'nonce_preview' !== $key ) {
-				$params[] = sanitize_text_field( $key ) . '="' . sanitize_text_field( $value ) . '"';
-			}
-		}
+		$params = self::get_shortcode_params( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce verified above.
 
 		// Build and process the shortcode.
 		$shortcode = '[ngg ' . implode( ' ', $params ) . ']';
@@ -157,6 +164,69 @@ class Shortcode_Preview {
 	}
 
 	/**
+	 * Keeps page caches and HTTP caches from storing the preview.
+	 *
+	 * The response is a per-user render of the gallery's current state, but its URL only changes with the display
+	 * settings, so a cached copy would hide new images on every reload (GitHub #1164). DONOTCACHEPAGE is the flag
+	 * page cache plugins check; the headers cover proxies and CDNs.
+	 *
+	 * DONOTCACHEOBJECT is deliberately not defined: object caches that honour it (W3 Total Cache) would then keep
+	 * this request's transients in memory only, and the preview's lightbox reads its transient back in a later
+	 * request.
+	 *
+	 * @return void
+	 */
+	public static function prevent_caching() {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+
+		if ( headers_sent() ) {
+			return;
+		}
+
+		header_remove( 'Last-Modified' );
+		foreach ( self::get_no_cache_headers() as $name => $value ) {
+			if ( false !== $value ) {
+				header( "{$name}: {$value}" );
+			}
+		}
+	}
+
+	/**
+	 * Headers sent with the preview: WordPress' nocache headers, with a Cache-Control that no
+	 * `nocache_headers` filter can weaken, since storing the preview anywhere brings the stale-gallery bug back.
+	 *
+	 * @return array<string, string|false> Header name => value; false means "do not send".
+	 */
+	public static function get_no_cache_headers() {
+		$headers                  = wp_get_nocache_headers();
+		$headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0, private';
+
+		return $headers;
+	}
+
+	/**
+	 * Builds the [ngg] shortcode attributes from the preview's query args, skipping the args the endpoint reads
+	 * itself (RESERVED_QUERY_ARGS).
+	 *
+	 * @param array $query The request's query args ($_GET).
+	 * @return string[] Attributes in `key="value"` form, in query order.
+	 */
+	public static function get_shortcode_params( array $query ) {
+		$params = [];
+
+		foreach ( $query as $key => $value ) {
+			if ( in_array( $key, self::RESERVED_QUERY_ARGS, true ) ) {
+				continue;
+			}
+			$params[] = sanitize_text_field( $key ) . '="' . sanitize_text_field( $value ) . '"';
+		}
+
+		return $params;
+	}
+
+	/**
 	 * Helper function to rebuild URL from parts
 	 *
 	 * @param array $parts Parts of URL from parse_url.
@@ -223,7 +293,13 @@ class Shortcode_Preview {
 					padding: 20px;
 					min-height: 90vh;
 				}
+				/*
+				 * width: 100% keeps the container full width when a theme makes <body> a flex container
+				 * (Salient and others). As a flex item with auto margins it would shrink to its content, and
+				 * a Mosaic has no intrinsic width, so the gallery collapsed to 0px.
+				 */
 				.ngg-preview-container {
+					width: 100%;
 					max-width: 1200px;
 					margin: 0 auto;
 				}

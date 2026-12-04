@@ -8,6 +8,7 @@
 namespace Imagely\NGG\REST\DataMappers;
 
 use WP_REST_Request;
+use Imagely\NGG\REST\RouteId;
 use WP_REST_Response;
 use WP_Error;
 use Imagely\NGG\DataMappers\Image as ImageMapper;
@@ -456,8 +457,8 @@ class ImageOperationsREST {
 			return false;
 		}
 
-		$url_params = $request->get_url_params();
-		$image_id   = isset( $url_params['id'] ) ? (int) $url_params['id'] : 0;
+		// The id from the URL path only, and none at all when the query or body names another.
+		$image_id = RouteId::authorized_target( $request );
 		if ( $image_id <= 0 ) {
 			return false;
 		}
@@ -528,7 +529,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function create_new_thumbnail( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 		$x        = $request->get_param( 'x' );
 		$y        = $request->get_param( 'y' );
 		$w        = $request->get_param( 'w' );
@@ -592,7 +593,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function rotate_image( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 		$rotation = $request->get_param( 'rotation' );
 
 		try {
@@ -648,7 +649,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function create_thumbnail( WP_REST_Request $request ) {
-		$image_id      = $request->get_param( 'id' );
+		$image_id      = RouteId::from_url( $request );
 		$width         = $request->get_param( 'width' );
 		$height        = $request->get_param( 'height' );
 		$fix_dimension = $request->get_param( 'fix_dimension' );
@@ -698,7 +699,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function resize_image( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 
 		try {
 			$result = \nggAdmin::resize_image( $image_id );
@@ -736,7 +737,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function set_watermark( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 
 		try {
 			$result = \nggAdmin::set_watermark( $image_id );
@@ -788,7 +789,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function recover_image( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 
 		try {
 			$result = \nggAdmin::recover_image( $image_id );
@@ -825,7 +826,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function import_metadata( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 
 		try {
 			$result = \nggAdmin::import_MetaData( $image_id );
@@ -859,7 +860,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function strip_orientation_tag( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 		$storage  = StorageManager::get_instance();
 
 		try {
@@ -1044,7 +1045,7 @@ class ImageOperationsREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function crop_image( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 		$x        = $request->get_param( 'x' );
 		$y        = $request->get_param( 'y' );
 		$w        = $request->get_param( 'w' );

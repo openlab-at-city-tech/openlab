@@ -35,6 +35,13 @@ class DisplayManager {
 	public static $enqueued_displayed_gallery_ids = [];
 
 	/**
+	 * Object names already added by add_script_data(), keyed by script handle.
+	 *
+	 * @var array
+	 */
+	private static $script_data_objects = [];
+
+	/**
 	 * The post whose content is currently being scanned for galleries.
 	 *
 	 * Set only while enqueue_frontend_resources() walks the queried posts. Anything
@@ -198,9 +205,12 @@ class DisplayManager {
 				continue;
 			}
 
-			$params = shortcode_parse_atts( trim( $shortcode[0], '[]' ) );
-			if ( in_array( $params[0], $ngg_shortcodes_keys, true ) ) { // Don't pass 0 => 'ngg' as a parameter, it's just part of the shortcode itself.
-				unset( $params[0] );
+			// Group 3 is the attribute string, which is what do_shortcode_tag() parses. Group 0
+			// is the whole match, so it still carries the tag, any enclosed content, the closing
+			// tag and the self-closing slash, all of which would be read as attributes.
+			$params = shortcode_parse_atts( $shortcode[3] );
+			if ( ! is_array( $params ) ) {
+				$params = [];
 			}
 
 			// Special handling for the imagely shortcode
@@ -534,16 +544,42 @@ class DisplayManager {
 	public function _render_related_images( $content ) {
 		$settings = Settings::get_instance();
 
-		if ( $settings->get( 'activateTags' ) ) {
-			$related = self::_render_related_string();
+		if ( ! $settings->get( 'activateTags' ) || ! self::is_related_images_context() ) {
+			return $content;
+		}
 
-			if ( null !== $related ) {
-				$heading  = $settings->get( 'relatedHeading' );
-				$content .= $heading . $related;
-			}
+		$related = self::_render_related_string();
+
+		// _render_related_string() returns '' when the post has no terms or no image matches.
+		if ( '' !== trim( (string) $related ) ) {
+			$content .= $settings->get( 'relatedHeading' ) . $related;
 		}
 
 		return $content;
+	}
+
+	/**
+	 * Whether the content being filtered is the single post the visitor is viewing.
+	 *
+	 * The setting is "Show Related Images on Posts?": pages, archives and other posts rendered
+	 * on the same view (widgets, related posts blocks) get nothing.
+	 *
+	 * @return bool
+	 */
+	public static function is_related_images_context() {
+		/**
+		 * Filters the post types whose single view shows related images.
+		 *
+		 * @param string[] $post_types Post types. Default [ 'post' ].
+		 */
+		$post_types = array_filter( (array) \apply_filters( 'ngg_related_images_post_types', [ 'post' ] ) );
+
+		// is_singular( [] ) is true for every post type.
+		if ( ! $post_types ) {
+			return false;
+		}
+
+		return \is_singular( $post_types ) && (int) \get_the_ID() === (int) \get_queried_object_id();
 	}
 
 	/**
@@ -884,11 +920,12 @@ class DisplayManager {
 		}
 
 		if ( empty( $dirs['default'] ) ) {
-			// In case the module path cannot be determined, we must intervene here if the resulting string is just '/templates'
-			// which is a place where template files should not be stored.
-			$directory = \C_NextGEN_Bootstrap::get_legacy_module_directory( $display_type->name ) . DIRECTORY_SEPARATOR . 'templates';
-			if ( '/templates' !== $directory ) {
-				$dirs['default'] = $directory;
+			// When the module path cannot be determined, add no default directory at all. Checking the
+			// resolved module directory (rather than string-matching the joined path against '/templates')
+			// keeps the guard independent of DIRECTORY_SEPARATOR, so Windows hosts never get '\templates'.
+			$module_dir = \C_NextGEN_Bootstrap::get_legacy_module_directory( $display_type->name );
+			if ( ! empty( $module_dir ) ) {
+				$dirs['default'] = $module_dir . DIRECTORY_SEPARATOR . 'templates';
 			}
 		}
 
@@ -929,25 +966,53 @@ class DisplayManager {
 
 		// Has the script been registered or enqueued?
 		if ( isset( $wp_scripts->registered[ $handle ] ) ) {
-			// Get the associated data with this script.
-			$script = &$wp_scripts->registered[ $handle ];
-			$data   = isset( $script->extra['data'] ) ? $script->extra['data'] : '';
+			$script = $wp_scripts->registered[ $handle ];
+
+			if ( ! isset( $script->extra['data'] ) ) {
+				$script->extra['data'] = '';
+			}
 
 			// Construct the addition.
 			$addition = $define ? "\nvar {$object_name} = " . wp_json_encode( $object_value ) . ';' : "\n{$object_name} = " . wp_json_encode( $object_value ) . ';';
 
-			// Add the addition.
-			if ( $override ) {
-				$data  .= $addition;
-				$retval = true;
-			} elseif ( strpos( $data, $object_name ) === false ) {
-				$data  .= $addition;
+			// Dedupe through a registry instead of scanning the accumulated data on every call: with
+			// many galleries on one request that scan, and the string copy it forced, made this
+			// quadratic (#922). The registry holds the names we added; 'foreign' holds what anyone
+			// else wrote to the handle, which still has to be scanned. Only the bytes added since
+			// the last call are taken, so a caller that localizes once per gallery (the Pro lightbox
+			// does) cannot grow what is scanned back to the whole buffer. A different dependency
+			// object means the handle was re-registered or WP_Scripts replaced: nothing recorded is
+			// in the DOM any more, so the registry starts over.
+			$state  = isset( self::$script_data_objects[ $handle ] ) ? self::$script_data_objects[ $handle ] : null;
+			$length = strlen( $script->extra['data'] );
+
+			// The dependency itself, not its spl_object_id: holding it keeps the id from being
+			// recycled onto the replacement, which would read as the same handle.
+			if ( null === $state || $state['object'] !== $script || $length < $state['length'] ) {
+				$state = [
+					'object'  => $script,
+					'foreign' => $script->extra['data'],
+					'length'  => $length,
+					'names'   => [],
+				];
+			} elseif ( $length > $state['length'] ) {
+				$state['foreign'] .= substr( $script->extra['data'], $state['length'] );
+				$state['length']   = $length;
+			}
+
+			$exists = isset( $state['names'][ $object_name ] )
+				|| ( '' !== $state['foreign'] && strpos( $state['foreign'], $object_name ) !== false );
+
+			if ( $override || ! $exists ) {
+				$script->extra['data'] .= $addition;
+
+				$state['names'][ $object_name ] = true;
+				$state['length']                = strlen( $script->extra['data'] );
+
 				$retval = true;
 			}
 
-			$script->extra['data'] = $data;
-
-			unset( $script );
+			self::$script_data_objects[ $handle ] = $state;
 		}
 
 		return $retval;

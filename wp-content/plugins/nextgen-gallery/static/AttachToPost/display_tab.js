@@ -106,9 +106,10 @@ jQuery(function ($) {
 				},
 				this
 			);
-			this.collection.on('add', this.render_new_option, this);
-			this.collection.on('remove', this.remove_existing_option, this);
-			this.collection.on('reset', this.empty_list, this);
+			// listenTo, not on: remove() can then unbind us from the shared collection. See #1275.
+			this.listenTo(this.collection, 'add', this.render_new_option);
+			this.listenTo(this.collection, 'remove', this.remove_existing_option);
+			this.listenTo(this.collection, 'reset', this.empty_list);
 		},
 
 		events: {
@@ -196,7 +197,9 @@ jQuery(function ($) {
 					},
 					this
 				);
-				this.model.on('change', this.render, this);
+				// No per-model 'change' listener: render() can only ever turn an option on,
+				// and every caller that flips 'selected' is already acting on the DOM.
+				// One listener per gallery was the leak and most of the per-switch cost. See #1275.
 			},
 
 			render: function () {
@@ -229,14 +232,54 @@ jQuery(function ($) {
 			this.options = options || {};
 			this.collection = this.options.collection;
 			this.select_tag = new Ngg.Views.SelectTag(this.options);
-			this.collection.on('change', this.selection_changed, this);
+			this.listenTo(this.collection, 'change', this.selection_changed);
 		},
 
 		selection_changed: function (e) {
 			if (_.isUndefined(e.changed['selected'])) this.render();
 		},
 
+		/**
+		 * Tear the select2 widget down, including the entry it leaves behind.
+		 *
+		 * select2 4.0.13 caches `{ element: $select }` against the container element
+		 * (Utils.StoreData, select2.full.js:6017) and never clears it: destroy() only
+		 * calls RemoveData for the select and its options. The leftover entry sits in
+		 * the module-global Utils.__cache and pins the select and every one of its
+		 * options, so a source switch left thousands of detached nodes behind. See #1275.
+		 **/
+		destroy_select2: function () {
+			var instance = this.select_tag.$el.data('select2');
+
+			if (!instance) return;
+
+			var container = instance.$container ? instance.$container[0] : null;
+
+			this.select_tag.$el.select2('destroy');
+
+			if (container && $.fn.select2.amd && typeof $.fn.select2.amd.require == 'function') {
+				var utils = $.fn.select2.amd.require('select2/utils');
+
+				// The container's own entry, and its children's: the selection chips cache
+				// their data object, which holds an <option> and so the select behind it.
+				utils.RemoveData(container);
+				$(container)
+					.find('*')
+					.each(function () {
+						utils.RemoveData(this);
+					});
+			}
+		},
+
+		// select2 keeps its own DOM and handlers; dropping our el alone leaks both. See #1275.
+		remove: function () {
+			this.destroy_select2();
+			this.select_tag.remove();
+			return Backbone.View.prototype.remove.call(this);
+		},
+
 		render: function () {
+			this.destroy_select2();
 			this.$el.append(this.select_tag.render().$el);
 			if (this.options.width) this.select_tag.$el.width(this.options.width);
 
@@ -311,19 +354,28 @@ jQuery(function ($) {
 				beforeSend: function (xhr) {
 					xhr.setRequestHeader('X-WP-Nonce', igw_data.nonce);
 				}
-			}).done(function (response) {
-				if (typeof _ == 'undefined') return;
-				if (!_.isObject(response)) response = JSON.parse(response);
-
-				if (response.items) {
-					_.each(response.items, function (item) {
-						self._add_item(item);
-					});
-
+			})
+				// Clear first, on every outcome: a stuck flag blocks every later fetch. See #1275.
+				.always(function () {
 					self.in_progress = false;
-					self.trigger('finished_fetching');
-				}
-			});
+				})
+				.done(function (response) {
+					if (typeof _ == 'undefined') return;
+					if (!_.isObject(response)) response = JSON.parse(response);
+
+					if (response.items) {
+						_.each(response.items, function (item) {
+							self._add_item(item);
+						});
+
+						self.trigger('finished_fetching');
+					} else {
+						self.trigger('fetch_failed');
+					}
+				})
+				.fail(function () {
+					self.trigger('fetch_failed');
+				});
 		}
 	});
 
@@ -719,7 +771,12 @@ jQuery(function ($) {
 		},
 
 		render: function () {
-			var chosen = new Ngg.Views.Chosen({
+			// This runs on every source change; without teardown each run leaves its
+			// views and their per-model listeners bound to the shared collections. See #1275.
+			if (this.chosen) this.chosen.remove();
+			if (this.selected_view) this.selected_view.remove();
+
+			this.chosen = new Ngg.Views.Chosen({
 				id: 'source_select',
 				collection: this.sources,
 				placeholder: 'Select a source',
@@ -733,7 +790,7 @@ jQuery(function ($) {
 				'<tr><td id="source_column"></td><td><label><%- sources %></label></td></tr>'
 			);
 			this.$el.html(template(igw_data.i18n));
-			this.$el.find('#source_column').append(chosen.render().el);
+			this.$el.find('#source_column').append(this.chosen.render().el);
 
 			var selected = this.sources.selected();
 			if (selected.length) {
@@ -743,8 +800,8 @@ jQuery(function ($) {
 				}
 				var view_name = capitalizeFirstLetter(selected.pop().id) + 'Source';
 				if (typeof Ngg.DisplayTab.Views[view_name] != 'undefined') {
-					var selected_view = new Ngg.DisplayTab.Views[view_name]();
-					this.$el.append(selected_view.render().el);
+					this.selected_view = new Ngg.DisplayTab.Views[view_name]();
+					this.$el.append(this.selected_view.render().el);
 				}
 			}
 
@@ -926,6 +983,10 @@ jQuery(function ($) {
 			// jQuery sortable() will break without the cleared element.
 			this.entities.on('reset', this.entities_reset, this);
 
+			// One sortable refresh per batch, not per entity. See #1275.
+			this.entities.on('finished_fetching', this.refresh_sortable, this);
+			this.entities.on('fetch_failed', this.render_fetch_failed, this);
+
 			// When jQuery sortable() is finished sorting, we need to adjust the order of models in the collection
 			this.entities.on(
 				'change:sortorder',
@@ -966,9 +1027,26 @@ jQuery(function ($) {
 			}, 0);
 			if (this.$el.find('.no_entities').length == 1) {
 				this.render();
-			} else if (this.entities.length > 1) {
-				this.entity_list.sortable('refresh');
 			}
+		},
+
+		refresh_sortable: function () {
+			if (this.entity_list.data('ui-sortable')) this.entity_list.sortable('refresh');
+		},
+
+		render_fetch_failed: function () {
+			var self = this;
+			var retry = $('<a href="javascript:void(0)"/>').text(igw_data.i18n.retry);
+
+			retry.on('click', function () {
+				self.entities_reset();
+			});
+
+			this.$el.empty();
+			this.$el.append(
+				$("<p class='no_entities'/>").text(igw_data.i18n.entities_failed + ' '),
+				retry
+			);
 		},
 
 		remove_entity: function (model) {
@@ -1497,6 +1575,12 @@ jQuery(function ($) {
 		})
 	});
 
+	// A source view owns its Chosen, so it has to take it down with it. See #1275.
+	var remove_with_select = function () {
+		if (this.select) this.select.remove();
+		return Backbone.View.prototype.remove.call(this);
+	};
+
 	// Additional source configuration views. These will be rendered dynamically by PHP.
 	// Adapters will add them.
 	Ngg.DisplayTab.Views.GalleriesSource = Backbone.View.extend({
@@ -1506,8 +1590,11 @@ jQuery(function ($) {
 			this.galleries = Ngg.DisplayTab.instance.galleries;
 		},
 
+		remove: remove_with_select,
+
 		render: function () {
-			var select = new Ngg.Views.Chosen({
+			if (this.select) this.select.remove();
+			this.select = new Ngg.Views.Chosen({
 				collection: this.galleries,
 				placeholder: igw_data.i18n.select_gallery,
 				multiple: true,
@@ -1520,7 +1607,7 @@ jQuery(function ($) {
 			);
 			this.$el.empty();
 			this.$el.append(html);
-			this.$el.find('.galleries_column').append(select.render().el);
+			this.$el.find('.galleries_column').append(this.select.render().el);
 			return this;
 		}
 	});
@@ -1532,8 +1619,11 @@ jQuery(function ($) {
 			this.albums = Ngg.DisplayTab.instance.albums;
 		},
 
+		remove: remove_with_select,
+
 		render: function () {
-			var album_select = new Ngg.Views.Chosen({
+			if (this.select) this.select.remove();
+			this.select = new Ngg.Views.Chosen({
 				collection: this.albums,
 				multiple: true,
 				placeholder: 'Select an album',
@@ -1546,7 +1636,7 @@ jQuery(function ($) {
 					igw_data.i18n.albums +
 					'</label></td></tr>'
 			);
-			this.$el.find('.albums_column').append(album_select.render().el);
+			this.$el.find('.albums_column').append(this.select.render().el);
 			return this;
 		}
 	});
@@ -1558,8 +1648,11 @@ jQuery(function ($) {
 			this.tags = Ngg.DisplayTab.instance.tags;
 		},
 
+		remove: remove_with_select,
+
 		render: function () {
-			var tag_select = new Ngg.Views.Chosen({
+			if (this.select) this.select.remove();
+			this.select = new Ngg.Views.Chosen({
 				collection: this.tags,
 				multiple: true,
 				placeholder: 'Select a tag',
@@ -1568,7 +1661,7 @@ jQuery(function ($) {
 			});
 			this.$el.empty();
 			this.$el.append('<tr><td class="tags_column"></td><td><label>Tags</label></td></tr>');
-			this.$el.find('.tags_column').append(tag_select.render().el);
+			this.$el.find('.tags_column').append(this.select.render().el);
 			return this;
 		}
 	});
