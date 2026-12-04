@@ -3,8 +3,8 @@ Contributors: Viper007Bond, automattic, donncha
 Donate link: https://alex.blog/2019/03/13/in-memory-of-alex-donation-link-update/
 Tags: code, source, sourcecode, php, syntax highlighting, syntax, highlight, highlighting, highlighter, WordPress.com
 Requires at least: 5.7
-Tested up to: 6.7
-Stable tag: 3.7.2
+Tested up to: 7.1
+Stable tag: 3.7.5
 
 Easily post syntax-highlighted code to your site without having to modify the code at all. As seen on WordPress.com.
 
@@ -12,7 +12,7 @@ Easily post syntax-highlighted code to your site without having to modify the co
 
 *Now with support for the new block editor in WordPress 5.0!*
 
-SyntaxHighlighter Evolved allows you to easily post syntax-highlighted code to your site without losing its formatting or making any manual changes. It uses the [SyntaxHighlighter JavaScript package by Alex Gorbatchev](http://alexgorbatchev.com/wiki/SyntaxHighlighter).
+SyntaxHighlighter Evolved allows you to easily post syntax-highlighted code to your site without losing its formatting or making any manual changes. It uses the [SyntaxHighlighter JavaScript package by Alex Gorbatchev](https://github.com/syntaxhighlighter/syntaxhighlighter).
 
 For a live demo, see [this plugin's homepage](https://alex.blog/wordpress-plugins/syntaxhighlighter/).
 
@@ -39,6 +39,42 @@ Try excluding this plugin's Javascript from any performance optimizations your s
 2. An example use of the editor block.
 
 == ChangeLog ==
+
+= Version 3.7.5 =
+
+This is a security release. Please update as soon as you can.
+
+- Security: Keep the opening tag of a code shortcode as it was written when content is edited and saved
+- Encode single quotes in code the same way on every version of PHP
+- Security: Find the same code shortcodes in the classic editor as when a post is saved
+- Security: Keep the class name of a code block to class name characters when it's printed (SyntaxHighlighter 2.x)
+- Security: Highlight unclosed strings and CDATA sections quickly in Python, Objective-C, PowerShell and XML
+- Load changed scripts with the plugin's version, so browsers fetch the new copies after an update
+- Remove the script for TinyMCE 3, which supported versions of WordPress don't use
+
+= Version 3.7.4 =
+
+- Security: Only output the title in the `title` attribute, so that text in a title can't change other settings #319
+- Security: Only output settings whose value is a single word #319
+- Fix code inside of another shortcode not being highlighted, or losing its HTML when saved #320
+- Fix text such as `data[c]`, or a `[php]` without a closing tag, being removed from posts and text widgets #320 #321
+- Fix code shortcodes being left in automatic excerpts after other code was displayed #320
+- Fix coding standards in recently changed code #318
+
+Note for developers: the title is no longer in the `<pre>` element's class as `title: ...;`, only in its `title` attribute. The `do_shortcode()` function leaves this plugin's shortcodes as they were written; they are only displayed by the plugin's own filters, such as `the_content`.
+
+= Version 3.7.3 =
+
+- Security: Fix escaping of block code when the block's language is changed by another attribute #315
+- Security: Limit highlighted line ranges to the lines of the code #315
+- Security: Limit the tab size, line number padding and font size #315
+- Fix Plain Text blocks displaying `<` and `&` as `&lt;` and `&amp;` #315
+- Use the `type` shortcode attribute as the language when it's a known one #315
+- Add translation context to language names #314
+- Re-highlight code after Jetpack's Infinite Scroll loads more posts, without needing jQuery #314
+- PHP 8.5 compatibility: use a colon after `case` in switch statements #291
+- Remove the redundant `type` attribute from inline script tags #292
+- Update build dependencies #293 #294
 
 = Version 3.7.2 =
 
@@ -351,5 +387,7 @@ Localizations:
 
 * Initial release!
 
-= Upgrade Notice =
-Security fix for stored XSS in comments.
+== Upgrade Notice ==
+
+= 3.7.5 =
+Security release. It fixes security problems in how code is edited, printed and highlighted. Please update as soon as you can.
