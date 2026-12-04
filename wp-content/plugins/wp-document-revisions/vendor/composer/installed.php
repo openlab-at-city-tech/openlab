@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wp-document-revisions/wp-document-revisions',
-        'pretty_version' => 'v5.8.3',
-        'version' => '5.8.3.0',
-        'reference' => 'cd3b18fa499b5fcca82f9d71cec9e74d4ca587a4',
+        'pretty_version' => 'v5.8.6',
+        'version' => '5.8.6.0',
+        'reference' => '92b77fd9164010cbfb7dc8a97cc8bb619cddbd83',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -47,9 +47,9 @@
             'dev_requirement' => false,
         ),
         'wp-document-revisions/wp-document-revisions' => array(
-            'pretty_version' => 'v5.8.3',
-            'version' => '5.8.3.0',
-            'reference' => 'cd3b18fa499b5fcca82f9d71cec9e74d4ca587a4',
+            'pretty_version' => 'v5.8.6',
+            'version' => '5.8.6.0',
+            'reference' => '92b77fd9164010cbfb7dc8a97cc8bb619cddbd83',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
