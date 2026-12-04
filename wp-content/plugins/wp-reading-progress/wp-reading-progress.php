@@ -3,9 +3,9 @@
 Plugin Name: WP Reading Progress
 Plugin URI: https://github.com/joerivanveen/wp-reading-progress
 Description: Light weight customizable reading progress bar. Great UX on longreads. Includes estimated reading time (beta).
-Version: 1.7.0
+Version: 2.0.0
 Requires at least: 4.9
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 5.6
 Author: Joeri van Veen
 Author URI: https://wp-developer.eu
@@ -15,7 +15,7 @@ Domain Path: /languages/
 */
 defined( 'ABSPATH' ) || die();
 // This is plugin nr. 6 by Ruige hond. It identifies as: ruigehond006.
-const RUIGEHOND006_VERSION = '1.7.0';
+const RUIGEHOND006_VERSION = '2.0.0';
 // Register install hook
 register_activation_hook( __FILE__, 'ruigehond006_install' );
 // Startup the plugin
