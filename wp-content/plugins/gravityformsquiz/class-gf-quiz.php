@@ -867,7 +867,7 @@ class GFQuiz extends GFAddOn {
 			The ENT_QUOTES & ~ENT_COMPAT flags ensure that special characters including single quote are encoded
 			but not double quotes.
 			*/
-			$text = htmlspecialchars( $choice['text'], ENT_QUOTES & ~ENT_COMPAT );
+			$text = GFCommon::truncate_middle( htmlspecialchars( $choice['text'], ENT_QUOTES & ~ENT_COMPAT ), 72 );
 
 			$val = $field_data[ $field->id ][ $choice['value'] ];
 			if ( rgar( $choice, 'gquizIsCorrect' ) ) {
@@ -877,7 +877,7 @@ class GFQuiz extends GFAddOn {
 			}
 		}
 
-		$bar_height        = 40;
+		$bar_height        = 45;
 		$chart_area_height = ( count( $choices ) * $bar_height );
 		$chart_height      = $chart_area_height + $bar_height;
 
@@ -886,7 +886,7 @@ class GFQuiz extends GFAddOn {
 			'height'    => $chart_height,
 			'chartArea' => array(
 				'top'    => 0,
-				'left'   => 200,
+				'left'   => 260,
 				'height' => $chart_area_height,
 				'width'  => '100%',
 			),
@@ -904,7 +904,10 @@ class GFQuiz extends GFAddOn {
 				'viewWindowMode' => 'explicit',
 				'viewWindow'     => array( 'min' => 0 ),
 				'title'          => esc_html__( 'Frequency', 'gravityformsquiz' )
-			)
+			),
+            'tooltip'   => array(
+                    'isHtml' => true,
+            ),
 		);
 
 		$data_table_json = json_encode( $data_table );
@@ -997,7 +1000,10 @@ class GFQuiz extends GFAddOn {
 			),
 			'vAxis'  => array(
 				'title' => 'Frequency',
-			)
+			),
+            'tooltip' => array(
+                'isHtml' => true,
+            ),
 		);
 
 		$data_table_json = json_encode( $data_table );
@@ -1998,7 +2004,7 @@ class GFQuiz extends GFAddOn {
 		if ( $grading == 'passfail' ) {
 			$html .= sprintf( '%s: %s', esc_html__( 'Pass/Fail', 'gravityformsquiz' ), rgar( $entry, 'gquiz_is_pass' ) ? esc_html__( 'Pass', 'gravityformsquiz' ) : esc_html__( 'Fail', 'gravityformsquiz' ) );
 		} elseif ( $grading == 'letter' ) {
-			$html .= sprintf( '%s: %s', esc_html__( 'Grade', 'gravityformsquiz' ), rgar( $entry, 'gquiz_grade' ) );
+			$html .= sprintf( '%s: %s', esc_html__( 'Grade', 'gravityformsquiz' ), esc_html( rgar( $entry, 'gquiz_grade' ) ) );
 		}
 
 		return $html . '</div>';
@@ -2683,10 +2689,10 @@ class GFQuiz extends GFAddOn {
 
 				$indicator_markup = '';
 				if ( $is_response_correct ) {
-					$indicator_markup = '<img src="' . $this->_correct_indicator_url . '" />';
+					$indicator_markup = '<img src="' . esc_url( $this->_correct_indicator_url ) . '" alt="' . esc_html__( 'Correct answer indicator icon', 'gravityformsquiz' ) . '" />';
 					$choice_class .= 'gquiz-correct-response ';
 				} elseif ( $is_response_wrong ) {
-					$indicator_markup   = '<img src="' . $this->_incorrect_indicator_url . '" />';
+					$indicator_markup   = '<img src="' . esc_url( $this->_incorrect_indicator_url ) . '" alt="' . esc_html__( 'Incorrect answer indicator icon', 'gravityformsquiz' ) . '" />';
 					$completely_correct = false;
 					$choice_class .= 'gquiz-incorrect-response ';
 				}
@@ -2707,7 +2713,7 @@ class GFQuiz extends GFAddOn {
 				$choice_class_markup = empty( $choice_class ) ? '' : 'class="' . $choice_class . '"';
 
 				$field_markup .= "<li {$choice_class_markup}>" . PHP_EOL;
-				$field_markup .= $choice['text'] . PHP_EOL;
+				$field_markup .= wp_kses_post( $choice['text'] ) . PHP_EOL;
 				$field_markup .= $indicator_markup . '</li>' . PHP_EOL;
 
 			} // end foreach choice
@@ -2716,9 +2722,10 @@ class GFQuiz extends GFAddOn {
 			$field_markup .= '    </div>' . PHP_EOL;
 
 			if ( $field->gquizShowAnswerExplanation ) {
-				$field_markup .= '<div class="gquiz-answer-explanation gfield_description">' . PHP_EOL;
-				$field_markup .= $field->gquizAnswerExplanation . PHP_EOL;
-				$field_markup .= '</div><br>' . PHP_EOL;
+				$explanation  = '<div class="gquiz-answer-explanation gfield_description">' . PHP_EOL;
+				$explanation .= $field->gquizAnswerExplanation . PHP_EOL;
+				$explanation .= '</div><br>' . PHP_EOL;
+				$field_markup .= wp_kses_post( $explanation );
 			}
 
 			$field_markup .= '</div>';
@@ -2832,7 +2839,7 @@ class GFQuiz extends GFAddOn {
 		$the_grade = '';
 		usort( $grades, array( $this, 'sort_grades' ) );
 		foreach ( $grades as $grade ) {
-			if ( $grade['value'] <= (double) $percent ) {
+			if ( $grade['value'] <= (float) $percent ) {
 				$the_grade = $grade['text'];
 				break;
 			}
@@ -2972,22 +2979,22 @@ class GFQuiz extends GFAddOn {
 							?>
 							<tr>
 								<td>
-									<a href="<?php echo $entry_url; ?>"><?php echo $entry_id; ?></a>
+									<a href="<?php echo esc_url( $entry_url ); ?>"><?php echo $entry_id; ?></a>
 								</td>
 								<td>
 									<?php echo $entry_date; ?>
 								</td>
 								<td>
-									<?php echo $form_title; ?>
+									<?php echo esc_html( $form_title ); ?>
 								</td>
 								<td>
-									<?php echo rgar( $entry, 'gquiz_score' ); ?>
+									<?php echo esc_html( rgar( $entry, 'gquiz_score' ) ); ?>
 								</td>
 								<td>
 									<?php echo $passfail ?>
 								</td>
 								<td>
-									<?php echo $grade; ?>
+									<?php echo esc_html( $grade ); ?>
 								</td>
 							</tr>
 							<?php
