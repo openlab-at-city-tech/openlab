@@ -43,6 +43,7 @@ function StartChangeSurveyType(type) {
 
     var field = GetSelectedField();
     field.choices = null;
+    field.validateState = null;
 
     if (window['SetDefaultValues_' + type ])
         window['SetDefaultValues_' + type ](field);
@@ -92,6 +93,7 @@ function SetDefaultValues_likert(field) {
 
     //field.inputs = new Array(new gsurveyLikertInput(fieldNumber, "", rowValue));
     field.inputs = null;
+    field.validateState = true;
 
     return field;
 }
@@ -417,6 +419,7 @@ function SetDefaultValues_rank(field) {
     field.inputs = null;
     field.enableChoiceValue = true;
     field.enablePrice = false;
+    field.validateState = true;
 
     if (!field.choices) {
         field.choices = new Array(
@@ -472,6 +475,7 @@ function SetDefaultValues_rating(field) {
     field.enableChoiceValue = true;
     field.enablePrice = false;
     field.reversed = true;
+    field.validateState = true;
 
     if (!field.choices) {
         field.choices = new Array(

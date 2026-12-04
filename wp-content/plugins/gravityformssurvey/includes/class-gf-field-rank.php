@@ -8,6 +8,48 @@ class GF_Field_Rank extends GF_Field {
 
 	public $type = 'rank';
 
+	/**
+	 * Indicates if this field supports state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	protected $_supports_state_validation = true;
+
+	/*
+	 * Indicates if the filter to modify repeater sub field input has been added.
+	 *
+	 * @since 4.2.1
+	 */
+	private static $filter_added = false;
+
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	public $repeatable = false;
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 4.2.1
+	 *
+	 * @param array $data The field data.
+	 */
+	public function __construct( $data = array() ) {
+		parent::__construct( $data );
+
+		if ( ! self::$filter_added ) {
+			add_filter( 'gform_repeater_sub_field_input', array( $this, 'get_repeater_sub_field_input' ), 10, 7 );
+			self::$filter_added = true;
+		}
+
+	}
+
 	// # FORM EDITOR & FIELD MARKUP -------------------------------------------------------------------------------------
 
 	/**
@@ -106,7 +148,7 @@ class GF_Field_Rank extends GF_Field {
 					$choice_id,
 					$id,
 					esc_attr( $field_value ),
-					$choice['text']
+					wp_kses_post( $choice['text'] )
 				);
 
 				if ( $is_form_editor && $count >= 5 ) {
@@ -178,6 +220,51 @@ class GF_Field_Rank extends GF_Field {
 		return $ordered_choices;
 	}
 
+	/**
+	 * Modifies the rank field input markup when used within a repeater field.
+	 *
+	 * @since 4.2.1
+	 *
+	 * @param string        $input       The field input markup.
+	 * @param GF_Field      $field       The field object.
+	 * @param array         $form        The form object.
+	 * @param string|array  $field_value The field value.
+	 * @param array         $entry       The entry object.
+	 * @param int           $index       The repeater row index.
+	 * @param bool          $is_template Indicates if the input is being generated for the repeater template.
+	 *
+	 * @return string
+	 */
+	public function get_repeater_sub_field_input( $input, $field, $form, $field_value, $entry, $index, $is_template ) {
+		if ( $field->type !== 'survey' && $field->inputType !== 'rank' ) {
+			return $input;
+		}
+
+		$html_processor = WP_HTML_Processor::create_fragment( $input );
+
+		while ( $html_processor->next_tag() ) {
+			// Update the <ul class="gsurvey-rank">
+			if ( $html_processor->get_tag() === 'UL' && $html_processor->has_class( 'gsurvey-rank' ) ) {
+				$id = $html_processor->get_attribute( 'id' );
+				if ( $id && str_starts_with( $id, 'gsurvey-rank' ) ) {
+					// Append repeater index (e.g. -0)
+					$html_processor->set_attribute( 'id', "{$id}-{$index}" );
+				}
+			}
+
+			// Update the hidden <input>
+			if ( $html_processor->get_tag() === 'INPUT' && $html_processor->get_attribute( 'type' ) === 'hidden' ) {
+				$id = $html_processor->get_attribute( 'id' );
+				if ( $id && preg_match( '/^(gsurvey-rank-\d+-\d+)-hidden$/', $id, $m ) ) {
+					// Insert index before -hidden
+					$html_processor->set_attribute( 'id', "{$m[1]}-{$index}-hidden" );
+				}
+			}
+		}
+
+		return $html_processor->get_updated_html();
+	}
+
 	// # ENTRY RELATED --------------------------------------------------------------------------------------------------
 
 	/**
@@ -198,7 +285,7 @@ class GF_Field_Rank extends GF_Field {
 	 */
 	public function get_value_merge_tag( $value, $input_id, $entry, $form, $modifier, $raw_value, $url_encode, $esc_html, $format, $nl2br ) {
 
-		return $this->get_value_entry_detail( $value, '', false, $format );
+		return $this->get_value_entry_detail( $value, $entry, false, $format );
 	}
 
 	/**
@@ -214,21 +301,24 @@ class GF_Field_Rank extends GF_Field {
 	 */
 	public function get_value_entry_list( $value, $entry, $field_id, $columns, $form ) {
 
-		return $this->get_value_entry_detail( $value, '', false, 'text' );
+		return $this->get_value_entry_detail( $value, $entry, false, 'text' );
 	}
 
 	/**
 	 * Format the entry value for display on the entry detail page and for the {all_fields} merge tag.
 	 *
-	 * @param string|array $value The field value.
-	 * @param string $currency The entry currency code.
-	 * @param bool|false $use_text When processing choice based fields should the choice text be returned instead of the value.
-	 * @param string $format The format requested for the location the merge is being used. Possible values: html, text or url.
-	 * @param string $media The location where the value will be displayed. Possible values: screen or email.
+	 * @since 3.0
+	 * @since 4.2.3 Changed the second parameter $currency (string) to $entry (array).
+	 *
+	 * @param string|array $value    The field value.
+	 * @param array        $entry    The entry.
+	 * @param bool|false   $use_text When processing choice based fields should the choice text be returned instead of the value.
+	 * @param string       $format   The format requested for the location the merge is being used. Possible values: html, text or url.
+	 * @param string       $media    The location where the value will be displayed. Possible values: screen or email.
 	 *
 	 * @return string
 	 */
-	public function get_value_entry_detail( $value, $currency = '', $use_text = false, $format = 'html', $media = 'screen' ) {
+	public function get_value_entry_detail( $value, $entry = array(), $use_text = false, $format = 'html', $media = 'screen' ) {
 		$ordered_values = ! empty( $value ) ? explode( ',', $value ) : '';
 		$new_value      = '';
 
@@ -244,7 +334,7 @@ class GF_Field_Rank extends GF_Field {
 
 				default :
 					foreach ( $ordered_values as $ordered_value ) {
-						$new_value .= sprintf( '<li>%s</li>', RGFormsModel::get_choice_text( $this, $ordered_value ) );
+						$new_value .= sprintf( '<li>%s</li>', wp_kses_post( RGFormsModel::get_choice_text( $this, $ordered_value ) ) );
 					}
 					$new_value = sprintf( "<ol class='gsurvey-rank-entry'>%s</ol>", $new_value );
 			}
@@ -268,8 +358,57 @@ class GF_Field_Rank extends GF_Field {
 			$input_id = $this->id;
 		}
 
-		return $this->get_value_entry_detail( rgar( $entry, $input_id ), '', false, 'text' );
+		return $this->get_value_entry_detail( rgar( $entry, $input_id ), $entry, false, 'text' );
 	}
+
+	/**
+	 * Determines if this field will be processed by the state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @return bool
+	 */
+	public function is_state_validation_supported() {
+		return method_exists( $this, 'is_state_valid' ) && parent::is_state_validation_supported();
+	}
+
+	/**
+	 * Prepares the value that will be hashed on form display as part of the state.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @param string|array $value The default value.
+	 *
+	 * @return null|array
+	 */
+	public function get_values_for_state_hash( $value ) {
+		return array( $this->id => $this->get_choices_for_state_hash() );
+    }
+
+	/**
+	 * Returns the value to use when the state is validated.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @param string|array $value The submitted value.
+	 *
+	 * @return array
+	 */
+	public function get_value_for_state_validation( $value ) {
+		return array( $this->id => explode( ',', $value ) );
+	}
+
+	/**
+	 * Returns the validation message to be applied when the field has failed state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @return string
+	 */
+	public function get_state_validation_message() {
+		return esc_html__( 'The value of this field has been reset to default because the submitted value does not match the expected value.', 'gravityforms' );
+	}
+
 }
 
 GF_Fields::register( new GF_Field_Rank() );

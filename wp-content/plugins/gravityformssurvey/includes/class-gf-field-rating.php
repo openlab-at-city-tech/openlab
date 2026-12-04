@@ -8,6 +8,24 @@ class GF_Field_Rating extends GF_Field {
 
 	public $type = 'rating';
 
+	/**
+	 * Indicates if this field supports state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	protected $_supports_state_validation = true;
+
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	public $repeatable = false;
+
 	// # FORM EDITOR & FIELD MARKUP -------------------------------------------------------------------------------------
 
 	/**
@@ -87,11 +105,11 @@ class GF_Field_Rating extends GF_Field {
 			// choices reversed in the form editor from version 2.1.1
 			if ( $this->reversed ) {
 				$this->choices = array_reverse( $this->choices );
+				// Once choices have been reversed, set reversed to false to avoid multiple reversals during the same request.
+				$this->reversed = false;
 			}
 
 			$choice_id = 0;
-
-			$logic_event = version_compare( GFForms::$version, '2.4-beta-1', '<' ) ? $this->get_conditional_logic_event( 'click' ) : '';
 
 			foreach ( $this->choices as $choice ) {
 
@@ -113,17 +131,16 @@ class GF_Field_Rating extends GF_Field {
 				}
 
 				$content .= sprintf(
-					"<input name='input_%d' type='radio' value='%s' %s id='choice_%s' %s %s %s /><label for='choice_%s' title='%s'><span>%s</span></label>",
+					"<input name='input_%d' type='radio' value='%s' %s id='choice_%s' %s %s /><label for='choice_%s' title='%s'><span>%s</span></label>",
 					$this->id,
 					esc_attr( $field_value ),
 					$checked,
 					$id,
-					$logic_event,
 					$this->get_tabindex(),
 					$disabled_text,
 					$id,
 					esc_attr( $choice_label ),
-					$choice_label
+					esc_html( $choice_label )
 				);
 
 			}
@@ -175,15 +192,18 @@ class GF_Field_Rating extends GF_Field {
 	/**
 	 * Format the entry value for display on the entry detail page and for the {all_fields} merge tag.
 	 *
-	 * @param string|array $value The field value.
-	 * @param string $currency The entry currency code.
-	 * @param bool|false $use_text When processing choice based fields should the choice text be returned instead of the value.
-	 * @param string $format The format requested for the location the merge is being used. Possible values: html, text or url.
-	 * @param string $media The location where the value will be displayed. Possible values: screen or email.
+	 * @since 3.0
+	 * @since 4.2.3 Changed the second parameter $currency (string) to $entry (array).
+	 *
+	 * @param string|array $value    The field value.
+	 * @param array        $entry    The entry.
+	 * @param bool|false   $use_text When processing choice based fields should the choice text be returned instead of the value.
+	 * @param string       $format   The format requested for the location the merge is being used. Possible values: html, text or url.
+	 * @param string       $media    The location where the value will be displayed. Possible values: screen or email.
 	 *
 	 * @return string
 	 */
-	public function get_value_entry_detail( $value, $currency = '', $use_text = false, $format = 'html', $media = 'screen' ) {
+	public function get_value_entry_detail( $value, $entry = array(), $use_text = false, $format = 'html', $media = 'screen' ) {
 
 		return RGFormsModel::get_choice_text( $this, $value );
 	}
@@ -205,6 +225,71 @@ class GF_Field_Rating extends GF_Field {
 
 		return RGFormsModel::get_choice_text( $this, rgar( $entry, $input_id ) );
 	}
+
+	/*
+	 * Sanitize the field choice settings
+	 *
+	 * @since 4.2.3
+	 */
+	public function sanitize_settings() {
+		parent::sanitize_settings();
+
+		if ( is_array( $this->choices ) ) {
+			foreach ( $this->choices as &$choice ) {
+				$choice['text']  = sanitize_text_field( $choice['text'] );
+				$choice['value'] = isset( $choice['value'] ) ? sanitize_text_field( $choice['value'] ) : '';
+			}
+		}
+	}
+
+	/**
+	 * Determines if this field will be processed by the state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @return bool
+	 */
+	public function is_state_validation_supported() {
+		return method_exists( $this, 'is_state_valid' ) && parent::is_state_validation_supported();
+	}
+
+	/**
+	 * Prepares the value that will be hashed on form display as part of the state.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @param string|array $value The default value.
+	 *
+	 * @return null|array
+	 */
+	public function get_values_for_state_hash( $value ) {
+		return array( $this->id => $this->get_choices_for_state_hash() );
+	}
+
+	/**
+	 * Returns the validation message to be applied when the field has failed state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @return string
+	 */
+	public function get_state_validation_message() {
+		return esc_html__( 'The value of this field has been reset to default because the submitted value does not match the expected value.', 'gravityforms' );
+	}
+
+	/**
+	 * Indicates if state validation should be skipped if the submitted value is blank.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @param string|int $key The field or input ID.
+	 *
+	 * @return bool
+	 */
+	public function skip_state_validation_if_blank( $key ) {
+		return true;
+	}
+
 }
 
 GF_Fields::register( new GF_Field_Rating() );

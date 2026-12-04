@@ -8,6 +8,24 @@ class GF_Field_Likert extends GF_Field {
 
 	public $type = 'likert';
 
+	/**
+	 * Indicates if this field supports state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	protected $_supports_state_validation = true;
+
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	public $repeatable = false;
+
 	// # FORM EDITOR & FIELD MARKUP -------------------------------------------------------------------------------------
 
 	/**
@@ -101,7 +119,7 @@ class GF_Field_Likert extends GF_Field {
 
 			$role     = $multiple_rows ? '' : "role='presentation'";
 			$head_id  = $choice_id . '_' . $form_id . '_' . $this->id;
-			$content .= sprintf( "<th id='likert_col_%s' scope='col' %s class='gsurvey-likert-choice-label'>%s</th>", esc_attr( $head_id ), $role, $choice['text'] );
+			$content .= sprintf( "<th id='likert_col_%s' scope='col' %s class='gsurvey-likert-choice-label'>%s</th>", esc_attr( $head_id ), $role, wp_kses_post( $choice['text'] ) );
 			$choice_id ++;
 		}
 
@@ -116,7 +134,7 @@ class GF_Field_Likert extends GF_Field {
 
 			$index           = $i - 1;
 			$id              = $multiple_rows ? $this->inputs[ $index ]['id'] : $this->id;
-			$row_text        = $this->gsurveyLikertRows[ $index ]['text'];
+			$row_text        = wp_kses_post( $this->gsurveyLikertRows[ $index ]['text'] );
 			$row_value       = $this->gsurveyLikertRows[ $index ]['value'];
 			$aria_labelledBy = '';
 
@@ -260,15 +278,18 @@ class GF_Field_Likert extends GF_Field {
 	/**
 	 * Format the entry value for display on the entry detail page and for the {all_fields} merge tag.
 	 *
-	 * @param string|array $value The field value.
-	 * @param string $currency The entry currency code.
-	 * @param bool|false $use_text When processing choice based fields should the choice text be returned instead of the value.
-	 * @param string $format The format requested for the location the merge is being used. Possible values: html, text or url.
-	 * @param string $media The location where the value will be displayed. Possible values: screen or email.
+	 * @since 3.0
+	 * @since 4.2.3 Changed the second parameter $currency (string) to $entry (array).
+	 *
+	 * @param string|array $value    The field value.
+	 * @param array        $entry    The entry.
+	 * @param bool|false   $use_text When processing choice based fields should the choice text be returned instead of the value.
+	 * @param string       $format   The format requested for the location the merge is being used. Possible values: html, text or url.
+	 * @param string       $media    The location where the value will be displayed. Possible values: screen or email.
 	 *
 	 * @return string
 	 */
-	public function get_value_entry_detail( $value, $currency = '', $use_text = false, $format = 'html', $media = 'screen' ) {
+	public function get_value_entry_detail( $value, $entry = array(), $use_text = false, $format = 'html', $media = 'screen' ) {
 		if ( $media == 'email' ) {
 			$inputs = $this->get_entry_inputs();
 
@@ -281,7 +302,7 @@ class GF_Field_Likert extends GF_Field {
 						continue;
 					}
 
-					$items[] = $column_text;
+					$items[] = wp_kses_post( $column_text );
 				}
 
 				if ( empty( $items ) ) {
@@ -469,7 +490,7 @@ class GF_Field_Likert extends GF_Field {
 	 * @return bool
 	 */
 	public function hide_empty_likert_field( $form, $value ) {
-		$mode                       = empty( $_POST['screen_mode'] ) ? 'view' : $_POST['screen_mode'];
+		$mode                       = empty( $_POST['screen_mode'] ) ? 'view' : sanitize_text_field( $_POST['screen_mode'] );
 		$allow_display_empty_fields = $mode == 'view';
 
 		return GFCommon::is_empty_array( $value ) && ! GFEntryDetail::maybe_display_empty_fields( $allow_display_empty_fields, $form, false );
@@ -550,6 +571,61 @@ class GF_Field_Likert extends GF_Field {
 		}
 
 		return $sub_filters;
+	}
+
+	/**
+	 * Determines if this field will be processed by the state validation.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @return bool
+	 */
+	public function is_state_validation_supported() {
+		return method_exists( $this, 'is_state_valid' ) && parent::is_state_validation_supported();
+	}
+
+	/**
+	 * Prepares the value that will be hashed on form display as part of the state.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @param string|array $value The default value.
+	 *
+	 * @return null|array
+	 */
+	public function get_values_for_state_hash( $value ) {
+		if ( ! $this->gsurveyLikertEnableMultipleRows ) {
+			return array( $this->id => $this->get_choices_for_state_hash() );
+		}
+
+		$values = array();
+		$inputs = $this->get_entry_inputs();
+
+		foreach ( $inputs as $key => $input ) {
+			$input_values = array();
+			$row_value    = rgars( $this->gsurveyLikertRows, $key . '/value' );
+
+			foreach ( $this->choices as $choice ) {
+				$input_values[] = $row_value . ':' . rgar( $choice, 'value' );
+			}
+
+			$values[ rgar( $input, 'id' ) ] = $input_values;
+		}
+
+		return $values;
+	}
+
+	/**
+	 * Indicates if state validation should be skipped if the submitted value is blank.
+	 *
+	 * Input value will be blank when the input is not checked.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @return bool
+	 */
+	public function skip_state_validation_if_blank( $key ) {
+		return true;
 	}
 
 }
