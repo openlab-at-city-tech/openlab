@@ -3,7 +3,7 @@
 Contributors: johnbillion
 Tags: debug, debug-bar, development, performance, query monitor
 Tested up to: 7.1
-Stable tag: 4.1.1
+Stable tag: 4.1.2
 License: GPL v2 or later
 Donate link: https://github.com/sponsors/johnbillion
 
@@ -146,6 +146,17 @@ Do not report security issues on the WordPress.org support forums or via email. 
 In addition, if you like the plugin then I'd love for you to [leave a review](https://wordpress.org/support/view/plugin-reviews/query-monitor). Tell all your friends about it too!
 ## Changelog ##
 
+### 4.1.2 (26 November 2026) ###
+
+- Reinstates the "Settings" link on the Plugins screen
+- Shows the object cache data in the overview when a plugin replaces the cache outputter
+- Allows partial text selection in log messages
+- Shows first-class callable closures as the function or method they wrap
+- No longer exposes global `sprintf` functions on every admin screen
+- Hides the focus outline on the toolbar menu after it's clicked with a mouse in WordPress 7.2
+- Removes the `vendor` directory from the plugin package by using a class map autoloader
+
+
 ### 4.1.1 (27 October 2026) ###
 
 - Shows the toolbar menu on small screens again
@@ -235,16 +246,6 @@ Version 4.0.2 fixes the following:
 Version 4 of Query Monitor adds a new timeline view, and switches from rendering its panels server-side in PHP to efficiently rendering them client-side in Preact.
 
 - Version 4.0.1 fixes a backwards compatibility issue with plugins that register their own menus or sub-menus in Query Monitor.
-
-[More information at querymonitor.com/4](https://querymonitor.com/4).
-
-### 4.0.0 (7 April 2026) ###
-
-Version 4 of Query Monitor adds a new timeline view, and switches from rendering its panels server-side in PHP to efficiently rendering them client-side in Preact. This new approach provides several benefits:
-
-- Performance is greatly increased, particularly on sites where a large number of queries are performed, a large number of PHP errors are triggered, or a large amount of data is collected in one of the other panels.
-- Further future enhancements are facilitated, such as displaying client-side metrics, lazy-loading data, showing data from different requests, and more remixing of data into different views.
-- The raw data collected by Query Monitor has been reduced in size and memory usage, and is now exposed to the page as JSON. Take a look at the `QueryMonitorData` object in your browser console to play around with it.
 
 [More information at querymonitor.com/4](https://querymonitor.com/4).
 
