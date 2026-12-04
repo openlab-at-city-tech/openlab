@@ -1,6 +1,30 @@
 
 # Changelog
 
+## 1.2.41 | September 17, 2026
+
+- Fixed an issue where files uploaded to the media library are not deleted when their associated entry is permanently removed.
+
+## 1.2.40 | July 15, 2026
+
+- Fixed issue where editing a post via Advanced Post Creation removed previously uploaded images from a mapped ACF gallery field, keeping only the newly added images.
+
+## 1.2.39 | July 1, 2026
+
+- Fixed a fatal error that could occur during entry cleanup when deleting associated Media Library files after an entry is removed by automated workflows.
+
+## 1.2.38 | June 17, 2026
+
+- Fixed issue where [Advanced Post Creation](https://www.gravityforms.com/feature/advanced-post-creation/) mapped custom fields stored image URLs instead of file IDs after editing posts.
+
+## 1.2.37 | June 11, 2026
+
+- Fixed a potential PHP warning.
+
+## 1.2.36 | May 21, 2026
+
+- Improved compatibility with Gravity Forms 2.10 file upload field updates.
+
 ## 1.2.35 | August 14, 2025
 
 - Added [gpml_image_merge_tag_skip_modifiers](https://gravitywiz.com/documentation/gpml_image_merge_tag_skip_modifiers/) filter to allow specifying which merge tag modifiers should be skipped.
