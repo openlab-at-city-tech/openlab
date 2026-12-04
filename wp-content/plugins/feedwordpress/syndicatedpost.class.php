@@ -36,6 +36,9 @@ class SyndicatedPost {
 	var $_wp_id = null;
 	var $_wp_post = null;
 
+	/**  @var string|null  The item's link from the feed, if sanitize_url() rejected it. */
+	var $_rejected_link = null;
+
 	/**
 	 * SyndicatedPost constructor: Given a feed item and the source from
 	 * which it was taken, prepare a post that can be inserted into the
@@ -223,6 +226,10 @@ class SyndicatedPost {
 
 			foreach ( $sourcemeta as $meta_key => $value ) :
 				if ( !is_null( $value ) ) :
+					// Source URLs come from the feed and are output as links
+					if ( in_array( $meta_key, array( 'syndication_source_uri', 'syndication_source_uri_original', 'syndication_feed_original' ), true ) ) :
+						$value = SyndicatedPost::sanitize_url( $value, 'source' );
+					endif;
 					$this->post['meta'][ $meta_key ] = $value;
 				endif;
 			endforeach;
@@ -231,11 +238,11 @@ class SyndicatedPost {
 
 			// Human-readable comment URI
 			$commentLink = apply_filters( 'syndicated_item_comments', $this->comment_link(), $this );
-			if ( ! is_null( $commentLink) ) : $this->post['meta']['rss:comments'] = $commentLink; endif;
+			if ( ! is_null( $commentLink) ) : $this->post['meta']['rss:comments'] = SyndicatedPost::sanitize_url( $commentLink, 'comments' ); endif;
 
 			// Machine-readable content feed URI
 			$commentFeed = apply_filters( 'syndicated_item_commentrss', $this->comment_feed(), $this );
-			if ( ! is_null( $commentFeed ) ) :	$this->post['meta']['wfw:commentRSS'] = $commentFeed; endif;
+			if ( ! is_null( $commentFeed ) ) :	$this->post['meta']['wfw:commentRSS'] = SyndicatedPost::sanitize_url( $commentFeed, 'comments' ); endif;
 			// Yeah, yeah, now I know that it's supposed to be
 			// wfw:commentRss. Oh well. Path dependence, sucka.
 
@@ -248,11 +255,17 @@ class SyndicatedPost {
 			endif;
 
 			if ( isset( $this->item['source_link_self'] ) ) :
-				$this->post['meta']['syndication_feed_original'] = $this->item['source_link_self'];
+				$this->post['meta']['syndication_feed_original'] = SyndicatedPost::sanitize_url( $this->item['source_link_self'], 'source' );
 			endif;
 
-			// In case you want to know the external permalink...
-			$this->post['meta']['syndication_permalink'] = apply_filters( 'syndicated_item_link', $this->permalink() );
+			// In case you want to know the external permalink... Links whose
+			// scheme isn't allowed (javascript:, data:, etc.) are stored as
+			// empty, so the post falls back to its local permalink.
+			$item_link = apply_filters( 'syndicated_item_link', $this->permalink() );
+			$this->post['meta']['syndication_permalink'] = SyndicatedPost::sanitize_url( $item_link, 'permalink' );
+			if ( '' === $this->post['meta']['syndication_permalink'] and is_string( $item_link ) and '' !== trim( $item_link ) ) :
+				$this->_rejected_link = $item_link; // Logged by store(), if the post is stored
+			endif;
 
 			// Store a hash of the post content for checking whether something needs to be updated
 			$this->post['meta']['syndication_item_hash'] = $this->update_hash();
@@ -454,6 +467,90 @@ class SyndicatedPost {
 		$permalink = $this->entry->get_link();
 		return $permalink;
 	} /* SyndicatedPost::permalink () */
+
+	/**
+	 * SyndicatedPost::sanitize_url() -- check a URL taken from a feed (an item
+	 * permalink, a source homepage, a comments link) before it is stored or
+	 * used as a link. Feeds are untrusted, so only URLs with a scheme on a
+	 * short, filterable list are kept; relative URLs are allowed.
+	 *
+	 * The check is done by esc_url_raw(), so WordPress's own handling applies:
+	 * whitespace and control characters are stripped and entity-encoded
+	 * schemes are decoded before the scheme is checked, which catches
+	 * obfuscated javascript: and data: URLs as well as plain ones.
+	 *
+	 * @param mixed  $url     The URL from the feed.
+	 * @param string $context What the URL is for: 'permalink', 'source' or 'comments'.
+	 * @return string The cleaned URL, or '' if it is empty or its scheme isn't allowed.
+	 */
+	static function sanitize_url ($url, $context = 'permalink') {
+		if ( ! is_string($url) or '' === $url ) :
+			return '';
+		endif;
+
+		/**
+		 * Filters the URL schemes allowed for links taken from syndicated feeds.
+		 *
+		 * @param string[] $protocols Allowed schemes, without the colon.
+		 * @param string   $context   'permalink', 'source' or 'comments'.
+		 * @param string   $url       The URL being checked.
+		 */
+		$protocols = apply_filters(
+			'feedwordpress_allowed_url_protocols',
+			array( 'https', 'http', 'ftps', 'ftp', 'gopher', 'gemini' ),
+			$context,
+			$url
+		);
+
+		return esc_url_raw( $url, (array) $protocols );
+	} /* SyndicatedPost::sanitize_url () */
+
+	/**
+	 * SyndicatedPost::log_rejected_link() -- if sanitize_url() rejected this
+	 * item's link, write a notice to the PHP error log, so site owners can see
+	 * why the post uses its local permalink, and can watch their logs for
+	 * feeds that may be malicious or compromised.
+	 *
+	 * Called by store() only when the post is inserted or updated, so an
+	 * unchanged item isn't logged again on every feed update.
+	 */
+	function log_rejected_link () {
+		if ( is_null($this->_rejected_link) ) :
+			return;
+		endif;
+
+		// The rejected link and the guid come from the feed. Escape control
+		// characters, so they can't start forged lines in the log, and
+		// keep them short.
+		$untrusted = function ($text) {
+			$text = addcslashes((string) $text, "\0..\37\177\\");
+			return (mb_strlen($text) > 300 ? mb_substr($text, 0, 300).'...' : $text);
+		};
+
+		$notice = sprintf(
+			'FeedWordPress: The feed with link ID %s (%s) gave item %s a link whose URL scheme is not allowed, so the link was not stored and post ID %s uses its local permalink. Rejected link: %s',
+			$this->link->id(),
+			$untrusted($this->link->uri()),
+			$untrusted($this->guid()),
+			$this->wp_id(),
+			$untrusted($this->_rejected_link)
+		);
+
+		/**
+		 * Filters the error-log notice written when a syndicated item's link is
+		 * rejected because its URL scheme isn't allowed. Return an empty string
+		 * or NULL to log nothing.
+		 *
+		 * @param string|null    $notice        The notice to write to the PHP error log.
+		 * @param string         $rejected_link The link as the feed gave it. Untrusted: escape it before logging or displaying it.
+		 * @param SyndicatedPost $post          The syndicated post.
+		 */
+		$notice = apply_filters('feedwordpress_syndicated_post_invalid_link_error_notice', $notice, $this->_rejected_link, $this);
+
+		if ( is_string($notice) and '' !== $notice ) :
+			error_log($notice);
+		endif;
+	} /* SyndicatedPost::log_rejected_link () */
 
 	public function created ($params = array()) {
 		$unfiltered = false; // $default = NULL; // seems to be unused on this function (gwyneth 20230916)
@@ -1671,6 +1768,7 @@ class SyndicatedPost {
 			endif;
 
 			$this->insert_post(/*update=*/ $this->fresh_content_is_update(), $this->freshness());
+			$this->log_rejected_link();
 
 			$hook = $this->fresh_storage_hook();
 			if ( !is_null($hook)) :
@@ -2400,8 +2498,10 @@ EOM;
 		$authorUrl = (isset($a['uri']) ? $a['uri'] : NULL);
 
 
+		// Used below for a host name to make up a login or email address,
+		// so fall back to the feed URL if the homepage doesn't have one
 		$hostUrl = $this->link->homepage();
-		if (is_null($hostUrl) or (strlen($hostUrl) < 0)) :
+		if (is_null($hostUrl) or (strlen($hostUrl) == 0) or ! wp_parse_url($hostUrl, PHP_URL_HOST)) :
 			$hostUrl = $this->link->uri();
 		endif;
 

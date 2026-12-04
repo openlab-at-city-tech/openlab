@@ -3,8 +3,8 @@ Contributors: radgeek
 Donate link: https://fwpplugin.com/donate/
 Tags: syndication, aggregation, feed, atom, rss
 Requires at least: 6.2
-Tested up to: 7.1.4
-Stable tag: 2026.1030
+Tested up to: 7.1.5
+Stable tag: 2026.1127
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ FeedWordPress has many options which can be accessed through the WordPress Dashb
 4. Feed and Update Settings (defaults for all feeds)
 
 == Changelog ==
+
+= 2026.1127 =
+
+* SECURITY HARDENING: SYNDICATED PERMALINKS NOW TREATED AS UNTRUSTED, FILTERED THROUGH WORDPRESS ESC_URL: Following up on security hardening updates in version 2026.1016, this release now also sanitize permalink URLs provided by subscribed feeds using WordPress esc_url() and related filter functions. Syndicated permalinks are now also treated as untrusted metadata, and are filtered at the time of syndication and display, using WordPress's `esc_url()` and `esc_url_raw()` functions to prevent a malicious or compromised syndicated feed from injecting dangerous URLs into the metadata stored or displayed for syndicated posts. Untrusted links are filtered primarily by allowing only URLs from a safelist of allowed protocols (currently `https`. `http`, `ftps`, `ftp`, and, for those who appreciate a deep cut, `gopher` and `gemini`). Developers can adjust allowed protocol rules for their own use case using the `feedwordpress_allowed_url_protocols` filter. Links are filtered at the time of syndication, and not stored at all if they are filtered out as unsafe; existing, previously syndicated links are also filtered at the time of display. Thanks to Junbo Zhuo and Wordfence for the report. Patch and testing developed with Claude (Anthropic). Addresses CVE-2026-135647.
 
 = 2026.1030 =
 

@@ -3,7 +3,7 @@
 Plugin Name: FeedWordPress
 Plugin URI: https://fwpplugin.com/
 Description: simple and flexible Atom/RSS syndication for WordPress
-Version: 2026.1030
+Version: 2026.1127
 Author: C. Johnson
 Author URI: https://fwpplugin.com/contact/
 License: GPL
@@ -11,7 +11,7 @@ License: GPL
 
 /**
  * @package FeedWordPress
- * @version 2026.1030
+ * @version 2026.1127
  */
 
 # This plugin uses code derived from:
@@ -31,7 +31,7 @@ License: GPL
 ## CONSTANTS & DEFAULTS ############################################################
 ####################################################################################
 
-define ('FEEDWORDPRESS_VERSION', '2026.1030');
+define ('FEEDWORDPRESS_VERSION', '2026.1127');
 define ('FEEDWORDPRESS_AUTHOR_CONTACT', 'https://fwpplugin.com/contact' );
 
 if ( ! defined( 'FEEDWORDPRESS_BLEG' ) ) :
@@ -404,12 +404,12 @@ function syndication_comments_feed_link ($link) {
 				and (count($commentFeeds) > 0)
 				and (strlen($commentFeeds[0]) > 0)
 			) :
-				$replacement = $commentFeeds[0];
+				$replacement = SyndicatedPost::sanitize_url($commentFeeds[0], 'comments');
 
 				// This is a foreign link; WordPress can't vouch for its not
 				// having any entities that need to be &-escaped. So we'll do it
 				// here.
-				$replacement = esc_html($replacement);
+				$replacement = ( '' !== $replacement ? esc_html($replacement) : null );
 			endif;
 		endif;
 
