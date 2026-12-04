@@ -72,22 +72,20 @@
 									'orderby' 			=> 'menu_order ID' 
 								) ) );
 								
+								$current = 0;
+
 								foreach ( $attachments as $k => $attachment ) :
-									if ( $attachment->ID == $post->ID )
+									if ( $attachment->ID == $post->ID ) :
+										$current = $k;
 										break;
+									endif;
 								endforeach;
-								
-								$l = $k - 1;
-								$k++;
-								
-								if ( isset( $attachments[ $k ] ) ) :
-									// get the URL of the next image attachment
-									$next_attachment_url = get_attachment_link( $attachments[ $k ]->ID );
-									$prev_attachment_url = get_attachment_link( $attachments[ $l ]->ID );
-								else :
-									// or get the URL of the first image attachment
-									$next_attachment_url = get_attachment_link( $attachments[ 0 ]->ID );
-								endif;
+
+								$count = count( $attachments );
+
+								// The previous and next image attachments, wrapping around at the ends of the gallery (the last image's next is the first, and the first image's previous is the last).
+								$prev_attachment_url = $count ? get_attachment_link( $attachments[ ( $current - 1 + $count ) % $count ]->ID ) : get_attachment_link( $post->ID );
+								$next_attachment_url = $count ? get_attachment_link( $attachments[ ( $current + 1 ) % $count ]->ID ) : get_attachment_link( $post->ID );
 								?>
 								<a href="<?php echo esc_url( $prev_attachment_url ); ?>" class="post-nav-older" rel="attachment"><?php _e( '&laquo; Previous<span> attachment</span>', 'hemingway' ); ?></a>
 								<a href="<?php echo esc_url( $next_attachment_url ); ?>" class="post-nav-newer" rel="attachment"><?php _e( 'Next<span> attachment</span> &raquo;', 'hemingway' ); ?></a>
