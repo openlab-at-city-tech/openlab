@@ -3,7 +3,7 @@
         'name' => 'wpchill/download-monitor',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '5f8c90c0178818e2708cb53efa66d9ef422b51f6',
+        'reference' => '0381e51c909cfc6c20f79ed1b52cdcac5f6ad5df',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'wpchill/download-monitor' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '5f8c90c0178818e2708cb53efa66d9ef422b51f6',
+            'reference' => '0381e51c909cfc6c20f79ed1b52cdcac5f6ad5df',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -905,6 +905,22 @@ if ( ! class_exists( 'DLM_File_Manager' ) ) {
 				$protected_full_path
 			);
 
+			// Full-size original kept by WP for big images ( -scaled ).
+			if ( ! empty( $meta['original_image'] ) && is_string( $meta['original_image'] ) ) {
+				$original_name = wp_basename( $meta['original_image'] );
+				$original_path = path_join( $old_full_path, $original_name );
+
+				if ( is_file( $original_path ) ) {
+					$new_original_name = is_file( path_join( $protected_full_path, $original_name ) )
+						? wp_unique_filename( $protected_full_path, $original_name )
+						: $original_name;
+
+					if ( rename( $original_path, path_join( $protected_full_path, $new_original_name ) ) ) {
+						$meta['original_image'] = $new_original_name;
+					}
+				}
+			}
+
 			$base_file_name = 0;
 
 			$new_attached_file = path_join( $protected_dir, $new_basenames[0] );
