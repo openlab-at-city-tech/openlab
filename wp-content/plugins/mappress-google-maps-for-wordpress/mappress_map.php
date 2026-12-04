@@ -3,6 +3,7 @@ class Mappress_Map extends Mappress_Obj {
 	var $alignment,
 		$center,
 		$class,     
+		$clusterRadius,
 		$filter,
 		$geolocate,
 		$height,
@@ -22,8 +23,10 @@ class Mappress_Map extends Mappress_Obj {
 		$otype,
 		$poiList,
 		$query,
+		$queryToken,
 		$radius,
 		$search,
+		$source,			
 		$status,
 		$style, 
 		$title,
@@ -39,7 +42,7 @@ class Mappress_Map extends Mappress_Obj {
 		$this->sanitize();
 		
 		// Exclude a few fields that don't need to be in the web component (pois are determined later)
-		$vars = array_diff_key(get_object_vars($this), array('otitle' => '', 'pois' => '', 'status' => '', 'title' => ''));
+		$vars = array_diff_key(get_object_vars($this), array('otitle' => '', 'pois' => '', 'source' => '', 'status' => '', 'title' => ''));
 
 		// Convert center from object or array to string, for display in attributes
 		$vars['center'] = (is_object($this->center)) ? $this->center->lat . ',' . $this->center->lng : $this->center;
@@ -58,7 +61,10 @@ class Mappress_Map extends Mappress_Obj {
 		$name = (isset($vars['name']) ? $vars['name'] : 'noname');
 		
 		// Extra div forces web component out of phrasing elements like <p>
-		return "<div></div>\r\n<mappress-map id=\"" . esc_attr($name) . "\" {$atts}>\r\n$pois\r\n</mappress-map>\r\n";        
+		// Empty element for a consent plugin's placeholder (see Mappress_Compliance::placeholder())
+		$consent = (Mappress_Compliance::placeholder()) ? "<div class='mapp-consent' style='width: 100%; height: 100%;'></div>" : '';
+
+		return "<div></div>\r\n<mappress-map id=\"" . esc_attr($name) . "\" {$atts}>\r\n$consent$pois\r\n</mappress-map>\r\n";        
 	}
 
 	function to_json() {
@@ -79,6 +85,7 @@ class Mappress_Map extends Mappress_Obj {
 			'poiList' => $this->poiList,
 			'pois' => $json_pois,
 			'search' => $this->search,
+			'source' => $this->source,
 			'status' => $this->status,
 			'title' => $this->title,
 			'width' => $this->width,
@@ -90,6 +97,7 @@ class Mappress_Map extends Mappress_Obj {
 		// Note that most map fields aren't output as attributes, and width/height are parsed to numeric on output
 		$this->name = sanitize_text_field($this->name);
 		$this->title = sanitize_text_field($this->title);    
+		$this->clusterRadius = absint($this->clusterRadius) ?: null;		// Pixels; the map limits it to 20-200
 		
 		if ($saving) {
 			$this->width = Mappress_Settings::sanitize_dims($this->width);
@@ -173,19 +181,10 @@ class Mappress_Map extends Mappress_Obj {
 		if (!$post)
 			die(sprintf(__('Post not found', 'mappress-google-maps-for-wordpress'), $oid));
 			
-		// Check auths for logged in users and readers
-		$available = false;
-		$userid = get_current_user_id();
-		if ($userid) {
-			if (current_user_can('read_post', $oid))
-				$available = true;
-		} else {
-			// Anonymous: only publicly-viewable posts, and never password-protected ones
-			$status_obj = get_post_status_object(get_post_status($post));
-			if ($status_obj && $status_obj->public && !post_password_required($post))
-				$available = true;
-		}
-		if (!$available)
+		// Only posts of a publicly viewable type, or posts that have a map, can be shown.
+		// Other post types are often internal data stored as published posts (coupons, form entries, etc.)
+		$viewable = is_post_type_viewable($post->post_type) || self::get_list('post', $oid, 'ids');
+		if (!$viewable || !Mappress::can_read_post($oid))
 			die(__('Post not available', 'mappress-google-maps-for-wordpress'));            
 
 		setup_postdata($post);
@@ -280,7 +279,7 @@ class Mappress_Map extends Mappress_Obj {
 	*
 	* @param mixed $atts - override attributes.  Attributes applied from options -> map -> $atts
 	*/
-	function display($atts = null, $in_iframe = false) {
+	function display($atts = null, $in_iframe = false, $sign = false) {
 		static $div = 0;
 
 		$this->update($atts);
@@ -291,7 +290,7 @@ class Mappress_Map extends Mappress_Obj {
 			$div++;
 		}
 
-		return $this->display_web_component(null, $in_iframe);
+		return $this->display_web_component(null, $in_iframe, $sign);
 	}
 
 	/**
@@ -299,16 +298,25 @@ class Mappress_Map extends Mappress_Obj {
 	*
 	* @param mixed $atts - override attributes.  Attributes applied from options -> map -> $atts
 	*/
-	function display_web_component($atts = null, $in_iframe = false) {
+	function display_web_component($atts = null, $in_iframe = false, $sign = false) {
 		$alignment = ($this->alignment) ? $this->alignment : Mappress::$options->alignment;
 		$alignment_class = ($alignment) ? ' align' . $alignment. ' mapp-align-' . $alignment : '';
 
 		$dims = $this->get_dims();
 		$style = sprintf("width: %s;", ($this->alignment == 'full') ? "auto" : $dims->width);
-		$style .= (stristr($dims->height, '%')) ? sprintf("height: auto; aspect-ratio: 100/%d;", (int) $dims->height)  : "height: {$dims->height};";
+		// Percentage height = a ratio of the width, for the whole box including the search/filter header.  On a phone
+		// that left a mashup a 68px map under its 50px header, so percentage heights get a floor.  Pixel heights are exact.
+		$style .= (stristr($dims->height, '%')) ? sprintf("height: auto; aspect-ratio: 100/%d; min-height: 250px;", (int) $dims->height)  : "height: {$dims->height};";
 		
+		// A token is only ever set here, for a query the caller vouches for ($sign).  One that arrived in attributes is dropped
+		$this->queryToken = null;
+
 		// iframe container
 		if (Mappress::$options->iframes && !$in_iframe) {
+			// A signed query travels in its token
+			if ($sign && $this->query && class_exists('Mappress_Query'))
+				$this->queryToken = Mappress_Query::sign($this->query, ($this->otype == 'user') ? 'user' : 'post');
+
 			// Convert booleans to strings for iframe atts
 			$args = array_map(function($arg) { if (is_bool($arg)) return ($arg) ? "true" : "false"; else return $arg; }, (array) $this);
 			
@@ -317,6 +325,8 @@ class Mappress_Map extends Mappress_Obj {
 			// Query or mapid - no POIs in iframe URL
 			if ($this->query || $this->mapid) {
 				unset($args['pois']);
+				if ($this->queryToken)
+					unset($args['query']);
 			} else {
 				// Programmatic - URL contains only transient id
 				$transient = 'mapp-iframe-' . md5(json_encode($this));
@@ -327,11 +337,12 @@ class Mappress_Map extends Mappress_Obj {
 			$home_url = get_home_url();
 			$url = $home_url . ((stristr($home_url, '?') === false) ? '?' : '&') . 'mappress=embed&' . http_build_query($args);
 			
-			// Note that width + height attributes are required for Google AMP
-			$layout_atts = Mappress::to_atts($atts);
-			
 			// Iframes don't size like divs, so require a wrapper div			
 			$wrapper_class = trim('mapp-layout mapp-has-iframe' . $alignment_class . ' ' . $this->class);            
+
+			// Tell consent plugins which services this map contacts
+			Mappress_Compliance::add_map($this);
+
 			return "<div id='{$this->name}' class='$wrapper_class' style='$style'>"
 				. "<iframe class='mapp-iframe ' src='$url' scrolling='no' loading='lazy'></iframe>"
 				. "</div>";
@@ -351,6 +362,13 @@ class Mappress_Map extends Mappress_Obj {
 			
 			// Last chance to alter map before display
 			do_action('mappress_map_display', $this);
+
+			// Tell consent plugins which services this map contacts
+			Mappress_Compliance::add_map($this);
+
+			// Sign the query as it will be displayed
+			if ($sign && $this->query && class_exists('Mappress_Query'))
+				$this->queryToken = Mappress_Query::sign($this->query, ($this->otype == 'user') ? 'user' : 'post');
 			Mappress::scripts_enqueue();
 			return $this->to_html();
 		}
@@ -585,7 +603,8 @@ class Mappress_Map extends Mappress_Obj {
 		if (!$this->mapid) {
 			$sql = "INSERT INTO $maps_table (otype, oid, status, title, obj) VALUES(%s, %d, %s, %s, %s)";
 			$result = $wpdb->query($wpdb->prepare($sql, $this->otype, $this->oid, $this->status, $this->title, $obj));
-			$this->mapid = $wpdb->insert_id;            
+			// A string, like the IDs read back from the database: the editor and the map block's 'mapid' attribute expect one type
+			$this->mapid = (string) $wpdb->insert_id;
 		} else {
 			$sql = "INSERT INTO $maps_table (mapid, otype, oid, status, title, obj) VALUES(%d, %s, %d, %s, %s, %s) "
 				. " ON DUPLICATE KEY UPDATE mapid=%d, otype=%s, oid=%d, status=%s, title=%s, obj=%s ";

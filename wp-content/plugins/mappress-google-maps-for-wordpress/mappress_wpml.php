@@ -7,7 +7,7 @@ class Mappress_WPML {
 		}
 		
 		if (Mappress::$options->wpml)
-			add_action('wpml_pro_translation_completed', array(__CLASS__, 'copy_maps'), 1, 3);
+			add_action('wpml_pro_translation_completed', array(__CLASS__, 'copy_maps'), 20, 3);
 	}
 	
 	// WPML register POIs on save
@@ -109,17 +109,8 @@ class Mappress_WPML {
 
 		// Replace Blocks
 		$blocks = parse_blocks($post_content);
-		foreach($blocks as $block) {
-			if ($block['blockName'] != 'mappress/map')
-				continue;
-			$mapid = isset($block['attrs']['mapid']) ? $block['attrs']['mapid'] : null;
-			if (isset($converted[$mapid])) {
-				// Replace post content
-				$old_string = serialize_block($block);
-				$block['attrs']['mapid'] = $converted[$mapid];
-				$new_string = serialize_block($block);
-				$post_content = str_replace($old_string, $new_string, $post_content);
-			}
+		if (self::replace_mapids($blocks, $converted)) {
+			$post_content = serialize_blocks($blocks);
 			$updated = true;
 		}
 
@@ -128,6 +119,23 @@ class Mappress_WPML {
 			$post['post_content'] = $post_content;
 			wp_insert_post($post);
 		}
+	}
+
+	// Replace map IDs in map blocks at any depth, return true if any were replaced
+	static function replace_mapids(&$blocks, $converted) {
+		$found = false;
+		foreach($blocks as &$block) {
+			if ($block['blockName'] == 'mappress/map') {
+				$mapid = isset($block['attrs']['mapid']) ? $block['attrs']['mapid'] : null;
+				if (isset($converted[$mapid])) {
+					$block['attrs']['mapid'] = $converted[$mapid];
+					$found = true;
+				}
+			}
+			if (!empty($block['innerBlocks']) && self::replace_mapids($block['innerBlocks'], $converted))
+				$found = true;
+		}
+		return $found;
 	}
 }
 ?>

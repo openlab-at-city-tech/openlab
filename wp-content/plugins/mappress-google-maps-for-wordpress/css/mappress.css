@@ -65,7 +65,6 @@ mappress-map.mapp-layout {
 	position: relative;
 }
 
-/* Responsive content */
 .mapp-content {
 	display: flex;
 	flex-direction: column;
@@ -78,12 +77,6 @@ mappress-map.mapp-layout {
 	flex: 1;
 	overflow: hidden;
 	position: relative;
-}
-
-.mapp-content .mapp-main .mapp-canvas img {
-	border: none;
-	max-width: none;        	/* 2021 interferes with pegman */
-	padding: 0;					/* 2011 pads img tags, which interferes with map markers and tiles */
 }
 
 .mapp-hidden {
@@ -115,8 +108,11 @@ mappress-map.mapp-layout {
 
 .mapp-canvas img {
 	background: none;
-	box-shadow: none !important;		/* 2012 */
-	border-radius: 0px !important;		/* 2012 */
+	border: none !important;
+	box-shadow: none !important;        /* 2012 */
+	border-radius: 0px !important;        /* 2012 */
+	max-width: none !important;            /* themes cap img width, which collapses the Street View pegman sprite */
+	padding: 0 !important;                /* 2011 pads img tags, which interferes with map markers and tiles */
 	visibility: inherit !important;
 }
 
@@ -818,11 +814,7 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 /* Selectivity needed to override GT editor */
 .mapp-ib .mapp-iw * {
 	font-size: 13px;
-}
-
-/* Override common theme / user agent styles that interfere */
-.mapp-content .mapp-iw * {
-	line-height: normal;
+	line-height: normal;    
 }
 
 .mapp-iw p {
@@ -1570,8 +1562,10 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 	-----------------------------------------------------------------------------------
 */
 
+/* Complianz placeholder on the empty element to_html() adds while consent is pending: fill the map */
 .mapp-layout > .cmplz-placeholder-element {
-	height: auto !important;
+	height: 100% !important;
+	width: 100%;
 }
 
 .mapp-layout.mapp-has-iframe { position: relative; }
@@ -1667,7 +1661,132 @@ div.mapp-control {
 	padding: 10px;
 }
 
+/*
+	-----------------------------------------------------------------------------------
+	Sanity check errors
+	-----------------------------------------------------------------------------------
+*/
 
+/* Shown in place of the map when a required library failed to load (see sanity() in mapp-map.js) */
+.mapp-error-panel {
+	align-items: center;
+	background: #f6f7f7;
+	color: #1e1e1e;
+	display: flex;
+	flex-direction: column;
+	font-size: 13px;
+	inset: 0;
+	justify-content: center;
+	line-height: 1.5;
+	overflow: auto;
+	padding: 16px;
+	position: absolute;
+	text-align: center;
+	z-index: 1;
+}
+
+.mapp-error-title {
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.mapp-error-text {
+	margin-bottom: 6px;
+	max-width: 46em;
+}
+
+.mapp-error-note {
+	color: #757575;
+	font-size: 11px;
+	margin-top: 8px;
+}    
+
+/*
+	-----------------------------------------------------------------------------------
+	Clustering
+	-----------------------------------------------------------------------------------
+*/
+
+/* Cluster bubble, bucketed by child count: small (<10), medium (<100), large (100+). */
+
+.mapp-cluster {
+	cursor : pointer;                         /* Leaflet gives its markers this via .leaflet-interactive; Google doesn't */
+	display : flex;
+	align-items : center;
+	justify-content : center;
+	background-clip : padding-box;
+	border-radius : 20px;
+	width : 40px;
+	height : 40px;
+	transform : translate(-50%, -50%);        /* center on the pixel, so draw() needs no layout read */
+}
+
+.mapp-cluster-inner {
+	display : flex;
+	align-items : center;
+	justify-content : center;
+	width : 30px;
+	height : 30px;
+	border-radius : 15px;
+	font : 12px "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+.mapp-cluster, .mapp-cluster-inner {
+	transition : background-color 0.3s ease-out;
+}
+
+/* Cluster colors.  The count is !important so a site-wide rule like '.mapp-layout * { color : ... !important }' cannot make it unreadable */
+.mapp-cluster-small { background-color : #C0DD97; }
+.mapp-cluster-small .mapp-cluster-inner { background-color : #639922; color : #fff !important; }
+
+.mapp-cluster-medium { background-color : #FAC775; }
+.mapp-cluster-medium .mapp-cluster-inner { background-color : #BA7517; color : #fff !important; }
+
+.mapp-cluster-large { background-color : #F5C4B3; }
+.mapp-cluster-large .mapp-cluster-inner { background-color : #D85A30; color : #fff !important; }
+
+.mapp-cluster, .mapp-cluster-inner { transition : background-color 0.3s ease-out, translate 0.3s ease-out; }
+
+/* Cluster whose markers are fanned out. */
+.mapp-cluster-faded { opacity : 0.3; }
+
+/* Markers and bubbles surfacing from a cluster fade in.  Opacity only, deliberately: the standalone
+   `scale` property is applied BEFORE `transform`, so on Leaflet -- which positions markers with
+   transform: translate3d() -- scaling an element also scales its position and it slides in from the
+   container corner.  `translate` is safe (translations add), which is why spiderfy uses it. */
+@keyframes mapp-appear {
+	from { opacity : 0; }
+	to   { opacity : 1; }
+}
+
+.mapp-appear { animation : mapp-appear 0.28s ease-out; }
+/*
+	-----------------------------------------------------------------------------------
+	Spiderfy
+	-----------------------------------------------------------------------------------
+*/
+
+/* Spider list */
+.mapp-stacked-items {
+	max-height: 200px;
+	overflow-y: auto;
+}
+
+.mapp-stacked-item {
+	padding: 7px 10px;
+	cursor: pointer;
+	border-bottom: 1px solid #f1f3f3;
+}
+
+.mapp-stacked-item:last-child { border-bottom: 0; }
+.mapp-stacked-item:hover { background: #f4f7f8; }
+
+/* Spiderfy offsets markers with the standalone translate property.  Leaflet positions markers with
+   transform and anchors them with margins, Google uses left/top -- translate is untouched by both,
+   so this transition can never fire during a pan or zoom.  It is also GPU-composited. */
+.mapp-marker, .leaflet-marker-icon {
+	transition : translate 0.3s ease-out;
+}
 /*
 	-----------------------------------------------------------------------------------
 	Misc

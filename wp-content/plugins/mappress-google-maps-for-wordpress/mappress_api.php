@@ -107,21 +107,6 @@ class Mappress_Api extends WP_REST_Controller {
 		return $this->rest_response($map);
 	}
 	
-	public function get_map_display($request) {
-		ob_start();
-		$mapid = $request->get_param('mapid');
-		$map   = ($mapid) ? Mappress_Map::get($mapid) : null;
-
-		// Must exist and not be trashed
-		if (!$map || $map->status === 'trashed')
-			return new WP_Error('get_map', 'Map not found', array('status' => 404));
-
-		// Strip edit-only data
-		$data = $map->to_json();
-		unset($data['metaKey'], $data['status']);
-		return $this->rest_response($data);        
-	}    
-
 	public function get_map_schema() {
 		$schema = array(
 			'$schema' => 'http://json-schema.org/draft-04/schema#',
@@ -375,17 +360,6 @@ class Mappress_Api extends WP_REST_Controller {
 			)
 		);
 		
-		// Map display - for future use
-		register_rest_route(
-			$this->namespace,
-			'/maps/(?P<mapid>\d+)/display',
-			array(
-				'methods' => 'GET',
-				'callback' => array($this, 'get_map_display'),
-				'permission_callback' => '__return_true',
-			)
-		);        
-
 		// Clone 
 		register_rest_route(
 			$this->namespace,

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-07 18:52+0000\n"
+"PO-Revision-Date: 2026-11-26 05:01+0000\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -321,7 +321,7 @@ msgstr "Zoom"
 
 #: mappress_settings.php:622
 msgid "Sure, I'll leave a review"
-msgstr "Klar, ich schreibe eine Bewertung"
+msgstr "Klar, ich schreibe eine Rezension"
 
 #: mappress_settings.php:623
 msgid "Nope, maybe later"
@@ -337,7 +337,7 @@ msgstr "Ein kleiner Gefallen?"
 
 #: mappress_settings.php:627
 msgid "Hi, I hope you're enjoying MapPress.  Would you mind taking a moment to write a brief review?  It would mean a lot to me!"
-msgstr "Hallo, ich hoffe, dir gefällt MapPress.  Hättest du einen Moment Zeit, um eine kurze Bewertung zu schreiben?  Das würde mir sehr viel bedeuten!"
+msgstr "Hallo, ich hoffe, dir gefällt MapPress.  Hättest du einen Moment Zeit, um eine kurze Rezension zu schreiben?  Das würde mir sehr viel bedeuten!"
 
 #: mappress_template.php:37
 #: mappress_template.php:48
@@ -356,7 +356,7 @@ msgstr "URL"
 
 #: mappress_template.php:43
 msgid "Custom field"
-msgstr "Benutzerdefiniertes Feld"
+msgstr "Individuelles Feld"
 
 #: mappress_template.php:44
 msgid "POI data field"
@@ -368,7 +368,7 @@ msgstr "Anzeigename"
 
 #: mappress_template.php:51
 msgid "Custom Field"
-msgstr "Benutzerdefiniertes Feld"
+msgstr "Individuelles Feld"
 
 #: pro/mappress_acf.php:26
 msgid "Address or lat/lng was missing in ACF field"
@@ -398,7 +398,7 @@ msgstr "Ungültiger Geocoder: %s"
 
 #: pro/mappress_geocoder.php:47
 msgid "API Key is missing - see MapPress Settings"
-msgstr "API-Schlüssel fehlt – siehe MapPress-Einstellungen"
+msgstr "API-Schlüssel fehlt – siehe MapPress-Einstellungen"
 
 #: pro/mappress_geocoder.php:65
 msgid "Invalid status: %s, %s"
@@ -591,3 +591,52 @@ msgstr "In"
 #: templates/mashup-modal.php:28
 msgid " Tagged "
 msgstr " Schlagwörter:"
+
+#: pro/mappress_wpgm.php
+msgid "Imported from WP Go Maps: maps: %1$d, markers: %2$d, shapes: %3$d."
+msgstr "Aus WP Go Maps importiert: Karten: %1$d, Marker: %2$d, Formen: %3$d."
+
+#: pro/mappress_wpgm.php
+msgid "Import maps"
+msgstr "Karten importieren"
+
+#: pro/mappress_wpgm.php
+msgid "Import your maps from WP Go Maps"
+msgstr "Importiere deine Karten aus WP Go Maps"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found maps created with WP Go Maps: %d.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "MapPress hat mit WP Go Maps erstellte Karten gefunden: %d.  Importiere sie mit ihren Markern und Formen in MapPress.  Deine WP-Go-Maps-Daten werden nicht verändert."
+
+#: pro/mappress_wpgm.php
+msgid "Not authorized"
+msgstr "Nicht berechtigt"
+
+#: pro/mappress_wpgm.php
+msgid "More details"
+msgstr "Mehr Details"
+
+#: pro/mappress_wpgm.php
+msgid "Category"
+msgstr "Kategorie"
+
+#. Description of the plugin
+#: mappress.php
+msgid "MapPress makes it easy to add Google Maps and OpenStreetMap maps to WordPress"
+msgstr "Mit MapPress fügst du ganz einfach Google Maps und OpenStreetMap-Karten in WordPress ein"
+
+#: mappress.php
+msgid "Map %1$d is in the trash, so it is not displayed.  Restore it from the %2$s."
+msgstr "Karte %1$d liegt im Papierkorb und wird deshalb nicht angezeigt.  Stelle sie in der %2$s wieder her."
+
+#: mappress.php
+msgid "map library"
+msgstr "Kartenbibliothek"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found %d map(s) created with WP Go Maps.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "MapPress hat %d mit WP Go Maps erstellte Karte(n) gefunden.  Importiere sie mit ihren Markern und Formen in MapPress.  Deine WP-Go-Maps-Daten werden nicht verändert."
+
+#: mappress.php
+msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
+msgstr "Besucher können diese Karte nicht sehen, weil sie an einen nicht öffentlichen Beitrag angehängt ist: %s.  Mache den Beitrag öffentlich oder trenne die Karte vom Beitrag."

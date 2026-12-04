@@ -373,6 +373,11 @@
 	overflow: hidden;
 }
 
+.mapp-edit-loading {
+	flex: 1;
+	position: relative;
+}
+
 .mapp-edit .mapp-layout {
 	display: flex;
 	flex-direction: column;
@@ -597,6 +602,57 @@ button.mapp-query-refresh {
 	-----------------------------------------------------------------------------------
 */
 
+/* In the map editor the POI form slides in over the sidebar and the edge of the map.  The sidebar keeps its width, so the
+   map is not resized (a resize redraws the map) */
+.mapp-edit .mapp-sidebar-popup .mapp-poi-edit {
+	animation: mapp-poi-edit-slide .15s ease-out;
+	background-color: white;
+	border-right: 1px solid lightgray;
+	bottom: 0;
+	box-sizing: border-box;
+	left: 0;
+	padding: 0 0 10px 0;
+	position: absolute;
+	top: 0;
+	width: min(420px, 90vw);
+	z-index: 1001;
+}
+
+/* The padding at the sides is inside the tab, not on the form: the scrollbar of a long tab is then on the edge of the
+   sidebar, and the focus ring of an input at the edge of the tab is not cut off */
+.mapp-edit .mapp-sidebar-popup .mapp-poi-edit .mapp-tabs-nav,
+.mapp-edit .mapp-sidebar-popup .mapp-poi-edit .mapp-poi-toolbar {
+	margin-left: 15px;
+	margin-right: 15px;
+}
+
+.mapp-edit .mapp-sidebar-popup .mapp-poi-edit .mapp-tab-content {
+	padding: 4px 15px;
+}
+
+@keyframes mapp-poi-edit-slide {
+	from { transform: translateX(-100%); }
+	to { transform: translateX(0); }
+}
+
+/* Markers have a high z-index (more when hovered or selected).  Keep them inside the map, under the form */
+.mapp-edit .mapp-canvas-panel {
+	isolation: isolate;
+}
+
+/* The form covers the sidebar's open / close handle */
+.mapp-edit .mapp-sidebar-popup .mapp-sidebar-toggle {
+	display: none;
+}
+
+/* In mini view the sidebar already covers the map, and the form fills it */
+.mapp-edit .mapp-mini .mapp-sidebar-popup .mapp-poi-edit {
+	animation: none;
+	border-right: none;
+	right: 0;
+	width: auto;
+}
+
 .mapp-poi-edit {
 	display: flex;
 	flex: 1;
@@ -641,6 +697,22 @@ button.mapp-query-refresh {
 	font-weight: 500;
 	min-width: 0;
 	padding: 8px;
+}
+
+/* Inputs look as they do in the block editor: gray border, and when focused a thin ring just outside it
+   (wp-admin's own focus style is a heavy border, and the title has the focus when the form opens) */
+.mapp-poi-edit input[type="text"],
+.mapp-poi-edit input[type="search"] {
+	border-color: #8d8d8d;
+	border-radius: 2px;
+}
+
+.mapp-poi-edit input[type="text"]:focus,
+.mapp-poi-edit input[type="search"]:focus {
+	border-color: #8d8d8d;
+	box-shadow: none;
+	outline: 1.5px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1.5px;
 }
 
 /* Set fixed icon size, otherwise Leaflet will incorrectly position the popup */
@@ -751,6 +823,50 @@ button.mapp-query-refresh {
 }
 
 /* Data tab - data fields */
+/* Data field with a hierarchy: an indented list of checkboxes or radio buttons */
+.mapp-value-tree {
+	display: block;
+}
+
+.mapp-value-tree-count {
+	color: gray;
+	margin-left: 8px;
+}
+
+.mapp-value-tree-tools {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.mapp-value-tree-search {
+	box-sizing: border-box;
+	flex: 1;
+	margin: 0;
+	min-width: 0;
+}
+
+.mapp-value-tree-only {
+	align-items: center;
+	display: flex;
+	gap: 4px;
+	white-space: nowrap;
+}
+
+/* The list has no scrollbar of its own: a long list is scrolled with the form */
+.mapp-value-tree-list {
+	border: 1px solid lightgray;
+	padding: 5px 10px;
+}
+
+.mapp-value-tree-row {
+	align-items: center;
+	display: flex;
+	gap: 4px;
+	padding: 3px 0;
+}
+
 .mapp-poi-data .mapp-label {
 	max-width: 30%;
 	padding: 10px 10px 0 0;
@@ -1328,6 +1444,25 @@ button.mapp-option-geocode {
 	display: table-cell;
 	font-weight: 500;
 	padding: 10px
+}
+
+/* Data field values: the columns share the card's width, so the controls line up and stay inside it */
+.mapp-option-poi-field .mapp-crud-grid, .mapp-option-poi-field .mapp-crud-grid .mapp-table {
+	width: 100%;
+}
+
+.mapp-option-poi-field .mapp-crud-grid .mapp-cell:last-child, .mapp-option-poi-field .mapp-crud-grid .mapp-label:last-child {
+	width: 20px;
+}
+
+.mapp-option-poi-field .mapp-crud-grid .mapp-cell .mapp-control, .mapp-option-poi-field .mapp-crud-grid .mapp-cell .mapp-control label {
+	display: block;
+}
+
+.mapp-option-poi-field .mapp-crud-grid .mapp-cell input[type="text"], .mapp-option-poi-field .mapp-crud-grid .mapp-cell select {
+	box-sizing: border-box;
+	max-width: none;
+	width: 100%;
 }
 
 /*
@@ -2300,6 +2435,97 @@ button.mapp-icons-edit-set-color {
 	padding: 5px;
 }
 
+/* Styler: controls on the left, live preview map on the right */
+.mapp-style-neutral {
+	display: flex;
+	gap: 15px;
+	margin-top: 5px;
+}
+
+.mapp-style-neutral-controls {
+	flex: 0 0 240px;
+}
+
+.mapp-style-neutral-preview {
+	flex: 1;
+	min-width: 0;
+}
+
+/* The preview is a fixed view (thumbnails are captured from it), so no zoom, fullscreen or locate buttons.
+   Attribution and logo stay. */
+.mapp-style-neutral-preview .mapp-leaflet-control,
+.mapp-style-neutral-preview .mapboxgl-ctrl-group,
+.mapp-style-neutral-preview .maplibregl-ctrl-group {
+	display: none;
+}
+
+.mapp-style-neutral-choice {
+	margin-bottom: 10px;
+}
+
+.mapp-style-neutral-color {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	margin: 4px 0;
+}
+
+.mapp-style-neutral-color-label {
+	width: 80px;
+}
+
+/* One flat swatch: no stretching, no padding or border around the browser's own swatch */
+.mapp-style-edit-form .mapp-style-neutral-color input[type=color] {
+	-webkit-appearance: none;
+	appearance: none;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	cursor: pointer;
+	flex: 0 0 auto;
+	height: 24px;
+	min-height: 0;
+	padding: 0;
+	width: 40px;
+}
+
+.mapp-style-neutral-color input[type=color]::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.mapp-style-neutral-color input[type=color]::-webkit-color-swatch {
+	border: none;
+	border-radius: 2px;
+}
+
+.mapp-style-neutral-color input[type=color]::-moz-color-swatch {
+	border: none;
+	border-radius: 2px;
+}
+
+.mapp-style-neutral-default, .mapp-style-neutral-note {
+	opacity: .6;
+}
+
+/* Checkboxes: box beside its label, at its own size (the edit form stacks labels and stretches inputs) */
+.mapp-style-neutral .mapp-control-checkbox {
+	display: block;
+}
+
+.mapp-style-neutral .mapp-control-checkbox label {
+	align-items: center;
+	flex-direction: row;
+	gap: 6px;
+	margin: 4px 0;
+}
+
+.mapp-style-neutral .mapp-control-checkbox input {
+	flex: 0 0 auto;
+}
+
+.mapp-style-neutral-note {
+	margin: 4px 0 8px;
+}
+
 .mapp-style-snazzy-modal {
 	height: 90vh;
 	width: 720px;
@@ -2901,4 +3127,40 @@ a.mapp-deactivate-help {
 
 .mapp-destructive, .mapp-destructive:active, .mapp-destructive:hover {
 	color: #b32d2e;
+}
+/*
+	-----------------------------------------------------------------------------------
+	Drawing toolbar 
+	-----------------------------------------------------------------------------------
+*/
+
+.mapp-drawing-toolbar {
+	background-color: white;
+	border-radius: 2px;
+	box-shadow: rgb(0 0 0 / 30%) 0px 1px 4px -1px;
+	display: flex;
+	left: 50%;
+	overflow: hidden;
+	position: absolute;
+	top: 10px;
+	transform: translateX(-50%);
+	z-index: 1000;
+}
+
+.mapp-drawing-tool {
+	align-items: center;
+	color: #666;
+	cursor: pointer;
+	display: flex;
+	height: 34px;
+	justify-content: center;
+	width: 38px;
+}
+
+.mapp-drawing-tool + .mapp-drawing-tool { border-left: 1px solid #e6e6e6; }
+.mapp-drawing-tool:hover { background-color: #f4f4f4; color: #222; }
+
+.mapp-drawing-tool.mapp-active {
+	background-color: #e8f0fe;
+	color: #1a73e8;
 }

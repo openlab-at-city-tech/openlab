@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-07 18:52+0000\n"
+"PO-Revision-Date: 2026-11-26 05:01+0000\n"
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -548,11 +548,11 @@ msgstr "すべての投稿"
 
 #: pro/mappress_widget.php:87
 msgid "Custom query"
-msgstr "カスタムクエリ"
+msgstr "カスタムクエリー"
 
 #: pro/mappress_widget.php:90
 msgid "Learn about queries"
-msgstr "クエリについて"
+msgstr "クエリーについて"
 
 #: pro/mappress_widget.php:96
 #: pro/mappress_widget_map.php:77
@@ -591,3 +591,52 @@ msgstr "カテゴリー:"
 #: templates/mashup-modal.php:28
 msgid " Tagged "
 msgstr " タグ:"
+
+#: pro/mappress_wpgm.php
+msgid "Imported from WP Go Maps: maps: %1$d, markers: %2$d, shapes: %3$d."
+msgstr "WP Go Maps からインポートしました: マップ %1$d、マーカー %2$d、図形 %3$d。"
+
+#: pro/mappress_wpgm.php
+msgid "Import maps"
+msgstr "マップをインポート"
+
+#: pro/mappress_wpgm.php
+msgid "Import your maps from WP Go Maps"
+msgstr "WP Go Maps のマップをインポート"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found maps created with WP Go Maps: %d.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "WP Go Maps で作成されたマップが見つかりました: %d。マーカーや図形とともに MapPress にインポートできます。WP Go Maps のデータは変更されません。"
+
+#: pro/mappress_wpgm.php
+msgid "Not authorized"
+msgstr "権限がありません"
+
+#: pro/mappress_wpgm.php
+msgid "More details"
+msgstr "詳細を見る"
+
+#: pro/mappress_wpgm.php
+msgid "Category"
+msgstr "カテゴリー"
+
+#. Description of the plugin
+#: mappress.php
+msgid "MapPress makes it easy to add Google Maps and OpenStreetMap maps to WordPress"
+msgstr "MapPress を使えば、WordPress に Google マップや OpenStreetMap のマップを簡単に追加できます"
+
+#: mappress.php
+msgid "Map %1$d is in the trash, so it is not displayed.  Restore it from the %2$s."
+msgstr "マップ %1$d はゴミ箱にあるため表示されません。%2$sから復元してください。"
+
+#: mappress.php
+msgid "map library"
+msgstr "マップライブラリ"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found %d map(s) created with WP Go Maps.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "WP Go Maps で作成されたマップが %d 件見つかりました。マーカーや図形とともに MapPress にインポートできます。WP Go Maps のデータは変更されません。"
+
+#: mappress.php
+msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
+msgstr "このマップは公開されていない投稿 (%s) に添付されているため、訪問者には表示されません。投稿を公開するか、マップの添付を解除してください。"
