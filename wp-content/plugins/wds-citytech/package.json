@@ -2,7 +2,7 @@
   "name": "wds-citytech",
   "description": "Core functionality for the City Tech OpenLab",
   "devDependencies": {
-    "@wordpress/scripts": "^26.19.0",
+    "@wordpress/scripts": "^37.3.0",
     "sass": "^1.42.1"
   },
   "scripts": {
