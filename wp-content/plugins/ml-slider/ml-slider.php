@@ -5,7 +5,7 @@
  * Plugin Name: MetaSlider Slideshow
  * Plugin URI:  https://www.metaslider.com
  * Description: MetaSlider gives you the power to create a beautiful slideshow, carousel, or gallery on your WordPress site.
- * Version:     3.114.1
+ * Version:     3.115.0
  * Author:      MetaSlider
  * Author URI:  https://www.metaslider.com
  * License:     GPL-2.0+
@@ -68,7 +68,7 @@ if (! class_exists('MetaSliderPlugin')) {
          *
          * @var string
          */
-        public $version = '3.114.1';
+        public $version = '3.115.0';
 
         /**
          * Pro installed version number
@@ -156,6 +156,8 @@ if (! class_exists('MetaSliderPlugin')) {
             $this->register_slide_types();
             if (is_admin()) {
                 $this->admin = new MetaSlider_Admin_Pages($this);
+                // Import from other slider plugins (registers its own AJAX + assets).
+                MetaSlider_Import::get_instance();
             }
 
             // Load in slideshow related classes
@@ -170,6 +172,10 @@ if (! class_exists('MetaSliderPlugin')) {
             if (class_exists('WP_REST_Controller')) {
                 new MetaSlider_REST_Controller();
             }
+
+            // Lets AI tools manage slideshows on WordPress 6.9+
+            $abilities = new MetaSlider_Abilities();
+            $abilities->setup();
 
             if (function_exists('register_block_type')) {
                 $this->gutenberg = new MetaSlider_Gutenberg($this);
@@ -199,7 +205,7 @@ if (! class_exists('MetaSliderPlugin')) {
             if (! defined('METASLIDER_VERSION')) {
                 $assets_version = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? uniqid() : $this->version;
 
-                define('METASLIDER_VERSION', '3.114.1'); // We need it defined as string due `composer build` doesn't detect $this->version
+                define('METASLIDER_VERSION', '3.115.0'); // We need it defined as string due `composer build` doesn't detect $this->version
                 define('METASLIDER_ASSETS_VERSION', $assets_version);
                 define('METASLIDER_BASE_URL', plugin_dir_url(metaslider_plugin_is_installed('ml-slider')));
                 define('METASLIDER_ASSETS_URL', METASLIDER_BASE_URL . 'assets/');
@@ -234,6 +240,7 @@ if (! class_exists('MetaSliderPlugin')) {
                 'metaslider_admin_pages' => METASLIDER_PATH . 'admin/Pages.php',
                 'metaslider_admin_table' => METASLIDER_PATH . 'admin/Table.php',
                 'metaslider_slideshows' => METASLIDER_PATH . 'admin/Slideshows/Slideshows.php',
+                'metaslider_slide_pagination' => METASLIDER_PATH . 'admin/slideshows/SlidePagination.php',
                 'metaslider_settings' => METASLIDER_PATH . 'admin/Slideshows/Settings.php',
                 'metaslider_slide' => METASLIDER_PATH . 'admin/Slideshows/slides/Slide.php',
                 'metaslider_themes' => METASLIDER_PATH . 'admin/Slideshows/Themes.php',
@@ -242,6 +249,19 @@ if (! class_exists('MetaSliderPlugin')) {
                 'metaslider_email_collection' => METASLIDER_PATH . 'admin/support/EmailCollection.php',
                 'metaslider_campaigns' => METASLIDER_PATH . 'admin/support/Campaigns.php',
                 'metasliderquickstart' => METASLIDER_PATH . 'inc/metaslider.quickstart.class.php',
+                'metappcarthelper' => METASLIDER_PATH . 'modules/publishpress_cart/helper.php',
+                'metappcartslide' => METASLIDER_PATH . 'modules/publishpress_cart/slide.php',
+                'metaslider_abilities' => METASLIDER_PATH . 'admin/abilities/Abilities.php',
+                'metaslider_abilities_slideshows' => METASLIDER_PATH . 'admin/abilities/Slideshows.php',
+                'metaslider_abilities_slides' => METASLIDER_PATH . 'admin/abilities/Slides.php',
+                'metaslider_abilities_settings' => METASLIDER_PATH . 'admin/abilities/Settings.php',
+                'metaslider_import' => METASLIDER_PATH . 'inc/import/class-ms-import.php',
+                'metaslider_import_source' => METASLIDER_PATH . 'inc/import/class-ms-import-source.php',
+                'metaslider_import_smartslider3' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-smartslider3.php',
+                'metaslider_import_slider_revolution' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-slider-revolution.php',
+                'metaslider_import_master_slider' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-master-slider.php',
+                'metaslider_import_wp_carousel' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-wp-carousel.php',
+                'metaslider_import_depicter' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-depicter.php',
             );
 
             // Let an older Pro keep serving its own copy of these - see pro_owns_local_video_slide()
@@ -331,8 +351,9 @@ if (! class_exists('MetaSliderPlugin')) {
                 <p>
                     <?php
                     printf(
+                        /* translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag */
                         esc_html__(
-                            'MetaSlider Slideshow Pro is installed but is out of date. You may update it %shere%s. Learn more about this notice %shere%s',
+                            'MetaSlider Slideshow Pro is installed but is out of date. You may update it %1$shere%2$s. Learn more about this notice %3$shere%4$s',
                             'ml-slider'
                         ),
                         '<a href="' . esc_url(self_admin_url('plugins.php')) . '">',
@@ -385,10 +406,13 @@ if (! class_exists('MetaSliderPlugin')) {
             add_action('admin_head', array($this, 'filter_admin_notices'));
             add_action('admin_head', array($this, 'upgrade_menu_page_css'));
             add_action('admin_menu', array($this, 'register_admin_pages'), 9553);
+            // After Pro's own menu items (Theme Editor uses 9556), so Import is listed last
+            add_action('admin_menu', array($this, 'register_import_page'), 9600);
             add_action('admin_menu', array($this, 'upgrade_menu_page_class'), 9554);
             add_action('admin_bar_menu', array($this, 'add_edit_links'), 100);
             add_action('init', array($this, 'register_post_types'));
             add_action('init', array($this, 'register_taxonomy'));
+            add_filter('is_protected_meta', array($this, 'protect_slide_meta'), 10, 2);
             add_action('init', array($this, 'load_plugin_textdomain'));
             add_action('init', array($this, 'store_plugin_data'));
             add_action('wp_enqueue_scripts', array($this, 'remember_core_jquery'), 100);
@@ -416,6 +440,7 @@ if (! class_exists('MetaSliderPlugin')) {
 
             // TODO: Refactor to Slide class object
             add_action('wp_ajax_delete_slide', array($this, 'ajax_delete_slide'));
+            add_action('wp_ajax_bulk_slides', array($this, 'ajax_bulk_slides'));
             add_action('wp_ajax_undelete_slide', array($this, 'ajax_undelete_slide'));
             add_action('wp_ajax_permanent_delete_slide', array($this, 'ajax_permanent_delete_slide'));
             add_action('wp_ajax_quickstart_upload', array($this, 'ajax_quickstart_upload'));
@@ -627,9 +652,35 @@ if (! class_exists('MetaSliderPlugin')) {
                     'query_var' => false,
                     'rewrite' => false,
                     'show_ui' => $show_ui,
-                    'label' => "Slider"
+                    'label' => "Slider",
+                    // Without this, assign_terms falls back to edit_posts and Authors could add slides to any slideshow.
+                    'capabilities' => array(
+                        'manage_terms' => $capability,
+                        'edit_terms' => $capability,
+                        'delete_terms' => $capability,
+                        'assign_terms' => $capability,
+                    ),
                 )
             );
+        }
+
+
+        /**
+         * Hide slide meta from the Custom Fields box and its AJAX/XML-RPC routes, so it can only be set through MetaSlider
+         *
+         * @since 3.115.0
+         *
+         * @param bool   $protected Whether the key is protected
+         * @param string $meta_key  Meta key
+         * @return bool
+         */
+        public function protect_slide_meta($protected, $meta_key)
+        {
+            if (is_string($meta_key) && 0 === strpos($meta_key, 'ml-slider_')) {
+                return true;
+            }
+
+            return $protected;
         }
 
 
@@ -644,6 +695,8 @@ if (! class_exists('MetaSliderPlugin')) {
             if (! $this->pro_owns_local_video_slide()) {
                 $local_video = new MetaLocalVideoSlide();
             }
+
+            $ppcart = new MetaPPCartSlide();
         }
 
         /**
@@ -666,6 +719,24 @@ if (! class_exists('MetaSliderPlugin')) {
                 $this->admin->add_page(__('Theme Editor', 'ml-slider'), 'upgrade-metaslider-theme-editor', 'metaslider');
                 $this->admin->add_page(__('Upgrade to Pro', 'ml-slider'), 'upgrade-metaslider', 'metaslider');
             }
+        }
+
+        /**
+         * Add the "Import from Other Plugins" page when a supported slider plugin is installed.
+         *
+         * @since 3.115.0
+         */
+        public function register_import_page()
+        {
+            if (! $this->admin || ! MetaSlider_Import::get_instance()->has_detected_sources()) {
+                return;
+            }
+
+            $menu_title = esc_html__('Import', 'ml-slider')
+                . ' <span class="ms-menu-new" style="display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 9px; background: #d63638; color: #fff; font-size: 9px; line-height: 17px; font-weight: 600; vertical-align: top;">'
+                . esc_html__('New', 'ml-slider') . '</span>';
+
+            $this->admin->add_page(__('Import from Other Plugins', 'ml-slider'), 'metaslider-import', 'metaslider', $menu_title);
         }
 
         /**
@@ -970,6 +1041,7 @@ if (! class_exists('MetaSliderPlugin')) {
 
                 if (function_exists('is_plugin_active') && ! is_plugin_active('ml-slider-pro/ml-slider-pro.php')) {
                     $newtabs = array(
+                        'woocommerce' => __("WooCommerce", "ml-slider"),
                         'vimeo' => __("Vimeo", "ml-slider"),
                         'youtube' => __("YouTube", "ml-slider"),
                         'tiktok' => __("TikTok", "ml-slider"),
@@ -979,7 +1051,6 @@ if (! class_exists('MetaSliderPlugin')) {
                         'background_color' => __("Background Color", "ml-slider"),
                         'folder' => __("Image Folder", "ml-slider"),
                         'post_images' => __("Post Images", "ml-slider"),
-                        'woocommerce' => __("WooCommerce", "ml-slider"),
                         'post_feed' => __("Post Feed", "ml-slider"),
                         'layer' => __("Layer Slide", "ml-slider"),
                     );
@@ -1128,15 +1199,18 @@ if (! class_exists('MetaSliderPlugin')) {
         /**
          * Undeletes a slide.
          *
-         * @param int $slide_id The ID of the slide
-         * @param int $slideshow_id The ID of the slideshow
+         * @since 3.115.0 Added $touch_slideshow
+         *
+         * @param int  $slide_id The ID of the slide
+         * @param int  $slideshow_id The ID of the slideshow
+         * @param bool $touch_slideshow Update the slideshow's modified date, a bulk action does it once instead
          * @return mixed
          */
-        public function undelete_slide($slide_id, $slideshow_id)
+        public function undelete_slide($slide_id, $slideshow_id, $touch_slideshow = true)
         {
             if ('ml-slide' === get_post_type($slide_id)) {
                 // Touch the slideshow post type to update the modified date
-                wp_update_post(array('ID' => $slideshow_id));
+                $touch_slideshow && wp_update_post(array('ID' => $slideshow_id));
 
                 return wp_update_post(array(
                     'ID' => $slide_id,
@@ -1215,18 +1289,131 @@ if (! class_exists('MetaSliderPlugin')) {
         }
 
         /**
+         * Trash, restore or permanently delete several slides of one slideshow via ajax
+         *
+         * @since 3.115.0
+         */
+        public function ajax_bulk_slides()
+        {
+            $actions = array(
+                'trash'   => 'metaslider_delete_slide',
+                'restore' => 'metaslider_undelete_slide',
+                'delete'  => 'metaslider_permanent_delete_slide',
+            );
+            $bulk_action = isset($_POST['bulk_action']) ? sanitize_key(wp_unslash($_POST['bulk_action'])) : '';
+
+            if (! isset($actions[$bulk_action]) || ! isset($_REQUEST['_wpnonce']) || ! wp_verify_nonce(
+                    sanitize_key($_REQUEST['_wpnonce']),
+                    $actions[$bulk_action]
+                )) {
+                wp_send_json_error(array(
+                    'message' => __('The security check failed. Please refresh the page and try again.', 'ml-slider')
+                ), 401);
+            }
+
+            $capability = apply_filters('metaslider_capability', MetaSliderPlugin::DEFAULT_CAPABILITY_EDIT_SLIDES);
+            if (! current_user_can($capability)) {
+                wp_send_json_error(
+                    [
+                        'message' => __('Access denied. Sorry, you do not have permission to complete this task.', 'ml-slider')
+                    ],
+                    403
+                );
+            }
+
+            if (! isset($_POST['slide_ids']) || ! isset($_POST['slider_id'])) {
+                wp_send_json_error(
+                    [
+                        'message' => __('Bad request', 'ml-slider'),
+                    ],
+                    400
+                );
+            }
+
+            $slider_id = absint($_POST['slider_id']);
+            // A comma separated list, as 100s of separate fields can go over max_input_vars
+            $slide_ids = array_unique(array_filter(array_map('absint', explode(',', sanitize_text_field(wp_unslash($_POST['slide_ids']))))));
+            metaslider_verify_slideshow_for_ajax($slider_id);
+
+            // One page of slides at most, so the request can't run out of time
+            if (count($slide_ids) > MetaSlider_Slide_Pagination::MAX_PER_PAGE) {
+                wp_send_json_error(array(
+                    /* translators: %s: most slides one bulk action can change */
+                    'message' => sprintf(__('You can change up to %s slides at once.', 'ml-slider'), MetaSlider_Slide_Pagination::MAX_PER_PAGE),
+                ), 400);
+            }
+
+            // Check every slide first, so a bad one doesn't leave the rest half done
+            foreach ($slide_ids as $slide_id) {
+                // A deleted legacy attachment slide has lost its slideshow term, so metaslider_is_slide() can't match it
+                if ('restore' === $bulk_action && 'attachment' === get_post_type($slide_id)) {
+                    if (! current_user_can('edit_post', $slide_id)) {
+                        wp_send_json_error(esc_html__('Access denied', 'ml-slider'), 403);
+                    }
+                } else {
+                    metaslider_verify_slide_for_ajax($slide_id);
+
+                    if (! has_term((string) $slider_id, 'ml-slider', $slide_id)) {
+                        wp_send_json_error(esc_html__('Bad request. This slide is not in this slideshow.', 'ml-slider'), 400);
+                    }
+                }
+
+                // Only slides already in the trash can be deleted for good
+                if ('delete' === $bulk_action && 'trash' !== get_post_status($slide_id)) {
+                    wp_send_json_error(esc_html__('Bad request. This slide is not in the trash.', 'ml-slider'), 400);
+                }
+            }
+
+            $done = array();
+            foreach ($slide_ids as $slide_id) {
+                if ('trash' === $bulk_action) {
+                    $result = $this->delete_slide($slide_id, $slider_id, false);
+                } elseif ('restore' === $bulk_action) {
+                    $result = $this->undelete_slide($slide_id, $slider_id, false);
+                } else {
+                    // Only ml-slide posts get deleted, and wp_delete_post() returns false or null when it fails
+                    $result = 'ml-slide' === get_post_type($slide_id) ? $this->permanent_delete_slide($slide_id) : false;
+                    $result = $result ? $result : false;
+                }
+
+                if (! is_wp_error($result) && false !== $result) {
+                    $done[] = $slide_id;
+                }
+            }
+
+            if ($done && 'delete' !== $bulk_action) {
+                wp_update_post(array('ID' => $slider_id));
+            }
+
+            if (count($done) !== count($slide_ids)) {
+                wp_send_json_error(array(
+                    'message' => __('Some slides could not be changed.', 'ml-slider'),
+                    'done'    => $done,
+                ), 409);
+            }
+
+            wp_send_json_success(array(
+                'message' => __('The slides were changed', 'ml-slider'),
+                'done'    => $done,
+            ), 200);
+        }
+
+        /**
          * Delete a slide by either trashing it or for
          * legacy reasons removing the taxonomy relationship.
          *
-         * @param int $slide_id The ID of the slide
-         * @param int $slideshow_id The ID of the slideshow
+         * @since 3.115.0 Added $touch_slideshow
+         *
+         * @param int  $slide_id The ID of the slide
+         * @param int  $slideshow_id The ID of the slideshow
+         * @param bool $touch_slideshow Update the slideshow's modified date, a bulk action does it once instead
          * @return mixed Will return the terms or WP_Error
          */
-        public function delete_slide($slide_id, $slideshow_id)
+        public function delete_slide($slide_id, $slideshow_id, $touch_slideshow = true)
         {
             if ('ml-slide' === get_post_type($slide_id)) {
                 // Touch the slideshow post type to update the modified date
-                wp_update_post(array('ID' => $slideshow_id));
+                $touch_slideshow && wp_update_post(array('ID' => $slideshow_id));
 
                 return wp_update_post(array(
                     'ID' => $slide_id,
@@ -1547,6 +1734,14 @@ if (! class_exists('MetaSliderPlugin')) {
                 if (isset($row['after'])) {
                     $after = '<span class="">' . $row['after'] . '</span>';
                 }
+
+                // Help text is only a hover tooltip, so also give it to screen readers
+                $describedby = '';
+                if ('' !== $helptext) {
+                    $help_id = 'ms-help-' . $id;
+                    $describedby = ' aria-describedby="' . esc_attr($help_id) . '"';
+                    $after .= '<span class="screen-reader-text" id="' . esc_attr($help_id) . '">' . esc_html(wp_strip_all_tags(html_entity_decode($helptext, ENT_QUOTES, 'UTF-8'))) . '</span>';
+                }
                 
                 $hide_legacy_row = isset( $row['is_legacy'] ) && $row['is_legacy'] ? true : false;
                 $hide_legacy = $is_legacy_disabled && $hide_legacy_row;
@@ -1564,7 +1759,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                 ) . '</td><td>';
                             $output .= '<div class="ms-switch-button">
                                 <label>
-                                    <input type="checkbox" id="" name="settings[' . esc_attr($id) . ']" ' . esc_attr(
+                                    <input type="checkbox" name="settings[' . esc_attr($id) . ']" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . ' ' . esc_attr(
                                         $row["checked"]
                                     ) . ' class="' . esc_attr($row["class"]) . '"' . 
                                     $dependencies . 
@@ -1584,7 +1779,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     $row["type"]
                                 ) . '"><td class="tipsy-tooltip" title="' . esc_attr($helptext) . '">' . esc_html(
                                     $row["label"]
-                                ) . '</td><td><ul>';
+                                ) . '</td><td><ul role="radiogroup" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . '>';
                             foreach ($row['options'] as $option_name => $option_value) {
                                 $checked = checked($option_name, $row['value'], false);
                                 $class = isset($option_value['class']) ? $option_value['class'] : "";
@@ -1620,6 +1815,7 @@ if (! class_exists('MetaSliderPlugin')) {
                             $output .= '<div class="notice notice-success ml-legacy-notice ml-move-notice"><p>' . 
                                 wp_kses_post(
                                     sprintf(
+                                        /* translators: %s: help page URL */
                                         __('Please consider moving your slides to <b>FlexSlider</b>. We\'re adding all new MetaSlider Slideshow features to this option. <a href="%s">Find out more</a>.', 'ml-slider'),
                                         $link
                                     )
@@ -1637,7 +1833,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     ) . '" type="radio" name="settings[type]" value="' . esc_attr(
                                         $option_name
                                     ) . '" ' . $checked . '  />'
-                                    . '<label tabindex="0" for="' . esc_attr($option_name) . '">' . esc_html(
+                                    . '<label for="' . esc_attr($option_name) . '">' . esc_html(
                                         $option_value['label']
                                     ) . '</label>';
                             }
@@ -1658,7 +1854,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     $row["min"]
                                 ) . '" max="' . esc_attr($row["max"]) . '" step="' . esc_attr(
                                     $row["step"]
-                                ) . '" aria-label="' . esc_attr($row["label"]) . '" name="settings[' . esc_attr($id) . ']" value="' . esc_attr(
+                                ) . '" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . ' name="settings[' . esc_attr($id) . ']" value="' . esc_attr(
                                     $row["value"]
                                 ) . '" /><span class="text-base ml-1 rtl:ml-0 rtl:mr-1">' . '</span>';
                             $output .= $after;
@@ -1675,7 +1871,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                 $row["label"]
                             ) . '</td><td><select class="option ' . esc_attr($row["class"]) . ' ' . esc_attr(
                                 $id
-                            ) . ' width w-40" name="settings[' . esc_attr($id) . ']"' . 
+                            ) . ' width w-40" name="settings[' . esc_attr($id) . ']" aria-label="' . esc_attr($row["label"]) . '"' . $describedby .
                                 $dependencies . $extra_attrs . '>';
                         foreach ($row['options'] as $option_name => $option_value) {
                             $selected = selected($option_name, $row['value'], false);
@@ -1708,7 +1904,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                 $row["label"]
                             ) . '</td><td><select class="option ' . esc_attr($row["class"]) . ' ' . esc_attr(
                                 $id
-                            ) . '" name="settings[' . esc_attr($id) . ']">';
+                            ) . '" name="settings[' . esc_attr($id) . ']" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . '>';
                         $themes = "";
                         foreach ($row['options'] as $option_name => $option_value) {
                             $selected = selected($option_name, $row['value'], false);
@@ -1739,7 +1935,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     $id
                                 ) . ' width w-40" type="text" autocomplete="off" data-lpignore="true" name="settings[' . esc_attr(
                                     $id
-                                ) . ']" aria-label="' . esc_attr($row["label"]) . '" value="' . esc_attr($row["value"]) . '" />';
+                                ) . ']" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . ' value="' . esc_attr($row["value"]) . '" />';
                             $output .= $after;
                             $output .= '</td></tr>';
                         }
@@ -1756,7 +1952,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     $row["label"]
                                 ) . '</td></tr><tr><td colspan="2"><textarea class="option ' . esc_attr(
                                     $row["class"]
-                                ) . ' ' . esc_attr($id) . '" name="settings[' . esc_attr($id) . ']" />' . esc_html(
+                                ) . ' ' . esc_attr($id) . '" name="settings[' . esc_attr($id) . ']" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . ' />' . esc_html(
                                     $row["value"]
                                 ) . '</textarea>';
                             $output .= $after;
@@ -1774,7 +1970,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                 $id
                             ) . '" type="text" autocomplete="off" data-lpignore="true" name="' . esc_attr(
                                 $id
-                            ) . '" aria-label="' . esc_attr($row["label"]) . '" value="' . esc_attr($row["value"]) . '" />';
+                            ) . '" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . ' value="' . esc_attr($row["value"]) . '" />';
                         $output .= $after;
                         $output .= '</td></tr>';
                         break;
@@ -1786,7 +1982,7 @@ if (! class_exists('MetaSliderPlugin')) {
                             <td>';
                         foreach ($row['options'] as $option_name => $option_value) {
                             $output .= '<span class="mobile-checkbox-wrap">';
-                            $output .= '<input type="checkbox" name="settings[' . esc_attr($id) . '_' . esc_attr($option_name) . ']" ' . esc_attr($option_value["checked"]) . ' class="mobile-checkbox tipsy-tooltip-top" title="' . esc_attr($option_value["helptext"]) . '" aria-label="' . esc_attr($row["label"] . ' ' . metaslider_device_label($option_name)) . '" />';
+                            $output .= '<input type="checkbox" name="settings[' . esc_attr($id) . '_' . esc_attr($option_name) . ']" ' . esc_attr($option_value["checked"]) . ' class="mobile-checkbox tipsy-tooltip-top" title="' . esc_attr($option_value["helptext"]) . '" aria-label="' . esc_attr($row["label"] . ' ' . metaslider_device_label($option_name)) . '"' . $describedby . ' />';
                             $output .= '<span class="dashicons ' . esc_attr( 'dashicons-' . $option_name ) . '"></span>';
                             $output .= '</span>';
                         }
@@ -1802,7 +1998,7 @@ if (! class_exists('MetaSliderPlugin')) {
                         foreach ($row['options'] as $option_name => $option_value) {
                             $output .= '<span class="mobile-number-wrap">';
                             $output .= '<span class="dashicons ' . esc_attr( 'dashicons-' . $option_name ) . ' tipsy-tooltip-top" title="' . esc_attr($option_value["helptext"]) . '"></span>';
-                            $output .= '<input type="number" min="0" step="1" name="settings[' . esc_attr($id) . '_' . esc_attr($option_name) . ']" value="' . esc_attr($option_value["value"]) . '" class="mobile-number tipsy-tooltip-top" title="' . esc_attr($option_value["helptext"]) . '" aria-label="' . esc_attr($row["label"] . ' ' . metaslider_device_label($option_name)) . '" />';
+                            $output .= '<input type="number" min="0" step="1" name="settings[' . esc_attr($id) . '_' . esc_attr($option_name) . ']" value="' . esc_attr($option_value["value"]) . '" class="mobile-number tipsy-tooltip-top" title="' . esc_attr($option_value["helptext"]) . '" aria-label="' . esc_attr($row["label"] . ' ' . metaslider_device_label($option_name)) . '"' . $describedby . ' />';
                             $output .= '</span>';
                         }
                         $output .= $after;
@@ -1822,7 +2018,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                 $output .= '<input type="number" min="0" step="1" name="settings[' . 
                                     esc_attr($id) . '_' . esc_attr($option_name) . ']" value="' . 
                                     esc_attr($option_value["value"]) . '" class="mr-1" aria-label="' .
-                                    esc_attr($row["label"] . ' ' . $option_value["label"]) . '" />';
+                                    esc_attr($row["label"] . ' ' . $option_value["label"]) . '"' . $describedby . ' />';
                                 $output .= '</span>';
                             }
                             
@@ -1842,7 +2038,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     $id
                                 ) . ' colorpicker" type="text" data-alpha-enabled="true" name="settings[' . esc_attr(
                                     $id
-                                ) . ']" aria-label="' . esc_attr($row["label"]) . '" value="' . esc_attr($row["value"]) . '" /></div>';
+                                ) . ']" aria-label="' . esc_attr($row["label"]) . '"' . $describedby . ' value="' . esc_attr($row["value"]) . '" /></div>';
                             $output .= $after;
                             $output .= '</td></tr>';
                         }
@@ -1937,6 +2133,9 @@ if (! class_exists('MetaSliderPlugin')) {
 
         /**
          * Render the admin page (tabs, slides, settings)
+         *
+         * @since 3.115.0 Only builds the current page of slides
+         * @since 3.115.0 Shows the bulk actions bar for slides
          */
         public function render_admin_page()
         {
@@ -1954,7 +2153,15 @@ if (! class_exists('MetaSliderPlugin')) {
             // "Set the slider"
             // TODO figure out what this does and if it can be better stated
             // Perhaps maybe "apply_settings()" or something.
-            if ($slider_id) {
+            // Only build one page of slides, so slideshows with 100s of slides load fast (beta, off by default)
+            $slide_pagination = null;
+            $global_settings  = metaslider_global_settings();
+            if ($slider_id && ! empty($global_settings['slidePagination'])) {
+                $slide_pagination = new MetaSlider_Slide_Pagination($slider_id);
+                $slide_pagination->build(function () use ($slider_id) {
+                    $this->set_slider($slider_id);
+                });
+            } elseif ($slider_id) {
                 $this->set_slider($slider_id);
             }
 
@@ -2039,7 +2246,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     <?php 
                                     printf(
                                         '%s (%s)',
-                                        esc_html__( get_the_title( $this->slider->id ) ),
+                                        esc_html( get_the_title( $this->slider->id ) ),
                                         esc_html__( 'Trashed Slides', 'ml-slider' )
                                     ); 
                                     ?>
@@ -2058,8 +2265,8 @@ if (! class_exists('MetaSliderPlugin')) {
 
                             <?php if ( ! metaslider_viewing_trashed_slides( $this->slider->id ) ) : ?>
                             <div id="ms-slide-sidebar" class="ms-slide-sidebar">
-                                <button id="ms-slide-reorder-toggle" class="ms-sidebar-toggle-tab" title="<?php esc_attr_e( 'Toggle slide reorder panel', 'ml-slider' ); ?>">
-                                    <span class="dashicons dashicons-menu-alt3"></span>
+                                <button type="button" id="ms-slide-reorder-toggle" class="ms-sidebar-toggle-tab" title="<?php esc_attr_e( 'Toggle slide reorder panel', 'ml-slider' ); ?>" aria-label="<?php esc_attr_e( 'Toggle slide reorder panel', 'ml-slider' ); ?>" aria-expanded="false" aria-controls="ms-slide-sidebar-list">
+                                    <span class="dashicons dashicons-menu-alt3" aria-hidden="true"></span>
                                 </button>
                                 <ul id="ms-slide-sidebar-list"></ul>
                             </div>
@@ -2072,13 +2279,24 @@ if (! class_exists('MetaSliderPlugin')) {
                                     <?php
                                     do_action("metaslider_admin_table_before", $this->slider->id); ?>
 
+                                    <?php if ( ! empty( $global_settings['bulkTrashSlides'] ) ) : ?>
+                                    <metaslider-bulk-trash :trash-view="<?php echo metaslider_viewing_trashed_slides( $this->slider->id ) ? 'true' : 'false'; ?>" :max="<?php echo (int) MetaSlider_Slide_Pagination::MAX_PER_PAGE; ?>"></metaslider-bulk-trash>
+                                    <?php endif; ?>
+
+                                    <metaslider-slide-pagination position="top"></metaslider-slide-pagination>
+
                                     <table id="metaslider-slides-list"
-                                           class="widefat sortable metaslider-slides-container table-fixed">
+                                           class="widefat sortable metaslider-slides-container table-fixed"<?php
+                                           foreach ( $slide_pagination ? $slide_pagination->to_array() : array() as $key => $value ) {
+                                               echo ' data-' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
+                                           } ?>>
                                         <tbody>
                                             <?php
                                             $this->slider->render_admin_slides(); ?>
                                         </tbody>
                                     </table>
+
+                                    <metaslider-slide-pagination position="bottom"></metaslider-slide-pagination>
 
                                     <?php
                                     do_action("metaslider_admin_table_after", $this->slider->id); ?>
@@ -2095,6 +2313,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                         <div class="notice-info">
                                             <p><?php
                                             printf(
+                                                /* translators: %s: number of days */
                                                 esc_html__(
                                                     'You are viewing slides that have been trashed, which will be automatically deleted in %s days.',
                                                     'ml-slider'
@@ -2127,7 +2346,7 @@ if (! class_exists('MetaSliderPlugin')) {
                                     </metaslider-settings-viewer>
                                     <div class="ms-delete-save">
                                         <a @click.prevent="deleteSlideshow($event)" data-nonce="<?php 
-                                            esc_attr_e(wp_create_nonce('metaslider_delete_slider')) ?>" class='ms-delete-slideshow' href='#'><?php
+                                            echo esc_attr(wp_create_nonce('metaslider_delete_slider')) ?>" class='ms-delete-slideshow' href='#'><?php
                                             esc_html_e('Move slideshow to trash', 'ml-slider'); ?>
                                         </a>
                                     </div>
@@ -2885,7 +3104,7 @@ if (! class_exists('MetaSliderPlugin')) {
                   'url'                 => admin_url('admin-ajax.php'),
                   'flash_swf_url'       => includes_url('js/plupload/plupload.flash.swf'),
                   'silverlight_xap_url' => includes_url('js/plupload/plupload.silverlight.xap'),
-                  'filters'             => array(array('title' => __('Allowed Files'), 'extensions' => '*')),
+                  'filters'             => array(array('title' => __('Allowed Files', 'ml-slider'), 'extensions' => '*')),
                   'multipart'           => true,
                   'urlstream_upload'    => true,
                   'multipart_params'    => array(

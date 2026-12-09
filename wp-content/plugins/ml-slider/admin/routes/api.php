@@ -85,6 +85,7 @@ class MetaSlider_Api
         add_action('wp_ajax_ms_import_images', array(self::$instance, 'import_images'));
         add_action('wp_ajax_ms_import_video', array(self::$instance, 'import_video'));
         add_action( 'wp_ajax_ms_import_others', array( self::$instance, 'import_others' ) );
+        add_action('wp_ajax_ms_reorder_slides', array(self::$instance, 'reorder_slides'));
 
         // Settings
         add_action('wp_ajax_ms_update_user_setting', array(self::$instance, 'save_user_setting'));
@@ -164,7 +165,12 @@ class MetaSlider_Api
             if (method_exists($request, 'get_param')) {
                 $results[$param] = $request->get_param($param);
             } else {
-                $results[$param] = isset($_REQUEST[$param]) ? stripslashes_deep(sanitize_text_field($_REQUEST[$param])) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+                if (isset($_REQUEST[$param]) && is_array($_REQUEST[$param])) {
+                    // Arrays are sanitized per field by the caller; sanitize_text_field() would empty them
+                    $results[$param] = wp_unslash($_REQUEST[$param]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                } else {
+                    $results[$param] = isset($_REQUEST[$param]) ? stripslashes_deep(sanitize_text_field($_REQUEST[$param])) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+                }
             }
         }
 
@@ -707,6 +713,35 @@ class MetaSlider_Api
         wp_send_json_success('OK', 200);
     }
 
+    /**
+     * Move slides to a position in the slideshow, used when the slide list has pages
+     *
+     * @since 3.115.0
+     *
+     * @param object|null $request The request
+     */
+    public function reorder_slides($request = null)
+    {
+        if (!$this->can_access()) {
+            $this->deny_access();
+        }
+
+        // slide_ids is a comma separated list, as 1000s of separate fields can go over max_input_vars
+        $data = $this->get_request_data($request, array('slideshow_id', 'slide_ids', 'offset', 'new_ids'));
+        metaslider_verify_slideshow_for_ajax(absint($data['slideshow_id']));
+        $slide_ids = array_filter(array_map('absint', explode(',', (string) $data['slide_ids'])));
+        $new_ids = array_filter(array_map('absint', explode(',', (string) $data['new_ids'])));
+
+        // Same per-slide check as saving the slides
+        foreach (array_merge($slide_ids, $new_ids) as $slide_id) {
+            metaslider_verify_slide_for_ajax($slide_id);
+        }
+
+        $order = MetaSlider_Slide_Pagination::reorder(absint($data['slideshow_id']), $slide_ids, absint($data['offset']), $new_ids);
+
+        wp_send_json_success($order, 200);
+    }
+
     private function sanitize_files_array($fields)
     {
         if (isset($fields['caption_source'])) {
@@ -1002,6 +1037,7 @@ class MetaSlider_Api
         }
         foreach ($settings as $key => $value) {
             if ($value === '') {
+                /* translators: %s: setting name */
                 wp_send_json_error(array('message' => sprintf(__('The field (%s) cannot be empty', 'ml-slider'), $key)), 422);
             }
             //convert mobile setting to integer
@@ -1063,6 +1099,8 @@ class MetaSlider_Api
      *
      * @since 3.112.0-beta.4 Added unsplashImageQuality/pixabayImageQuality/pixabayVideoQuality (#2365)
      * @since 3.114.1 Added dashboardUsageOnClick (#2613)
+     * @since 3.115.0 Added slidePagination
+     * @since 3.115.0 Added bulkTrashSlides
      */
     public function save_global_settings($request)
     {
@@ -1078,46 +1116,7 @@ class MetaSlider_Api
             return;
         }
 
-        $settings = array(
-            'license'         => isset($raw['license'])         ? sanitize_text_field($raw['license'])  : '',
-            // Keep the stored value when optIn isn't sent - only the sign-up popup sends it (#2541)
-            'optIn'           => isset($raw['optIn'])            ? (bool) $raw['optIn']                  : MetaSlider_Email_Collection::site_is_optin(),
-            'adminBar'        => isset($raw['adminBar'])         ? (bool) $raw['adminBar']               : true,
-            'editLink'        => isset($raw['editLink'])         ? (bool) $raw['editLink']               : false,
-            'legacy'          => isset($raw['legacy'])           ? (bool) $raw['legacy']                 : true,
-            'newSlideOrder'   => isset($raw['newSlideOrder'])    ? sanitize_key($raw['newSlideOrder'])    : 'last',
-            'mobileSettings'  => isset($raw['mobileSettings'])  ? (bool) $raw['mobileSettings']         : true,
-            'legacyWidget'    => isset($raw['legacyWidget'])     ? (bool) $raw['legacyWidget']           : true,
-            'tinyMce'         => isset($raw['tinyMce'])          ? (bool) $raw['tinyMce']                : true,
-            'fixTouchSwipe'   => isset($raw['fixTouchSwipe'])    ? (bool) $raw['fixTouchSwipe']          : false,
-            'autoThemeConfig' => isset($raw['autoThemeConfig'])  ? (bool) $raw['autoThemeConfig']        : true,
-            'dashboardUsageOnClick' => isset($raw['dashboardUsageOnClick']) ? (bool) $raw['dashboardUsageOnClick'] : false,
-            // sanitize_key() would lowercase 'ID' to 'id', breaking both the
-            // select's display and WP_Query's case-sensitive orderby match.
-            'dashboardSort'   => isset($raw['dashboardSort']) && in_array($raw['dashboardSort'], array('ID', 'post_title', 'post_date'), true)
-                ? $raw['dashboardSort']
-                : 'ID',
-            'dashboardOrder'  => isset($raw['dashboardOrder'])   ? sanitize_key($raw['dashboardOrder'])   : 'asc',
-            'dashboardItems'  => isset($raw['dashboardItems'])   ? absint($raw['dashboardItems'])         : 10,
-            // Quality/size tiers picked when importing an image/video from these external
-            // services - each list is that service's own real, finite vocabulary, so an
-            // allowlist (rather than sanitize_key()) is used to reject anything else outright.
-            // 'raw'/'full' are deliberately excluded from Unsplash's list - both can exceed what
-            // WordPress can actually process (up to ~49MP), and WordPress would just scale them
-            // back down to 2560px anyway (big_image_size_threshold, #2365).
-            'unsplashImageQuality' => isset($raw['unsplashImageQuality']) && in_array($raw['unsplashImageQuality'], array('optimized', 'regular'), true)
-                ? $raw['unsplashImageQuality']
-                : 'optimized',
-            // fullHDURL/imageURL deliberately excluded here (unlike the per-photo picker) - both
-            // are only sometimes present depending on the photo/API key, so they're not safe to
-            // rely on as an always-available global default.
-            'pixabayImageQuality' => isset($raw['pixabayImageQuality']) && in_array($raw['pixabayImageQuality'], array('webformatURL', 'largeImageURL'), true)
-                ? $raw['pixabayImageQuality']
-                : 'largeImageURL',
-            'pixabayVideoQuality' => isset($raw['pixabayVideoQuality']) && in_array($raw['pixabayVideoQuality'], array('tiny', 'small', 'medium', 'large'), true)
-                ? $raw['pixabayVideoQuality']
-                : 'small',
-        );
+        $settings = self::sanitize_global_settings($raw);
 
         // TODO: validate the license if not ''
 
@@ -1157,6 +1156,62 @@ class MetaSlider_Api
         }
 
         wp_send_json_success($response, 200);
+    }
+
+    /**
+     * Clean global settings sent by the settings page. Settings that aren't sent get their default.
+     *
+     * @since 3.115.0
+     *
+     * @param array $raw Raw settings
+     * @return array
+     */
+    public static function sanitize_global_settings($raw)
+    {
+        $settings = array(
+            'license'         => isset($raw['license'])         ? sanitize_text_field($raw['license'])  : '',
+            // Keep the stored value when optIn isn't sent - only the sign-up popup sends it (#2541)
+            'optIn'           => isset($raw['optIn'])            ? (bool) $raw['optIn']                  : MetaSlider_Email_Collection::site_is_optin(),
+            'adminBar'        => isset($raw['adminBar'])         ? (bool) $raw['adminBar']               : true,
+            'editLink'        => isset($raw['editLink'])         ? (bool) $raw['editLink']               : false,
+            'legacy'          => isset($raw['legacy'])           ? (bool) $raw['legacy']                 : true,
+            'newSlideOrder'   => isset($raw['newSlideOrder'])    ? sanitize_key($raw['newSlideOrder'])    : 'last',
+            'slidePagination' => isset($raw['slidePagination'])  ? (bool) $raw['slidePagination']        : false,
+            'bulkTrashSlides' => isset($raw['bulkTrashSlides'])  ? (bool) $raw['bulkTrashSlides']        : false,
+            'mobileSettings'  => isset($raw['mobileSettings'])  ? (bool) $raw['mobileSettings']         : true,
+            'legacyWidget'    => isset($raw['legacyWidget'])     ? (bool) $raw['legacyWidget']           : true,
+            'tinyMce'         => isset($raw['tinyMce'])          ? (bool) $raw['tinyMce']                : true,
+            'fixTouchSwipe'   => isset($raw['fixTouchSwipe'])    ? (bool) $raw['fixTouchSwipe']          : false,
+            'autoThemeConfig' => isset($raw['autoThemeConfig'])  ? (bool) $raw['autoThemeConfig']        : true,
+            'dashboardUsageOnClick' => isset($raw['dashboardUsageOnClick']) ? (bool) $raw['dashboardUsageOnClick'] : false,
+            // sanitize_key() would lowercase 'ID' to 'id', breaking both the
+            // select's display and WP_Query's case-sensitive orderby match.
+            'dashboardSort'   => isset($raw['dashboardSort']) && in_array($raw['dashboardSort'], array('ID', 'post_title', 'post_date'), true)
+                ? $raw['dashboardSort']
+                : 'ID',
+            'dashboardOrder'  => isset($raw['dashboardOrder'])   ? sanitize_key($raw['dashboardOrder'])   : 'asc',
+            'dashboardItems'  => isset($raw['dashboardItems'])   ? absint($raw['dashboardItems'])         : 10,
+            // Quality/size tiers picked when importing an image/video from these external
+            // services - each list is that service's own real, finite vocabulary, so an
+            // allowlist (rather than sanitize_key()) is used to reject anything else outright.
+            // 'raw'/'full' are deliberately excluded from Unsplash's list - both can exceed what
+            // WordPress can actually process (up to ~49MP), and WordPress would just scale them
+            // back down to 2560px anyway (big_image_size_threshold, #2365).
+            'unsplashImageQuality' => isset($raw['unsplashImageQuality']) && in_array($raw['unsplashImageQuality'], array('optimized', 'regular'), true)
+                ? $raw['unsplashImageQuality']
+                : 'optimized',
+            // fullHDURL/imageURL deliberately excluded here (unlike the per-photo picker) - both
+            // are only sometimes present depending on the photo/API key, so they're not safe to
+            // rely on as an always-available global default.
+            'pixabayImageQuality' => isset($raw['pixabayImageQuality']) && in_array($raw['pixabayImageQuality'], array('webformatURL', 'largeImageURL'), true)
+                ? $raw['pixabayImageQuality']
+                : 'largeImageURL',
+            'pixabayVideoQuality' => isset($raw['pixabayVideoQuality']) && in_array($raw['pixabayVideoQuality'], array('tiny', 'small', 'medium', 'large'), true)
+                ? $raw['pixabayVideoQuality']
+                : 'small',
+        );
+
+        return $settings;
     }
 
     /**
@@ -1290,6 +1345,7 @@ class MetaSlider_Api
                 wp_send_json_error(
                     array(
                         'message' => sprintf(
+                        /* translators: %s: field label */
                         __( 'The field (%s) cannot be empty', 'ml-slider' ), 
                         $fields_label[$key]  
                     )
@@ -1632,6 +1688,11 @@ if (class_exists('WP_REST_Controller')) :
             register_rest_route($this->namespace, '/slideshow/save', array(array(
                 'methods' => 'POST',
                 'callback' => array($this->api, 'save_slideshow'),
+                'permission_callback' => array($this->api, 'can_access')
+            )));
+            register_rest_route($this->namespace, '/slideshow/reorder', array(array(
+                'methods' => 'POST',
+                'callback' => array($this->api, 'reorder_slides'),
                 'permission_callback' => array($this->api, 'can_access')
             )));
             register_rest_route($this->namespace, '/slideshow/delete', array(array(

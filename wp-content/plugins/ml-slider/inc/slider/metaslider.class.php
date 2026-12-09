@@ -16,10 +16,14 @@ class MetaSlider
     public $identifier = 0; // unique identifier
     public $slides = array(); // slides belonging to this slider
     public $settings = array(); // slider settings
+    protected $initialized_by_custom_js = false; // true when custom JS fires metaslider/initialized itself
 
     // Memoized result of get_javascript_parameters() - some of its filters remove
     // themselves after running, so a second call would silently lose their output.
     private $javascript_parameters = null;
+
+    // Random per-render value tying the inline initializer to the wrapper this object printed.
+    private $render_token = '';
 
     /**
      * Constructor
@@ -46,6 +50,55 @@ class MetaSlider
     protected function get_identifier()
     {
         return $this->identifier;
+    }
+
+    /**
+     * Whether this slider scopes its init to the wrapper it printed, via a
+     * per-render token. Only Nivo needs it (it writes captions as HTML), so the
+     * base returns false and other libraries keep the plain id selector.
+     *
+     * @since 3.115.0
+     *
+     * @return bool
+     */
+    protected function scope_init_to_wrapper()
+    {
+        return false;
+    }
+
+    /**
+     * Return a random token marking the wrapper this slider printed, so the
+     * initializer can't bind to a look-alike element elsewhere on the page.
+     *
+     * @since 3.115.0
+     *
+     * @return string Token made of letters and digits
+     */
+    protected function get_render_token()
+    {
+        if ('' === $this->render_token) {
+            $this->render_token = wp_generate_password(16, false);
+        }
+
+        return $this->render_token;
+    }
+
+    /**
+     * Return the jQuery selector for this slider's root. For sliders that scope
+     * to their wrapper, it requires the per-render token so a look-alike element
+     * elsewhere on the page can't be initialised; others use the plain id.
+     *
+     * @since 3.115.0
+     *
+     * @return string CSS selector
+     */
+    protected function get_root_selector()
+    {
+        if (! $this->scope_init_to_wrapper()) {
+            return '#' . $this->get_identifier();
+        }
+
+        return '#metaslider-id-' . (int) $this->id . '[data-ms-render="' . $this->get_render_token() . '"] #' . $this->get_identifier();
     }
 
     /**
@@ -431,6 +484,8 @@ class MetaSlider
     /**
      * Output the HTML and Javascript for this slider
      *
+     * @since 3.114.1 The container says it is a carousel to screen readers
+     *
      * @return string HTML & Javascrpt
      */
     public function render_public_slides()
@@ -443,7 +498,8 @@ class MetaSlider
             $slideshow_title = 'Slideshow';
         }
 
-        $html[] = '<div id="metaslider-id-' . esc_attr($this->id) . '" style="' . esc_attr($this->get_container_style()) . '" class="' . esc_attr($this->get_container_class()) . '" role="region" aria-label="' . esc_attr($slideshow_title) . '"' . $this->extra_container_attributes() . '>';
+        $render_attr = $this->scope_init_to_wrapper() ? ' data-ms-render="' . esc_attr($this->get_render_token()) . '"' : '';
+        $html[] = '<div id="metaslider-id-' . esc_attr($this->id) . '" style="' . esc_attr($this->get_container_style()) . '" class="' . esc_attr($this->get_container_class()) . '" role="region" aria-roledescription="' . esc_attr__('carousel', 'ml-slider') . '" aria-label="' . esc_attr($slideshow_title) . '"' . $render_attr . $this->extra_container_attributes() . '>';
         $html[] = '    <div id="' . esc_attr($this->get_container_id()) . '">';
         $html[] = '        ' . $this->get_html();
         $html[] = '        ' . $this->get_html_after();
@@ -624,6 +680,7 @@ class MetaSlider
      * jQuery is loaded at the bottom of the page)
      *
      * @since 3.114.0 Init with WordPress's own jQuery when the slider plugin is attached to it, not whatever window.jQuery is at ready time
+     * @since 3.115.0 Init only the root inside the wrapper this slider printed, not the first matching id on the page
      *
      * @return string javascript
      */
@@ -639,11 +696,14 @@ class MetaSlider
 
         $script = "var " . $identifier . " = function($) {";
         $script .= $custom_js_before;
-        $script .= "\n            $('#" . $identifier . "')." . $this->js_function . "({ ";
+        $script .= "\n            $('" . $this->get_root_selector() . "')." . $this->js_function . "({ ";
         $script .= "\n                " . $this->get_javascript_parameters();
         $script .= "\n            });";
         $script .= $custom_js_after;
-        $script .= "\n            $(document).trigger('metaslider/initialized', '#$identifier');";
+        // Skip when the slider type rebuilds itself and fires the event after
+        if (empty($this->initialized_by_custom_js)) {
+            $script .= "\n            $(document).trigger('metaslider/initialized', '#$identifier');";
+        }
         $script .= "\n        };";
 
         if($keyboard == "on") {
@@ -674,13 +734,18 @@ class MetaSlider
         }
 
         
-        $timer = "\n        var timer_" . $identifier . " = function() {";
+        // Counts down only while waiting for the carousel library, and uses no comparison so the inline script stays safe
+        $timer = "\n        var tries_" . $identifier . " = 100;";
+        $timer .= "\n        var timer_" . $identifier . " = function() {";
         // this would be the sensible way to do it, but WordPress sometimes converts && to &#038;&
         // window.jQuery && jQuery.isReady ? {$identifier}(window.jQuery) : window.setTimeout(timer_{$identifier}, 1);";
         // WordPress's own jQuery (see MetaSliderPlugin::remember_core_jquery()), unless the slider plugin attached to a theme's copy instead
         $timer .= "\n            var core = window.metaslider_jQuery;";
         $timer .= "\n            var jq = !core ? window.jQuery : core.fn." . $this->js_function . " ? core : window.jQuery;";
-        $timer .= "\n            var slider = !jq ? window.setTimeout(timer_{$this->identifier}, 100) : !jq.isReady ? window.setTimeout(timer_{$this->identifier}, 1) : {$this->identifier}(jq);";
+        // Wait for the carousel library too, but give up after about 10 seconds with a warning
+        $timer .= "\n            var ready = jq ? jq.isReady : false;";
+        $timer .= "\n            var loaded = ready ? !!jq.fn." . $this->js_function . " : false;";
+        $timer .= "\n            var slider = !jq ? window.setTimeout(timer_{$this->identifier}, 100) : !ready ? window.setTimeout(timer_{$this->identifier}, 1) : loaded ? {$this->identifier}(jq) : --tries_" . $identifier . " ? window.setTimeout(timer_{$this->identifier}, 100) : window.console.warn('MetaSlider: " . $this->js_function . " was not found, so the slideshow was not started.');";
         $timer .= "\n        };";
         $timer .= "\n        timer_" . $identifier . "();";
 
@@ -715,7 +780,7 @@ class MetaSlider
 
         // theme/plugin conflict avoidance
         if ('true' === $this->get_setting('noConflict') && 'flex' === $type) {
-            $javascript = "$('#metaslider_{$this->id}').addClass('flexslider');";
+            $javascript = "$('" . $this->get_root_selector() . "').addClass('flexslider');";
         }
 
         $custom_js = apply_filters("metaslider_{$type}_slider_javascript_before", $javascript, $this->id);
@@ -969,12 +1034,32 @@ class MetaSlider
      * A site that narrows that filter to strip `class` would silently lose icon rendering.
      *
      * @since 3.111
+     * @since 3.115.0 Also checks the caption in slide meta and adds the `metaslider_has_font_awesome_icons` filter
      */
     public function has_font_awesome_icons()
     {
         $slides = $this->get_slides()->posts;
         foreach ($slides as $slide) {
-            if (false !== strpos($slide->post_excerpt, 'fa-solid')) {
+            $has_icon = false !== strpos($slide->post_excerpt, 'fa-solid');
+
+            if (!$has_icon) {
+                // Some slide types keep the caption in post meta, not the excerpt
+                $slide_settings = get_post_meta($slide->ID, 'ml-slider_settings', true);
+                if (is_array($slide_settings) && isset($slide_settings['custom_template']) && is_string($slide_settings['custom_template'])) {
+                    $has_icon = false !== strpos($slide_settings['custom_template'], 'fa-solid');
+                }
+            }
+
+            /**
+             * Lets a slide type report a Font Awesome icon stored outside the excerpt.
+             *
+             * @since 3.115.0
+             *
+             * @param bool    $has_icon Whether the slide's caption has an icon.
+             * @param WP_Post $slide    The slide post.
+             * @param int     $id       The slideshow ID.
+             */
+            if (apply_filters('metaslider_has_font_awesome_icons', $has_icon, $slide, $this->id)) {
                 return true;
             }
         }

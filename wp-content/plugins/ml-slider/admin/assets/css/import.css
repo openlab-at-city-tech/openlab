@@ -1,0 +1,225 @@
+/* MetaSlider - Import from other plugins screen. Layout matches the Quick Start page. */
+
+/* Same page rules Quick Start gets from admin.css by body class; beats admin.css's div#wpbody-content */
+body div#wpbody-content {
+    background-color: #f0f0f1;
+}
+
+body #ms-toolbar .container {
+    margin: 0;
+}
+
+#import-screen .ms-heading {
+    font-size: 1.5em;
+    line-height: 1.2;
+}
+
+@media (min-width: 990px) {
+    #import-screen .ms-heading {
+        font-size: 2em;
+    }
+}
+
+.ms-import-beta {
+    font-weight: 400;
+    color: #646970;
+}
+
+.ms-import-note {
+    color: #646970;
+}
+
+.ms-import-upgrade {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #fff8f2;
+    border-left: 4px solid #dd6923;
+}
+
+.ms-import-support {
+    margin: 28px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #e2e4e7;
+}
+
+/* Icon sits inside the link, centred on the text line */
+.ms-import-support__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.ms-import-support__link .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.ms-import-upgrade p {
+    margin: 0 0 10px;
+}
+
+/* Same look as Pro's .ms-styled-notice; .notice prefix beats WP's green .notice-success tint */
+.notice.ms-import-success {
+    position: relative;
+    margin: 0 0 20px;
+    padding: 31px 40px 31px 90px;
+    border-left-color: #dd6923;
+    background: #fff url(../../images/notices/metaslider_logo.png) no-repeat 16px center;
+    background-size: 60px auto;
+    font-size: 1.3em;
+    line-height: 1.8em;
+}
+
+.ms-import-success p {
+    margin: 0 !important;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* !important like Pro's .ms-styled-button, to beat WP's link color and underline */
+.ms-import-success .ms-import-success__button {
+    display: inline-block;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    color: #fff !important;
+    background: #dd6923;
+    text-decoration: none !important;
+    box-shadow: none;
+}
+
+/* Arrow in CSS so it flips in RTL and screen readers skip it */
+.ms-import-success__arrow::before {
+    content: "\00a0\2192";
+}
+
+.rtl .ms-import-success__arrow::before {
+    content: "\00a0\2190";
+}
+
+.ms-import-success .ms-import-success__button:hover,
+.ms-import-success .ms-import-success__button:focus,
+.ms-import-success .ms-import-success__button:active {
+    color: #fff !important;
+    background: #29375b;
+}
+
+/* Empty state */
+.ms-import-empty {
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: #f6f7f7;
+    border: 1px solid #e2e4e7;
+    border-left: 4px solid #72aee6;
+    border-radius: 4px;
+}
+
+.ms-import-empty p {
+    margin: 0;
+    font-size: 14px;
+    color: #3c434a;
+}
+
+/* Per-source group */
+.ms-import-source {
+    margin-top: 28px;
+}
+
+.ms-import-source__title {
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e4e7;
+}
+
+.ms-import-source__empty,
+.ms-import-source__inactive {
+    color: #646970;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Slideshow table */
+.ms-import-table {
+    border: 1px solid #e2e4e7;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ms-import-table th,
+.ms-import-table td {
+    vertical-align: middle;
+    padding: 10px 12px;
+}
+
+.ms-import-table thead th {
+    font-weight: 600;
+}
+
+.ms-import-cell-title {
+    font-weight: 500;
+}
+
+.ms-import-needs-pro {
+    color: #646970;
+}
+
+.ms-import-layers {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #646970;
+}
+
+.ms-import-col-count {
+    width: 70px;
+    text-align: center;
+}
+
+.ms-import-col-action {
+    width: 260px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Flex row so the status text centres on the button, not on the text baseline */
+.ms-import-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.ms-import-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ms-import-status.is-error {
+    color: #d63638;
+}
+
+.ms-import-status.is-done {
+    color: #007017;
+}
+
+.ms-import-row.is-importing .ms-import-status {
+    color: #646970;
+}
+
+.ms-import-row.is-imported .ms-import-cell-title {
+    color: #646970;
+}
+
+.ms-import-editlink {
+    text-decoration: none;
+}

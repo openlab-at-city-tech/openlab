@@ -1008,8 +1008,13 @@ window.jQuery(function ($) {
 
     var selector = '.metaslider-ui textarea.wysiwyg-local-video';
 
-    var configuration = {
-        toolbar: 'undo redo bold italic underline strikethrough removeformat forecolor fontsizeinput lineheight styles link unlink alignleft aligncenter alignright code',
+    var shared = window.metaslider.app ? window.metaslider.app.captionEditor : null;
+
+    var configuration = $.extend(shared ? shared.defaults() : {}, {
+        // Keep as an array: a plain string hides the first group behind "..." in narrow columns
+        toolbar: [
+            'undo redo bold italic underline strikethrough removeformat forecolor fontsizeinput lineheight link unlink alignleft aligncenter alignright add_image add_icon styles code | device_options add_button'
+        ],
         menubar: false,
         plugins: 'code link',
         line_height_formats: '0.8 0.9 1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3',
@@ -1029,8 +1034,12 @@ window.jQuery(function ($) {
 
             editor.on('input', updateContent);
             editor.on('ExecCommand', updateContent);
+
+            if (shared) {
+                shared.registerButtons(editor);
+            }
         }
-    };
+    });
 
     if (typeof metaslider.tinymce.find(function (obj) { return obj.type === 'local_video'; }) === 'undefined') {
         metaslider.tinymce.push({
@@ -1047,7 +1056,14 @@ window.jQuery(function ($) {
                 return;
             }
 
-            tinymce.init($.extend({ selector: '#' + id }, configuration));
+            var $wrap = $(this).parent().addClass('ms-editor-pending');
+
+            tinymce.init($.extend({
+                selector: '#' + id,
+                init_instance_callback: function () {
+                    $wrap.removeClass('ms-editor-pending');
+                }
+            }, configuration));
         });
     };
 

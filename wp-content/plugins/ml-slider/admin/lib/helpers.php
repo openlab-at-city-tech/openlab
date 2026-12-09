@@ -82,11 +82,14 @@ function metaslider_pro_is_installed()
 /**
  * Will be true if the plugin is active
  *
+ * @since 3.115.0 Checks the constant Pro defines once loaded, so it also works outside wp-admin
+ *
  * @return bool
  */
 function metaslider_pro_is_active()
 {
-    return function_exists('is_plugin_active') && is_plugin_active(metaslider_plugin_is_installed('ml-slider-pro'));
+    // is_plugin_active() only exists in wp-admin; Pro defines this constant once it has loaded
+    return defined('METASLIDERPRO_VERSION');
 }
 
 /**
@@ -479,6 +482,20 @@ function metaslider_global_settings()
     }
 
     return array();
+}
+
+/**
+ * Class for a caption editor's wrapper, so a loading box shows until TinyMCE starts
+ *
+ * @since 3.115.0
+ *
+ * @return string 'ms-editor-pending', or '' when TinyMCE is disabled in MetaSlider settings
+ */
+function metaslider_editor_pending_class()
+{
+    $global_settings = metaslider_global_settings();
+
+    return ! isset($global_settings['tinyMce']) || true == $global_settings['tinyMce'] ? 'ms-editor-pending' : '';
 }
 
 /**

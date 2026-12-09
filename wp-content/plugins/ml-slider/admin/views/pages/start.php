@@ -140,25 +140,26 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 						<div class="tablenav top" id="ms-qs-filters">
 							<form>
 								<div class="alignleft actions mb-3">
-									<select name="action" id="ms-qs-slide-type">
+									<select name="action" id="ms-qs-slide-type" aria-label="<?php esc_attr_e('Slide type', 'ml-slider'); ?>">
 										<option value=""><?php esc_html_e( 'Slide Type', 'ml-slider' ) ?></option>
 										<option value="image"><?php esc_html_e( 'Image', 'ml-slider' ) ?></option>
+										<option value="local_video"><?php esc_html_e( 'Local Video', 'ml-slider' ) ?></option>
+										<option value="livid"><?php esc_html_e( 'Livid.com Video', 'ml-slider' ) ?></option>
+										<option value="ppcart"><?php echo esc_html( 'PublishPress Cart' ) ?></option>
+										<option value="woocommerce"><?php esc_html_e( 'WooCommerce', 'ml-slider' ) ?></option>
 										<option value="vimeo"><?php echo esc_html( 'Vimeo' ) ?></option>
 										<option value="youtube"><?php echo esc_html( 'YouTube' ) ?></option>
 										<option value="tiktok"><?php echo esc_html( 'TikTok' ) ?></option>
-										<option value="livid"><?php echo esc_html( 'Livid' ) ?></option>
 										<option value="external"><?php esc_html_e( 'External Image', 'ml-slider' ) ?></option>
 										<option value="external_video"><?php esc_html_e( 'External Video', 'ml-slider' ) ?></option>
 										<option value="custom_html"><?php esc_html_e( 'Custom HTML', 'ml-slider' ) ?></option>
 										<option value="gradient"><?php esc_html_e( 'Background Color', 'ml-slider' ) ?></option>
-										<option value="woocommerce"><?php esc_html_e( 'WooCommerce', 'ml-slider' ) ?></option>
 										<option value="post_feed"><?php esc_html_e( 'Post Feed', 'ml-slider' ) ?></option>
 										<option value="html_overlay"><?php esc_html_e( 'Layer Slide', 'ml-slider' ) ?></option>
-										<option value="local_video"><?php esc_html_e( 'Local Video', 'ml-slider' ) ?></option>
 									</select>
 								</div>
 								<div class="alignleft actions mb-3">
-									<select name="action" id="ms-qs-slide-features">
+									<select name="action" id="ms-qs-slide-features" aria-label="<?php esc_attr_e('Features', 'ml-slider'); ?>">
 										<option value=""><?php esc_html_e( 'Features', 'ml-slider' ) ?></option>
 										<option value="boxed"><?php esc_html_e( 'Boxed', 'ml-slider' ) ?></option>
 										<option value="full-width"><?php esc_html_e( 'Full-width', 'ml-slider' ) ?></option>
@@ -169,7 +170,7 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 									</select>
 								</div>
 								<div class="alignleft actions mb-3">
-									<select name="action" id="ms-qs-slide-animation">
+									<select name="action" id="ms-qs-slide-animation" aria-label="<?php esc_attr_e('Animation', 'ml-slider'); ?>">
 										<option value=""><?php esc_html_e( 'Animation Type', 'ml-slider' ) ?></option>
 										<option value="slide"><?php esc_html_e( 'Slide', 'ml-slider' ) ?></option>
 										<option value="fade"><?php esc_html_e( 'Fade', 'ml-slider' ) ?></option>
@@ -180,15 +181,16 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 									</select>
 								</div>
 								<div class="alignleft actions mb-3">
-									<select name="action" id="ms-qs-slide-integration">
+									<select name="action" id="ms-qs-slide-integration" aria-label="<?php esc_attr_e('Integration', 'ml-slider'); ?>">
 										<option value=""><?php esc_html_e( 'Integration', 'ml-slider' ) ?></option>
 										<option value="woocommerce"><?php esc_html_e( 'WooCommerce', 'ml-slider' ) ?></option>
 										<option value="tec"><?php esc_html_e( 'The Events Calendar', 'ml-slider' ) ?></option>
 										<option value="posts"><?php esc_html_e( 'WordPress Posts', 'ml-slider' ) ?></option>
+										<option value="ppcart"><?php echo esc_html( 'PublishPress Cart' ) ?></option>
 									</select>
 								</div>
 								<div class="alignleft actions mb-3">
-									<select name="action" id="ms-qs-slide-theme">
+									<select name="action" id="ms-qs-slide-theme" aria-label="<?php esc_attr_e('Theme', 'ml-slider'); ?>">
 										<option value=""><?php esc_html_e( 'All Themes', 'ml-slider' ) ?></option>
 										<option value="architekt">Architekt</option>
 										<option value="default-base">Base</option>
@@ -224,7 +226,7 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 									</select>
 								</div>
 								<div class="alignleft actions mb-3">
-									<select name="action" id="ms-qs-slide-price">
+									<select name="action" id="ms-qs-slide-price" aria-label="<?php esc_attr_e('Price', 'ml-slider'); ?>">
 										<option value=""><?php esc_html_e( 'Free and Pro', 'ml-slider' ) ?></option>
 										<option value="free"><?php esc_html_e( 'Free only', 'ml-slider' ) ?></option>
 										<option value="pro"><?php esc_html_e( 'Pro only', 'ml-slider' ) ?></option>
@@ -278,11 +280,12 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 										if ( isset( $item['type'] )
 											&& is_array( $item['type'] )
 											&& ! in_array( 'woocommerce', $item['type'] )
+											&& ! in_array( 'ppcart', $item['type'] )
 										) { 
 											foreach ( $item['type'] as $slide_type ) {
 											?>
 												<span class="quickstart-type-label">
-													<?php esc_html_e( $msQuickstart->slide_type_label( $slide_type ) ) ?>
+													<?php echo esc_html( $msQuickstart->slide_type_label( $slide_type ) ); ?>
 												</span>
 											<?php 
 											}
@@ -290,6 +293,9 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 										?>
 										<?php if ( is_array( $item['integration'] ) && in_array( 'woocommerce', $item['integration'] ) ) { ?>
 											<span class="quickstart-wc-label">WooCommerce</span>
+										<?php } ?>
+										<?php if ( is_array( $item['integration'] ) && in_array( 'ppcart', $item['integration'] ) ) { ?>
+											<span class="quickstart-ppcart-label">PublishPress Cart</span>
 										<?php } ?>
 										<?php if ( is_array( $item['integration'] ) && in_array( 'tec', $item['integration'] ) ) { ?>
 											<span class="quickstart-tec-label">The Events Calendar</span>
@@ -309,7 +315,7 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 
 									<div class="quickstart-title-wrapper absolute grid items-center text-center p-2 block" style="width:calc(100% - 16px); min-height:40px; top: 8px; left: 8px; background:hsla(0,0%,100%,0.9); pointer-events: none">
 										<div class="text-base text-black">
-											<?php esc_html_e( $item['label'] ) ?>
+											<?php echo esc_html( $item['label'] ); ?>
 										</div>
 									</div>
 
@@ -320,6 +326,7 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 												<div class="text-base mb-4 text-black">
 													<?php
 													echo sprintf(
+														/* translators: %s: slideshow type */
 														esc_html__( 'Create %s slideshow?', 'ml-slider' ),
 														esc_html( $item['label'] )
 													);
@@ -379,10 +386,10 @@ $demo_slideshows = apply_filters( 'metaslider_quickstart_options_data', $demo_sl
 								<div id="drag-drop-area" style="min-height:270px">
 									<div class="drag-drop-inside" style="margin: 80px auto 0;width: 100%; text-align: center;">
 										<div class="drag-drop-info">
-											<p class="font-semibold text-base leading-7"><?php esc_html_e('Drop files to upload'); ?></p>
+											<p class="font-semibold text-base leading-7"><?php esc_html_e('Drop files to upload', 'ml-slider'); ?></p>
 											<p class="font-semibold text-base leading-7"><?php echo esc_html_x('or', 'Uploader: Drop files to upload - or - Select Files', 'ml-slider'); ?></p>
 											<p class="drag-drop-buttons mt-5">
-												<input id="plupload-browse-button" type="button" value="<?php esc_attr_e('Select Files'); ?>" class="button text-sm" />
+												<input id="plupload-browse-button" type="button" value="<?php esc_attr_e('Select Files', 'ml-slider'); ?>" class="button text-sm" />
 												<button id="quickstart-browse-button" class="button text-sm"><?php esc_html_e('Open Media Library', 'ml-slider'); ?></button>
 											</p>
 										</div>

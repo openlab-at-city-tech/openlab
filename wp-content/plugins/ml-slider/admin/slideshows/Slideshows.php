@@ -318,6 +318,11 @@ class MetaSlider_Slideshows
                     $slides_export[$key]['meta'][$metakey] = $value[0]; //$this->stub_image_urls_from_string($value[0])
                 }
 
+                // @since 3.115 - PublishPress Cart IDs are site specific, so also export slugs
+                if ( 'ppcart' === $slide_type ) {
+                    $slides_export[$key]['ppcart_slugs'] = $this->get_ppcart_slugs( $slide->ID );
+                }
+
                 // Local videos - uses duplicated meta keys,
                 // so we need to make them unique for json by renaming the meta keys to video_id_1_, video_id_2_, video_id_3_
                 if ( in_array( $slide_type, array( 'local_video', 'html_overlay' ) ) ) {
@@ -521,6 +526,7 @@ class MetaSlider_Slideshows
                                     $known = array( 'invalid_url', 'invalid_file_type', 'ssrf_blocked' );
                                     $error_message = in_array( $attachment_id->get_error_code(), $known, true )
                                         ? $attachment_id->get_error_message()
+                                        /* translators: %s: video URL */
                                         : sprintf( __( 'Failed to import video from URL: %s.', 'ml-slider' ), esc_url( $slide[$export_key] ) );
                                     array_push( $errors[$index], $error_message );
 
@@ -546,6 +552,7 @@ class MetaSlider_Slideshows
                             $known = array( 'invalid_url', 'invalid_file_type', 'ssrf_blocked' );
                             $error_message = in_array( $attachment_id->get_error_code(), $known, true )
                                 ? $attachment_id->get_error_message()
+                                /* translators: %s: text track URL */
                                 : sprintf( __( 'Failed to import text track from URL: %s.', 'ml-slider' ), esc_url( $slide['track_url'] ) );
                             array_push( $errors[$index], $error_message );
 
@@ -580,6 +587,7 @@ class MetaSlider_Slideshows
                                 $known = array( 'invalid_url', 'invalid_file_type', 'ssrf_blocked' );
                                 $error_message = in_array( $attachment_id->get_error_code(), $known, true )
                                     ? $attachment_id->get_error_message()
+                                    /* translators: %s: image URL */
                                     : sprintf( __( 'Failed to import image from URL: %s.', 'ml-slider' ), esc_url( $slide[$export_key] ) );
                                 array_push( $errors[$index], $error_message );
 
@@ -589,6 +597,14 @@ class MetaSlider_Slideshows
                             
                             $slide['meta'][$meta_key] = $attachment_id;
                         }
+                    }
+
+                    // @since 3.115 - Map exported product and term slugs to this site's IDs
+                    if ( 'ppcart' === $slide_type && isset( $slide['meta']['ml-slider_settings'] ) ) {
+                        $slide['meta']['ml-slider_settings'] = $this->remap_ppcart_settings(
+                            $slide['meta']['ml-slider_settings'],
+                            isset( $slide['ppcart_slugs'] ) && is_array( $slide['ppcart_slugs'] ) ? $slide['ppcart_slugs'] : array()
+                        );
                     }
 
                     foreach ($slide['meta'] as $key => $value) {
@@ -658,6 +674,96 @@ class MetaSlider_Slideshows
 
         $errors = reset($errors);
         return isset($errors[0]) ? new WP_Error('import_slideshow_error', $errors[0]) : ( $return == 'data' ? $slideshows : $new_slideshow_id );
+    }
+
+    /**
+     * Get slugs of the products and terms picked in a PublishPress Cart slide
+     *
+     * @since 3.115
+     *
+     * @param int $slide_id Slide ID
+     * @return array
+     */
+    private function get_ppcart_slugs($slide_id)
+    {
+        $settings = get_post_meta($slide_id, 'ml-slider_settings', true);
+        $slugs = array('posts' => array(), 'taxonomies' => array());
+
+        if (!is_array($settings)) {
+            return $slugs;
+        }
+
+        foreach ((array) ($settings['posts'] ?? array()) as $id) {
+            $post = get_post((int) $id);
+            if ($post) {
+                $slugs['posts'][(string) $id] = $post->post_name;
+            }
+        }
+
+        foreach ((array) ($settings['taxonomies'] ?? array()) as $taxonomy => $ids) {
+            foreach ((array) $ids as $id) {
+                $term = get_term((int) $id, $taxonomy);
+                if ($term && !is_wp_error($term)) {
+                    $slugs['taxonomies'][$taxonomy][(string) $id] = $term->slug;
+                }
+            }
+        }
+
+        return $slugs;
+    }
+
+    /**
+     * Replace source site product and term IDs of a PublishPress Cart slide with IDs of this site.
+     * Items not found are dropped, so a slide left with none shows all products.
+     *
+     * @since 3.115
+     *
+     * @param mixed $settings Slide settings, array or serialized string
+     * @param array $slugs    Slugs created by get_ppcart_slugs()
+     * @return mixed
+     */
+    private function remap_ppcart_settings($settings, $slugs)
+    {
+        $settings = $this->maybe_unserialize($settings);
+
+        if (!is_array($settings)) {
+            return $settings;
+        }
+
+        $posts = array();
+        foreach ((array) ($settings['posts'] ?? array()) as $id) {
+            $slug = $slugs['posts'][(string) $id] ?? '';
+            $found = $slug ? get_posts(array(
+                'name' => $slug,
+                'post_type' => 'ppcart_product',
+                'post_status' => 'any',
+                'posts_per_page' => 1,
+                'fields' => 'ids',
+            )) : array();
+            if ($found) {
+                $posts[] = (int) $found[0];
+            }
+        }
+
+        $taxonomies = array();
+        foreach ((array) ($settings['taxonomies'] ?? array()) as $taxonomy => $ids) {
+            foreach ((array) $ids as $id) {
+                $slug = $slugs['taxonomies'][$taxonomy][(string) $id] ?? '';
+                $term = $slug && taxonomy_exists($taxonomy) ? get_term_by('slug', $slug, $taxonomy) : false;
+                if ($term) {
+                    $taxonomies[$taxonomy][] = (int) $term->term_id;
+                }
+            }
+        }
+
+        if (isset($settings['posts'])) {
+            $settings['posts'] = $posts;
+        }
+        if (isset($settings['taxonomies'])) {
+            $settings['taxonomies'] = $taxonomies;
+        }
+
+        return $settings;
     }
 
     /**

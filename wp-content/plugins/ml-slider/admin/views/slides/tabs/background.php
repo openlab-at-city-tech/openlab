@@ -32,7 +32,7 @@ $name = 'attachment[' . esc_attr($slide_id) . ']';
             <?php esc_html_e('Filter', 'ml-slider'); ?>
             <?php $ms_tip(__('Apply a one-click look. Default uses the slideshow filter.', 'ml-slider')); ?>
         </label>
-        <select class="ms-filter-preset" name="<?php echo $name; // phpcs:ignore ?>[filter_preset]">
+        <select aria-label="<?php esc_attr_e('Filter', 'ml-slider'); ?>" class="ms-filter-preset" name="<?php echo $name; // phpcs:ignore ?>[filter_preset]">
             <?php foreach ($preset_labels as $key => $label) : ?>
                 <option value="<?php echo esc_attr($key); ?>" <?php selected($meta['filter_preset'], $key); ?>><?php echo esc_html($label); ?></option>
             <?php endforeach; ?>
@@ -49,7 +49,7 @@ $name = 'attachment[' . esc_attr($slide_id) . ']';
         <label><?php esc_html_e('Border', 'ml-slider'); ?> <?php $ms_tip(__('Border width, style and colour. Leave width blank to use the slideshow default; 0 = no border. If a filter is applied above, it may alter how this colour actually renders.', 'ml-slider')); ?></label>
         <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
             <span style="white-space:nowrap;"><input type="number" min="0" max="50" step="1" style="width:90px;" title="<?php esc_attr_e('Width (px)', 'ml-slider'); ?>" aria-label="<?php esc_attr_e('Border width', 'ml-slider'); ?>" name="<?php echo $name; // phpcs:ignore ?>[border_width]" value="<?php echo esc_attr($meta['border_width']); ?>" placeholder="<?php esc_attr_e('Default', 'ml-slider'); ?>" /> <?php esc_html_e('px', 'ml-slider'); ?></span>
-            <select title="<?php esc_attr_e('Style', 'ml-slider'); ?>" name="<?php echo $name; // phpcs:ignore ?>[border_style]">
+            <select aria-label="<?php esc_attr_e('Border style', 'ml-slider'); ?>" title="<?php esc_attr_e('Style', 'ml-slider'); ?>" name="<?php echo $name; // phpcs:ignore ?>[border_style]">
                 <?php foreach (array('default' => __('Default', 'ml-slider'), 'none' => __('None', 'ml-slider'), 'solid' => __('Solid', 'ml-slider'), 'dashed' => __('Dashed', 'ml-slider'), 'dotted' => __('Dotted', 'ml-slider'), 'double' => __('Double', 'ml-slider')) as $bk => $bl) : ?>
                     <option value="<?php echo esc_attr($bk); ?>" <?php selected($meta['border_style'], $bk); ?>><?php echo esc_html($bl); ?></option>
                 <?php endforeach; ?>
@@ -62,7 +62,7 @@ $name = 'attachment[' . esc_attr($slide_id) . ']';
 
     <div class="row has-right-field">
         <label><?php esc_html_e('Box shadow', 'ml-slider'); ?> <?php $ms_tip(__('Add a drop shadow to the image. Default uses the slideshow setting.', 'ml-slider')); ?></label>
-        <select name="<?php echo $name; // phpcs:ignore ?>[box_shadow]">
+        <select aria-label="<?php esc_attr_e('Box shadow', 'ml-slider'); ?>" name="<?php echo $name; // phpcs:ignore ?>[box_shadow]">
             <?php foreach (array('default' => __('Default', 'ml-slider'), 'none' => __('None', 'ml-slider'), 'light' => __('Light', 'ml-slider'), 'medium' => __('Medium', 'ml-slider'), 'heavy' => __('Heavy', 'ml-slider')) as $sk => $sl) : ?>
                 <option value="<?php echo esc_attr($sk); ?>" <?php selected($meta['box_shadow'], $sk); ?>><?php echo esc_html($sl); ?></option>
             <?php endforeach; ?>
@@ -76,7 +76,7 @@ $name = 'attachment[' . esc_attr($slide_id) . ']';
 
     <div class="row has-right-field">
         <label><?php esc_html_e('Rotate', 'ml-slider'); ?> <?php $ms_tip(__('Rotate the image. Default uses the slideshow setting.', 'ml-slider')); ?></label>
-        <select name="<?php echo $name; // phpcs:ignore ?>[rotate]">
+        <select aria-label="<?php esc_attr_e('Rotate', 'ml-slider'); ?>" name="<?php echo $name; // phpcs:ignore ?>[rotate]">
             <?php foreach (array('default' => __('Default', 'ml-slider'), '0' => __('None', 'ml-slider'), '90' => '90°', '180' => '180°', '270' => '270°') as $rk => $rl) : ?>
                 <option value="<?php echo esc_attr($rk); ?>" <?php selected($meta['rotate'], $rk); ?>><?php echo esc_html($rl); ?></option>
             <?php endforeach; ?>
@@ -85,7 +85,7 @@ $name = 'attachment[' . esc_attr($slide_id) . ']';
 
     <div class="row has-right-field">
         <label><?php esc_html_e('Flip', 'ml-slider'); ?> <?php $ms_tip(__('Mirror the image horizontally and/or vertically. Default uses the slideshow setting.', 'ml-slider')); ?></label>
-        <select name="<?php echo $name; // phpcs:ignore ?>[flip]">
+        <select aria-label="<?php esc_attr_e('Flip', 'ml-slider'); ?>" name="<?php echo $name; // phpcs:ignore ?>[flip]">
             <?php foreach (array('default' => __('Default', 'ml-slider'), 'none' => __('None', 'ml-slider'), 'h' => __('Horizontal', 'ml-slider'), 'v' => __('Vertical', 'ml-slider'), 'both' => __('Both', 'ml-slider')) as $fk => $fl) : ?>
                 <option value="<?php echo esc_attr($fk); ?>" <?php selected($meta['flip'], $fk); ?>><?php echo esc_html($fl); ?></option>
             <?php endforeach; ?>

@@ -43,7 +43,7 @@
 								<a class="ms-toolbar-button tipsy-tooltip-bottom-toolbar"
 								    title="<?php esc_attr_e('Convert this slideshow into a MetaSlider Gallery', 'ml-slider'); ?>"
 								    href="<?php echo esc_url( metaslider_convert_to_gallery_url( $this->slider->id ) ); ?>"
-								    target="_blank" rel="noopener"><?php echo $convert_to_gallery_icon_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+								    target="_blank" rel="noopener"><?php echo $convert_to_gallery_icon_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'ml-slider'); ?></span></a>
 								<?php else : ?>
 								<button @click.prevent="showGalleryConvertNotice()"
 								    class="ms-toolbar-button tipsy-tooltip-bottom-toolbar"
@@ -115,10 +115,7 @@
 								<!-- Pro only add css feature -->
 								<?php ob_start(); ?>
 								<button @click.prevent="showCSSManagerNotice()" title="<?php esc_attr_e('Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn more.', 'ml-slider'); ?>" class="ms-toolbar-button tipsy-tooltip-bottom-toolbar" :class="{'disabled':false}">
-                                    <?php 
-                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                                    echo metaslider_upgrade_pro_small_btn( '', false ); 
-                                    ?>
+                                    <span class="dashicons dashicons-lock is-pro-setting" aria-hidden="true"></span>
 									<span class="text-sm text-gray-darkest"><?php esc_html_e('Add CSS', 'ml-slider'); ?></span>
 								</button>
 								<?php echo apply_filters('metaslider_add_css_module', ob_get_clean()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -131,6 +128,7 @@
                                     id="ms-save"
                                     class="ms-toolbar-button tipsy-tooltip-bottom-toolbar"
                                     :disabled="locked"
+                                    :aria-busy="locked ? 'true' : 'false'"
                                     :class="{'disabled': locked}">
                                     <svg
                                         v-if="locked"

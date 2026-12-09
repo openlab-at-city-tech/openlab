@@ -34,7 +34,7 @@ if (!defined('ABSPATH')) {
             }
         ?>
         <hr class="wp-header-end">
-        <h2 class="screen-reader-text">Filter posts list</h2>
+        <h2 class="screen-reader-text"><?php esc_html_e('Filter slideshows list', 'ml-slider'); ?></h2>
         <?php $listtable->views(); ?>
         <form id="metaslider-list-form" method="POST">
             <?php

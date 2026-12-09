@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $caption = get_post_meta($this->slide->ID, 'ml-slider_caption', true);
 $caption = $caption ? $caption : '';
 ?>
-<div class="row">
+<div class="row <?php echo esc_attr(metaslider_pro_is_active() ? '' : metaslider_editor_pending_class()); // Pro starts its own editor here ?>">
     <label class="mb-2">
         <?php esc_html_e('Please note that captions on videos can interfere with player controls. We recommend adding captions when "Auto play" is enabled, and "Show controls" and "Lazy load video" are both disabled.', 'ml-slider') ?>
     </label>
