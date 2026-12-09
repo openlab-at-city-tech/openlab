@@ -131,13 +131,15 @@ jQuery(document).ready(function()
 				if ( zpThisLibProps.zpCollectionId
 						&& jQuery(".zp-Browse-Collections-Select option.blank", zpThisLib).length == 0 )
 						// && jQuery(".zp-Browse-Collections-Select option.toplevel", zpThisLib).length == 0 )
+						
 					if ( jQuery(".ZP_COLLECTION_NAME", zpThisLib).length > 0 )
 						jQuery("select.zp-Browse-Collections-Select", zpThisLib)
-							.append( "<option value='blank' class='blank'>"+jQuery(".ZP_COLLECTION_NAME", zpThisLib).text()+"</option>\n" );
+							// .append( "<option value='blank' class='blank'>"+jQuery(".ZP_COLLECTION_NAME", zpThisLib).text()+"</option>\n" );
+							.append( jQuery("<option>", { value: 'blank', class: 'blank'}).text(jQuery(".ZP_COLLECTION_NAME", zpThisLib).text() ) );
 					// else
 					// 	jQuery("select.zp-Browse-Collections-Select", zpThisLib)
 					// 		.append( "<option value='blank' class='blank'>Default Collection</option>\n" );
-// console.log('test', jQuery(".ZP_COLLECTION_NAME", zpThisLib).text());
+
 				if ( zp_collections != "0"
 						&& zp_collections.data.length > 0
 						&& zp_collections.data != "0" )

@@ -266,8 +266,8 @@ class zotpressLib
 		// 		$collection_name = stripslashes(htmlentities(wp_strip_all_tags(urldecode(trim($_GET['collection_name'])))));
 		// else
 		if ( isset($_GET['subcollection_name']) )
-			if ( strpos( sanitize_text_field(wp_unslash($_GET['subcollection_name'])), "- " ) == 0 )
-				$collection_name = preg_replace( "/- /", "", wp_strip_all_tags(trim(sanitize_text_field(urldecode(wp_unslash($_GET['subcollection_name']))))), 1 );
+			if ( strpos( htmlentities(sanitize_text_field(wp_unslash($_GET['subcollection_name']))), "- " ) === 0 )
+				$collection_name = preg_replace( "/- /", "", esc_html(wp_strip_all_tags(trim(sanitize_text_field(urldecode(wp_unslash($_GET['subcollection_name'])))))), 1 );
 				// $collection_name = stripslashes(htmlentities(wp_strip_all_tags(preg_replace( "/- /", "", urldecode(trim(sanitize_text_field(wp_unslash($_GET['subcollection_name'])))), 1 ))));
 			else
 		       	$collection_name = stripslashes(htmlentities(wp_strip_all_tags(trim(sanitize_text_field(urldecode(wp_unslash($_GET['subcollection_name'])))))));
@@ -292,7 +292,8 @@ class zotpressLib
 		// else if
 		if ( isset($_GET['lib_tag'])
 				&& strlen(trim(sanitize_text_field(wp_unslash($_GET['lib_tag'])))) > 0 )
-			$tag_id = urldecode(htmlentities(wp_strip_all_tags(trim(sanitize_text_field(wp_unslash($_GET['lib_tag']))))));
+			// $tag_id = urldecode(htmlentities(wp_strip_all_tags(trim(sanitize_text_field(wp_unslash($_GET['lib_tag']))))));
+			$tag_id = htmlentities(wp_strip_all_tags(trim(sanitize_text_field(wp_unslash($_GET['lib_tag'])))));
 		else
 			$tag_id = false;
 
@@ -342,9 +343,9 @@ class zotpressLib
 		$content .= "<div id=\"".$instance_id."\" class=\"zp-Library zp-Browse\">\n";
         $content .= '<span class="ZP_API_USER_ID ZP_ATTR">' .$api_user_id . '</span>';
 		$content .= "\n";
-		if ( $collection_id ) $content .= '<span class="ZP_COLLECTION_ID ZP_ATTR">'.$collection_id.'</span>';
-		if ( $collection_name ) $content .= '<span class="ZP_COLLECTION_NAME ZP_ATTR">'.$collection_name.'</span>';
-		if ( $tag_id ) $content .= '<span class="ZP_TAG_ID ZP_ATTR">'.$tag_id.'</span>';
+		if ( $collection_id ) $content .= '<span class="ZP_COLLECTION_ID ZP_ATTR">'.esc_html($collection_id).'</span>';
+		if ( $collection_name ) $content .= '<span class="ZP_COLLECTION_NAME ZP_ATTR">'.esc_html($collection_name).'</span>';
+		if ( $tag_id ) $content .= '<span class="ZP_TAG_ID ZP_ATTR">'.esc_html($tag_id).'</span>';
 		$content .= "\n";
 		$content .= '<span class="ZP_MAXTAGS ZP_ATTR">'.$this->maxtags.'</span>';
 		$content .= "\n";

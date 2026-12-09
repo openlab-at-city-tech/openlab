@@ -339,6 +339,7 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 			} // Just one request
 		} // Request the data (foreach)
 	} // If no error
+	
 
 	// Fix formatting quirk
 	if ( ( ! $checkcache && ! $zp_error )
@@ -416,8 +417,10 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 		// | Format the data |
 		// +-----------------+
 
-		if ( count($temp_data) > 0 )
+		if ( ! is_null($temp_data)
+				&& count($temp_data) > 0 )
 		{
+			
 			// If single, place the object into an array
 			if ( gettype($temp_data) == "object" )
 			{
@@ -561,10 +564,13 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 						&& $zpr["urlwrap"] == "title"
 						&& $item->data->title )
 					{
+						// 7.4.6
+						$item->data->url = esc_url(htmlentities($item->data->url));
+
 						// First: Get rid of text URL if it appears as text in the citation:
 						// REVIEW: Does this account for all citation styles?
-						/* chicago-author-date */ $item->bib = str_ireplace( htmlentities($item->data->url."."), "", $item->bib ); // Note the period
-						/* APA */ $item->bib = str_ireplace( htmlentities($item->data->url), "", $item->bib );
+						/* chicago-author-date */ $item->bib = str_ireplace( $item->data->url.".", "", $item->bib ); // Note the period
+						/* APA */ $item->bib = str_ireplace( $item->data->url, "", $item->bib );
 						
 						// 7.3.14 (@timtom): Fix APA citation by removing the last part of the "Retrieved from" text
 						$item->bib = preg_replace('/(Retrieved \w+ \d+, \d+)(, from)/','${1}.',$item->bib);
@@ -645,7 +651,7 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 
 						// If wrapping title, wrap it:
 						$item->bib = str_ireplace(
-								$item->data->title,
+								esc_html($item->data->title),
 								"<a class='zp-ItemURL' ".$zp_target_output."href='".$item->data->url."'>".$item->data->title."</a>",
 								$item->bib
 							);
@@ -658,7 +664,7 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 					else // Just hyperlink the URL text
 					{
 						$item->bib = str_ireplace(
-								htmlentities($item->data->url),
+								$item->data->url,
 								"<a class='zp-ItemURL' ".$zp_target_output."href='".$item->data->url."'>".$item->data->url."</a>",
 								$item->bib
 							);
@@ -1029,6 +1035,7 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 
 		if ( $zp_usecache )
 		{
+			// 7.4.6 NOTE: This is throwing a warning in PHP 8 ...
 			// Indicate new (just cached) or cached used:
 			$zp_request_meta['used_cache'] = true;
 		}
@@ -1088,15 +1095,15 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 
 					$tempItemDate = "0000-00-00";
 					$tempItemYear = "0000";
-					$tempItemType = $zp_citation->data->itemType;
-					if ( property_exists($zp_citation->meta, "parsedDate")) {
-						$tempItemDate = $zp_citation->meta->parsedDate;
-						$tempItemYear = substr($zp_citation->meta->parsedDate, 0, 4);
+					$tempItemType = esc_attr($zp_citation->data->itemType);
+					if ( property_exists($zp_citation->meta, "parsedDate") ) {
+						$tempItemDate = esc_attr($zp_citation->meta->parsedDate);
+						$tempItemYear = substr(esc_attr($zp_citation->meta->parsedDate), 0, 4);
 					}
 
 					$tempAuthor = "";
-					if ( property_exists($zp_citation->meta, "creatorSummary"))
-						$tempAuthor = str_replace(' ', '-', $zp_citation->meta->creatorSummary);
+					if ( property_exists($zp_citation->meta, "creatorSummary") )
+						$tempAuthor = esc_attr(str_replace(' ', '-', preg_replace('/\'/', '', $zp_citation->meta->creatorSummary)));
 
 					$zp_output .= " data-zp-author-date='".$tempAuthor."-".$tempItemDate."'";
 					$zp_output .= " data-zp-date-author='".$tempItemDate."-".$tempAuthor."'";
@@ -1105,9 +1112,70 @@ function Zotpress_shortcode_request( $zpr=false, $checkcache=false )
 					$zp_output .= " data-zp-itemtype='".$tempItemType."'";
 					$zp_output .= ' class="zp-Entry zpSearchResultsItem">';
 					$zp_output .= "\n";
+					// var_dump($zp_citation);
+
+					// 7.4.6: Added hidden meta data
+					if ( property_exists($zp_citation->meta, "creatorSummary") )
+						$zp_output .= "<span class='zp-Hidden-Meta zp-Hidden-Author'>".esc_attr($zp_citation->meta->creatorSummary)."</span>\n";
+
+					if ( property_exists($zp_citation->meta, "parsedDate") )
+						$zp_output .= "<span class='zp-Hidden-Meta zp-Hidden-Year'>".esc_attr($zp_citation->meta->parsedDate)."</span>\n";
+
+					if ( property_exists($zp_citation->data, "title") )
+						$zp_output .= "<span class='zp-Hidden-Meta zp-Hidden-Title'>".esc_attr($zp_citation->data->title)."</span>\n";
+
+					if ( property_exists($zp_citation->data, "doi") )
+						$zp_output .= "<span class='zp-Hidden-Meta zp-Hidden-DOI'>".esc_attr($zp_citation->data->DOI)."</span>\n";
+
+					if ( property_exists($zp_citation->data, "url") )
+						$zp_output .= "<span class='zp-Hidden-Meta zp-Hidden-URL'>".esc_url($zp_citation->data->url)."</span>\n";
+
+					// 7.4.6: Note that this is hacky ...
+					// not sure if <i></i> works for all citation styles
+					// $zp_citation_bib = html_entity_decode($zp_citation->bib);
+
+					$zp_citation_bib = wp_kses(
+						html_entity_decode($zp_citation->bib),
+						array(
+							'a' => array(
+								'id' => array(),
+								'class' => array(),
+								'name' => array(),
+								'style' => array(),
+								'rel' => array(),
+								'title' => array(),
+								'href' => array(),
+								'target' => array(),
+							),
+							'p' => array(),
+							'i' => array(),
+							'b' => array(),
+							'em' => array(),
+							'strong' => array(),
+							'div' => array(
+								'id' => array(),
+								'class' => array(),
+								'style' => array(),
+								'rel' => array(),
+							),
+							'span' => array(
+								'id' => array(),
+								'class' => array(),
+								'style' => array(),
+								'rel' => array(),
+							),
+						));
+
+					preg_match("/<i>(.*?)<\/i>/", $zp_citation_bib, $zp_matches);
+
+					if ( isset($zp_matches[1]) )
+						$zp_output .= "<span class='zp-Hidden-Meta zp-Hidden-Venue'>".$zp_matches[1]."</span>\n";
+
+					$zp_output .= "\n";
+
 					// 7.4: Major change to passing and parsing bib HTML
 					// $zp_output .= $zp_citation->bib;
-					$zp_output .= html_entity_decode($zp_citation->bib);
+					$zp_output .= $zp_citation_bib;
 					$zp_output .= "\n\t\t\t\t";
 					$zp_output .= '</div><!-- .zp-Entry .zpSearchResultsItem -->';
 				}
