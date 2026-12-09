@@ -700,6 +700,8 @@
 <?php __("Last page", "translatepress-multilingual"); ?>
 <?php __("The inserted term was found in your existing translations, use the %s to make changes there.", "translatepress-multilingual"); ?>
 <?php __("search & replace tool", "translatepress-multilingual"); ?>
+<?php __("Send as placeholder", "translatepress-multilingual"); ?>
+<?php __("Sent as placeholder", "translatepress-multilingual"); ?>
 <?php __("Please provide at least one existing translation to replace.", "translatepress-multilingual"); ?>
 <?php __("You are about to bulk edit a potentially large amount of translations. This action cannot be undone. It is recommended to make a backup of the database before completing this action.", "translatepress-multilingual"); ?>
 <?php __("Continue with replacing existing translations?", "translatepress-multilingual"); ?>
@@ -722,16 +724,23 @@
 <?php __("Your HTTP referrer is: %s", "translatepress-multilingual"); ?>
 <?php __("There was an error with your Google Translate key.", "translatepress-multilingual"); ?>
 <?php __("There was an error on the server processing your Google Translate key.", "translatepress-multilingual"); ?>
-<?php __("This .zip file isn't a TranslatePress export. On the other site, go to Settings → TranslatePress → Advanced → Import & Export and click Generate export file.", "translatepress-multilingual"); ?>
-<?php __("This file can't be opened as a .zip file. It may be damaged, or another kind of file renamed to .zip. Choose the .zip file made with Generate export file on the other site.", "translatepress-multilingual"); ?>
-<?php __("This export file is damaged. Generate a new one on the other site.", "translatepress-multilingual"); ?>
-<?php __("This export file is incomplete. Generate a new one on the other site.", "translatepress-multilingual"); ?>
+<?php _n("The .zip file contains a file that isn't allowed: %s. Remove it and try again.", "The .zip file contains files that aren't allowed: %s. Remove them and try again.", 1, "translatepress-multilingual"); ?>
+<?php __("The .zip file contains %s more than once. Keep one copy and try again.", "translatepress-multilingual"); ?>
+<?php __("%s can't be read. It must be UTF-8 text with one JSON object per line.", "translatepress-multilingual"); ?>
+<?php __("%s can't be read. It must be valid JSON.", "translatepress-multilingual"); ?>
+<?php __("manifest.json can't be read. It must be valid JSON with a default_language.", "translatepress-multilingual"); ?>
+<?php __("This isn't a TranslatePress export file.", "translatepress-multilingual"); ?>
+<?php __("This file can't be opened. It may be damaged or not a real .zip file.", "translatepress-multilingual"); ?>
+<?php __("The .zip file is damaged, possibly while it was downloaded or uploaded. Export it again, or zip the files again if you edited them.", "translatepress-multilingual"); ?>
+<?php __("%s is damaged in the .zip file, possibly while it was downloaded or uploaded. Export again, or zip the files again if you edited them.", "translatepress-multilingual"); ?>
+<?php __("A file of this import is no longer on the server, so the import can't go on. Upload the .zip file again.", "translatepress-multilingual"); ?>
 <?php __("This file is too large to import.", "translatepress-multilingual"); ?>
-<?php __("The file could not be uploaded. Please try again.", "translatepress-multilingual"); ?>
-<?php __("The file could not be saved on the server. Check that the uploads folder is writable.", "translatepress-multilingual"); ?>
-<?php __("The file could not be unpacked on the server. The server may be out of disk space, or the uploads folder may not be writable.", "translatepress-multilingual"); ?>
+<?php __("The .zip file contains more than %s files. Remove the files that aren't part of the export and try again.", "translatepress-multilingual"); ?>
+<?php __("The .zip file contains more than one export. Keep one and try again.", "translatepress-multilingual"); ?>
+<?php __("The .zip file is password-protected. Zip the files again without a password.", "translatepress-multilingual"); ?>
+<?php __("The uploaded file is no longer on the server. Please try again.", "translatepress-multilingual"); ?>
+<?php __("The file couldn't be unpacked. Check that the server has free space and the uploads folder is writable.", "translatepress-multilingual"); ?>
 <?php __("The export file could not be created. Check that the uploads folder is writable.", "translatepress-multilingual"); ?>
-<?php __("This file was made with a newer version of TranslatePress. Update TranslatePress on this site, then import it again.", "translatepress-multilingual"); ?>
 <?php __("Exporting page translations for %s", "translatepress-multilingual"); ?>
 <?php __("Finishing page translations", "translatepress-multilingual"); ?>
 <?php __("Exporting theme and plugin strings for %s", "translatepress-multilingual"); ?>
@@ -741,6 +750,7 @@
 <?php __("Creating the export file", "translatepress-multilingual"); ?>
 <?php __("The export stopped because of a database error. Generate the export file again.", "translatepress-multilingual"); ?>
 <?php __("Creating the export file: %d%%", "translatepress-multilingual"); ?>
+<?php __("The file could not be saved on the server. Check that the uploads folder is writable.", "translatepress-multilingual"); ?>
 <?php __("TranslatePress Import & Export Translations", "translatepress-multilingual"); ?>
 <?php __("SEO Pack", "translatepress-multilingual"); ?>
 <?php __("Multiple Languages", "translatepress-multilingual"); ?>
@@ -792,7 +802,7 @@
 <?php __("%1$s of %2$s", "translatepress-multilingual"); ?>
 <?php __("The connection to the server was lost. Reload the page to continue.", "translatepress-multilingual"); ?>
 <?php __("JavaScript is needed to run this.", "translatepress-multilingual"); ?>
-<?php __("The uploaded file is larger than the maximum upload size allowed on this server (%s).", "translatepress-multilingual"); ?>
+<?php __("The file is larger than this server's upload limit (%s).", "translatepress-multilingual"); ?>
 <?php __("The import stopped before it finished this step: %s.", "translatepress-multilingual"); ?>
 <?php __("The settings were already imported.", "translatepress-multilingual"); ?>
 <?php __("This kind of import isn't available on this site.", "translatepress-multilingual"); ?>
@@ -801,16 +811,22 @@
 <?php __("This export file is no longer on the server: it is deleted once it has been downloaded. Generate a new one.", "translatepress-multilingual"); ?>
 <?php __("Back to Import & Export", "translatepress-multilingual"); ?>
 <?php _n("%s translation could not be imported. The notes below say why.", "%s translations could not be imported. The notes below say why.", 1, "translatepress-multilingual"); ?>
+<?php __("The file couldn't be saved. Check that the uploads folder is writable.", "translatepress-multilingual"); ?>
 <?php __("This file was exported from a paid version of TranslatePress, and this site runs the free version. The free version:", "translatepress-multilingual"); ?>
 <?php __("This file needs a paid version of TranslatePress", "translatepress-multilingual"); ?>
 <?php __("supports only two languages", "translatepress-multilingual"); ?>
 <?php __("has no add-ons", "translatepress-multilingual"); ?>
 <?php __("can't translate URL slugs", "translatepress-multilingual"); ?>
 <?php __("Install and activate the paid TranslatePress plugin from your account at translatepress.com, then upload the file again.", "translatepress-multilingual"); ?>
-<?php __("This file has nothing that can be imported.", "translatepress-multilingual"); ?>
+<?php __("There is nothing to import in this file.", "translatepress-multilingual"); ?>
 <?php __("No file was uploaded.", "translatepress-multilingual"); ?>
-<?php __("The uploaded file is empty.", "translatepress-multilingual"); ?>
-<?php __("This isn't a .zip file. Choose the .zip file made with Generate export file on the other site.", "translatepress-multilingual"); ?>
+<?php __("The upload was interrupted before it finished. Please try again.", "translatepress-multilingual"); ?>
+<?php __("The upload failed: the server has no temporary folder for uploads. Ask your host to fix this.", "translatepress-multilingual"); ?>
+<?php __("The upload failed: the server couldn't save the file, possibly because its disk is full. Ask your host to check.", "translatepress-multilingual"); ?>
+<?php __("The upload failed: a PHP extension on the server stopped it. Ask your host to check.", "translatepress-multilingual"); ?>
+<?php __("The upload failed. Please try again.", "translatepress-multilingual"); ?>
+<?php __("The file is empty.", "translatepress-multilingual"); ?>
+<?php __("Choose a .zip export file.", "translatepress-multilingual"); ?>
 <?php __("Importing settings", "translatepress-multilingual"); ?>
 <?php __("Importing page translations for %s", "translatepress-multilingual"); ?>
 <?php __("%s: page translations", "translatepress-multilingual"); ?>
@@ -1111,8 +1127,11 @@
 <?php __("Glossary is available only with the TranslatePress AI engine.", "translatepress-multilingual"); ?>
 <?php __("Select the %s automatic translation engine to add and manage glossary terms. For other translation engines (such as DeepL or Google Translate), glossary functions are available in the translation provider’s dashboard.", "translatepress-multilingual"); ?>
 <?php __("Add Glossary Term", "translatepress-multilingual"); ?>
+<?php __("Warning: a glossary term always replaces what the AI wrote for that term, exactly as you entered it. It does not adapt to the sentence (plural, case, gender). Works best for names and technical terms, less well in running text.", "translatepress-multilingual"); ?>
 <?php __("Define words or phrases that should not be translated automatically, and optionally provide replacements per language.", "translatepress-multilingual"); ?>
 <?php __("The original word or phrase in the default language.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress AI gets a placeholder instead of the term. Useful for terms with multiple words, which the model can split.", "translatepress-multilingual"); ?>
+<?php __("Try it if a term comes out split or doubled. The sentence around it may read less naturally.", "translatepress-multilingual"); ?>
 <?php __("Add Term", "translatepress-multilingual"); ?>
 <?php __("Search glossary terms", "translatepress-multilingual"); ?>
 <?php __("Search terms", "translatepress-multilingual"); ?>
@@ -1142,6 +1161,7 @@
 <?php __("Review %s", "translatepress-multilingual"); ?>
 <?php __("Exported from this site (%1$s) on %2$s, with %3$s as the default language.", "translatepress-multilingual"); ?>
 <?php __("Exported from %1$s on %2$s, with %3$s as the default language.", "translatepress-multilingual"); ?>
+<?php __("Read from the folder \"%s\" inside the .zip file.", "translatepress-multilingual"); ?>
 <?php __("Languages in the file", "translatepress-multilingual"); ?>
 <?php __("On this site now", "translatepress-multilingual"); ?>
 <?php __("(the file's default language)", "translatepress-multilingual"); ?>

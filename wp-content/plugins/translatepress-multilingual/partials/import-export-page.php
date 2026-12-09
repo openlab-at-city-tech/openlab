@@ -197,6 +197,12 @@ $trp_ie_page_url = admin_url( 'admin.php?page=trp_import_export' );
                             ) );
                             ?>
                         </p>
+                        <?php if ( ! empty( $trp_ie_preview['folder'] ) ) : ?>
+                            <div class="trp-ie-notice trp-ie-notice--info"><span><?php
+                                /* translators: %s is a folder name inside a .zip file. */
+                                echo esc_html( sprintf( __( 'Read from the folder "%s" inside the .zip file.', 'translatepress-multilingual' ), $trp_ie_preview['folder'] ) );
+                            ?></span></div>
+                        <?php endif; ?>
 
                         <div class="trp-ie-table-wrap trp-ie-table-wrap--languages" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Languages in the file', 'translatepress-multilingual' ); ?>">
                             <table class="trp-ie-table">

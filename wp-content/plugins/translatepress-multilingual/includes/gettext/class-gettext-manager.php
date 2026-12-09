@@ -665,6 +665,28 @@ class TRP_Gettext_Manager {
 
 
 	/**
+	 * wp_date() does not run the date_i18n filter, so a wrapped format (e.g. Jetpack Forms' email time) needs its own pass.
+	 */
+	public function handle_wp_date_function_for_gettext( $date, $format, $timestamp, $timezone ) {
+		if ( ! is_string( $format ) ) {
+			return $date;
+		}
+
+		// wp_date() passes the format with each unescaped 'r' expanded to DATE_RFC2822, which breaks the markers; undo it.
+		$format = str_replace( DATE_RFC2822, 'r', $format );
+		if ( strpos( $format, '#!trpst#' ) === false ) {
+			return $date;
+		}
+
+		$clean_format = self::strip_gettext_tags( $format );
+		if ( $clean_format === $format ) {
+			return $date;
+		}
+
+		return wp_date( $clean_format, $timestamp, $timezone );
+	}
+
+	/**
 	 * make sure we remove the trp-gettext wrap from the format the date_i18n receives
 	 * ideally if in the gettext filter we would know 100% that a string is a valid date format then we would not wrap it but it seems that it is not easy to determine that ( explore further in the future $d = DateTime::createFromFormat('Y', date('y a') method); )
 	 */

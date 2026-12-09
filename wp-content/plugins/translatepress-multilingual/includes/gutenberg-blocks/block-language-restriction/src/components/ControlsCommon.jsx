@@ -1,4 +1,4 @@
-import { assign } from 'lodash';
+import { assign, uniq } from 'lodash';
 import { __ } from '@wordpress/i18n';
 import {
     __experimentalToggleGroupControl as ToggleGroupControl,
@@ -14,11 +14,38 @@ export default function ControlsCommon({ attributes, setAttributes }) {
 
     const languageNames = Object.keys( allLanguages ).map( key => allLanguages[key] )
 
+    // Older blocks saved language names, which break when a language is renamed. Languages are now saved as codes.
+    const languageNameToCode = trpBlockEditorData.language_name_to_code || {};
+
+    const getLanguageCode = ( value ) => {
+        if ( Object.prototype.hasOwnProperty.call( allLanguages, value ) )
+            return value;
+
+        if ( Object.prototype.hasOwnProperty.call( languageNameToCode, value ) )
+            return languageNameToCode[value];
+
+        return null;
+    };
+
+    // Saved values that can't be matched to a published language are displayed as they are
+    const selectedLanguageNames = ( TrpContentRestriction.selected_languages || [] ).map( ( value ) => {
+        const languageCode = getLanguageCode( value );
+
+        return languageCode !== null ? allLanguages[languageCode] : value;
+    } );
+
     const handleLanguagePick = (newSelectedLanguages) => {
+        const newSelectedLanguageCodes = uniq( newSelectedLanguages.map( ( token ) => {
+            const value        = typeof token === 'string' ? token : token.value;
+            const languageCode = getLanguageCode( value );
+
+            return languageCode !== null ? languageCode : value;
+        } ) );
+
         setAttributes({
               TrpContentRestriction: assign(
                   { ...TrpContentRestriction },
-                  { selected_languages: newSelectedLanguages }
+                  { selected_languages: newSelectedLanguageCodes }
               ),
         });
     };
@@ -71,7 +98,7 @@ export default function ControlsCommon({ attributes, setAttributes }) {
             <FormTokenField
                 label={__("Select language(s)", 'translatepress-multilingual')}
                 suggestions={languageNames}
-                value={TrpContentRestriction.selected_languages}
+                value={selectedLanguageNames}
                 onChange={handleLanguagePick}
                 __experimentalValidateInput={validateInput}
                 __experimentalExpandOnFocus

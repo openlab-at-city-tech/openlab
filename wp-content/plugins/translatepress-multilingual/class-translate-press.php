@@ -84,7 +84,7 @@ class TRP_Translate_Press{
         define( 'TRP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
         define( 'TRP_PLUGIN_BASE', plugin_basename( __DIR__ . '/index.php' ) );
         define( 'TRP_PLUGIN_SLUG', 'translatepress-multilingual' );
-        define( 'TRP_PLUGIN_VERSION', '3.4' );
+        define( 'TRP_PLUGIN_VERSION', '3.4.2' );
 
 	    wp_cache_add_non_persistent_groups(array('trp'));
 
@@ -540,6 +540,7 @@ class TRP_Translate_Press{
 
         /* we need to treat the date_i18n function differently so we remove the gettext wraps */
         $this->loader->add_filter( 'date_i18n', $this->gettext_manager, 'handle_date_i18n_function_for_gettext', 1, 4 );
+        $this->loader->add_filter( 'wp_date', $this->gettext_manager, 'handle_wp_date_function_for_gettext', 1, 4 );
 	    /* strip esc_url() from gettext wraps */
 	    $this->loader->add_filter( 'clean_url', $this->gettext_manager, 'trp_strip_gettext_tags_from_esc_url', 1, 3 );
 	    /* strip sanitize_title() from gettext wraps and apply custom trp_remove_accents */

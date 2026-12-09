@@ -26,7 +26,7 @@ class TRP_Install_Plugins {
                     'wp-webhooks/wp-webhooks.php'
                 ),
                 'install_slug' => 'wp-webhooks/wp-webhooks.php',
-                'plugin_zip'   => 'https://downloads.wordpress.org/plugin/wp-webhooks.3.3.1.zip'
+                'plugin_zip'   => 'https://downloads.wordpress.org/plugin/wp-webhooks.zip'
             )
         );
 
