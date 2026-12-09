@@ -31,14 +31,21 @@ function ass_manage_members_email_update() {
 
 		if ( bp_is_action_variable( 'email', 1 ) && ( bp_is_action_variable( 'no', 2 ) || bp_is_action_variable( 'sum', 2 ) || bp_is_action_variable( 'dig', 2 ) || bp_is_action_variable( 'sub', 2 ) || bp_is_action_variable( 'supersub', 2 ) ) && isset( $bp->action_variables[3] ) && is_numeric( $bp->action_variables[3] ) ) {
 
-			$user_id = $bp->action_variables[3];
-			$action  = $bp->action_variables[2];
+			$user_id  = (int) $bp->action_variables[3];
+			$action   = $bp->action_variables[2];
+			$group_id = bp_get_current_group_id();
 
 			/* Check the nonce first. */
-			check_admin_referer( 'ass_member_email_status' );
+			check_admin_referer( bpges_member_email_status_nonce_action( $user_id, $group_id ) );
 
-			ass_group_subscription( $action, $user_id, bp_get_current_group_id() );
-			bp_core_add_message( __( 'User email status changed successfully', 'buddypress-group-email-subscription' ) );
+			if ( 'no' === bp_get_option( 'ass-admin-can-edit-email' ) ) {
+				bp_core_add_message( __( 'You are not allowed to change the email status of group members.', 'buddypress-group-email-subscription' ), 'error' );
+			} elseif ( ! groups_is_user_member( $user_id, $group_id ) ) {
+				bp_core_add_message( __( 'The email status could not be changed, because the user is not a member of the group.', 'buddypress-group-email-subscription' ), 'error' );
+			} else {
+				ass_group_subscription( $action, $user_id, $group_id );
+				bp_core_add_message( __( 'User email status changed successfully', 'buddypress-group-email-subscription' ) );
+			}
 
 			$redirect_url = bp_get_group_manage_url(
 				bp_get_current_group_id(),
@@ -147,7 +154,7 @@ function ass_admin_notice() {
 		return;
 	}
 
-	if ( 'no' === get_option( 'ass-admin-can-send-email' ) ) {
+	if ( 'no' === bp_get_option( 'ass-admin-can-send-email' ) ) {
 		return;
 	}
 
@@ -158,7 +165,16 @@ function ass_admin_notice() {
 
 	check_admin_referer( 'bpges_admin_notice', 'bpges-admin-notice-nonce' );
 
-	if ( empty( $_POST['ass_admin_notice'] ) ) {
+	// Values are unslashed for sanitization, but are expected to be slashed below.
+	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$_subject = isset( $_POST['ass_admin_notice_subject'] ) && is_string( $_POST['ass_admin_notice_subject'] ) ? $_POST['ass_admin_notice_subject'] : '';
+	$_subject = wp_slash( sanitize_text_field( wp_unslash( $_subject ) ) );
+
+	$notice = isset( $_POST['ass_admin_notice'] ) && is_string( $_POST['ass_admin_notice'] ) ? $_POST['ass_admin_notice'] : '';
+	$notice = wp_slash( wp_kses_post( wp_unslash( $notice ) ) );
+	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+	if ( '' === trim( $notice ) ) {
 		bp_core_add_message( __( 'The email notice was not sent. Please enter email content.', 'buddypress-group-email-subscription' ), 'error' );
 	} else {
 		$group      = groups_get_current_group();
@@ -172,11 +188,10 @@ function ass_admin_notice() {
 
 		$blogname = '[' . get_blog_option( BP_ROOT_BLOG, 'blogname' ) . ']';
 
-		$_subject = $_POST['ass_admin_notice_subject'];
-		$subject  = $_subject . __( ' - sent from the group ', 'buddypress-group-email-subscription' ) . $group_name . ' ' . $blogname;
-		$subject  = apply_filters( 'ass_admin_notice_subject', $subject, $_POST['ass_admin_notice_subject'], $group_name, $blogname );
-		$subject  = ass_clean_subject( $subject, false );
-		$notice   = apply_filters( 'ass_admin_notice_message', $_POST['ass_admin_notice'] );
+		$subject = $_subject . __( ' - sent from the group ', 'buddypress-group-email-subscription' ) . $group_name . ' ' . $blogname;
+		$subject = apply_filters( 'ass_admin_notice_subject', $subject, $_subject, $group_name, $blogname );
+		$subject = ass_clean_subject( $subject, false );
+		$notice  = apply_filters( 'ass_admin_notice_message', $notice );
 
 		$message = sprintf(
 			// translators: 1. Group name; 2. Message content; 3. Group link.
@@ -208,9 +223,6 @@ To view this group log in and follow the link below:
 
 		$user_ids = BP_Groups_Member::get_group_member_ids( $group_id );
 
-		add_filter( 'bp_ass_send_activity_notification_for_user', '__return_true' );
-		add_filter( 'bp_ges_add_to_digest_queue_for_user', '__return_false' );
-
 		// Fake it.
 		$_a          = new stdClass();
 		$_a->item_id = $group_id;
@@ -231,9 +243,6 @@ To view this group log in and follow the link below:
 			)
 		);
 		add_action( 'bp_activity_after_save', 'ass_group_notification_activity', 50 );
-
-		remove_filter( 'bp_ass_send_activity_notification_for_user', '__return_true' );
-		remove_filter( 'bp_ges_remove_to_digest_queue_for_user', '__return_false' );
 
 		if ( ! $activity_id ) {
 			return;
@@ -271,9 +280,16 @@ function ass_save_welcome_email() {
 			return;
 		}
 
+		if ( 'no' === bp_get_option( 'ass-admin-can-send-email' ) ) {
+			return;
+		}
+
 		check_admin_referer( 'ass_email_options' );
 
-		$values = stripslashes_deep( $_POST['ass_welcome_email'] );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$values = isset( $_POST['ass_welcome_email'] ) ? wp_unslash( $_POST['ass_welcome_email'] ) : array();
+		$values = bpges_sanitize_welcome_email( $values );
+
 		groups_update_groupmeta( bp_get_current_group_id(), 'ass_welcome_email', $values );
 
 		bp_core_add_message( __( 'The welcome email option has been saved.', 'buddypress-group-email-subscription' ) );

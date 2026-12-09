@@ -32,13 +32,10 @@ function bpges_use_new_options_panel() {
 }
 
 /**
- * Enqueues van11y-accessible-modal-tooltip-aria.
- *
- * Used for new options panel.
+ * Enqueues the script for the new options panel.
  *
  * @since 4.0.0
- *
- * @link https://github.com/nico3333fr/van11y-accessible-modal-tooltip-aria/blob/master/LICENSE
+ * @since 4.3.0 Uses our own script, in place of van11y-accessible-modal-tooltip-aria.
  */
 add_action(
 	'bp_enqueue_scripts',
@@ -48,8 +45,8 @@ add_action(
 		}
 
 		wp_enqueue_script(
-			'van11y-accessible-modal-tooltip-aria',
-			'https://cdn.rawgit.com/nico3333fr/van11y-accessible-modal-tooltip-aria/e3518090/dist/van11y-accessible-modal-tooltip-aria.min.js',
+			'bpges-options-panel',
+			plugins_url( 'bp-activity-subscription-panel.js', __FILE__ ),
 			[],
 			md5( GES_REVISION_DATE ),
 			true

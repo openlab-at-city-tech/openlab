@@ -60,7 +60,19 @@ function bpges_process_digest_for_user( $user_id, $type, $timestamp, $is_preview
 
 	// Sort by group.
 	$sorted_by_group = array();
+	$can_receive     = array();
+	$discarded_ids   = array();
 	foreach ( $items as $item ) {
+		if ( ! isset( $can_receive[ $item->group_id ] ) ) {
+			$can_receive[ $item->group_id ] = bpges_user_can_receive_group_email( $user_id, $item->group_id );
+		}
+
+		// Membership may have changed since the item was queued.
+		if ( ! $can_receive[ $item->group_id ] ) {
+			$discarded_ids[] = $item->id;
+			continue;
+		}
+
 		if ( ! isset( $sorted_by_group[ $item->group_id ] ) ) {
 			$sorted_by_group[ $item->group_id ] = array();
 		}
@@ -77,7 +89,7 @@ function bpges_process_digest_for_user( $user_id, $type, $timestamp, $is_preview
 
 	if ( ! $is_preview ) {
 		// Collate queued-item IDs for bulk deletion.
-		$to_delete_ids = array();
+		$to_delete_ids = $discarded_ids;
 		foreach ( $items as $item ) {
 			$group_id    = $item->group_id;
 			$activity_id = $item->activity_id;
@@ -126,8 +138,6 @@ function bpges_generate_digest( $user_id, $type, $group_activity_ids, $is_previe
 	$footer = apply_filters( 'ass_digest_footer', $footer, $type );
 
 	// initialize some strings
-	$bp = buddypress();
-
 	$summary          = '';
 	$activity_message = '';
 	$body             = '';
@@ -155,7 +165,7 @@ function bpges_generate_digest( $user_id, $type, $group_activity_ids, $is_previe
 	// Keep an unmodified copy of the activity IDs to be passed to filters.
 	$group_activity_ids_pristine = $group_activity_ids;
 
-	$header = "<div class=\"digest-header\" {$ass_email_css['title']}>$title " . esc_html__( 'at', 'buddypress-group-email-subscription' ) . " <a href='" . esc_url( $bp->root_domain ) . "'>$blogname</a></div>\n\n";
+	$header = "<div class=\"digest-header\" {$ass_email_css['title']}>$title " . esc_html__( 'at', 'buddypress-group-email-subscription' ) . " <a href='" . esc_url( bp_get_root_url() ) . "'>$blogname</a></div>\n\n";
 
 	$message = apply_filters( 'ass_digest_header', $header, $title, $ass_email_css['title'] );
 
@@ -178,7 +188,7 @@ function bpges_generate_digest( $user_id, $type, $group_activity_ids, $is_previe
 		$activity_ids_raw = $activity_ids;
 		$activity_ids     = [];
 		foreach ( $activity_ids_raw as $activity_id_raw ) {
-			if ( bp_ges_activity_is_valid_for_digest( $activity_id_raw, $type, $userdata->user_id ) ) {
+			if ( bp_ges_activity_is_valid_for_digest( $activity_id_raw, $type, $user_id ) ) {
 				$activity_ids[] = $activity_id_raw;
 			}
 		}
@@ -225,19 +235,13 @@ function bpges_generate_digest( $user_id, $type, $group_activity_ids, $is_previe
 	$message .= $activity_message;
 	$body    .= $activity_message;
 
-	// user is subscribed to "New Topics"
-	// add follow help text only if bundled forums are enabled
-	if ( 'sum' === $type && class_exists( 'BP_Forums_Component' ) ) {
-		$message .= apply_filters( 'ass_summary_follow_topic', "<div {$ass_email_css['follow_topic']}>" . wp_kses_post( "How to follow a topic: to get email updates for a specific topic, click the topic title - then on the webpage click the <i>Follow this topic</i> button. (If you don't see the button you need to login first.)", 'buddypress-group-email-subscription' ) . "</div>\n", $ass_email_css['follow_topic'] );
-	}
-
 	$message .= $footer;
 
 	// translators: link to user's My Groups panel.
 	$unsubscribe_message = "\n\n" . sprintf( esc_html__( 'To disable these notifications per group please login and go to: %s where you can change your email settings for each group.', 'buddypress-group-email-subscription' ), '<a href="' . esc_url( $user_groups_url ) . '">' . esc_html__( 'My Groups', 'buddypress-group-email-subscription' ) . '</a>' );
 
 	if ( 'yes' === bp_get_option( 'ass-global-unsubscribe-link' ) ) {
-		$unsubscribe_link     = esc_url( "$user_url?bpass-action=unsubscribe&access_key=" . md5( $user_id . 'unsubscribe' . wp_salt() ) );
+		$unsubscribe_link     = esc_url( ass_get_group_unsubscribe_link_for_user( $user_id, 0, true ) );
 		$unsubscribe_message .= "\n\n<br><br><a class=\"digest-unsubscribe-link\" href=\"$unsubscribe_link\">" . esc_html__( 'Disable these notifications for all my groups at once.', 'buddypress-group-email-subscription' ) . '</a>';
 	}
 
@@ -246,9 +250,7 @@ function bpges_generate_digest( $user_id, $type, $group_activity_ids, $is_previe
 	$message .= '</div>';
 
 	if ( $is_preview ) {
-		// Escaped as it's built.
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo $message;
+		echo wp_kses_post( $message );
 		return;
 	}
 
@@ -473,9 +475,7 @@ function ass_digest_format_item_group( $group_id, $activity_ids, $type, $group_n
 	$group_permalink = bp_get_group_url( $group_id );
 	$group_name_link = '<a class="item-group-group-link" href="' . esc_url( $group_permalink ) . '" name="' . $group_slug . '">' . $group_name . '</a>';
 
-	$userdomain = ass_digest_get_user_domain( $user_id );
-
-	$unsubscribe_link    = "$userdomain?bpass-action=unsubscribe&group=$group_id&access_key=" . md5( "{$group_id}{$user_id}unsubscribe" . wp_salt() );
+	$unsubscribe_link    = esc_url( ass_get_group_unsubscribe_link_for_user( $user_id, $group_id ) );
 	$gnotifications_link = ass_get_login_redirect_url( $group_permalink . 'notifications/' );
 
 	// add the group title bar
@@ -577,7 +577,7 @@ function ass_digest_format_item( $item, $type ) {
 		$view_link = $item->primary_link;
 	}
 
-	$item_message .= ' - <a ' . esc_url( $ass_email_css['view_link'] ) . ' class="digest-item-view-link" href="' . esc_url( ass_get_login_redirect_url( $view_link ) ) . '">' . esc_html__( 'View', 'buddypress-group-email-subscription' ) . '</a>';
+	$item_message .= ' - <a ' . $ass_email_css['view_link'] . ' class="digest-item-view-link" href="' . esc_url( ass_get_login_redirect_url( $view_link ) ) . '">' . esc_html__( 'View', 'buddypress-group-email-subscription' ) . '</a>';
 
 	$item_message .= "</div>\n\n";
 
@@ -809,6 +809,19 @@ add_filter( 'cron_schedules', 'ass_cron_add_weekly' );
 
 
 function ass_set_daily_digest_time( $hours, $minutes ) {
+	if ( ! is_numeric( $hours ) || ! is_numeric( $minutes ) ) {
+		return;
+	}
+
+	$hours   = (int) $hours;
+	$minutes = (int) $minutes;
+	if ( $hours < 0 || $hours > 23 || $minutes < 0 || $minutes > 59 ) {
+		return;
+	}
+
+	$hours   = sprintf( '%02d', $hours );
+	$minutes = sprintf( '%02d', $minutes );
+
 	$the_time = gmdate( 'Y-m-d' ) . ' ' . $hours . ':' . $minutes;
 
 	$the_timestamp = strtotime( $the_time );
@@ -856,6 +869,12 @@ function ass_set_daily_digest_time( $hours, $minutes ) {
 
 // Takes the numeral equivalent of a $day: 0 for Sunday, 1 for Monday, etc
 function ass_set_weekly_digest_time( $day ) {
+	if ( ! is_numeric( $day ) || (int) $day < 0 || (int) $day > 6 ) {
+		return;
+	}
+
+	$day = (string) (int) $day;
+
 	$next_weekly = wp_next_scheduled( 'ass_digest_event' );
 	if ( ! $next_weekly ) {
 		$next_weekly = time() + 60;
@@ -982,7 +1001,7 @@ function bpges_digest_css() {
 	$ass_email_css['item_action']  = 'style="color:#888;"';
 	$ass_email_css['item_date']    = 'style="font-size:85%; color:#bbb; margin-left:8px;"';
 	$ass_email_css['item_content'] = 'style="color:#333;"';
-	$ass_email_css['view_link']    = 'style="";';
+	$ass_email_css['view_link']    = 'style=""';
 	$ass_email_css['item_weekly']  = 'style="color:#888; padding:4px 10px 0"'; // used in weekly in place of other item_ above
 	$ass_email_css['footer']       = 'class="ass-footer" style="margin:25px 0 0; padding-top:5px; border-top:1px #bbb solid;"';
 
