@@ -593,6 +593,26 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 			return offsetTop;
 		}
 
+		// Resolve a URL hash to its target element. Uses getElementById instead of querySelector so
+		// hashes that are not valid CSS selectors (e.g. "#foo=bar/baz" or "#123") never throw a SyntaxError.
+		// Like native fragment navigation, the raw id is tried first and the percent-decoded id second.
+		const getScrollTarget = ( hash ) => {
+			if ( ! hash || '#' === hash ) {
+				return null;
+			}
+			const id = hash.slice( 1 );
+			const target = document.getElementById( id );
+			if ( target ) {
+				return target;
+			}
+			try {
+				return document.getElementById( decodeURIComponent( id ) );
+			} catch ( err ) {
+				// Malformed percent-encoding cannot be decoded, so there is no second id to try.
+				return null;
+			}
+		};
+
 		const scrollToIDHandler = ( e, hash = null ) => {
 
 			let offset = 0;
@@ -622,7 +642,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 
 				const href = hash ? hash : e.target?.closest( 'a' ).hash;
 				if (href) {
-					const scrollId = document.querySelector(href);
+					const scrollId = getScrollTarget( href );
 					if (scrollId) {
 						const elementOffsetTop = getOffsetTop( scrollId );
 						if ( typeof astraAddon !== 'undefined' && Number( astraAddon.sticky_hide_on_scroll ) && window?.scrollY  < elementOffsetTop ) {
@@ -670,7 +690,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 						});
 					}
 
-					const scrollId = document.querySelector(link.hash);
+					const scrollId = getScrollTarget( link.hash );
 					if (scrollId) {
 						const scrollOffsetTop = getOffsetTop(scrollId) - offset;
 						if (scrollOffsetTop) {

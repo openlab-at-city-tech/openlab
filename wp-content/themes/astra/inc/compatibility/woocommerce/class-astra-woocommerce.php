@@ -286,7 +286,7 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 
 				$html = apply_filters( 'astra_addon_shop_cards_buttons_html', $markup, $product );
 
-				echo do_shortcode( $html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-escaped markup; do_shortcode() intentionally omitted so a shortcode in the request-derived card link cannot be executed.
 			}
 		}
 
@@ -2550,6 +2550,17 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 				}
 			}
 
+			// Flex ignores Astra Pro's text-align: right on the modern Thank You page, so right-align the order action buttons here.
+			if ( astra_has_pro_woocommerce_addon() && ! defined( 'CARTFLOWS_VER' ) && astra_get_option( 'checkout-modern-order-received' ) && is_order_received_page() ) {
+				$css_output .= astra_parse_css(
+					array(
+						'.woocommerce-checkout.woocommerce-order-received .woocommerce-order .woocommerce-order-details .order-actions--heading + td' => array(
+							'justify-content' => 'flex-end',
+						),
+					)
+				);
+			}
+
 			if ( ! is_shop() && ! is_product() ) {
 
 				$css_output .= astra_parse_css(
@@ -3639,9 +3650,6 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 
 				/** @psalm-suppress PossiblyFalseOperand */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 				$current_url = substr( $customize_link, strpos( $customize_link, '?url=' ) + 1 );
-				/** @psalm-suppress PossiblyFalseOperand */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
-
-				$wp_admin_bar->remove_node( 'customize' );
 
 				if ( is_product() ) {
 					$customize_link = admin_url( 'customize.php' ) . '?autofocus[section]=section-woo-shop-single&' . $current_url;
@@ -3659,18 +3667,13 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 					$customize_link = admin_url( 'customize.php' ) . '?autofocus[section]=woocommerce_product_catalog&' . $current_url;
 				}
 
-				$customize_node = array(
-					'id'    => 'customize',
-					'title' => __( 'Customize', 'astra' ),
-					'href'  => $customize_link,
-					'meta'  => array(
-						'class' => 'hide-if-no-customize',
-					),
+				// Update only the link of the existing node, so core's title, meta and icon (WP 7.2+) are kept.
+				$wp_admin_bar->add_node(
+					array(
+						'id'   => 'customize',
+						'href' => (string) $customize_link,
+					)
 				);
-
-				/** @psalm-suppress InvalidArgument */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
-				$wp_admin_bar->add_node( $customize_node );
-				/** @psalm-suppress InvalidArgument */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 			}
 		}
 

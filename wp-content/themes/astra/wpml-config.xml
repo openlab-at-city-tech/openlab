@@ -94,8 +94,14 @@
 			<key name="header-main-rt-section-button-text"/>
 			<key name="header-main-rt-section-button-link"/>
 			<key name="header-main-menu-label"/>
+			<key name="mobile-header-menu-label"/>
 			<key name="blog-read-more-text"/>
 			<key name="blog-load-more-text"/>
+			<key name="blog-excerpt-marker"/>
+			<key name="blog-meta-author-avatar-prefix-label"/>
+			<key name="section-search-page-title-custom-title"/>
+			<key name="section-search-page-title-found-custom-description"/>
+			<key name="section-search-page-title-not-found-custom-description"/>
 			<key name="header-search-box-placeholder"/>
 			<key name="below-header-section-1-html"/>
 			<key name="below-header-section-2-html"/>
@@ -115,6 +121,7 @@
 			<key name="edd-archive-variable-button-text"/>
 			<key name="woo-cart-button-text"/>
 			<key name="single-product-shipping-text"/>
+			<key name="single-product-payment-text"/>
 			<key name="woo-header-cart-label-display"/>
 			<key name="ast-dynamic-archive-post-custom-title"/>
 			<key name="ast-dynamic-archive-post-custom-description"/>

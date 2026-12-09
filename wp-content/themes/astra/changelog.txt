@@ -1,5 +1,21 @@
 *** Astra Changelog ***
 
+2026-12-08 - version 4.14.4
+* New: Breadcrumbs - SureRank is now available as a Breadcrumb Source in the Customizer when SureRank Pro's Breadcrumbs module is enabled, styled by Astra's controls.
+* Improvement: Accessibility - Decorative SVG icons like menu arrows, scroll to top, mobile toggle, cart and social icons now set aria-hidden on the svg, so WAVE no longer flags missing alt text.
+* Improvement: Compatibility with WordPress 7.2.
+* Fix: WooCommerce - The Sticky Add to Cart bar did not appear when scrolling on mobile for products with multiple gallery images.
+* Fix: WooCommerce - Removed references to .eot font files that WooCommerce no longer ships, which site-audit tools reported as broken links (404).
+* Fix: WooCommerce - The Pay and Cancel buttons on the My Account order details page no longer touch each other when they stack on mobile.
+* Fix: WooCommerce - The Customize icon was missing from the admin bar on WooCommerce pages on WordPress 7.2.
+* Fix: Header Builder - Off-Canvas Menu now applies the Menu Color hover text and background to sub-menu items on tablet and mobile.
+* Fix: Header Builder - With Astra Pro sticky header and Shrink off, the mega menu and dropdowns now open below the sticky header instead of inside it.
+* Fix: Site Builder - The Site Builder link in the admin showed "page does not exist" with Astra Pro active on WordPress 7.2.
+* Fix: Smooth Scroll to ID - Links and URLs with hashes like #2024-plans or #v1.2 now scroll smoothly, and hashes that aren't element IDs no longer cause a console error.
+* Fix: WPML - The mobile menu toggle label, blog excerpt marker, author prefix, search page headings and WooCommerce payments title are now translatable.
+* Fix: Accessibility - The Skip to Content link now becomes visible on keyboard focus when WooCommerce is active, even on sites that remove the WordPress block styles.
+* Security: WooCommerce - A shortcode placed in a modern shop card product link can no longer be run by unauthenticated visitors. (Props - Luke Eldridge / Patchstack)
+
 2026-11-12 - version 4.14.3
 * Fix: WooCommerce - The Pay and Cancel buttons on the My Account order details page no longer touch each other, and the Actions label now lines up with them.
 * Fix: Header - The mobile header appeared while titles and content kept their desktop styles at a browser width of exactly 922px; the header and tablet styles now switch at the same breakpoint.

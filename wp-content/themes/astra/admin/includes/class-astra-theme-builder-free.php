@@ -55,6 +55,8 @@ if ( ! class_exists( 'Astra_Theme_Builder_Free' ) ) {
 				add_action( 'admin_init', array( $this, 'astra_theme_builder_disable_notices' ) );
 			}
 			add_action( 'admin_page_access_denied', array( $this, 'astra_theme_builder_access_denied_redirect' ) );
+			// WP 7.2+ fires this instead of 'admin_page_access_denied' for unregistered admin pages.
+			add_action( 'wp_admin_page_not_found', array( $this, 'astra_theme_builder_access_denied_redirect' ) );
 		}
 
 		/**

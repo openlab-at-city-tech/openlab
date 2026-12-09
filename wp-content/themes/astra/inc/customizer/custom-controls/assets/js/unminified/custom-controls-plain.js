@@ -40,7 +40,7 @@
 			$( '.customize-control-ast-font-family select' ).each( function(e) {
 
 				if( 'undefined' != typeof astra.customizer ) {
-					var fonts = astra.customizer.settings.google_fonts;
+					var fonts = AstTypography._fontOptionsHtml();
 					var optionName = $(this).data('name');
 
 					$(this).html( fonts );
@@ -57,6 +57,96 @@
 			$( '.customize-control-ast-font-family select' ).each( AstTypography._initFont );
 			// Added select2 for all font family & font variant.
 			$('.customize-control-ast-font-family select').selectWoo();
+		},
+
+		/**
+		 * Build the "Google" optgroup from the AJAX-loaded font list (AstFontFamilies.google).
+		 *
+		 * Values match what PHP used to emit: `'Font Name', category`.
+		 *
+		 * @since x.x.x
+		 * @return {String} optgroup HTML, or '' while the list has not loaded yet.
+		 */
+		_getGoogleFontOptions: function()
+		{
+			if ( 'undefined' == typeof AstFontFamilies || ! AstFontFamilies.google || ! Object.keys( AstFontFamilies.google ).length ) {
+				return '';
+			}
+			if ( AstTypography._googleOptionsCache ) {
+				return AstTypography._googleOptionsCache;
+			}
+			var $group = $( '<optgroup>' ).attr( 'label', 'Google' );
+			Object.keys( AstFontFamilies.google ).forEach( function( name ) {
+				var category = AstFontFamilies.google[ name ][1] || '';
+				$group.append( $( '<option>' ).val( "'" + name + "', " + category ).text( name ) );
+			} );
+			AstTypography._googleOptionsCache = $group.prop( 'outerHTML' );
+			return AstTypography._googleOptionsCache;
+		},
+
+		/**
+		 * Full option list for a font family select: default + system fonts + hook output from PHP,
+		 * followed by the Google fonts built client-side.
+		 *
+		 * @since x.x.x
+		 * @return {String}
+		 */
+		_fontOptionsHtml: function()
+		{
+			var base = ( 'undefined' != typeof astra && astra.customizer && astra.customizer.settings ) ? astra.customizer.settings.google_fonts : '';
+			return base + AstTypography._getGoogleFontOptions();
+		},
+
+		/**
+		 * Append the Google optgroup to font selects that were rendered before the font list loaded.
+		 *
+		 * @since x.x.x
+		 */
+		_appendGoogleFontsToSelects: function()
+		{
+			var options = AstTypography._getGoogleFontOptions();
+			if ( ! options ) {
+				return;
+			}
+			$( 'select.ast-font-family, .customize-control-ast-font-family select' ).each( function() {
+				var $select = $( this );
+				if ( $select.find( 'optgroup[label="Google"]' ).length ) {
+					return;
+				}
+				var current = $select.val() || $select.data( 'value' );
+				$select.append( options );
+				if ( ! current ) {
+					return;
+				}
+				// Re-select the saved value (it had no matching option before) and refresh the select2 label.
+				$select.val( current ).trigger( 'change.select2' );
+
+				// The weight list was built while the Google list was empty, so it fell back to 400/600.
+				// Rebuild it from the real variants without firing change (the setting itself is unchanged).
+				var fontName = AstTypography._cleanGoogleFonts( current );
+				if ( ! AstFontFamilies.google[ fontName ] ) {
+					return;
+				}
+				$( ".ast-font-weight[data-connected-control='" + $select.data( 'name' ) + "']" ).each( function() {
+					var $weight = $( this ),
+					weightValue = $weight.val() || $weight.data( 'value' ),
+					weights     = [ 'inherit' ].concat( AstTypography._getWeightObject( fontName ) ),
+					html        = '';
+					astraTypo[ 'inherit' ] = $weight.data( 'inherit' );
+					// Same fallback as _setFontWeightOptions / generateDropdownHtml: a saved weight the font
+					// does not offer selects the first entry explicitly instead of leaving nothing selected.
+					if ( -1 === $.inArray( weightValue, weights ) ) {
+						weightValue = weights[0];
+					}
+					weights.forEach( function( weight ) {
+						if ( weight.includes( 'italic' ) ) {
+							return;
+						}
+						html += '<option value="' + weight + '"' + ( weight == weightValue ? ' selected="selected"' : '' ) + '>' + astraTypo[ weight ] + '</option>';
+					} );
+					$weight.html( html );
+				} );
+			} );
 		},
 
 		/**
@@ -214,6 +304,10 @@
 			}
 		}
 	};
+
+	// Bound once at load: no control type has to be present for a modal rendered before the
+	// AJAX font list arrived to be completed when customizer-google-fonts.js fires the event.
+	$( document ).on( 'astraGoogleFontsLoaded', AstTypography._appendGoogleFontsToSelects );
 
 })( jQuery );
 

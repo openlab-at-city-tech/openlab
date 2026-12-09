@@ -1331,7 +1331,8 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			wp_enqueue_script(
 				'astra-google-fonts-loader',
 				ASTRA_THEME_URI . 'assets/js/' . $dir_name . '/customizer-google-fonts' . $file_prefix . '.js',
-				array( 'jquery', 'customize-controls' ),
+				// AstTypography (plain controls script) must be loaded first: it binds the astraGoogleFontsLoaded listener.
+				array( 'jquery', 'customize-controls', 'astra-custom-control-plain-script' ),
 				ASTRA_THEME_VERSION,
 				true
 			);
@@ -2003,7 +2004,12 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 		}
 
 		/**
-		 * Generates HTML for font dropdown.
+		 * Generates HTML for the font dropdown: default, system fonts and anything added on
+		 * `astra_customizer_font_list`.
+		 *
+		 * Google fonts are no longer inlined here. The list arrives through the `astra_load_google_fonts`
+		 * AJAX call (see customizer-google-fonts.js) and AstTypography._fontOptionsHtml() appends the
+		 * "Google" optgroup client-side, which keeps ~140 KB of HTML out of every customizer load.
 		 *
 		 * @return string
 		 */
@@ -2017,7 +2023,6 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			<optgroup label="<?php echo esc_attr_e( 'Other System Fonts', 'astra' ); ?>">
 				<?php
 				$system_fonts = Astra_Font_Families::get_system_fonts();
-				$google_fonts = Astra_Font_Families::get_google_fonts();
 
 				foreach ( $system_fonts as $name => $variants ) {
 					?>
@@ -2032,20 +2037,7 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			 * Filter to add custom font list into customizer.
 			 */
 			do_action( 'astra_customizer_font_list', '' );
-			?>
 
-			<optgroup label="Google">
-				<?php
-				foreach ( $google_fonts as $name => $single_font ) {
-					$category = astra_get_prop( $single_font, '1' );
-					?>
-					<option value="<?php echo "'" . esc_attr( $name ) . "', " . esc_attr( $category ); ?>"><?php echo esc_html( $name ); ?></option>
-					<?php
-				}
-				?>
-			</optgroup>
-
-			<?php
 			return ob_get_clean();
 		}
 
@@ -2079,7 +2071,8 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			$localize_array = array(
 				'headerBreakpoint'                     => astra_header_break_point(),
 				'includeAnchorsInHeadindsCss'          => Astra_Dynamic_CSS::anchors_in_css_selectors_heading(),
-				'googleFonts'                          => Astra_Font_Families::get_google_fonts(),
+				// customizer-preview.js only asks `fontName in googleFonts`; ship the names, not the variants.
+				'googleFonts'                          => array_fill_keys( array_keys( Astra_Font_Families::get_google_fonts() ), true ),
 				'page_builder_button_style_css'        => Astra_Dynamic_CSS::page_builder_button_style_css(),
 				'elementor_default_color_font_setting' => Astra_Dynamic_CSS::elementor_default_color_font_setting(),
 				'dynamic_partial_options'              => self::$dynamic_options['partials'],
