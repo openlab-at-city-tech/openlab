@@ -1,15 +1,15 @@
-# Copyright (C) 2022 Erick Hitter
+# Copyright (C) 2026 Erick Hitter
 # This file is distributed under the same license as the Taxonomy Dropdown Widget package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Taxonomy Dropdown Widget 2.3.3\n"
+"Project-Id-Version: Taxonomy Dropdown Widget 2.3.4\n"
 "Report-Msgid-Bugs-To: "
 "https://wordpress.org/support/plugin/tag-dropdown-widget\n"
-"POT-Creation-Date: 2022-06-25 19:33:06+00:00\n"
+"POT-Creation-Date: 2026-12-06 04:20:54+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2022-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: en\n"
@@ -25,119 +25,119 @@ msgstr ""
 "X-Textdomain-Support: yes\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: tag-dropdown-widget.php:566
+#: tag-dropdown-widget.php:569
 msgid "Basic Settings"
 msgstr ""
 
-#: tag-dropdown-widget.php:569
+#: tag-dropdown-widget.php:572
 msgid "Taxonomy"
 msgstr ""
 
-#: tag-dropdown-widget.php:578
+#: tag-dropdown-widget.php:581
 msgid "Title:"
 msgstr ""
 
-#: tag-dropdown-widget.php:583
+#: tag-dropdown-widget.php:586
 msgid "Default dropdown item:"
 msgstr ""
 
-#: tag-dropdown-widget.php:587
+#: tag-dropdown-widget.php:590
 msgid "Order"
 msgstr ""
 
-#: tag-dropdown-widget.php:590
+#: tag-dropdown-widget.php:593
 msgid "Order terms by:"
 msgstr ""
 
-#: tag-dropdown-widget.php:593
+#: tag-dropdown-widget.php:596
 msgid "Name"
 msgstr ""
 
-#: tag-dropdown-widget.php:596
+#: tag-dropdown-widget.php:599
 msgid "Post count"
 msgstr ""
 
-#: tag-dropdown-widget.php:600
+#: tag-dropdown-widget.php:603
 msgid "Order terms:"
 msgstr ""
 
-#: tag-dropdown-widget.php:603
+#: tag-dropdown-widget.php:606
 msgid "Ascending"
 msgstr ""
 
-#: tag-dropdown-widget.php:606
+#: tag-dropdown-widget.php:609
 msgid "Descending"
 msgstr ""
 
-#: tag-dropdown-widget.php:609
+#: tag-dropdown-widget.php:612
 msgid "Term Display"
 msgstr ""
 
-#: tag-dropdown-widget.php:612
+#: tag-dropdown-widget.php:615
 msgid "Limit number of terms shown to:"
 msgstr ""
 
-#: tag-dropdown-widget.php:614
+#: tag-dropdown-widget.php:617
 msgid "Enter <strong>0</strong> for no limit."
 msgstr ""
 
-#: tag-dropdown-widget.php:618
+#: tag-dropdown-widget.php:621
 msgid "Trim long term names to <em>x</em> characters:</label>"
 msgstr ""
 
-#: tag-dropdown-widget.php:620
+#: tag-dropdown-widget.php:623
 msgid "Enter <strong>0</strong> to show full tag names."
 msgstr ""
 
-#: tag-dropdown-widget.php:624
+#: tag-dropdown-widget.php:627
 msgid "Indicator that term names are trimmed:"
 msgstr ""
 
-#: tag-dropdown-widget.php:626
+#: tag-dropdown-widget.php:629
 msgid "Leave blank to use an elipsis (&hellip;)."
 msgstr ""
 
-#: tag-dropdown-widget.php:631
+#: tag-dropdown-widget.php:634
 msgid "Include terms that aren't assigned to any objects (empty terms)."
 msgstr ""
 
-#: tag-dropdown-widget.php:636
+#: tag-dropdown-widget.php:639
 msgid "Display object (post) counts after term names."
 msgstr ""
 
-#: tag-dropdown-widget.php:639
+#: tag-dropdown-widget.php:642
 msgid "Include/Exclude Terms"
 msgstr ""
 
-#: tag-dropdown-widget.php:642
+#: tag-dropdown-widget.php:645
 msgid "Include/exclude terms:"
 msgstr ""
 
-#: tag-dropdown-widget.php:645
+#: tag-dropdown-widget.php:648
 msgid "Include only the term IDs listed below"
 msgstr ""
 
-#: tag-dropdown-widget.php:648
+#: tag-dropdown-widget.php:651
 msgid "Exclude the term IDs listed below"
 msgstr ""
 
-#: tag-dropdown-widget.php:652
+#: tag-dropdown-widget.php:655
 msgid "Term IDs to include/exclude based on above setting:"
 msgstr ""
 
-#: tag-dropdown-widget.php:654
+#: tag-dropdown-widget.php:657
 msgid "Enter comma-separated list of term IDs."
 msgstr ""
 
-#: tag-dropdown-widget.php:657
+#: tag-dropdown-widget.php:660
 msgid "Advanced"
 msgstr ""
 
-#: tag-dropdown-widget.php:660
+#: tag-dropdown-widget.php:663
 msgid "Show terms assigned to at least this many posts:"
 msgstr ""
 
-#: tag-dropdown-widget.php:662
+#: tag-dropdown-widget.php:665
 msgid "Set to <strong>0</strong> to display all terms matching the above criteria."
 msgstr ""
 

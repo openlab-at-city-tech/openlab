@@ -5,7 +5,7 @@
  * Plugin URI: https://ethitter.com/plugins/taxonomy-dropdown-widget/
  * Description: Creates a dropdown list of non-hierarchical taxonomies as an alternative to the term (tag) cloud. Widget provides numerous options to tailor the output to fit your site. Dropdown function can also be called directly for use outside of the widget. Formerly known as <strong><em>Tag Dropdown Widget</em></strong>.
  * Author: Erick Hitter
- * Version: 2.3.3
+ * Version: 2.3.4
  * Author URI: https://ethitter.com/
  * Text Domain: tag-dropdown-widget
  * Domain Path: /languages/
@@ -209,7 +209,7 @@ class taxonomy_dropdown_widget_plugin {
 				if ( is_string( $options['incexc_ids'] ) ) {
 					$options['incexc_ids'] = explode( ',', $options['incexc_ids'] );
 					$options['incexc_ids'] = array_map( 'absint', $options['incexc_ids'] );
-					$options['incexc_ids'] = array_filter( $options['incexc_ids'] );
+					$options['incexc_ids'] = array_values( array_filter( $options['incexc_ids'] ) );
 				}
 
 				// Find stored term to update and do so
@@ -218,7 +218,10 @@ class taxonomy_dropdown_widget_plugin {
 				if ( false === $key_to_update ) {
 					continue;
 				} else {
-					$all_widget_options[ $key ]['incexc_ids'][ $key_to_update ] = $new_id;
+					$options['incexc_ids'][ $key_to_update ] = $new_id;
+
+					// Store the full array, as the saved value may still be a legacy string.
+					$all_widget_options[ $key ]['incexc_ids'] = $options['incexc_ids'];
 				}
 			}
 		}
