@@ -7,6 +7,8 @@ use FileBird\Controller\Controller;
 defined( 'ABSPATH' ) || exit;
 
 class WPML extends Controller {
+	const FOLDER_NAME_CONTEXT = 'FileBird Folders';
+
 	private static $instance = null;
 
 	protected $post_translations;
@@ -34,6 +36,8 @@ class WPML extends Controller {
 		add_filter( 'wpml_post_parse_query', array( $this, 'postParseQuery' ) );
 		add_action( 'wp_ajax_fbv_sync_wpml', array( $this, 'syncWPML' ) );
 		add_filter( 'fbv_data', array( $this, 'fbv_data' ), 10, 1 );
+		add_filter( 'fbv_folder_name', array( $this, 'translate_folder_name' ), 10, 2 );
+		add_action( 'admin_init', array( $this, 'register_folder_names' ) );
 
 		if ( ! isset( $this->cpt_sync_options['attachment'] ) || $this->cpt_sync_options['attachment'] != '0' ) {
 			add_filter( 'fbv_get_count_query', array( $this, 'fbv_get_count_query' ), 10, 3 );
@@ -71,6 +75,57 @@ class WPML extends Controller {
 		$data['icl_lang'] = apply_filters( 'wpml_current_language', null );
 
 		return $data;
+	}
+
+	public function translate_folder_name( $name, $lang = null ) {
+		$lang = empty( $lang ) ? apply_filters( 'wpml_current_language', null ) : $lang;
+
+		if ( empty( $lang ) || 'all' === $lang ) {
+			return $name;
+		}
+
+		return apply_filters( 'wpml_translate_single_string', $name, self::FOLDER_NAME_CONTEXT, $this->folder_string_name( $name ), $lang );
+	}
+
+	/**
+	 * Folder names reach the String Translation list when it is opened, which also covers folders made by an import.
+	 */
+	public function register_folder_names() {
+		if ( ! $this->is_string_translation_page() ) {
+			return;
+		}
+
+		global $wpdb;
+
+		$registered = $wpdb->get_col(
+			$wpdb->prepare( "SELECT name FROM {$wpdb->prefix}icl_strings WHERE context = %s", self::FOLDER_NAME_CONTEXT )
+		);
+
+		foreach ( FolderModel::allFolderNames() as $name ) {
+			$string_name = $this->folder_string_name( $name );
+
+			if ( ! in_array( $string_name, $registered, true ) ) {
+				do_action( 'wpml_register_single_string', self::FOLDER_NAME_CONTEXT, $string_name, $name );
+			}
+		}
+	}
+
+	private function is_string_translation_page() {
+		if ( ! defined( 'WPML_ST_FOLDER' ) || ! isset( $_GET['page'] ) ) {
+			return false;
+		}
+
+		// WPML 5 moved the list into a tab of its translations page.
+		return WPML_ST_FOLDER . '/menu/string-translation.php' === $_GET['page']
+			|| ( 'tm/menu/main.php' === $_GET['page'] && isset( $_GET['tab'] ) && 'strings' === $_GET['tab'] );
+	}
+
+	/**
+	 * String Translation reads a name that is the md5 of its value straight from the database.
+	 * Any other name is looked up in a generated .mo file, which goes missing when the languages folder is not writable.
+	 */
+	private function folder_string_name( $name ) {
+		return md5( $name );
 	}
 
 	public function syncWPML() {

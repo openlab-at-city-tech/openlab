@@ -209,6 +209,15 @@ class Helpers {
         return untrailingslashit( $url );
     }
 
+    /**
+     * The name to show for a folder in the given language (null is the current one).
+     * What is stored stays the source name, translation plugins hook in through fbv_folder_name.
+     */
+    public static function translateFolderName( $name, $lang = null ) {
+        $translated = apply_filters( 'fbv_folder_name', $name, $lang );
+        return $translated === $name ? $name : sanitize_text_field( $translated );
+    }
+
     public static function getAttachmentIdsByFolderId( $folder_id ) {
         global $wpdb;
         return $wpdb->get_col( 'SELECT `attachment_id` FROM ' . $wpdb->prefix . 'fbv_attachment_folder WHERE `folder_id` = ' . (int) $folder_id );

@@ -2,6 +2,7 @@
 namespace FileBird\Addons\PostType\Models;
 
 use FileBird\Addons\PostType\Init;
+use FileBird\Classes\Helpers;
 
 class Main {
     const ORDER_META_KEY      = 'fbv_tax_order';
@@ -105,14 +106,17 @@ class Main {
         return isset( $terms[0] ) ? $terms[0] : null;
     }
 
-    public static function convertFormat( $term, $colors = array() ) {
+    public static function convertFormat( $term, $colors = array(), $lang = null ) {
+        $title = Helpers::translateFolderName( $term->name, $lang );
+
         return json_decode(
             wp_json_encode(
                 array(
 					'id'         => intval( $term->term_id ),
                     'key'        => intval( $term->term_id ),
-					'title'      => $term->name,
-					'text'       => $term->name,
+					'title'      => $title,
+					'text'       => $title,
+					'name'       => $term->name,
                     'data-id'    => intval( $term->term_id ),
 					'data-count' => 0,
                     'color'      => $colors[ $term->term_id ] ?? '',

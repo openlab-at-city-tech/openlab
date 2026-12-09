@@ -2,6 +2,7 @@
 namespace FileBird\Support;
 
 use FileBird\Controller\Controller;
+use FileBird\Model\Folder as FolderModel;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -10,12 +11,17 @@ class Polylang extends Controller {
 	private $active;
 	private $lang;
 	private $lang_id = null;
+	private $string_translations = array();
 
 	public function __construct() {
 		global $polylang;
 
 		$this->active = function_exists( 'pll_get_post_translations' );
 		if ( $this->active ) {
+			add_filter( 'fbv_data', array( $this, 'fbv_data' ), 10, 1 );
+			add_filter( 'fbv_folder_name', array( $this, 'translate_folder_name' ), 10, 2 );
+			add_filter( 'pll_get_strings', array( $this, 'register_folder_names' ) );
+
 			if ( $polylang->options['media_support'] == 1 ) {
 				$this->lang = PLL()->model->get_language( get_user_meta( get_current_user_id(), 'pll_filter_content', true ) );
 				if ( $this->lang ) {
@@ -27,7 +33,6 @@ class Polylang extends Controller {
 				add_filter( 'fbv_ids_assigned_to_folder', array( $this, 'assigned_to_folder' ), 10, 2 );
 				add_filter( 'fbv_get_count_query', array( $this, 'fbv_get_count_query' ), 10, 3 );
 				add_filter( 'fbv_all_folders_and_count', array( $this, 'all_folders_and_count_query' ), 10, 2 );
-				add_filter( 'fbv_data', array( $this, 'fbv_data' ), 10, 1 );
 			}
 		}
 		if ( self::$instance === null ) {
@@ -59,6 +64,41 @@ class Polylang extends Controller {
 		$data['icl_lang'] = '';
 
 		return $data;
+	}
+
+	public function translate_folder_name( $name, $lang = null ) {
+		$lang = empty( $lang ) ? \pll_current_language( 'slug' ) : $lang;
+
+		if ( empty( $lang ) ) {
+			return $name;
+		}
+
+		// pll_translate_string() reloads every translation on each call, which a whole tree cannot afford.
+		if ( ! isset( $this->string_translations[ $lang ] ) ) {
+			$language = PLL()->model->get_language( $lang );
+
+			if ( ! $language ) {
+				return $name;
+			}
+
+			$this->string_translations[ $lang ] = new \PLL_MO();
+			$this->string_translations[ $lang ]->import_from_db( $language );
+		}
+
+		return $this->string_translations[ $lang ]->translate( $name );
+	}
+
+	public function register_folder_names( $strings ) {
+		foreach ( FolderModel::allFolderNames() as $name ) {
+			$strings[ md5( $name ) ] = array(
+				'name'      => __( 'Folder name', 'filebird' ),
+				'string'    => $name,
+				'context'   => 'FileBird Folders',
+				'multiline' => false,
+			);
+		}
+
+		return $strings;
 	}
 
 	private function all_langs_where() {

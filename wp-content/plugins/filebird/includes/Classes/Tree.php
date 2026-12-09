@@ -41,16 +41,20 @@ class Tree {
 		}
 	}
 
-	public function get( $flat = false ) {
-		$folders_from_db = FolderModel::allFolders( '*', null, $this->order_by, $this->order, $this->search );
+	public function get( $flat = false, $lang = null ) {
+		// Translated names are not in the folder table, so SQL cannot search them.
+		$search_in_sql   = ! has_filter( 'fbv_folder_name' );
+		$folders_from_db = FolderModel::allFolders( '*', null, $this->order_by, $this->order, $search_in_sql ? $this->search : null );
 		$folder_colors   = get_option( 'fbv_folder_colors', array() );
 		$tree            = array();
-		$folders_from_db = self::prepareTreeData( $folders_from_db, $folder_colors );
-		$groups          = self::groupByParent( $folders_from_db );
+		$folders_from_db = self::prepareTreeData( $folders_from_db, $folder_colors, $lang );
+		$folders_from_db = self::sortTranslatedFolders( $folders_from_db, $this->order_by, $this->order );
 
 		if ( ! empty( $this->search ) ) {
-			return $folders_from_db;
+			return $search_in_sql ? $folders_from_db : self::searchFolders( $folders_from_db, $this->search );
 		}
+
+		$groups = self::groupByParent( $folders_from_db );
 
 		if ( $flat === true ) {
 			$tree = self::getFlatTreeByGroups( $groups, 0 );
@@ -156,14 +160,13 @@ class Tree {
 		return $return;
 	}
 
-	public static function getFolders( $order_by = null, $order = null, $flat = false ) {
-		$settings             = UserSettingModel::getInstance()->get( 'THEME' );
-		$folders_from_db      = FolderModel::allFolders( '*', null, $order_by, $order );
-		$folder_colors        = get_option( 'fbv_folder_colors', array() );
-		$folder_default_color = $settings['colors'];
-		$tree                 = array();
+	public static function getFolders( $order_by = null, $order = null, $flat = false, $lang = null ) {
+		$folders_from_db = FolderModel::allFolders( '*', null, $order_by, $order );
+		$folder_colors   = get_option( 'fbv_folder_colors', array() );
+		$tree            = array();
 
-		$folders_from_db = self::prepareTreeData( $folders_from_db, $folder_colors, $folder_default_color );
+		$folders_from_db = self::prepareTreeData( $folders_from_db, $folder_colors, $lang );
+		$folders_from_db = self::sortTranslatedFolders( $folders_from_db, $order_by, $order );
 		$groups          = self::groupByParent( $folders_from_db );
 		if ( $flat === true ) {
 			$tree = self::getFlatTreeByGroups( $groups, 0 );
@@ -218,17 +221,46 @@ class Tree {
 		return $tree;
 	}
 
-	private static function prepareTreeData( $data, $folder_colors = array() ) {
+	private static function sortTranslatedFolders( $folders, $order_by, $order ) {
+		if ( ! has_filter( 'fbv_folder_name' ) || 'name' !== $order_by || ! in_array( $order, array( 'asc', 'desc' ), true ) ) {
+			return $folders;
+		}
+
+		usort(
+			$folders,
+			function ( $a, $b ) use ( $order ) {
+				return strnatcasecmp( $a['title'], $b['title'] ) * ( 'asc' === $order ? 1 : -1 );
+			}
+		);
+
+		return $folders;
+	}
+
+	private static function searchFolders( $folders, $search ) {
+		$find    = function_exists( 'mb_stripos' ) ? 'mb_stripos' : 'stripos';
+		$matches = array_filter(
+			$folders,
+			function ( $folder ) use ( $search, $find ) {
+				return false !== $find( $folder['title'], $search ) || false !== $find( $folder['name'], $search );
+			}
+		);
+
+		return array_values( $matches );
+	}
+
+	private static function prepareTreeData( $data, $folder_colors = array(), $lang = null ) {
 		if ( ! is_array( $data ) ) {
 			return array();
 		}
 		foreach ( $data as $k => $v ) {
+			$title      = Helpers::translateFolderName( $v->name, $lang );
 			$data[ $k ] = array(
 				'key'        => (int) $v->id,
                 'id'         => (int) $v->id,
 				'children'   => array(),
-                'text'       => $v->name,
-				'title'      => $v->name,
+                'text'       => $title,
+				'title'      => $title,
+				'name'       => $v->name,
 				'color'      => ( isset( $folder_colors[ $v->id ] ) ? sanitize_hex_color( $folder_colors[ $v->id ] ) : '' ),
 				'data-id'    => (int) $v->id,
 				'parent'     => (int) $v->parent,

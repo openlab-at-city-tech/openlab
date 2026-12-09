@@ -36,6 +36,15 @@ if ( ! class_exists( 'YaymailWCSettingsEmailColumn' ) ) {
 				if ( function_exists( 'njt_ads_toggle_is_enabled' ) && ! njt_ads_toggle_is_enabled( 'yaymail-wc-settings-email-column' ) ) {
 					return;
 				}
+				// First sighting starts a 24h delay; the column appears once it has passed.
+				$display_after = get_option( 'yaymail_wc_settings_email_column_display_after' );
+				if ( false === $display_after ) {
+					update_option( 'yaymail_wc_settings_email_column_display_after', time() + DAY_IN_SECONDS, false );
+					return;
+				}
+				if ( time() < (int) $display_after ) {
+					return;
+				}
                 add_action( 'admin_footer', array( $this, 'add_script' ) );
 				add_filter( 'woocommerce_email_setting_columns', array( $this, 'woocommerce_email_setting_columns' ) );
 				add_action( 'woocommerce_email_setting_column_yaymail_cs', array( $this, 'woocommerce_email_setting_column_yaymail_cs' ) );

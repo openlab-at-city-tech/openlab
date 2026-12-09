@@ -1,19 +1,19 @@
 {
-  "_index-21e04b1b.js": {
-    "file": "index-21e04b1b.js"
+  "_index-6e476c89.js": {
+    "file": "index-6e476c89.js"
   },
   "admin.tsx": {
-    "file": "admin.tsx-5f63a41d.js",
+    "file": "admin.tsx-ce8aa2f1.js",
     "imports": [
-      "_index-21e04b1b.js"
+      "_index-6e476c89.js"
     ],
     "isEntry": true,
     "src": "admin.tsx"
   },
   "main.tsx": {
-    "file": "main.tsx-90fdc97c.js",
+    "file": "main.tsx-fb8a753c.js",
     "imports": [
-      "_index-21e04b1b.js"
+      "_index-6e476c89.js"
     ],
     "isEntry": true,
     "src": "main.tsx"

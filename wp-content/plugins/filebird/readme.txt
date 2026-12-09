@@ -1,11 +1,11 @@
 === FileBird - WordPress Media Library Folders & File Manager ===
 Contributors: ninjateam
-Donate link: https://ninjateam.org/wordpress-media-library-folders/ 
+Donate link: https://ninjateam.org/wordpress-media-library-folders/
 Tags: wordpress media library folders, organization, media, media folders, file manager
 Requires at least: 3.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 6.5.9
+Tested up to: 7.2
+Stable tag: 6.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,7 +96,7 @@ FileBird supports RTL languages including Hebrew, Arabic, etc.
 This plugin supports most popular languages such as English, Spanish, Italian, French, German, Dutch, Hebrew, etc.
 
 ###🙋‍♂️DID YOU KNOW?
-That FileBird now comes with an addon to help you create a standalone WordPress document gallery using Gutenberg and FileBird folders? 
+That FileBird now comes with an addon to help you create a standalone WordPress document gallery using Gutenberg and FileBird folders?
 → Be sure to check it out: [FileBird Document Library](https://wordpress.org/plugins/filebird-document-library/).
 
 ###👍 HOW DOES FILEBIRD WORK?
@@ -115,7 +115,7 @@ You won’t see WordPress media library not loading, as FileBird smart-loads one
 ###🚀 Tips to manage WP media folders like a pro with FileBird
 
 * Upload multiple folders and their files directly from your computer to WordPress
-* Create a gallery from folders using the Gutenberg block of FileBird gallery 
+* Create a gallery from folders using the Gutenberg block of FileBird gallery
 * [Create WordPress document gallery](https://ninjateam.org/document-gallery-wordpress/?utm_source=wp-org&utm_medium=filebird) with shortcode
 * Resize the left sidebar to get an overview of all folders
 * Upload files to a specific folder by choosing the destination folder from the dropdown
@@ -147,7 +147,7 @@ With [FileBird Pro](https://ninjateam.org/wordpress-media-library-folders/), you
 
 * WPML – Best WP plugin to translate and display your website in any language
 * Polylang – A plugin that allows you to create a bilingual or multilingual WordPress site
-* Elementor Website Builder 
+* Elementor Website Builder
 * JetEngine
 * Flatsome UX Builder
 * Divi Builder
@@ -217,6 +217,24 @@ Happy Organizing! 😍
 
 == Changelog ==
 
+= Dec 9, 2026 - Version 6.6.0 =
+- Added: Translate folder names with WPML and Polylang
+- Added: Import post and page folders from Folders and Wicked Folders on their Import card
+- Added: "Don't import" button to dismiss another plugin's folders on the Import tab
+- Added: Image size option for the FileBird Gallery block
+- Improved: Performance of the folder tree with thousands of folders
+- Improved: Folder search shows only the matching folders, which can be expanded and collapsed while searching
+- Improved: The All, Published, Draft... links keep the open folder and count its posts
+- Improved: The folder tree scrolls to the selected folder when the page loads
+- Updated: svg-sanitize library to 1.1.1
+- Removed: "All files" choice from the "FileBird folder" field in Attachment details, which moved the file to Uncategorized
+- Fixed: Files could leave their folder after the "FileBird folder" field in Attachment details was only clicked, not changed
+- Fixed: Folder tree hidden under the top bar on Elementor's admin screens
+- Fixed: Empty post list in a folder when Admin Site Enhancements is active
+- Fixed: FileBird Gallery block preview not clearing when all folders are deselected
+- Fixed: No notice in the FileBird Gallery block for a folder without images
+- Fixed: PHP 8.2 warnings when importing post type folders
+
 = Oct 13, 2026 - Version 6.5.9 =
 - Added: Backup management
 - Improved: Accessibility of the folder tree and settings page
@@ -252,7 +270,7 @@ Happy Organizing! 😍
 = May 11, 2026 - Version 6.5.3 =
 - Added: Folders for post/page (1 level folder supported) in FileBird free version
 - Added: File counter in both parent folder and subfolders in FileBird free version
-- Updated: Remove Document Library settings 
+- Updated: Remove Document Library settings
 - Updated: Hide "Create first folders" 3 months when user dismisses it
 - Improved: Compatible with WordPress 7.0
 - Improved: Compatible with FIFU plugin
@@ -283,8 +301,8 @@ Happy Organizing! 😍
 - Improved: Code for Performance and maintainability
 
 = Feb 12, 2025 – Version 6.4.6 =
-- Added: Display caption for lightbox 
-- Improved: Request handling (conflict with JobBoardWP plugin) 
+- Added: Display caption for lightbox
+- Improved: Request handling (conflict with JobBoardWP plugin)
 - Fixed: Security (reported by researcher Revan Arifio)
 
 = Dec 11, 2024 - Version 6.4.2.1 =
@@ -338,7 +356,7 @@ Happy Organizing! 😍
 - Improved: Performance
 - Fixed: Default folder settings not working in Elementor
 - Fixed: Default folder settings not saved in some CPTs
-- Fixed: PHP 8.0 auto-update library 
+- Fixed: PHP 8.0 auto-update library
 
 = Mar 29, 2024 - Version 5.6.4 =
 - Fixed: Wordfence bug report
@@ -348,18 +366,18 @@ Happy Organizing! 😍
 - Added: Show Buy Banner in Zion Builder
 
 = Mar 2, 2024 - Version 5.6.2 =
-- Updated: Open for Elementor free version 
+- Updated: Open for Elementor free version
 - Added: Import folder from Mediamatic plugin
 - Improved: Image gallery
 
 = Jan 19, 2024 - Version 5.6.1 =
-- Fixed: XSS vulnerability 
+- Fixed: XSS vulnerability
 
 = Jan 9, 2024 - Version 5.6.0 =
 - Fixed: Firewall blocking (Sucuri, GoDaddy, etc.)
 
-= Jan 9, 2024 - Version 5.5.9 = 
-- Fixed: I18N issues 
+= Jan 9, 2024 - Version 5.5.9 =
+- Fixed: I18N issues
 - Fixed: Support SVG file
 - Fixed: Special symbols in folder name when exported
 - Updated: POT file
@@ -398,7 +416,7 @@ Happy Organizing! 😍
 
 = Aug 3, 2023 – Version 5.5 =
 - Added: New filter for Post Types Support: filebird_post_types
-- Added: Label All Posts/Pages/Items (PRO) & Logo Empty Folder 
+- Added: Label All Posts/Pages/Items (PRO) & Logo Empty Folder
 - Added: Counter of folder on the right
 - Fixed: Tooltip of folder on the right
 - Fixed: Laggy moving
@@ -443,7 +461,7 @@ Happy Organizing! 😍
 = Apr 18, 2023 – Version 5.2 =
 - Added: Folders for other post types (PRO)
 - Fixed: Error with layout of woo product
-- Fixed: Move files 
+- Fixed: Move files
 - Fixed: sql_require_primary_key
 
 = Apr 10, 2023 - Version 5.1.6 =
@@ -470,7 +488,7 @@ Happy Organizing! 😍
 
 = Nov 15, 2022 - Version 5.1 =
 - Fixed: Import folders from WP Media Folders (by Damien Barrère)
-- Fixed: Move attachment 
+- Fixed: Move attachment
 
 = Nov 10, 2022 - Version 5.0.9 =
 - Added: Import folders from WP Media Folders (by Damien Barrère)
@@ -482,7 +500,7 @@ Happy Organizing! 😍
 - Fixed: Small CSS
 
 = Sep 16, 2022 – Version 5.0.7 =
-- Updated: New algorithm 
+- Updated: New algorithm
 
 = Sep 12, 2022 – Version 5.0.6 =
 - Fixed: SVG Icon in Safari
@@ -493,7 +511,7 @@ Happy Organizing! 😍
 = Aug 11, 2022 - Version 5.0.5 =
 - Fixed: Some bugs
 
-= Aug 9, 2022 – Version 5.0.4 = 
+= Aug 9, 2022 – Version 5.0.4 =
 - Fixed: Issue with wordpress.com
 - Fixed: Compatible with Themify
 - Fixed: PHP warnings
@@ -501,17 +519,17 @@ Happy Organizing! 😍
 = Jul 25, 2022 – Version 5.0.3 =
 - Fixed: Import from 3rd party plugins
 
-= Jul 21, 2022 - Version 5.0.2 = 
+= Jul 21, 2022 - Version 5.0.2 =
 - Removed: CSS Gallery when not using Gutenberg
 - Improved: UI on mobile
 - Fixed: PHP warning
 
-= Jul 5, 2022 – Version 5.0.1 = 
+= Jul 5, 2022 – Version 5.0.1 =
 - Updated: Korean Language
 - Removed: All .DS_Store files
 - Fixed: Module build failed
 
-= Jun 30, 2022 - Version 5.0 = 
+= Jun 30, 2022 - Version 5.0 =
 - Added: FileBird Gallery Layouts (Flex | Manasory | Grid) and Lightbox
 - Added: New API method for Dev
 - Added: Some new settings

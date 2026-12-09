@@ -33,7 +33,12 @@ if ( ! class_exists( 'YayMailWCSettingsBanner' ) ) {
 				}
 
 				$banner_notification = get_option( 'yaymail_wc_settings_banner_notification' );
-				if ( $banner_notification !== false && time() < $banner_notification  ) {
+				// First sighting starts a 24h delay (same option the dismiss snooze uses).
+				if ( false === $banner_notification ) {
+					update_option( 'yaymail_wc_settings_banner_notification', time() + DAY_IN_SECONDS );
+					return;
+				}
+				if ( time() < (int) $banner_notification ) {
 					return;
 				}
 				// admin_enqueue_scripts fires reliably on all admin pages (incl. React SPAs)
@@ -102,6 +107,9 @@ if ( ! class_exists( 'YayMailWCSettingsBanner' ) ) {
 		}
 
 		public function ajax_dismiss_plugin() {
+			if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_send_json_error( array( 'message' => 'You do not have permission to change this setting.' ), 403 );
+			}
 			check_ajax_referer( 'yaymail_banner_install-plugin_yaymail', 'nonce', true );
 
 			$days = isset( $_POST['days'] ) ? (int) sanitize_text_field( $_POST['days'] ) : 30;

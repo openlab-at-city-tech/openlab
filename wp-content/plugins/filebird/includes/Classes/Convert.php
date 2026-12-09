@@ -4,6 +4,7 @@ namespace FileBird\Classes;
 use FileBird\Controller\Convert as ConvertController;
 use FileBird\Model\Folder as FolderModel;
 use FileBird\Controller\Import\DataImport;
+use FileBird\Controller\Import\ImportController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -149,6 +150,8 @@ class Convert {
 
 			foreach ( DataImport::get() as $data ) {
 				update_option( "njt_fb_updated_from_{$data->prefix}", '0' );
+				delete_option( ImportController::POST_TYPE_DONE_OPTION . $data->prefix );
+				delete_option( "njt_fb_{$data->prefix}_no_thanks" );
 			}
 
 			wp_send_json_success(
@@ -221,14 +224,19 @@ class Convert {
 	public function ajaxNoThanks( $request ) {
 		$site = $request->get_param( 'site' );
 
-		$site = isset( $site ) ? sanitize_text_field( $site ) : '';
+		$site = isset( $site ) ? sanitize_key( $site ) : '';
 
+		$sources = DataImport::get();
 		if ( $site === 'all' ) {
-			foreach ( DataImport::get() as $data ) {
-				update_option( "njt_fb_{$data->prefix}_no_thanks", '1' );
-			}
+			$prefixes = array_keys( $sources );
+		} elseif ( isset( $sources[ $site ] ) ) {
+			$prefixes = array( $site );
 		} else {
-			update_option( "njt_fb_{$site}_no_thanks", '1' );
+			return new \WP_Error( 'filebird_import_unknown_source', __( 'This plugin is not available to import from.', 'filebird' ), array( 'status' => 404 ) );
+		}
+
+		foreach ( $prefixes as $prefix ) {
+			update_option( "njt_fb_{$prefix}_no_thanks", '1' );
 		}
 
 		return new \WP_REST_Response(
