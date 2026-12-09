@@ -2,8 +2,8 @@
 
 Contributors: johnbillion
 Tags: debug, debug-bar, development, performance, query monitor
-Tested up to: 7.1
-Stable tag: 4.1.2
+Tested up to: 7.2
+Stable tag: 4.2.0
 License: GPL v2 or later
 Donate link: https://github.com/sponsors/johnbillion
 
@@ -146,6 +146,13 @@ Do not report security issues on the WordPress.org support forums or via email. 
 In addition, if you like the plugin then I'd love for you to [leave a review](https://wordpress.org/support/view/plugin-reviews/query-monitor). Tell all your friends about it too!
 ## Changelog ##
 
+### 4.2.0 (8 December 2026) ###
+
+- Fixes detection of the main query when a host appends a comment to it
+- Prevents a query's stack trace and result from leaking into following queries
+- Confirms compatibility with WordPress 7.2
+- Bumps the minimum supported WordPress version to 6.4
+
 ### 4.1.2 (26 November 2026) ###
 
 - Reinstates the "Settings" link on the Plugins screen
@@ -238,14 +245,6 @@ Version 4.0.2 fixes the following:
 
 - Adds further backwards compatibility for third-party plugins that read from the QM data collectors and output their own panels
 - Adds transient updates to the timeline view
-
-[More information at querymonitor.com/4](https://querymonitor.com/4).
-
-### 4.0.1 (7 April 2026) ###
-
-Version 4 of Query Monitor adds a new timeline view, and switches from rendering its panels server-side in PHP to efficiently rendering them client-side in Preact.
-
-- Version 4.0.1 fixes a backwards compatibility issue with plugins that register their own menus or sub-menus in Query Monitor.
 
 [More information at querymonitor.com/4](https://querymonitor.com/4).
 
