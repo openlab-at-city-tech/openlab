@@ -159,8 +159,8 @@ function openlab_ass_add_notice_to_notifications_page() {
                                                             <li>Select "Your Email Options"</li>
                                                         </ol>
 
-							<?php if ( get_option( 'ass-global-unsubscribe-link' ) == 'yes' ) : ?>
-								<p><a href="<?php echo wp_nonce_url( add_query_arg( 'ass_unsubscribe', 'all' ), 'ass_unsubscribe_all' ); ?>"><?php _e( "Or set all your group's email options to No Email", 'bp-ass' ); ?></a></p>
+							<?php if ( 'yes' === bp_get_option( 'ass-global-unsubscribe-link' ) ) : ?>
+								<p><a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'ass_unsubscribe', 'all' ), 'ass_unsubscribe_all_' . bp_displayed_user_id() ) ); ?>"><?php _e( "Or set all your group's email options to No Email", 'bp-ass' ); ?></a></p>
 							<?php endif; ?>
 						</td>
 					</tr>
