@@ -220,7 +220,7 @@ class B2S_Post_Item {
 		ORDER BY `" . $order . "` " . $sortType . " " . $addLimit;
              
             //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters and limits are prepared or whitelisted; the user ID is the current WordPress user.
             $this->postData = $wpdb->get_results($sqlPosts);
       
             $sqlPostsTotal = "SELECT DISTINCT posts.`ID`
@@ -228,7 +228,7 @@ class B2S_Post_Item {
 		WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle $addNotAdmin
                 AND $postTypes $leftJoinWhere";
              //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or whitelisted; post types come from WordPress registrations.
             $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
         }
         if ($this->type == 'video') {
@@ -240,13 +240,13 @@ class B2S_Post_Item {
               
             
             //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters and limits are prepared or whitelisted.
             $this->postData = $wpdb->get_results($sqlPosts);
             $sqlPostsTotal = "SELECT DISTINCT posts.`ID`
 		FROM `$wpdb->posts` posts 
 		WHERE $postTypes $postMimeType $addSearchPostTitle $addSearchAuthorId $addNotAdmin";
             //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or whitelisted.
             $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
         }
       
@@ -306,7 +306,7 @@ class B2S_Post_Item {
                                      ON posts.`ID` = filter.`post_id`
                              WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle AND $postTypes $video $sharedToNetworkWhere $leftJoinWhere $orderBy $addLimit";
                 //No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters and limits are prepared or whitelisted; post types come from WordPress registrations.
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 if ($this->type == 'publish' || $this->type == 'notice' || $this->type == 'approve') {
@@ -320,7 +320,7 @@ class B2S_Post_Item {
                                      ON posts.`ID` = filter.`post_id`
                              WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle AND $postTypes $leftJoinWhere";
                     //No unprepared User Input
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or whitelisted; post types come from WordPress registrations.
                     $this->postTotal = $wpdb->get_var($sqlPostsTotal);
                     //for Calender (mark Event)
                 } else {
@@ -335,7 +335,7 @@ class B2S_Post_Item {
                                      ON posts.`ID` = filter.`post_id`
                              WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle AND $postTypes $leftJoinWhere";
                     //No unprepared User Input
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or whitelisted; post types come from WordPress registrations.
                     $schedResult = $wpdb->get_results($sqlPostsTotal);
                     if (is_array($schedResult) && !empty($schedResult)) {
                         $this->postCalendarSchedDates = array();
@@ -366,7 +366,7 @@ class B2S_Post_Item {
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere 
 		ORDER BY `" . $order . "` " . $sortType . " ".$addLimit;
                 //No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters and limits are prepared or whitelisted; post types come from WordPress registrations.
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 $sqlPostsTotal = "SELECT COUNT(*)
@@ -376,7 +376,7 @@ class B2S_Post_Item {
                 AND {$wpdb->prefix}b2s_posts.post_id IS NULL AND (posts.`post_status` = 'private' OR posts.`post_status` = 'draft') 
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere";
                 //No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or whitelisted; post types come from WordPress registrations.
                 $this->postTotal = $wpdb->get_var($sqlPostsTotal);
             }
         }
@@ -418,7 +418,7 @@ class B2S_Post_Item {
                 $addSearchAuthorId $addSearchPostTitle $addSearchType $addNotAdmin $leftJoinWhere 
 		ORDER BY `last_save_date` " . $sortType . " ". $addLimit;
                 // No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or generated from WordPress metadata; date values are normalized and the user ID is trusted.
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 $sqlPostsTotal = "SELECT COUNT(*)
@@ -436,7 +436,7 @@ class B2S_Post_Item {
                 $startDate $endDate 
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere";
                 // No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- This count query uses fixed SQL and the current WordPress user ID.
                 $this->postTotal = $wpdb->get_var($sqlPostsTotal);
             }
         }
@@ -452,7 +452,7 @@ class B2S_Post_Item {
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere 
 		ORDER BY `" . $order . "` " . $sortType . " ". $addLimit;
                 // No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or generated from WordPress metadata; the user ID is the current WordPress user.
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 $sqlPostsTotal = "SELECT DISTINCT posts.`ID` 
@@ -462,7 +462,7 @@ class B2S_Post_Item {
                 AND $addSearchType 
                 $addSearchAuthorId $addSearchPostTitle $addNotAdmin $leftJoinWhere";
                 // No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or from WordPress post-type metadata; the user ID is the current WordPress user.
                 $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
             }
         }
@@ -477,7 +477,7 @@ class B2S_Post_Item {
                 AND b2s_posts.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID . " 
 		ORDER BY b2s_posts.`sched_date` ASC";
                 // No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Query uses fixed conditions and the current WordPress user ID.
                 $this->postData = $wpdb->get_results($sqlPosts);
 
                 $sqlPostsTotal = "SELECT DISTINCT posts.`ID` 
@@ -487,7 +487,7 @@ class B2S_Post_Item {
                 AND b2s_posts.`publish_date` = '0000-00-00 00:00:00' 
                 AND b2s_posts.`blog_user_id` = " . B2S_PLUGIN_BLOG_USER_ID;
                 // No unprepared User Input
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Query uses fixed conditions and the current WordPress user ID.
                 $this->postTotal = count($wpdb->get_results($sqlPostsTotal));
             }
         }
@@ -994,7 +994,7 @@ class B2S_Post_Item {
             }
             $sqlPostsTotal = "SELECT COUNT(posts.`post_id`) FROM `{$wpdb->prefix}b2s_posts` posts $addLeftJoin $addLeftJoinNetwork WHERE $addLeftJoinWhere $addLeftJoinWhereNetwork $where $addNotAdmin $addSearchShowByDate AND posts.`hide` = 0 AND posts.`post_id` = " . $post_id;
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The post ID is from the current post row; other filters are prepared or fixed.
             return $wpdb->get_var($sqlPostsTotal);
         }
         return 0;
@@ -1020,7 +1020,7 @@ class B2S_Post_Item {
 
             $sqlPostsTotal = "SELECT COUNT(posts.`post_id`) FROM `{$wpdb->prefix}b2s_posts` posts $addLeftJoin $addLeftJoinNetwork WHERE $addLeftJoinWhere $addLeftJoinWhereNetwork posts.`hide` = 0 $addNotAdmin $addSearchShowByDate AND posts.`hide` = 0 AND posts.`post_id` = " . $post_id;
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- IDs are integer-cast by the constructor or come from the current post row; other filters are prepared.
             return $wpdb->get_var($sqlPostsTotal);
         }
         return 0;
@@ -1039,7 +1039,7 @@ class B2S_Post_Item {
             $wherePostId= $wpdb->prepare(" `post_id` = %d ", $post_id);
             $sqlLast = "SELECT $fields, blog_user_id FROM `{$wpdb->prefix}b2s_posts` WHERE $where $addNotAdmin AND `hide` = 0 AND $wherePostId  ORDER BY $order LIMIT 1";
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The post ID is prepared and remaining SQL fragments are fixed or generated from the query type.
             $result = $wpdb->get_results($sqlLast);
             if (!empty($result)) {
                 $date =  wp_date('Y-m-d H:i:s', null, new DateTimeZone(date_default_timezone_get()));
@@ -1066,7 +1066,7 @@ class B2S_Post_Item {
             $wherePostId= $wpdb->prepare(" `post_id` = %d ", $post_id);
             $sqlLast = "SELECT $fields FROM `{$wpdb->prefix}b2s_posts` WHERE $where $addNotAdmin AND `hide` = 0 AND `post_for_approve`= 0 AND $wherePostId ORDER BY $order LIMIT 1";
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The post ID is prepared and remaining SQL fragments are fixed.
             $result = $wpdb->get_results($sqlLast);
             if (!empty($result) && isset($result[0]->publish_date)) {
                 return $result[0]->publish_date;
@@ -1086,7 +1086,7 @@ class B2S_Post_Item {
             $wherePostId= $wpdb->prepare(" `post_id` = %d ", $post_id);
             $sqlLast = "SELECT $fields FROM `{$wpdb->prefix}b2s_posts` WHERE $where $addNotAdmin AND `hide` = 0 AND `post_for_approve`= 0 AND `publish_error_code` = '' AND $wherePostId ORDER BY $order LIMIT 1";
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The post ID is prepared and remaining SQL fragments are fixed.
             $result = $wpdb->get_results($sqlLast);
             if (!empty($result) && isset($result[0]->sched_date)) {
                 return $result[0]->sched_date;
@@ -1149,7 +1149,7 @@ class B2S_Post_Item {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared	
             $sqlData = $wpdb->prepare("SELECT `{$wpdb->prefix}b2s_posts`.`id`,`{$wpdb->prefix}b2s_posts`.`blog_user_id`, `sched_date`,`publish_date`,`publish_link`,`sched_type`,`publish_error_code`,`sched_details_id`,`hook_action`,`post_format`,`{$wpdb->prefix}b2s_posts_sched_details`.`sched_data`,`{$wpdb->prefix}b2s_posts_network_details`.`network_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_type`, `{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id`, `{$wpdb->prefix}b2s_posts_network_details`.`network_display_name`, `{$wpdb->prefix}b2s_posts_insights`.`insight`, `{$wpdb->prefix}b2s_posts_insights`.`active` as insightsActive FROM `{$wpdb->prefix}b2s_posts` LEFT JOIN `{$wpdb->prefix}b2s_posts_network_details` ON `{$wpdb->prefix}b2s_posts`.`network_details_id` = `{$wpdb->prefix}b2s_posts_network_details`.`id` LEFT JOIN `{$wpdb->prefix}b2s_posts_sched_details` ON `{$wpdb->prefix}b2s_posts`.`sched_details_id` = `{$wpdb->prefix}b2s_posts_sched_details`.`id` LEFT JOIN `{$wpdb->prefix}b2s_posts_insights` ON `{$wpdb->prefix}b2s_posts`.`id` = `{$wpdb->prefix}b2s_posts_insights`.`b2s_posts_id` WHERE `{$wpdb->prefix}b2s_posts`.`hide` = 0 AND `{$wpdb->prefix}b2s_posts`.`post_for_approve`= 0  AND (`{$wpdb->prefix}b2s_posts`.`sched_date` = '0000-00-00 00:00:00' OR (`{$wpdb->prefix}b2s_posts`.`sched_type` = 3 AND `{$wpdb->prefix}b2s_posts`.`publish_date` != '0000-00-00 00:00:00')) $addWhere $addNotAdminPosts $addSharedByUser $addSharedOnNetwork $addSearchShowByDate AND `{$wpdb->prefix}b2s_posts`.`post_id` = %d ORDER BY `{$wpdb->prefix}b2s_posts`.`publish_date` DESC", $post_id);
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or static; the interpolated user ID is WordPress's current-user ID.
             $result = $wpdb->get_results($sqlData);
             $specialPostingData = array(3 => esc_html__('Auto-Posting', 'blog2social'), 4 => esc_html__('Retweet', 'blog2social'), 5 => esc_html__('Re-Share', 'blog2social'));
             $metricsDoneB2SPostsIds = array();
@@ -1313,7 +1313,7 @@ class B2S_Post_Item {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared	
              $sqlData = $wpdb->prepare("SELECT `{$wpdb->prefix}b2s_posts`.`id`, `{$wpdb->prefix}b2s_posts`.`post_id`, `{$wpdb->prefix}b2s_posts`.`blog_user_id`, `{$wpdb->prefix}b2s_posts`.`sched_date`,`{$wpdb->prefix}b2s_posts`.`publish_date`,`{$wpdb->prefix}b2s_posts_network_details`.`network_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_type`, `{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id`, `{$wpdb->prefix}b2s_posts_network_details`.`network_display_name`, `{$wpdb->prefix}b2s_posts_sched_details`.`sched_data` FROM `{$wpdb->prefix}b2s_posts` LEFT JOIN `{$wpdb->prefix}b2s_posts_network_details` ON `{$wpdb->prefix}b2s_posts`.`network_details_id` = `{$wpdb->prefix}b2s_posts_network_details`.`id` LEFT JOIN `{$wpdb->prefix}b2s_posts_sched_details` ON `{$wpdb->prefix}b2s_posts`.`sched_details_id` = `{$wpdb->prefix}b2s_posts_sched_details`.`id` WHERE `{$wpdb->prefix}b2s_posts`.`hide` = 0 AND `{$wpdb->prefix}b2s_posts`.`post_for_approve` = 1 AND (`{$wpdb->prefix}b2s_posts`.`publish_date` != '0000-00-00 00:00:00' OR `{$wpdb->prefix}b2s_posts`.`sched_date_utc` <= %s ) $addNotAdminPosts $addSearchShowByDate AND `{$wpdb->prefix}b2s_posts`.`post_id` = %d ORDER BY `{$wpdb->prefix}b2s_posts`.`sched_date` DESC,`{$wpdb->prefix}b2s_posts`.`publish_date` DESC",gmdate('Y-m-d H:i:s'), $post_id);
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or static; the interpolated user ID is WordPress's current-user ID.
             $result = $wpdb->get_results($sqlData);
             if (!empty($result) && is_array($result)) {
                 $networkType = unserialize(B2S_PLUGIN_NETWORK_TYPE);
@@ -1403,7 +1403,7 @@ class B2S_Post_Item {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
             $sqlData = $wpdb->prepare($select . $from . $where, $post_id);
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared and the post ID is passed as a prepared value.
             $result = $wpdb->get_results($sqlData);
             $specialPostingData = array(3 => esc_html__('Auto-Posting', 'blog2social'), 4 => esc_html__('Retweet', 'blog2social'), 5 => esc_html__('Re-Share', 'blog2social'));
             if (!empty($result) && is_array($result)) {
@@ -1513,7 +1513,7 @@ class B2S_Post_Item {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
             $sqlData = $wpdb->prepare($select . $from . $where, $post_id);
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared and the post ID is passed as a prepared value.
             $ScheduledResult = $wpdb->get_results($sqlData);
 
             $type = 'publish';
@@ -1526,7 +1526,7 @@ class B2S_Post_Item {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             $sqlData = $wpdb->prepare("SELECT `{$wpdb->prefix}b2s_posts`.`id`,`{$wpdb->prefix}b2s_posts`.`blog_user_id`, `sched_date`,`publish_date`,`publish_link`,`sched_type`,`publish_error_code`,`sched_details_id`,`hook_action`,`post_format`,`{$wpdb->prefix}b2s_posts_sched_details`.`sched_data`,`{$wpdb->prefix}b2s_posts_network_details`.`network_id`,`{$wpdb->prefix}b2s_posts_network_details`.`network_type`, `{$wpdb->prefix}b2s_posts_network_details`.`network_auth_id`, `{$wpdb->prefix}b2s_posts_network_details`.`network_display_name`, `{$wpdb->prefix}b2s_posts_insights`.`insight`, `{$wpdb->prefix}b2s_posts_insights`.`active` as insightsActive FROM `{$wpdb->prefix}b2s_posts` LEFT JOIN `{$wpdb->prefix}b2s_posts_network_details` ON `{$wpdb->prefix}b2s_posts`.`network_details_id` = `{$wpdb->prefix}b2s_posts_network_details`.`id` LEFT JOIN `{$wpdb->prefix}b2s_posts_sched_details` ON `{$wpdb->prefix}b2s_posts`.`sched_details_id` = `{$wpdb->prefix}b2s_posts_sched_details`.`id` LEFT JOIN `{$wpdb->prefix}b2s_posts_insights` ON `{$wpdb->prefix}b2s_posts`.`id` = `{$wpdb->prefix}b2s_posts_insights`.`b2s_posts_id` WHERE `{$wpdb->prefix}b2s_posts`.`hide` = 0 AND `{$wpdb->prefix}b2s_posts`.`post_for_approve`= 0  AND (`{$wpdb->prefix}b2s_posts`.`sched_date` = '0000-00-00 00:00:00' OR (`{$wpdb->prefix}b2s_posts`.`sched_type` = 3 AND `{$wpdb->prefix}b2s_posts`.`publish_date` != '0000-00-00 00:00:00')) $addWhere $addNotAdminPosts $addSharedByUser $addSharedOnNetwork $addSearchShowByDate AND `{$wpdb->prefix}b2s_posts`.`post_id` = %d ORDER BY `{$wpdb->prefix}b2s_posts`.`publish_date` DESC", $post_id);
             // No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or use WordPress's current-user ID; the post ID is prepared.
             $publishedResult = $wpdb->get_results($sqlData);
 
             $result = array_merge($publishedResult, $ScheduledResult);

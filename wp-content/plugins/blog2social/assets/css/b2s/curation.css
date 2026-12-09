@@ -1053,7 +1053,20 @@
     color: #1e293b;
     border-color: #cbd5e1 !important;
 }
-
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn,
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn:hover,
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn:focus,
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn:active {
+    background-color: rgb(245, 54, 92);
+    border-color: rgb(245, 54, 92) !important;
+}
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn {
+    color: #fff;
+}
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn:hover,
+.b2s-compose-toolbar-btn.btn.b2s-compose-image-select-btn:focus {
+    color: #333;
+}
 /* --- Send options (settings area from JS) -------------------- */
 .b2s-compose-send-options {
     margin-top: 16px;

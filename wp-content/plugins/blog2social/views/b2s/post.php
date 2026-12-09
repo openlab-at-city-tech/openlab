@@ -22,21 +22,6 @@ $userTimeZoneOffset = (empty($userTimeZone)) ? get_option('gmt_offset') : B2S_Ut
 $selSchedDate = (isset($_GET['schedDate']) && !empty($_GET['schedDate'])) ? wp_date("Y-m-d H:i:s", (strtotime(sanitize_text_field(wp_unslash($_GET['schedDate'])) . ' ' . gmdate('H:i:s'))), new DateTimeZone(date_default_timezone_get())) : "";
 $isImagePro = (B2S_PLUGIN_USER_VERSION < 2) ? ' <span class="label label-success">' . esc_html__('Pro', 'blog2social') . '</span>' : '';
 
-$assConnected = false;
-$assWordsOpen = 0;
-$assWordsTotal = 0;
-$assOptions = new B2S_Options((int) B2S_PLUGIN_BLOG_USER_ID, 'B2S_PLUGIN_USER_TOOL');
-$assOptionsData = $assOptions->_getOption(1);
-global $wpdb;
-
-if ($wpdb->get_var($wpdb->prepare("SELECT `id`, `access_token` FROM `{$wpdb->prefix}b2s_user_tool` WHERE `blog_user_id` = %d AND `tool_id` = 1", (int) B2S_PLUGIN_BLOG_USER_ID))) {
-    $sqlResult = $wpdb->get_row($wpdb->prepare("SELECT `id`, `access_token` FROM `{$wpdb->prefix}b2s_user_tool` WHERE `blog_user_id` = %d AND `tool_id` = 1", (int) B2S_PLUGIN_BLOG_USER_ID));
-    if (isset($sqlResult->id) && (int) $sqlResult->id > 0 && isset($sqlResult->access_token) && !empty($sqlResult->access_token) && isset($assOptionsData['account']['words_open']) && isset($assOptionsData['account']['words_total'])) {
-        $assConnected = true;
-        $assWordsOpen = (int) $assOptionsData['account']['words_open'];
-        $assWordsTotal = (int) $assOptionsData['account']['words_total'];
-    }
-}
 ?>
 <div class="b2s-container">
     <div class="b2s-inbox">
@@ -152,16 +137,13 @@ if ($wpdb->get_var($wpdb->prepare("SELECT `id`, `access_token` FROM `{$wpdb->pre
                                         </div>
                                     </div>
                                     <div class="b2s-curation-ass-btn-group">
-                                        <button type="button" class="btn btn-xs btn-ass b2s-post-item-ass-auth-btn" <?php echo $assConnected ? 'style="display:none;"' : ''; ?>><?php esc_html_e('Improve post with AI', 'blog2social'); ?></button>
-                                        <button type="button" class="btn btn-xs btn-ass b2s-post-item-ass-create-btn" <?php echo $assConnected ? '' : 'style="display:none;"'; ?>><?php esc_html_e('Rewrite with Assistini AI', 'blog2social'); ?></button>
-                                        <button type="button" class="btn btn-xs btn-ass b2s-post-item-ass-reset-btn" <?php echo $assConnected ? '' : 'style="display:none;"'; ?>><?php esc_html_e('Reset', 'blog2social'); ?></button>
+                                        <button type="button" class="btn btn-xs btn-ass b2s-post-item-ass-auth-btn" <?php echo $assAccount['connected'] ? 'style="display:none;"' : ''; ?>><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg><?php esc_html_e('Improve post with AI', 'blog2social'); ?></button>
+                                        <button type="button" class="btn btn-xs btn-ass b2s-post-item-ass-create-btn" <?php echo $assAccount['connected'] ? '' : 'style="display:none;"'; ?>><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg><?php esc_html_e('Rewrite with AI Assistant', 'blog2social'); ?></button>
+                                        <button type="button" class="btn btn-xs btn-ass b2s-post-item-ass-reset-btn" <?php echo $assAccount['connected'] ? '' : 'style="display:none;"'; ?>><?php esc_html_e('Reset', 'blog2social'); ?></button>
                                         <span class="b2s-post-item-textarea-icon-container b2s-curation-ass-loader"><i class="b2s-post-item-textarea-icon"></i></span>
                                         <button type="button" id="b2s-curation-ai-text-tag-btn" class="btn btn-xs b2s-ai-generated-tag-btn b2s-ai-generated-text-tag-btn"><i class="glyphicon glyphicon-flash"></i> <?php esc_html_e('Mark text as AI generated', 'blog2social'); ?></button>
                                     </div>
                                     <input type="hidden" id="b2s-curation-ass-original-message" value="">
-                                    <input type="hidden" id="b2s-ship-ass-connected" value="<?php echo esc_attr((int) $assConnected); ?>">
-                                    <input type="hidden" id="b2s-ship-ass-words-open" value="<?php echo esc_attr($assWordsOpen); ?>">
-                                    <input type="hidden" id="b2s-ship-ass-words-total" value="<?php echo esc_attr($assWordsTotal); ?>">
                                     <input type="hidden" id="b2s-curation-user-lang" value="<?php echo esc_attr($userLang); ?>">
 
                                     <!-- Validation error messages -->
@@ -185,7 +167,7 @@ if ($wpdb->get_var($wpdb->prepare("SELECT `id`, `access_token` FROM `{$wpdb->pre
                                 
                                     <!-- Toolbar row: Image / Video + Settings toggle -->
                                     <div class="b2s-compose-toolbar">
-                                        <button type="button" class="btn btn-default btn-sm b2s-compose-toolbar-btn b2s-compose-direct-upload-btn" <?php if (B2S_PLUGIN_USER_VERSION < 2) { echo 'disabled'; } ?>>
+                                        <button type="button" class="btn btn-default btn-sm b2s-compose-toolbar-btn b2s-compose-image-select-btn" <?php if (B2S_PLUGIN_USER_VERSION < 2) { echo 'disabled'; } ?>>
                                             <i class="glyphicon glyphicon-picture"></i> <?php esc_html_e('Image', 'blog2social'); ?><?php echo wp_kses($isImagePro, array('span' => array('class' => array()))); ?>
                                         </button>
                                         <a href="<?php echo esc_url(admin_url('admin.php?page=blog2social-video')); ?>" class="btn btn-default btn-sm b2s-compose-toolbar-btn">
@@ -497,37 +479,22 @@ include (B2S_PLUGIN_DIR . 'views/b2s/partials/general-modal.php');
     </div>
 </div>
 
-<div id="b2s-network-select-image" class="modal fade" role="dialog" aria-labelledby="b2s-network-select-image" aria-hidden="true" data-backdrop="false" style="display:none;">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="b2s-modal-close close" data-modal-name="#b2s-network-select-image">&times;</button>
-                <h4 class="modal-title"><?php esc_html_e('Select image', 'blog2social'); ?></h4>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-xs-12">
-                        <?php
-                        require_once B2S_PLUGIN_DIR . 'includes/B2S/Ship/Image.php';
-                        $image = new B2S_Ship_Image('curation');
-                        echo wp_kses($image->getItemHtml(0, '', '', $userLang), array(
-                            'div' => array('class' => array(), 'style' => array()),
-                            'span' => array('id' => array()),
-                            'a' => array('target' => array(), 'href' => array()),
-                            'i' => array('class' => array()),
-                            'label' => array('for' => array()),
-                            'img' => array('class' => array(), 'alt' => array(), 'src' => array()),
-                            'input' => array('class' => array(), 'type' => array(), 'value' => array(), 'id' => array(), 'name' => array(), 'checked' => array()),
-                            'br' => array(),
-                            'button' => array('class' => array(), 'data-network-id' => array(), 'data-post-id' => array(), 'data-network-auth-id' => array(), 'data-meta-type' => array(), 'data-image-count' => array(), 'style' => array())
-                        ));
-                        ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<?php
+$imageSelectModal = array(
+    'id' => 'b2s-network-select-image',
+    'title' => __('Choose an image', 'blog2social'),
+    'post_id' => 0,
+    'post_content' => '',
+    'post_url' => '',
+    'user_lang' => $userLang,
+    'options' => array(
+        'allow_all_networks' => false,
+        'apply_mode' => 'external',
+        'ai_context_selector' => '#b2s-compose-main-textarea'
+    )
+);
+require B2S_PLUGIN_DIR . 'views/b2s/partials/image-select-modal.php';
+?>
 
 <div id="b2s-posttype-info-modal" class="modal fade" role="dialog" aria-hidden="true" data-backdrop="false" style="display:none;">
     <div class="modal-dialog modal-lg">

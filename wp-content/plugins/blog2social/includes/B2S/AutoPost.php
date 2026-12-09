@@ -57,7 +57,6 @@ class B2S_AutoPost {
     }
 
     public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0, $networkKind = 0) {
-
         if ((int) $networkId > 0 && (int) $networkAuthId > 0) {
             $postData = array('content' => '', 'custom_title' => '', 'tags' => array(), 'network_auth_id' => (int) $networkAuthId);
 
@@ -315,12 +314,16 @@ class B2S_AutoPost {
                         return false;
                     }
                 }
-
                 if ($networkId == 7) {
                     if ($this->imageUrl !== false) {
                         $postData['custom_title'] = wp_strip_all_tags($this->title);
                     } else {
                         return false;
+                    }
+                    if ($this->allowHashTag && is_array($this->keywords) && !empty($this->keywords)) {
+                        foreach ($this->keywords as $tag) {
+                            $postData['tags'][] = str_replace(" ", "", $tag->name);
+                        }
                     }
                 }
 
@@ -397,6 +400,13 @@ class B2S_AutoPost {
                 }
             }
        
+            $aiTagProperties = B2S_Tools::getAiTagProperties($networkType);
+            if (isset($aiTagProperties['image_ai_generated_support'])) {
+                $this->imageAiGeneratedNetworks = $aiTagProperties['image_ai_generated_support'];
+            }
+            if (isset($aiTagProperties['text_ai_generated_support'])) {
+                $this->textIsAiGenerated = $aiTagProperties['text_ai_generated_support'];
+            }
             if ($this->imageIsAiGenerated && in_array($networkId, $this->imageAiGeneratedNetworks)) {
                 $postData['image_is_ai_generated'] = 1;
             }

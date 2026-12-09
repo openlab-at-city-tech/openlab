@@ -51,7 +51,7 @@ class B2S_RePost_Save {
         $this->notAllowNetwork = array(4, 11, 14, 16);
         $this->allowHtml = array(4, 11, 14, 47);
         $this->allowNetworkOnlyImage = array(6, 7, 12, 20, 21, 36);
-        $this->imageAiGeneratedNetworks = array(1, 6, 12, 45);
+        $this->imageAiGeneratedNetworks = array(6, 12, 45);
         $this->tosCrossPosting = unserialize(B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT);
         $this->linkNoCache = B2S_Tools::getNoCacheData(B2S_PLUGIN_BLOG_USER_ID);
         $this->default_template = (defined('B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT')) ? unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT) : false;
@@ -386,12 +386,16 @@ class B2S_RePost_Save {
                         return false;
                     }
                 }
-
                 if ($networkId == 7) {
                     if ($this->imageUrl !== false) {
                         $postData['custom_title'] = wp_strip_all_tags($this->title);
                     } else {
                         return false;
+                    }
+                    if ($this->allowHashTag && is_array($this->keywords) && !empty($this->keywords)) {
+                        foreach ($this->keywords as $tag) {
+                            $postData['tags'][] = str_replace(" ", "", $tag->name);
+                        }
                     }
                 }
 
@@ -470,6 +474,14 @@ class B2S_RePost_Save {
                 }
             }
 
+            $aiTagProperties = B2S_Tools::getAiTagProperties($networkType);
+            if (isset($aiTagProperties['image_ai_generated_support'])) {
+                $this->imageAiGeneratedNetworks = $aiTagProperties['image_ai_generated_support'];
+            }
+            if (isset($aiTagProperties['text_ai_generated_support'])) {
+                $this->textIsAiGenerated = $aiTagProperties['text_ai_generated_support'];
+            }
+            
             if ($this->imageIsAiGenerated && in_array($networkId, $this->imageAiGeneratedNetworks)) {
                 $postData['image_is_ai_generated'] = 1;
             }

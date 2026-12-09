@@ -967,9 +967,11 @@ msgstr ""
 
 #: includes/B2S/Ship/Image.php:34
 msgid ""
-"By changing your image in the link post format it will be changed for all "
-"networks listed below. This also applies for all scheduled posts in this "
-"post format. "
+"For link posts on Facebook and other networks that use Open Graph or Card "
+"metadata, the preview image is linked to the shared URL. Changing it may "
+"also affect other scheduled link posts using the same URL. If you need a "
+"different image for each publication, choose Image Post and add the link to "
+"your post text."
 msgstr ""
 
 #: views/b2s/html/header.php:395

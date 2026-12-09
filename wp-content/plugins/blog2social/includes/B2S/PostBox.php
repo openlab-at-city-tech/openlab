@@ -318,12 +318,9 @@ class B2S_PostBox {
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Tumblr') . '" src="' . esc_url(plugins_url('/assets/images/portale/4_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Pinterest') . '" src="' . esc_url(plugins_url('/assets/images/portale/6_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Flickr') . '" src="' . esc_url(plugins_url('/assets/images/portale/7_flat.png', B2S_PLUGIN_FILE)) . '">
-                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Diigo') . '" src="' . esc_url(plugins_url('/assets/images/portale/9_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Medium') . '" src="' . esc_url(plugins_url('/assets/images/portale/11_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Instagram') . '" src="' . esc_url(plugins_url('/assets/images/portale/12_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Torial') . '" src="' . esc_url(plugins_url('/assets/images/portale/14_flat.png', B2S_PLUGIN_FILE)) . '">
-                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Reddit') . '" src="' . esc_url(plugins_url('/assets/images/portale/15_flat.png', B2S_PLUGIN_FILE)) . '">
-                                    <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Bloglovin') . '" src="' . esc_url(plugins_url('/assets/images/portale/16_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('VKontakte') . '" src="' . esc_url(plugins_url('/assets/images/portale/17_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('XING') . '" src="' . esc_url(plugins_url('/assets/images/portale/19_flat.png', B2S_PLUGIN_FILE)) . '">
                                     <img class="pull-left hidden-xs b2s-img-network" alt="' . esc_attr('Google Business Profile') . '" src="' . esc_url(plugins_url('/assets/images/portale/18_flat.png', B2S_PLUGIN_FILE)) . '">
@@ -339,12 +336,9 @@ class B2S_PostBox {
                                 <span class="b2s-bold">' . esc_html('Tumblr') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('Pinterest') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('Flickr') . '</span><br>
-                                <span class="b2s-bold">' . esc_html('Diigo') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('Medium') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('Instagram') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('Torial') . '</span><br>
-                                <span class="b2s-bold">' . esc_html('Reddit') . '</span><br>
-                                <span class="b2s-bold">' . esc_html('Bloglovin') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('VKontakte (Profile & Seiten)') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('XING (Profile & Seiten)') . '</span><br>
                                 <span class="b2s-bold">' . esc_html('Google Business Profile') . '</span><br>

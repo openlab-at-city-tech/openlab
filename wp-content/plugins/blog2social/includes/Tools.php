@@ -8,12 +8,124 @@ if (!defined('ABSPATH')) {
 
 class B2S_Tools {
 
+    public static function getAssistiniAccountData() {
+        static $data = null;
+
+        if ($data !== null) {
+            return $data;
+        }
+
+        global $wpdb;
+
+        $data = array(
+            'connected' => false,
+            'words_open' => 0,
+            'words_total' => 0,
+        );
+
+        $options = new B2S_Options(
+            (int) B2S_PLUGIN_BLOG_USER_ID,
+            'B2S_PLUGIN_USER_TOOL'
+        );
+        $optionsData = $options->_getOption(1);
+
+        $userTool = $wpdb->get_row($wpdb->prepare(
+            "SELECT `id`, `access_token`
+            FROM `{$wpdb->prefix}b2s_user_tool`
+            WHERE `blog_user_id` = %d
+            AND `tool_id` = 1",
+            (int) B2S_PLUGIN_BLOG_USER_ID
+        ));
+
+        if (
+            $userTool &&
+            isset($userTool->id, $userTool->access_token) &&
+            (int) $userTool->id > 0 &&
+            !empty($userTool->access_token) &&
+            isset($optionsData['account']['words_open'], $optionsData['account']['words_total'])
+        ) {
+            $data['connected'] = true;
+            $data['words_open'] = (int) $optionsData['account']['words_open'];
+            $data['words_total'] = (int) $optionsData['account']['words_total'];
+        }
+
+        return $data;
+    }
+
     public static function showNotice() {
         return (defined("B2S_PLUGIN_NOTICE") || !defined("B2S_PLUGIN_TOKEN")) ? true : false;
     }
 
     public static function getToken($data = array()) {
         return B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, $data, 30);
+    }
+
+    public static function getNetworkProperties() {
+        $checkUpdateOption = get_option('B2S_PLUGIN_UPDATE_TIME_NETWORK_PROPERTIES');
+        $networkProperties = get_option('B2S_PLUGIN_DATA_NETWORK_PROPERTIES');
+
+        if ($networkProperties === false || $checkUpdateOption === false || $checkUpdateOption < time()) {
+            $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array(
+                'action' => 'getNetworkProperties',
+                'token' => B2S_PLUGIN_TOKEN,
+                'version' => B2S_PLUGIN_VERSION
+            )));
+
+            if (isset($result->result) && (int) $result->result === 1 && isset($result->data) && is_array($result->data)) {
+                $networkProperties = $result->data;
+                update_option('B2S_PLUGIN_UPDATE_TIME_NETWORK_PROPERTIES', time() + 86400, false);
+                update_option('B2S_PLUGIN_DATA_NETWORK_PROPERTIES', $networkProperties, false);
+            }
+        }
+        return $networkProperties;
+    }
+
+    public static function getAiTagProperties($networkType = null) {
+        $aiTagProperties = array();
+        $networkProperties = self::getNetworkProperties();
+
+        if (!is_array($networkProperties)) {
+            return $aiTagProperties;
+        }
+
+        foreach ($networkProperties as $network) {
+            if (!is_object($network)) {
+                continue;
+            }
+
+            $networkId = isset($network->network_id) ? (int) $network->network_id : 0;
+
+            if ($networkId === 0) {
+                continue;
+            }
+
+            $currentNetworkType = isset($network->network_type) ? (int) $network->network_type : null;
+            if ($networkType !== null && ($currentNetworkType === null || $currentNetworkType !== (int) $networkType)) {
+                continue;
+            }
+
+            foreach (array('text_ai_generated_support', 'image_ai_generated_support', 'video_ai_generated_support') as $propertyKey) {
+                if (!property_exists($network, $propertyKey)) {
+                    continue;
+                }
+
+                if (!isset($aiTagProperties[$propertyKey])) {
+                    $aiTagProperties[$propertyKey] = array();
+                }
+
+                $propertyValue = $network->{$propertyKey};
+
+                if (!empty($propertyValue)) {
+                    $aiTagProperties[$propertyKey][] = $networkId;
+                }
+            }
+        }
+
+        foreach ($aiTagProperties as $propertyKey => $networkIds) {
+            $aiTagProperties[$propertyKey] = array_values(array_unique($networkIds));
+        }
+
+        return $aiTagProperties;
     }
 
     public static function setUserDetails($blog_user_id = null, $blog_url = null, $email = null) {
@@ -204,6 +316,10 @@ class B2S_Tools {
             return 'https://app.assistini.com/?screen=Plan';
         }
 
+        if ($type == 'ass_account_buy') {
+            return 'https://app.assistini.com/' . (($lang == 'en') ? 'en' : 'de') . '/billing/';
+        }
+
         if ($type == 'pinterest_app_tos_spam') {
             return 'https://developers.pinterest.com/docs/reference/spam/';
         }
@@ -214,6 +330,10 @@ class B2S_Tools {
 
         if ($type == 'network_guide_re_sharer') {
             return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?solution_id=1165' : 'https://www.blog2social.com/de/faq/index.php?solution_id=1162';
+        }
+
+        if ($type == 'network_guide_profiles') {
+            return ($lang == 'en') ? 'https://www.blog2social.com/en/faq/index.php?solution_id=1064' : 'https://www.blog2social.com/de/faq/index.php?solution_id=1072';
         }
 
         if ($type == 'userTimeSettings') {
@@ -640,6 +760,12 @@ class B2S_Tools {
         if($type == "ai_generation") {
             return ($lang == 'de') ? 'https://www.blog2social.com/de/faq/index.php?solution_id=1289' : 'https://www.blog2social.com/en/faq/index.php?solution_id=1289';
         }
+        if($type == "ai_image_generation") {
+            return ($lang == 'de') ? 'https://www.blog2social.com/de/faq/index.php?solution_id=1282' : 'https://www.blog2social.com/en/faq/index.php?solution_id=1290';
+        }
+        if($type == "faq_multiple_images") {
+            return ($lang == 'de') ? 'https://www.blog2social.com/de/faq/index.php?solution_id=1170' : 'https://www.blog2social.com/en/faq/index.php?solution_id=1174';
+        }
         return false;
 
     }
@@ -668,6 +794,99 @@ class B2S_Tools {
         } else {
             return $userExist->token;
         }
+    }
+
+    public static function verifyUserAuths($authList = array(), $user_id = 0) {
+        if (!is_array($authList)) {
+            return false;
+        }
+
+        $user_id = ((int) $user_id > 0) ? (int) $user_id : ((defined('B2S_PLUGIN_BLOG_USER_ID')) ? (int) B2S_PLUGIN_BLOG_USER_ID : (int) get_current_user_id());
+        if ($user_id <= 0) {
+            return false;
+        }
+
+        if (defined('B2S_PLUGIN_BLOG_USER_ID') && defined('B2S_PLUGIN_TOKEN') && $user_id === (int) B2S_PLUGIN_BLOG_USER_ID) {
+            $token = B2S_PLUGIN_TOKEN;
+        } else {
+            global $wpdb;
+            $token = $wpdb->get_var($wpdb->prepare("SELECT token FROM `{$wpdb->prefix}b2s_user` WHERE `blog_user_id` = %d", $user_id));
+        }
+
+        if (empty($token)) {
+            return false;
+        }
+
+        $response = B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array(
+            'action' => 'getProfileUserAuth',
+            'token' => $token,
+            'version' => B2S_PLUGIN_VERSION
+        ), 30);
+        if (!is_string($response) || $response === '') {
+            return false;
+        }
+
+        $profileResponse = json_decode($response);
+        if (!is_object($profileResponse) || !isset($profileResponse->result) || (int) $profileResponse->result !== 1 || !isset($profileResponse->data->auth)) {
+            return false;
+        }
+
+        $serviceAuthList = $profileResponse->data->auth;
+        if (!is_array($serviceAuthList) && !is_object($serviceAuthList) && $serviceAuthList !== '') {
+            return false;
+        }
+
+        $allowedAuths = array();
+        foreach ((array) $serviceAuthList as $groupAuths) {
+            foreach ((array) $groupAuths as $serviceAuth) {
+                if (!is_object($serviceAuth) || !isset($serviceAuth->networkAuthId) || !isset($serviceAuth->networkId) || !isset($serviceAuth->networkType)) {
+                    continue;
+                }
+
+                $networkAuthId = (is_int($serviceAuth->networkAuthId) || is_string($serviceAuth->networkAuthId)) ? filter_var($serviceAuth->networkAuthId, FILTER_VALIDATE_INT) : false;
+                if ($networkAuthId !== false && (int) $networkAuthId > 0) {
+                    $allowedAuths[(int) $networkAuthId] = $serviceAuth;
+                }
+            }
+        }
+
+        $verifiedAuths = array();
+        $seenAuthIds = array();
+        foreach ($authList as $auth) {
+            $isProfile = is_object($auth) || is_array($auth);
+            if (is_object($auth)) {
+                $networkAuthId = (isset($auth->networkAuthId) && (is_int($auth->networkAuthId) || is_string($auth->networkAuthId))) ? filter_var($auth->networkAuthId, FILTER_VALIDATE_INT) : false;
+                $networkId = (isset($auth->networkId) && (is_int($auth->networkId) || is_string($auth->networkId))) ? (int) $auth->networkId : null;
+                $networkType = (isset($auth->networkType) && (is_int($auth->networkType) || is_string($auth->networkType))) ? (int) $auth->networkType : null;
+            } elseif (is_array($auth)) {
+                $networkAuthId = (isset($auth['networkAuthId']) && (is_int($auth['networkAuthId']) || is_string($auth['networkAuthId']))) ? filter_var($auth['networkAuthId'], FILTER_VALIDATE_INT) : false;
+                $networkId = (isset($auth['networkId']) && (is_int($auth['networkId']) || is_string($auth['networkId']))) ? (int) $auth['networkId'] : null;
+                $networkType = (isset($auth['networkType']) && (is_int($auth['networkType']) || is_string($auth['networkType']))) ? (int) $auth['networkType'] : null;
+            } else {
+                $networkAuthId = (is_int($auth) || (is_string($auth) && ctype_digit($auth))) ? (int) $auth : false;
+                $networkId = null;
+                $networkType = null;
+            }
+
+            if ($networkAuthId === false || (int) $networkAuthId <= 0) {
+                continue;
+            }
+
+            $networkAuthId = (int) $networkAuthId;
+            if (!isset($allowedAuths[$networkAuthId]) || isset($seenAuthIds[$networkAuthId])) {
+                continue;
+            }
+
+            $serviceAuth = $allowedAuths[$networkAuthId];
+            if (($networkId !== null && $networkId !== (int) $serviceAuth->networkId) || ($networkType !== null && $networkType !== (int) $serviceAuth->networkType)) {
+                continue;
+            }
+
+            $verifiedAuths[] = ($isProfile) ? clone $serviceAuth : $networkAuthId;
+            $seenAuthIds[$networkAuthId] = true;
+        }
+
+        return $verifiedAuths;
     }
 
     public static function searchUser($search = "", $selectId = 0) {
@@ -1133,6 +1352,373 @@ class B2S_Tools {
         );
     }
 
+    public static function getRemoteImageSize($url) {
+        $response = wp_safe_remote_get($url, array(
+            'timeout' => 5,
+            'redirection' => 3,
+            'limit_response_size' => 10485760
+        ));
+        if (is_wp_error($response)) {
+            return false;
+        }
+
+        $responseCode = wp_remote_retrieve_response_code($response);
+        if ($responseCode < 200 || $responseCode >= 300) {
+            return false;
+        }
+
+        $imageBytes = wp_remote_retrieve_body($response);
+        if (empty($imageBytes)) {
+            return false;
+        }
+
+        $image = getimagesizefromstring($imageBytes);
+        return is_array($image) ? $image : false;
+    }
+
+    public static function getAiImageSizeMatrix() {
+        return array(
+            // Human-readable aliases map to generated sizes; order sets the default for image posts.
+            1 => array('square' => '1080x1080', 'portrait' => '1080x1350', 'link' => '1200x630', 'story' => '1080x1920'), // Facebook
+            12 => array('square' => '1080x1080', 'portrait' => '1080x1350', 'story' => '1080x1920'), // Instagram
+            3 => array('square' => '1080x1080', 'link' => '1200x630'), // LinkedIn
+            6 => array('pin' => '1000x1500', 'square' => '1080x1080'), // Pinterest
+            18 => array('square' => '1080x1080'), // Google Business Profile
+            2 => array('square' => '1080x1080', 'landscape' => '1280x720'), // X (Twitter)
+            45 => array('square' => '1080x1080', 'landscape' => '1280x720'), // X
+            19 => array('square' => '1080x1080', 'link' => '1200x630'), // Xing
+            44 => array('square' => '1080x1080', 'portrait' => '1080x1350'), // Threads
+            43 => array('square' => '1080x1080', 'landscape' => '1280x720'), // Bluesky
+            38 => array('square' => '1080x1080', 'landscape' => '1280x720'), // Mastodon
+            24 => array('square' => '1080x1080', 'link' => '1200x630'), // Telegram
+            39 => array('square' => '1080x1080'), // Discord
+            17 => array('square' => '1080x1080', 'landscape' => '1280x720'), // VK
+            42 => array('square' => '1080x1080'), // HumHub
+            46 => array('square' => '1080x1080'), // BAND
+            7 => array('photo' => '1536x1024', 'square' => '1080x1080'), // Flickr
+            4 => array('square' => '1080x1080', 'pin' => '1000x1500','link' => '1200x630'), // Tumblr
+            26 => array('square' => '1080x1080'), // Ravelry
+            11 => array('landscape' => '1280x720', 'square' => '1080x1080'), // Medium
+            25 => array('landscape' => '1280x720', 'square' => '1080x1080'), // Blogger
+            47 => array('landscape' => '1280x720'), // DEV.to
+            14 => array('landscape' => '1280x720'), // Torial
+            36 => array('story' => '1080x1920'), // TikTok
+            32 => array('landscape' => '1280x720', 'story' => '1080x1920'), // YouTube
+            35 => array('landscape' => '1280x720'), // Vimeo
+        );
+    }
+
+    /**
+     * AI image: style presets (sent later only as style_id; the final prompt is built on the server).
+     * categories: category_id => label
+     * presets:    style_id (stable value) => category, label, description
+     * Resolution order: server presets (not delivered yet) -> plugin defaults.
+     * "auto" and "custom" are reserved values of the style selection and never presets.
+     */
+    /**
+     * AI image: help link below the size / format options, chosen by the locale the plugin translations use.
+     * German: image size guide. English: only a video size guide exists, so the wording explicitly says "video".
+     * Other languages: no guide (no matching page known).
+     */
+    public static function getAiImageSizeGuide() {
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+        $lang = strtolower(substr((string) $locale, 0, 2));
+        if ($lang === 'de') {
+            return array(
+                'text' => __('Not sure about the optimal image size for social media?', 'blog2social'),
+                'link_text' => __('Get the free social media image size guide', 'blog2social'),
+                'url' => 'https://www.blog2social.com/de/blog/social-media-bildgroessen-und-formate/',
+            );
+        }
+        if ($lang === 'en') {
+            return array(
+                'text' => __('Need help with social media formats?', 'blog2social'),
+                'link_text' => __('Get our free Social Media Video Size Guide', 'blog2social'),
+                'url' => 'https://www.blog2social.com/en/blog/infographic-optimal-video-sizes-specs-for-social-media-platforms/',
+            );
+        }
+        return null;
+    }
+
+    public static function getAiImageStyles() {
+        $styles = self::getAiImageStyleDefaults();
+        $serverValues = self::getAiImageStyleServerValues();
+        if (isset($serverValues['categories']) && is_array($serverValues['categories']) && !empty($serverValues['categories']) && isset($serverValues['presets']) && is_array($serverValues['presets']) && !empty($serverValues['presets'])) {
+            $styles = array('categories' => $serverValues['categories'], 'presets' => $serverValues['presets']);
+        }
+        unset($styles['presets']['auto'], $styles['presets']['custom']);
+        return $styles;
+    }
+
+    public static function getAiImageSizes() {
+        return array(
+            '1080x1080' => array(
+                'label' => __('Square (1:1) - 1080 × 1080', 'blog2social'),
+                'output' => array(
+                    'width' => 1080,
+                    'height' => 1080,
+                    'aspect_ratio' => '1:1',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            '1080x1350' => array(
+                'label' => __('Feed Portrait (4:5) - 1080 × 1350', 'blog2social'),
+                'output' => array(
+                    'width' => 1080,
+                    'height' => 1350,
+                    'aspect_ratio' => '4:5',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            '1080x1920' => array(
+                'label' => __('Story/Reel (9:16) - 1080 × 1920', 'blog2social'),
+                'output' => array(
+                    'width' => 1080,
+                    'height' => 1920,
+                    'aspect_ratio' => '9:16',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            '1000x1500' => array(
+                'label' => __('Pinterest Pin (2:3) - 1000 × 1500', 'blog2social'),
+                'output' => array(
+                    'width' => 1000,
+                    'height' => 1500,
+                    'aspect_ratio' => '2:3',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            '1200x630' => array(
+                'label' => __('Link Preview (1.91:1) - 1200 × 630', 'blog2social'),
+                'output' => array(
+                    'width' => 1200,
+                    'height' => 630,
+                    'aspect_ratio' => '1.91:1',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            '1280x720' => array(
+                'label' => __('Widescreen (16:9) - 1280 × 720', 'blog2social'),
+                'output' => array(
+                    'width' => 1280,
+                    'height' => 720,
+                    'aspect_ratio' => '16:9',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            '1536x1024' => array(
+                'label' => __('Landscape Photo (3:2) - 1536 × 1024', 'blog2social'),
+                'output' => array(
+                    'width' => 1536,
+                    'height' => 1024,
+                    'aspect_ratio' => '3:2',
+                    'format_key' => 'custom',
+                    'format_keys' => array()
+                )
+            ),
+            'auto' => array(
+                'label' => __('Auto', 'blog2social'),
+                'output' => array(
+                    'width' => 1024,
+                    'height' => 1024,
+                    'aspect_ratio' => '1:1',
+                    'format_key' => 'square',
+                    'format_keys' => array('square')
+                )
+            )
+        );
+    }
+
+    public static function truncateAiImageContext($text, $maxBytes) {
+        return wp_check_invalid_utf8(substr((string) $text, 0, (int) $maxBytes), true);
+    }
+
+    public static function getAssistiniImageErrorTranslation($error = '') {
+        $error = is_scalar($error) ? strtolower(trim((string) $error)) : '';
+        $errors = array(
+            'nonce' => __('Your WordPress session has expired. Reload the page and try again.', 'blog2social'),
+            'read_permission' => __('Your WordPress user role is missing the Read permission required to use AI image generation. Please contact your site administrator.', 'blog2social'),
+            'upload_permission' => __('Your WordPress user role does not have permission to upload files. AI-generated images must be saved to your media library. Please contact your site administrator.', 'blog2social'),
+            'max_execution_time' => __('To generate AI images, your server must allow a max_execution_time of at least 20 seconds.', 'blog2social'),
+            'post_context_unavailable' => __('The post text could not be loaded. Please reload the page and try again.', 'blog2social'),
+            'size' => __('The selected image size is not supported. Please select another size.', 'blog2social'),
+            'auth' => __('Your Assistini connection is missing or expired. Please reconnect your account and try again.', 'blog2social'),
+            'unauthorized' => __('Your Assistini connection could not be authenticated. Please reconnect your account and try again.', 'blog2social'),
+            '1001' => __('Your Assistini connection is missing or expired. Please reconnect your account and try again.', 'blog2social'),
+            '401' => __('Your Assistini connection could not be authenticated. Please reconnect your account and try again.', 'blog2social'),
+            '3001' => __('Your Assistini image-generation quota has been reached. Check your quota or plan to continue.', 'blog2social'),
+            'no_enough_quota' => __('Your Assistini image-generation quota has been reached. Check your quota or plan to continue.', 'blog2social'),
+            'not_enough_quota' => __('Your Assistini image-generation quota has been reached. Check your quota or plan to continue.', 'blog2social'),
+            '3002' => __('Your current Assistini plan does not include AI image generation. Please check your plan.', 'blog2social'),
+            '3004' => __('Your current Assistini plan does not include AI image generation. Please check your plan.', 'blog2social'),
+            '3005' => __('Your current Assistini plan does not include AI image generation. Please check your plan.', 'blog2social'),
+            'user_has_no_plan' => __('Your current Assistini plan does not include AI image generation. Please check your plan.', 'blog2social'),
+            'plan_no_permission_for_tool' => __('Your current Assistini plan does not include AI image generation. Please check your plan.', 'blog2social'),
+            '403' => __('Your current Assistini plan does not include AI image generation. Please check your plan.', 'blog2social'),
+            '3100' => __('Please enter a prompt to generate an image.', 'blog2social'),
+            'image_generation_content_required' => __('Please enter a prompt to generate an image.', 'blog2social'),
+            'image_generation_input_too_long' => __('Your prompt is too long. Please shorten it and try again.', 'blog2social'),
+            'gemini_image_generation_failed_by_prompt' => __('The AI could not generate an image from this prompt. Please rephrase it and try again.', 'blog2social'),
+            'content_policy_violation' => __('The prompt was rejected by the AI provider. Please adjust it and try again.', 'blog2social'),
+            'service_timeout' => __('Image generation took too long. Please try again.', 'blog2social'),
+            'b2s_timeout' => __('Image generation took too long. Please try again.', 'blog2social'),
+            'client_timeout' => __('Image generation took too long. Please try again.', 'blog2social'),
+            'image_missing' => __('The generated image could not be saved to your WordPress media library. Please check your upload settings and try again.', 'blog2social'),
+            '400' => __('The image request could not be processed. Please check your prompt and try again.', 'blog2social'),
+            'gemini_image_generation_failed' => __('The AI service could not generate the image. Please try again.', 'blog2social'),
+            'image_generation_failed' => __('The AI service could not generate the image. Please try again.', 'blog2social'),
+            'image_generation_provider_error' => __('The AI service could not generate the image. Please try again.', 'blog2social'),
+            'image_generation_empty_response' => __('The AI service did not return an image. Please try again.', 'blog2social'),
+            'invalid_response' => __('The image-generation service is temporarily unavailable. Please try again later.', 'blog2social'),
+            'assistini_request_failed' => __('The image-generation service is temporarily unavailable. Please try again later.', 'blog2social'),
+            '500' => __('Something went wrong while generating your image. Please try again later.', 'blog2social'),
+        );
+
+        if (isset($errors[$error])) {
+            return $errors[$error];
+        }
+
+        return __('Something went wrong while generating your image. Please try again later.', 'blog2social');
+    }
+
+    public static function generateAssistiniImage($prompt, $artStyle, $requestId, $size, $contextTitle = '', $contextText = '') {
+        global $wpdb;
+
+        $imageSizes = self::getAiImageSizes();
+        if (!is_string($size) || !isset($imageSizes[$size])) {
+            return (object) array('result' => false, 'error' => 'size');
+        }
+        $validatedOutputs = array($imageSizes[$size]['output']);
+
+        $tool = $wpdb->get_row($wpdb->prepare(
+            "SELECT `access_token` FROM `{$wpdb->prefix}b2s_user_tool` WHERE `blog_user_id` = %d AND `tool_id` = 1",
+            (int) B2S_PLUGIN_BLOG_USER_ID
+        ));
+        if (!isset($tool->access_token) || empty($tool->access_token)) {
+            return (object) array('result' => false, 'error' => 'auth');
+        }
+
+        $data = array(
+            'action' => 'assGenerateImage',
+            'access_token' => sanitize_text_field($tool->access_token),
+            'request_id' => sanitize_text_field($requestId),
+            'user_prompt' => sanitize_textarea_field($prompt),
+            'context_title' => sanitize_text_field($contextTitle),
+            'context_text' => sanitize_textarea_field($contextText),
+            'model' => 'gemini-2.5-flash-image',
+            'size' => $size,
+            'style_id' => sanitize_key($artStyle),
+            'outputs' => $validatedOutputs
+        );
+
+        $body = B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, $data, 60);
+        if (!is_string($body) || $body === '') {
+            return (object) array('result' => false, 'error' => 'invalid_response');
+        }
+
+        $result = json_decode($body);
+        if (is_object($result) && !empty($result->b2s_timeout)) {
+            return (object) array('result' => false, 'error' => 'service_timeout');
+        }
+        return is_object($result) ? $result : (object) array('result' => false, 'error' => 'invalid_response');
+    }
+
+    private static function getAiImageStyleServerValues() {
+        // Extension point for style presets from the Blog2Social API; no server data in V1
+        return array();
+    }
+
+    private static function getAiImageStyleDefaults() {
+        $traditional = 'traditional_art';
+        $illustration = 'illustration_pop';
+        $photography = 'photography';
+        $digital = 'digital_3d';
+        $genre = 'genre_themes';
+        return array(
+            'categories' => array(
+                $traditional => __('Traditional and Fine Art', 'blog2social'),
+                $illustration => __('Illustration, Comics and Pop', 'blog2social'),
+                $photography => __('Photography-Inspired Looks', 'blog2social'),
+                $digital => __('Digital, 3D and Contemporary', 'blog2social'),
+                $genre => __('Genre and Themes', 'blog2social'),
+            ),
+            'presets' => array(
+                'photorealism' => array('category' => $traditional, 'label' => __('Photorealism', 'blog2social'), 'description' => __('Lifelike details, precise lighting and perspective', 'blog2social')),
+                'realism' => array('category' => $traditional, 'label' => __('Realism', 'blog2social'), 'description' => __('Faithful representation of subjects', 'blog2social')),
+                'impressionism' => array('category' => $traditional, 'label' => __('Impressionism', 'blog2social'), 'description' => __('Loose brushstrokes, light and color over detail', 'blog2social')),
+                'post-impressionism' => array('category' => $traditional, 'label' => __('Post-Impressionism', 'blog2social'), 'description' => __('Bold colors and expressive forms', 'blog2social')),
+                'expressionism' => array('category' => $traditional, 'label' => __('Expressionism', 'blog2social'), 'description' => __('Emotional distortion and vivid colors', 'blog2social')),
+                'fauvism' => array('category' => $traditional, 'label' => __('Fauvism', 'blog2social'), 'description' => __('Wild colors and simplified forms', 'blog2social')),
+                'cubism' => array('category' => $traditional, 'label' => __('Cubism', 'blog2social'), 'description' => __('Fragmented geometry and multiple perspectives', 'blog2social')),
+                'surrealism' => array('category' => $traditional, 'label' => __('Surrealism', 'blog2social'), 'description' => __('Dreamlike and uncanny juxtapositions', 'blog2social')),
+                'abstract' => array('category' => $traditional, 'label' => __('Abstract', 'blog2social'), 'description' => __('Non-representational shapes and color fields', 'blog2social')),
+                'minimalism' => array('category' => $traditional, 'label' => __('Minimalism', 'blog2social'), 'description' => __('Extreme reduction and strong negative space', 'blog2social')),
+                'art-deco' => array('category' => $traditional, 'label' => __('Art Deco', 'blog2social'), 'description' => __('Luxurious symmetry, metallic tones and stepped forms', 'blog2social')),
+                'art-nouveau' => array('category' => $traditional, 'label' => __('Art Nouveau', 'blog2social'), 'description' => __('Ornamental curves and floral motifs', 'blog2social')),
+                'baroque' => array('category' => $traditional, 'label' => __('Baroque', 'blog2social'), 'description' => __('Dramatic lighting and dynamic composition', 'blog2social')),
+                'rococo' => array('category' => $traditional, 'label' => __('Rococo', 'blog2social'), 'description' => __('Ornate, playful and pastel elegance', 'blog2social')),
+                'neoclassicism' => array('category' => $traditional, 'label' => __('Neoclassicism', 'blog2social'), 'description' => __('Classical restraint and clean lines', 'blog2social')),
+                'romanticism' => array('category' => $traditional, 'label' => __('Romanticism', 'blog2social'), 'description' => __('Sublime nature and heightened emotion', 'blog2social')),
+                'renaissance' => array('category' => $traditional, 'label' => __('Renaissance', 'blog2social'), 'description' => __('Balanced composition and realistic anatomy', 'blog2social')),
+                'pointillism' => array('category' => $traditional, 'label' => __('Pointillism', 'blog2social'), 'description' => __('Dots of color blending optically', 'blog2social')),
+                'ink-wash' => array('category' => $traditional, 'label' => __('Ink Wash / Sumi-e', 'blog2social'), 'description' => __('Monochrome brushwork and tonal washes', 'blog2social')),
+                'line-art' => array('category' => $traditional, 'label' => __('Line Art', 'blog2social'), 'description' => __('Contour-focused with minimal shading', 'blog2social')),
+                'woodcut' => array('category' => $traditional, 'label' => __('Woodcut / Linocut', 'blog2social'), 'description' => __('Bold high-contrast carved marks', 'blog2social')),
+                'watercolor' => array('category' => $traditional, 'label' => __('Watercolor', 'blog2social'), 'description' => __('Translucent layers and soft edges', 'blog2social')),
+                'gouache' => array('category' => $traditional, 'label' => __('Gouache', 'blog2social'), 'description' => __('Matte opaque watercolor look', 'blog2social')),
+                'oil-painting' => array('category' => $traditional, 'label' => __('Oil Painting', 'blog2social'), 'description' => __('Rich color blending and textured impasto', 'blog2social')),
+                'pastel' => array('category' => $traditional, 'label' => __('Pastel', 'blog2social'), 'description' => __('Soft chalky texture', 'blog2social')),
+
+                'cartoon' => array('category' => $illustration, 'label' => __('Cartoon', 'blog2social'), 'description' => __('Simplified shapes and exaggerated features', 'blog2social')),
+                'anime' => array('category' => $illustration, 'label' => __('Anime / Manga', 'blog2social'), 'description' => __('Stylized characters and cel shading', 'blog2social')),
+                'comic-book' => array('category' => $illustration, 'label' => __('Comic Book', 'blog2social'), 'description' => __('Drawn lines, halftones and dynamic panels', 'blog2social')),
+                'pop-art' => array('category' => $illustration, 'label' => __('Pop Art', 'blog2social'), 'description' => __('Bold fills and consumer-culture motifs', 'blog2social')),
+                'childrens-book' => array('category' => $illustration, 'label' => __('Children\'s Book', 'blog2social'), 'description' => __('Friendly palettes and gentle forms', 'blog2social')),
+                'flat-vector' => array('category' => $illustration, 'label' => __('Flat / Vector', 'blog2social'), 'description' => __('Clean shapes, solid fills and minimal shading', 'blog2social')),
+                'collage' => array('category' => $illustration, 'label' => __('Paper Cut / Collage', 'blog2social'), 'description' => __('Layered textures and visible edges', 'blog2social')),
+
+                'cinematic' => array('category' => $photography, 'label' => __('Cinematic', 'blog2social'), 'description' => __('Film-like composition, depth of field and color grading', 'blog2social')),
+                'noir' => array('category' => $photography, 'label' => __('Noir', 'blog2social'), 'description' => __('Strong shadows, high contrast and moody lighting', 'blog2social')),
+                'hdr' => array('category' => $photography, 'label' => __('HDR', 'blog2social'), 'description' => __('Expanded dynamic range and crisp detail', 'blog2social')),
+                'monochrome' => array('category' => $photography, 'label' => __('Monochrome', 'blog2social'), 'description' => __('Black-and-white tonal focus', 'blog2social')),
+                'vintage' => array('category' => $photography, 'label' => __('Vintage / Retro', 'blog2social'), 'description' => __('Faded film, grain and light leaks', 'blog2social')),
+                'pictorialism' => array('category' => $photography, 'label' => __('Pictorialism', 'blog2social'), 'description' => __('Soft focus and painterly tonality', 'blog2social')),
+
+                'digital-painting' => array('category' => $digital, 'label' => __('Digital Painting', 'blog2social'), 'description' => __('Painterly brushes with a clean finish', 'blog2social')),
+                'matte-painting' => array('category' => $digital, 'label' => __('Matte Painting', 'blog2social'), 'description' => __('Epic environments and photobashing', 'blog2social')),
+                'low-poly' => array('category' => $digital, 'label' => __('Low Poly', 'blog2social'), 'description' => __('Faceted geometry and simplified forms', 'blog2social')),
+                'voxel' => array('category' => $digital, 'label' => __('Voxel', 'blog2social'), 'description' => __('Blocky pixel-like 3D aesthetic', 'blog2social')),
+                'isometric' => array('category' => $digital, 'label' => __('Isometric', 'blog2social'), 'description' => __('Axonometric angle and game-map feel', 'blog2social')),
+                'photobashing' => array('category' => $digital, 'label' => __('Photobashing', 'blog2social'), 'description' => __('Photo composites with paint-over', 'blog2social')),
+                'kitbash' => array('category' => $digital, 'label' => __('Kitbash / Hard Surface', 'blog2social'), 'description' => __('Detailed mechanical forms', 'blog2social')),
+                'pbr-realism' => array('category' => $digital, 'label' => __('PBR Realism', 'blog2social'), 'description' => __('Physically based materials and lighting', 'blog2social')),
+                'ray-traced' => array('category' => $digital, 'label' => __('Ray Traced / Path Traced', 'blog2social'), 'description' => __('Precise reflections and caustics', 'blog2social')),
+                'cel-shading' => array('category' => $digital, 'label' => __('Toon / Cel Shading', 'blog2social'), 'description' => __('Flat tones and clear outlines', 'blog2social')),
+                'vaporwave' => array('category' => $digital, 'label' => __('Neon / Vaporwave', 'blog2social'), 'description' => __('Retro-futuristic synth palette', 'blog2social')),
+                'glitch' => array('category' => $digital, 'label' => __('Glitch / Datamosh', 'blog2social'), 'description' => __('Digital errors used as texture', 'blog2social')),
+                'cyberpunk' => array('category' => $digital, 'label' => __('Cyberpunk', 'blog2social'), 'description' => __('Neon noir and dense technological urbanism', 'blog2social')),
+                'solarpunk' => array('category' => $digital, 'label' => __('Solarpunk', 'blog2social'), 'description' => __('Bright ecological future and biophilic design', 'blog2social')),
+                'steampunk' => array('category' => $digital, 'label' => __('Steampunk', 'blog2social'), 'description' => __('Retro technology, brass and rivets', 'blog2social')),
+                'dieselpunk' => array('category' => $digital, 'label' => __('Dieselpunk', 'blog2social'), 'description' => __('Interwar grit, engines and steel', 'blog2social')),
+                'biomorphic' => array('category' => $digital, 'label' => __('Biomorphic / Organic', 'blog2social'), 'description' => __('Flowing nature-inspired forms', 'blog2social')),
+                'generative' => array('category' => $digital, 'label' => __('Generative / Algorithmic', 'blog2social'), 'description' => __('Procedural and code-driven patterns', 'blog2social')),
+
+                'fantasy-art' => array('category' => $genre, 'label' => __('Fantasy Art', 'blog2social'), 'description' => __('Mythical creatures and epic landscapes', 'blog2social')),
+                'sci-fi' => array('category' => $genre, 'label' => __('Science Fiction', 'blog2social'), 'description' => __('Advanced technology and other worlds', 'blog2social')),
+                'horror' => array('category' => $genre, 'label' => __('Horror / Gothic', 'blog2social'), 'description' => __('Macabre mood and chiaroscuro contrast', 'blog2social')),
+                'mythological' => array('category' => $genre, 'label' => __('Mythological / Historical', 'blog2social'), 'description' => __('Period motifs and symbols', 'blog2social')),
+                'naive-folk' => array('category' => $genre, 'label' => __('Naive / Folk', 'blog2social'), 'description' => __('Simplified forms and decorative charm', 'blog2social')),
+            ),
+        );
+    }
+
+
     public static function getAiTemplateDefaults() {
         return array(
             'enabled' => 0,
@@ -1237,6 +1823,7 @@ class B2S_Tools {
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) != $table) {
             return false;
         }
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter
         $row = $wpdb->get_row($wpdb->prepare(
             //phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
             "SELECT `payload` FROM `{$table}` WHERE `blog_user_id` = %d AND `network_id` = %d AND `type_id` = %d LIMIT 1",

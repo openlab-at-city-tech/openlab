@@ -63,24 +63,13 @@ if (isset($_GET['postId']) && (int) $_GET['postId'] > 0) {
 }
 $draftIncompleteModal = false;
 
-$assConnected = false;
-$assWordsOpen = 0;
-$assWordsTotal = 0;
-$assOptions = new B2S_Options((int) B2S_PLUGIN_BLOG_USER_ID, 'B2S_PLUGIN_USER_TOOL');
-$assOptionsData = $assOptions->_getOption(1);
-global $wpdb;
-
-if ($wpdb->get_var($wpdb->prepare("SELECT `id`, `access_token` FROM `{$wpdb->prefix}b2s_user_tool` WHERE `blog_user_id` = %d AND `tool_id` = 1", (int) B2S_PLUGIN_BLOG_USER_ID))) {
-    $sqlResult = $wpdb->get_row($wpdb->prepare("SELECT `id`, `access_token` FROM `{$wpdb->prefix}b2s_user_tool` WHERE `blog_user_id` = %d AND `tool_id` = 1", (int) B2S_PLUGIN_BLOG_USER_ID));
-    if (isset($sqlResult->id) && (int) $sqlResult->id > 0 && isset($sqlResult->access_token) && !empty($sqlResult->access_token) && isset($assOptionsData['account']['words_open']) && isset($assOptionsData['account']['words_total'])) {
-        $assConnected = true;
-        $assWordsOpen = (int) $assOptionsData['account']['words_open'];
-        $assWordsTotal = (int) $assOptionsData['account']['words_total'];
-    }
-}
+$assAccount = B2S_Tools::getAssistiniAccountData();
+$assConnected = $assAccount['connected'];
+$assWordsOpen = $assAccount['words_open'];
+$assWordsTotal = $assAccount['words_total'];
 
 $navbar = new B2S_Ship_Navbar();
-$mandantData = $navbar->getData();
+$mandantData = $navbar->getData(); 
 $maxInputVars = @ini_get('max_input_vars');
 
 $disconnectedNetworks = array();
@@ -485,6 +474,7 @@ $hasDisconnectedNetworks = !empty($disconnectedNetworks);
                                             <input type="hidden" id="b2sAnimateGif" value='<?php echo esc_attr(B2S_PLUGIN_NETWORK_ANIMATE_GIF); ?>'>
                                             <input type="hidden" id="b2sEmojiTranslation" value='<?php echo esc_attr(json_encode(B2S_Tools::getEmojiTranslationList())); ?>'>
                                             <input type="hidden" id="b2s-ship-ass-connected" value="<?php echo esc_attr($assConnected); ?>">
+                                            <input type="hidden" id="b2s-ship-ass-nonce" value="<?php echo esc_attr(wp_create_nonce('assi_security_nonce')); ?>">
                                             <input type="hidden" id="b2s-ship-ass-words-open" value="<?php echo esc_attr($assWordsOpen); ?>">
                                             <input type="hidden" id="b2s-ship-ass-words-total" value="<?php echo esc_attr($assWordsTotal); ?>">
                                             <input type="hidden" id="b2sAiTaggedImageUrls" name="ai_tagged_image_urls" value="<?php echo !empty($aiImageUrl) ? esc_attr(json_encode($aiImageUrl)) : esc_attr(json_encode(array())); ?>">
@@ -673,71 +663,18 @@ $hasDisconnectedNetworks = !empty($disconnectedNetworks);
                                 </div>
                             </div>
 
-                            <div id="b2s-network-select-image" class="modal" role="dialog" aria-labelledby="b2s-network-select-image" aria-hidden="true" data-backdrop="false"  style="display:none;">
-                                <div class="modal-dialog modal-lg">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <button type="button" class="b2s-modal-close close" data-modal-name="#b2s-network-select-image">&times;</button>
-                                            <h4 class="modal-title"><?php esc_html_e('Select image for', 'blog2social') ?> <span class="b2s-selected-network-for-image-info"></span></h4>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <?php
-                                                    $image = new B2S_Ship_Image();
-                                                    if (!empty($selImg)) {
-                                                        $image->setImageData(array(array($selImg)));
-                                                    }
-                                                    echo wp_kses($image->getItemHtml($postData->ID, $postData->post_content, $postUrl, $userLang), array(
-                                                        'br' => array(),
-                                                        'div' => array(
-                                                            'class' => array(),
-                                                            'style' => array()
-                                                        ),
-                                                        'span' => array(
-                                                            'id' => array(),
-                                                            'class' => array()
-                                                        ),
-                                                        'a' => array(
-                                                            'target' => array(),
-                                                            'href' => array()
-                                                        ),
-                                                        'i' => array(
-                                                            'class' => array()
-                                                        ),
-                                                        'label' => array(
-                                                            'for' => array()
-                                                        ),
-                                                        'img' => array(
-                                                            'class' => array(),
-                                                            'alt' => array(),
-                                                            'src' => array()
-                                                        ),
-                                                        'input' => array(
-                                                            'type' => array(),
-                                                            'value' => array(),
-                                                            'class' => array(),
-                                                            'name' => array(),
-                                                            'id' => array(),
-                                                            'checked' => array(),
-                                                        ),
-                                                        'button' => array(
-                                                            'class' => array(),
-                                                            'data-post-id' => array(),
-                                                            'data-network-id' => array(),
-                                                            'data-network-auth-id' => array(),
-                                                            'data-meta-type' => array(),
-                                                            'data-image-count' => array(),
-                                                            'style' => array(),
-                                                        )
-                                                    ));
-                                                    ?>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <?php
+                            $imageSelectModal = array(
+                                'id' => 'b2s-network-select-image',
+                                'post_id' => $postData->ID,
+                                'post_content' => $postData->post_content,
+                                'post_url' => $postUrl,
+                                'user_lang' => $userLang,
+                                'include_ship_image_context' => true,
+                                'selected_image' => !empty($selImg) ? $selImg : ''
+                            );
+                            require B2S_PLUGIN_DIR . 'views/b2s/partials/image-select-modal.php';
+                            ?>
 
 
                             <div class="modal fade b2s-publish-approve-modal" tabindex="-1" role="dialog" aria-labelledby="b2s-publish-approve-modal" aria-hidden="true" data-backdrop="false"  style="display:none;">
@@ -1170,44 +1107,6 @@ $hasDisconnectedNetworks = !empty($disconnectedNetworks);
                                 </div>
                             </div>
 
-                            <div id="b2s-network-editor-image-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="b2s-network-editor-image" aria-hidden="true" data-backdrop="false" style="display: none;">
-                                <div class="modal-dialog modal-lg">
-                                    <div class=" modal-content">
-                                        <div class="modal-header">
-                                            <button type="button" class="b2s-modal-close close b2s-network-editor-image-btn-close"
-                                                    data-modal-name="#b2s-network-editor-image-modal">&times;</button>
-                                            <h4 class="modal-title"><?php esc_html_e('Edit image for', 'blog2social') ?>
-                                                <span id="b2s-network-editor-image-network-account"></span>
-                                            </h4>
-                                        </div>
-                                        <div id="b2s-network-editor-image-area" class="modal-body">
-                                            <div id="b2s-network-editor-error-not-save" class="alert alert-danger">
-                                                <span class="glyphicon glyphicon-remove"></span>  <?php esc_html_e('Image could not save in your library. Please make sure that you have enough permissions to save the image.', 'blog2social') ?>
-                                            </div>
-                                            <div id="b2s-network-editor-image-div">
-                                                <img id="b2s-network-editor-image-src" src="" alt="">
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <cropperoptions id="b2s-network-editor-image-option-area">
-                                                <button class=" btn btn-primary b2s-network-editor-image-option" id="b2s-rot-left">&#8592</button>
-                                                <button class=" btn btn-primary b2s-network-editor-image-option" id="b2s-rot-right">&#8594</button>
-                                                <button class=" btn btn-primary b2s-network-editor-image-option" id="b2s-x-mirror">&#8596</button>
-                                                <button class=" btn btn-primary b2s-network-editor-image-option" id="b2s-y-mirror">&#8597</button>
-                                                <button class=" btn btn-success b2s-network-editor-image-option" id="b2s-network-editor-image-btn-save"><?php esc_html_e('Save', 'blog2social') ?></button>
-                                            </cropperoptions>
-                                            <input id="b2s-network-editor-image-rest-nonce" value="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>" type="hidden">
-                                            <input id="b2s-network-editor-image-rest-endpoint" value="<?php echo esc_attr(rest_url()); ?>" type="hidden">
-                                            <input id="b2s-network-editor-image-network-auth-id" value="" type="hidden">
-                                            <input id="b2s-network-editor-image-network-id" value="" type="hidden">
-                                            <input id="b2s-network-editor-image-name" value="" type="hidden">
-                                            <input id="b2s-network-editor-image-network-count" value="" type="hidden">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-
                             <div class="modal fade b2s-licence-condition-modal" tabindex="-1" role="dialog" aria-labelledby="b2s-licence-condition-modal" aria-hidden="true" data-backdrop="false"  style="display:none;">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
@@ -1254,12 +1153,9 @@ $hasDisconnectedNetworks = !empty($disconnectedNetworks);
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-4" alt="Tumblr" src="<?php echo esc_url(plugins_url('/assets/images/portale/4_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-6" alt="Pinterest" src="<?php echo esc_url(plugins_url('/assets/images/portale/6_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-7" alt="Flickr" src="<?php echo esc_url(plugins_url('/assets/images/portale/7_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
-                                            <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-9" alt="Diigo" src="<?php echo esc_url(plugins_url('/assets/images/portale/9_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-11" alt="Medium" src="<?php echo esc_url(plugins_url('/assets/images/portale/11_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-12" alt="Instagram" src="<?php echo esc_url(plugins_url('/assets/images/portale/12_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-14" alt="Torial" src="<?php echo esc_url(plugins_url('/assets/images/portale/14_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
-                                            <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-15" alt="Reddit" src="<?php echo esc_url(plugins_url('/assets/images/portale/15_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
-                                            <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-16" alt="Bloglovin" src="<?php echo esc_url(plugins_url('/assets/images/portale/16_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-17" alt="VKontakte" src="<?php echo esc_url(plugins_url('/assets/images/portale/17_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-18" alt="Google Business Profile" src="<?php echo esc_url(plugins_url('/assets/images/portale/18_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
                                             <img class="pull-left hidden-xs b2s-img-network b2s-edit-template-network-img" id="b2s-edit-template-network-img-19" alt="Xing" src="<?php echo esc_url(plugins_url('/assets/images/portale/19_flat.png', B2S_PLUGIN_FILE)); ?>" style="display: none;">
@@ -1456,7 +1352,7 @@ $hasDisconnectedNetworks = !empty($disconnectedNetworks);
                      
                                 include (B2S_PLUGIN_DIR . 'views/b2s/partials/network-modal.php');     
                                 
-                                $modalNames= array("b2sPreFeatureNetworksModal", "b2sProFeatureNetworksModal", "b2sProFeatureMultiImageModal", "b2sPreFeaturePostFormatModal", "b2sBusinessFeatureNetworksModal", "b2sPreFeatureScheduleModal","b2sProFeatureEditTemplateModal","b2sNetworkSettingSaveModal","b2sProFeatureAddCommentModal");
+                                $modalNames= array("b2sPreFeatureNetworksModal", "b2sProFeatureNetworksModal", "b2sProFeatureMultiImageModal", "b2sPreFeaturePostFormatModal", "b2sBusinessFeatureNetworksModal", "b2sPreFeatureScheduleModal","b2sProFeatureEditTemplateModal","b2sNetworkSettingSaveModal","b2sProFeatureAddCommentModal","b2sProFeatureAiImageModal");
                                 include (B2S_PLUGIN_DIR . 'views/b2s/partials/general-modal.php');    
                                                  
                             ?>

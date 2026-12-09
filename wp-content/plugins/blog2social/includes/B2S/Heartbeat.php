@@ -88,9 +88,11 @@ class B2S_Heartbeat {
                             if (isset($failData[0]['sched_details_id']) && (int) $failData[0]['sched_details_id'] > 0) {
                                 $wpdb->delete($wpdb->prefix . 'b2s_posts_sched_details', array('id' => $failData[0]['sched_details_id']), array('%d'));
                             }
+                            /*JM 2026/11/27 post_network_details are used universally, deleting can crash display of shared posts 
                             if (isset($failData[0]['sched_details_id']) && (int) $failData[0]['network_details_id'] > 0) {
                                 $wpdb->delete($wpdb->prefix . 'b2s_posts_network_details', array('id' => $failData[0]['network_details_id']), array('%d'));
                             }
+                            */
                         }
                     }
                 }

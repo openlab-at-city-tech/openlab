@@ -8,7 +8,17 @@ if (!defined('ABSPATH')) {
 
 $customizeArea = B2S_System::customizeArea();
 $isVideo = (isset($_GET['isVideo']) && (int) $_GET['isVideo'] == 1) ? true : false;
+$assAccount = B2S_Tools::getAssistiniAccountData();
 ?>
+<svg width="0" height="0" style="display:none">
+    <defs>
+        <symbol id="i-robot" viewBox="0 0 24 24">
+            <rect x="5" y="7" width="14" height="13" rx="3"></rect>
+            <path d="M12 3v4M8.5 13h.01M15.5 13h.01M9 17h6"></path>
+            <path d="M5 11H3.5M20.5 11H19"></path>
+        </symbol>
+    </defs>
+</svg>
 <!-- Sidebar|Start -Include-->
 <div class="col-md-3 del-padding-left hidden-xs hidden-sm">
     <div class="panel panel-default">
@@ -188,19 +198,49 @@ $isVideo = (isset($_GET['isVideo']) && (int) $_GET['isVideo'] == 1) ? true : fal
                             </div>
                         </div>
 
-                        <div class="b2s-ass-sidebar-account panel panel-default b2s-margin-right-10 b2s-margin-bottom-10 license-card" style="display:none;">
+                        <div class="b2s-ass-sidebar-account panel panel-default b2s-margin-right-10 b2s-margin-bottom-10 license-card"<?php echo $assAccount['connected'] ? '' : ' style="display:none;"'; ?>>
                             <div class="panel-body b2s-padding-10">
                                 <div class="media d-flex align">
                                     <div class="align-self-center">
-                                        <img class="float-left" style="margin-top:-4px;" src="<?php echo esc_url(plugins_url('/assets/images/ass/assistini-logo-face-small.png', B2S_PLUGIN_FILE)); ?>" alt="Assistini">
-                                        <span class="b2s-sidebar-ass-title"><?php esc_html_e("Assistini AI", "blog2social") ?></span>
-                                        <button id="b2s-sidebar-ship-ass-logout-btn" class="pull-right btn-link b2s-p-0"><?php esc_html_e("log out", "blog2social") ?></button>
+                                        <div class="b2s-sidebar-ass-header">
+                                            <img src="<?php echo esc_url(plugins_url('/assets/images/ass/assistini-logo-face-small.png', B2S_PLUGIN_FILE)); ?>" alt="Assistini">
+                                            <span class="b2s-sidebar-ass-title"><?php esc_html_e("AI Assistant", "blog2social") ?></span>
+                                            <div class="b2s-sidebar-ass-actions">
+                                                <button type="button" class="b2s-sidebar-ass-quota-reload" title="<?php esc_attr_e('Refresh AI quota', 'blog2social'); ?>" aria-label="<?php esc_attr_e('Refresh AI quota', 'blog2social'); ?>">
+                                                    <i class="glyphicon glyphicon-refresh" aria-hidden="true"></i>
+                                                </button>
+                                                <a id="b2s-sidebar-ship-ass-account" class="b2s-sidebar-ass-icon-btn" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url(B2S_Tools::getSupportLink('ass_account')); ?>" title="<?php esc_attr_e("Manage Account", "blog2social"); ?>" aria-label="<?php esc_attr_e("Manage Account", "blog2social"); ?>">
+                                                    <i class="glyphicon glyphicon-cog" aria-hidden="true"></i>
+                                                </a>
+                                                <button type="button" id="b2s-sidebar-ship-ass-logout-btn" class="b2s-sidebar-ass-icon-btn" title="<?php esc_attr_e('Disconnect AI Assistant', 'blog2social'); ?>" aria-label="<?php esc_attr_e('Disconnect AI Assistant', 'blog2social'); ?>">
+                                                    <i class="glyphicon glyphicon-log-out" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                        </div>
                                         <hr class="b2s-margin-bottom-10">
                                         <div class="media-body b2s-font-size-11">
-                                            <span id="b2s-sidebar-ship-ass-words" class="b2s-span-float-left"><span id="sidebar_ship_ass_words_open" class="b2s-text-bold">0</span> <?php esc_html_e("remaining from", "blog2social") ?> <span id="sidebar_ship_ass_words_total" class="b2s-text-bold">0</span> <?php esc_html_e("words", "blog2social"); ?></span>
-                                            <span id="b2s-sidebar-ship-ass-account" class="b2s-span-float-right"><a target="_blank" href="<?php echo esc_url(B2S_Tools::getSupportLink('ass_account')); ?>"><?php esc_html_e("Manage Account", "blog2social") ?></a></span>
+                                            <span id="b2s-sidebar-ship-ass-words" class="b2s-span-float-left"><span id="sidebar_ship_ass_words_open" class="b2s-text-bold"><?php echo esc_html($assAccount['words_open']); ?></span> <?php esc_html_e("remaining from", "blog2social") ?> <span id="sidebar_ship_ass_words_total" class="b2s-text-bold"><?php echo esc_html($assAccount['words_total']); ?></span> <?php esc_html_e("credits", "blog2social"); ?></span>
+                                            <span class="b2s-sidebar-ass-buy-credits b2s-span-float-right"<?php echo (int) $assAccount['words_open'] < 1 ? '' : ' style="display:none;"'; ?>><a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url(B2S_Tools::getSupportLink('ass_account_buy')); ?>"><?php esc_html_e("Buy more credits", "blog2social"); ?></a></span>
                                             <div class="clearfix"></div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal fade" id="b2s-ass-disconnect-modal" tabindex="-1" role="dialog" aria-labelledby="b2s-ass-disconnect-modal-title" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="<?php esc_attr_e('Cancel', 'blog2social'); ?>"><span aria-hidden="true">&times;</span></button>
+                                        <h4 class="modal-title" id="b2s-ass-disconnect-modal-title"><?php esc_html_e('Disconnect AI Assistant', 'blog2social'); ?></h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p><?php esc_html_e('Are you sure you want to disconnect the AI Assistant?', 'blog2social'); ?></p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-default" data-dismiss="modal"><?php esc_html_e('Cancel', 'blog2social'); ?></button>
+                                        <button type="button" id="b2s-sidebar-ass-disconnect-confirm-btn" class="btn btn-primary"><?php echo esc_html_x('Disconnect', 'AI Assistant disconnect confirmation button', 'blog2social'); ?></button>
                                     </div>
                                 </div>
                             </div>

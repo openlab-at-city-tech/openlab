@@ -1,30 +1,36 @@
 ===Blog2Social: Social Media Auto Post & Scheduler===
 Contributors: Blog2Social, miaadenion
 Requires PHP: 5.5.3
-Tags: social media automation, auto post, cross-posting, auto repost, social media scheduler, social media plugin
+Tags: social media automation, auto post, cross-posting, auto repost, social media scheduler
 Donate link: https://paypal.me/adenion
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 9.1.7
+Stable tag: 9.2.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Automatically share and schedule your WordPress content on top social platforms like Facebook, Instagram, LinkedIn, TikTok, and more.
+Automatically share and schedule WordPress content, create AI images, and publish to Facebook, Instagram, LinkedIn, TikTok, and more.
 
 == Description ==
 **Social Media Auto-Posting and Scheduling Plugin for WordPress Sites and Blogs.** 
-Blog2Social autoposts, cross-promotes, schedules and automatically shares your website content and content from any other source to social networks such as **Facebook, X (Twitter), Instagram, LinkedIn, TikTok, YouTube, Reddit, Medium, Pinterest, Telegram, Mastodon, Discord, Bluesky, Google Business Profile, Threads, Flickr, VK.com, Tumblr, Torial, Diigo, Blogger.com, Instapaper, Ravelry, Vimeo, HumHub, Band, XING.**  
+Blog2Social autoposts, cross-promotes, schedules and automatically shares your website content and content from any other source to social networks such as **Facebook, X (Twitter), Instagram, LinkedIn, TikTok, YouTube, Medium, Pinterest, Telegram, Mastodon, Discord, Bluesky, Google Business Profile, Threads, Flickr, VK.com, Tumblr, Torial, Diigo, Blogger.com, Instapaper, Ravelry, Vimeo, HumHub, Band, XING.**  
 
 Blog2Social automatically creates social media posts for your content and shares them at the best times for each network. Save valuable time and effort by avoiding manual sharing.
 
+**Create social media images with AI:** Generate images directly in the Blog2Social post preview. Describe the image you want, or use your post text as the starting point. Choose a visual style and image size, then generate an image for your post. Generated images are automatically saved to the WordPress media library so you can use them again. [Learn how to create AI images](https://www.blog2social.com/en/faq/index.php?solution_id=1290).
+
 _Compatible with WooCommerce, Gutenberg Editor, Hummingbird, Bitly, Rebrand.ly, Sniply, WP Automatic Plugin, Page Builder & RSS Importer._
 
-**#New: AI Tags, Assistini Content Creation & Improved Sharing**
+**#New in Blog2Social 9.2: AI Image Generation & More Image Sharing**
 
-* AI Post Templates: Define individual prompts per network (e.g. Facebook, X, Instagram) and customize tone and writing style for AI-generated content
-* Extended Comment Feature: "First" Comment now available for Flickr, Reddit, VKontakte, YouTube, Vimeo, Mastodon, Discord, Threads, and Band
-* Improved Post Preview: More stable and reliable preview through optimized post templates
+* **AI Image Generation:** Create images directly from the Blog2Social post preview without leaving WordPress.
+* **Flexible Image Prompts:** Describe an image idea yourself or use "Get post text as content" to start from the text of your social media post.
+* **Image Style and Size:** Choose a visual style and size before generating an image. Generated images are saved automatically to the WordPress media library.
+* **More Images in One Post:** Share up to ten images in one post on Facebook Pages and supported LinkedIn accounts.
+* **AI Balance Visibility:** View your available AI balance in the navigation when an AI connection is active.
+
+[Step-by-step instructions for AI image generation](https://www.blog2social.com/en/faq/index.php?solution_id=1290)
 
 Blog2Social is a freemium WordPress plugin with a free basic version and Premium plans offering advanced features. Some functions of the auto-poster are Premium features to comply with the API rules and community guidelines of the social networks.  
 
@@ -39,7 +45,6 @@ To benefit from advanced features for automatic sharing and scheduling your cont
 * **LinkedIn** – Post to your profile (Free) or page (from Pro)
 * **TikTok** – Share blog posts, images, and videos directly on TikTok (add-on) and photo posts or carousels with multiple images (from Pro)
 * **YouTube** – Publish videos on your YouTube channel (add-on)
-* **Reddit** – Post to your subreddits (Free)
 * **Medium** – Post with canonical-backlinks to your original post (Free)
 * **Pinterest** – Post to all your Pinboards (from Smart)
 * **Telegram** – Post to your Telegram groups and channels (from Business)
@@ -66,7 +71,7 @@ To benefit from advanced features for automatic sharing and scheduling your cont
 
 BLOG2SOCIAL FREE
 
-* Share your content on 14 different networks: Facebook (profile and page), LinkedIn (profile), Threads, Bluesky, XING (profile), VK (profile), Pinterest, Reddit, Torial, Medium, Tumblr, Flickr, Diigo at once.
+* Share your content on supported networks, including Facebook (profile and page), LinkedIn (profile), Threads, Bluesky, XING (profile), VK (profile), Pinterest, Torial, Medium, Tumblr, Flickr, Diigo at once.
 * Customize your social media posts with personal comments, hashtags, handles, emojis, and select images or animated GIFs. 
 * Edit the complete HTML markup for Tumblr, Torial, and Medium. 
 * Manage all users posts and pages and share them on your channels.
@@ -82,7 +87,7 @@ BLOG2SOCIAL FREE
 
 BLOG2SOCIAL PREMIUM
 
-* Share content on over 21 networks: Facebook, X (Twitter), LinkedIn, XING, VK, Pinterest, Instagram, TikTok, YouTube, Vimeo, Reddit, Torial, Medium, Tumblr, Flickr, Diigo, Google Business Profile, Telegram, Ravelry, Discord, Instapaper, Mastodon, Bluesky, HumHub, Band.
+* Share content on over 21 networks: Facebook, X (Twitter), LinkedIn, XING, VK, Pinterest, Instagram, TikTok, YouTube, Vimeo, Torial, Medium, Tumblr, Flickr, Diigo, Google Business Profile, Telegram, Ravelry, Discord, Instapaper, Mastodon, Bluesky, HumHub, Band.
 * Schedule your Posts and Videos for any time and date and at your best times.
 * Automatically create, schedule and publish posts from your website.
 * Share videos, image galleries, Reels and Stories.
@@ -106,7 +111,7 @@ BLOG2SOCIAL PREMIUM
 7. **Social-Media-Ready Website Content** – Edit and enhance link previews by customizing Open Graph and X Card tags for every post or page.  
 8. **URL Tracking with Analytics Parameters** – Add UTM or other URL parameters for detailed tracking in Google Analytics and similar tools.  
 9. **Re-Share and Re-Schedule Evergreen Content** – Keep your social feeds active by repurposing and reusing older posts.  
-10. **Extended Tools and more Features** – Access URL shorteners (Bitly, Rebrandly, Sniply), AI text assistant Assistini, share to Threads, retweet on X, and more.
+10. **Extended Tools and AI Image Creation** – Access URL shorteners (Bitly, Rebrandly, Sniply), use AI tools for social media content, and create AI images in the post preview.
 
 = Supported Languages =
 
@@ -130,7 +135,13 @@ English, German, French, Portuguese, Russian, Spanish, Italian, Swedish, Korean
 Yes. Blog2Social offers a free version with comprehensive basic features and Premium plans for advanced automation.  
 
 = What can I do with the free version of Blog2Social? =  
-Share blog posts and content on 14 networks, customize posts, manage pages and users, re-post old content, generate hashtags, edit meta tags, and use the free browser extension.  
+Share blog posts and content across supported networks, customize posts, manage pages and users, re-post old content, generate hashtags, edit meta tags, and use the free browser extension.  
+
+= How do I generate AI images for my social media posts? =
+Open the image selection in the Blog2Social post preview and choose "Generate image with AI". Enter an image description or choose "Get post text as content" to use your post text as a starting point. Select a style and size, then click "Generate image". Your image will be saved to the WordPress media library. [See the AI image guide](https://www.blog2social.com/en/faq/index.php?solution_id=1290).
+
+= Can I share multiple images in one Facebook or LinkedIn post? =
+You can share up to ten images in one post on Facebook Pages and supported LinkedIn accounts. [Learn more about sharing multiple images](https://www.blog2social.com/en/faq/index.php?solution_id=1174).
 
 = How can I start the free Premium Trial? =  
 Register at [Premium Trial](https://www.blog2social.com/en/plugin/wordpress/premium-trial/). You’ll receive a license key via email.  
@@ -157,6 +168,8 @@ No. Default WordPress plugin permissions (755) are sufficient.
 
 
 == Changelog ==
+= 9.2.0 =
+AI Image Generation in post preview, image style and size selection, automatic saving to the WordPress media library, and sharing up to ten images on Facebook Pages and supported LinkedIn accounts.
 = 9.1.7 =
 Usability Optimization
 = 9.1.6 =
@@ -263,6 +276,8 @@ Usability Optimization
 Integration AI Text Assistent Assistini
 
 == Upgrade Notice ==
+= 9.2.0 =
+Create AI images in the Blog2Social post preview and share up to ten images in one post on supported Facebook Pages and LinkedIn accounts.
 = 9.1.7 =
 Usability Optimization
 = 9.1.6 =

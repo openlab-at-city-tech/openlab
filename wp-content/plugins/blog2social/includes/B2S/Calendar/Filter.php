@@ -21,7 +21,7 @@ class B2S_Calendar_Filter {
 
         $res = new B2S_Calendar_Filter();
         //No User input in statement...function is only used in this class and statementsare prepared and safe in the respective context
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Internal callers assemble SQL from prepared or normalized filter values.
         $items = $wpdb->get_results($sql);
         foreach ($items as $item) {
             if ($item->sched_date != "0000-00-00 00:00:00" && is_null($item->sched_data) && is_null($item->image_url) && (int) $item->relay_primary_post_id == 0) {
@@ -130,7 +130,7 @@ class B2S_Calendar_Filter {
 
 
         //No User input in statement
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The only caller casts network_id to an integer before this SQL is built.
         $result = $wpdb->get_results($sql);
         if (is_array($result) && !empty($result)) {
             $content = '<br>';

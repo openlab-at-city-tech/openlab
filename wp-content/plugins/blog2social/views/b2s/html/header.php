@@ -801,9 +801,9 @@ if (isset($_GET['page']) && !empty($_GET['page']) && !in_array($_GET['page'], un
                 </div>
                 <div class="row">
                     <div class="b2s-ass-auth-step-1-content">
-                        <h2><?php esc_html_e('Improve post with AI', 'blog2social') ?></h2>
-                        <p><?php esc_html_e('Connect with the AI assistant to get started.', 'blog2social') ?></p>
-                        <br>
+                        <h2 id="b2s-ass-auth-title"><?php esc_html_e('Activate your AI Assistant', 'blog2social') ?></h2>
+                        <p><?php esc_html_e('Connect with the AI Assistant to create and optimize social media content with AI in Blog2Social.', 'blog2social') ?></p>
+                        <p class="b2s-ass-auth-provider-note"><small><?php esc_html_e('The AI Assistant is provided by Assistini. You will receive the verification code by email.', 'blog2social') ?></small></p>
                         <p><b><?php esc_html_e('Use this email for verification', 'blog2social') ?></b></p>
                         <div>
                             <input type="radio" value="0" class="b2s-ass-auth-email-option" id="b2s-ass-auth-email-own" data-auth-email="<?php echo esc_attr($this->blogUserData->user_email); ?>" name="b2s-ass-auth-email" checked />
@@ -813,15 +813,15 @@ if (isset($_GET['page']) && !empty($_GET['page']) && !in_array($_GET['page'], un
                             <label for="b2s-ass-auth-email-other"> <?php esc_html_e('Use different email for verification', 'blog2social') ?></label>
                         </div>
                         <div class="pull-right"> 
-                            <button id="b2s-ass-auth-step1-btn" data-url="<?php echo esc_html(B2S_PLUGIN_API_ASS_ENDPOINT_AUTH . 'auth/assistini.php?b2s_token=' . B2S_PLUGIN_TOKEN . '&sprache=' . substr(B2S_LANGUAGE, 0, 2)); ?>" data-auth-title="<?php echo esc_attr('Assistini Authorization', 'blog2social'); ?>" class="btn b2s-ass-btn"><?php esc_html_e('Send verification code', 'blog2social') ?></button>
+                            <button id="b2s-ass-auth-step1-btn" data-url="<?php echo esc_html(B2S_PLUGIN_API_ASS_ENDPOINT_AUTH . 'auth/assistini.php?b2s_token=' . B2S_PLUGIN_TOKEN . '&sprache=' . substr(B2S_LANGUAGE, 0, 2)); ?>" data-auth-title="<?php echo esc_attr('Assistini Authorization', 'blog2social'); ?>" class="btn b2s-ass-btn"><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg><?php esc_html_e('Send verification code', 'blog2social') ?></button>
                         </div>
                     </div>
                     <div class="b2s-ass-auth-step-3-content" style="display:none;">
-                        <h2><?php esc_html_e('Connection established', 'blog2social') ?></h2>
-                        <p><?php esc_html_e('Congrats! You can now start using Assistini AI to optimize your social media posts.', 'blog2social') ?></p>
+                        <h2><?php esc_html_e('Your AI Assistant is activated', 'blog2social') ?></h2>
+                        <p><?php esc_html_e('You can now create and optimize your social media posts with AI in Blog2Social.', 'blog2social') ?></p>
                         <br>
                         <div class="pull-right"> 
-                            <button id="b2s-ass-auth-step3-btn" class="btn b2s-ass-btn"><?php esc_html_e('Start now', 'blog2social') ?></button>
+                            <button id="b2s-ass-auth-step3-btn" class="btn b2s-ass-btn"><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg><?php esc_html_e('Start now', 'blog2social') ?></button>
                         </div>
                     </div>
                 </div>                
@@ -860,7 +860,7 @@ if (isset($_GET['page']) && !empty($_GET['page']) && !in_array($_GET['page'], un
                     <h2 class="b2s-text-bold"><?php esc_html_e('The content of your Wordpress post is empty!', 'blog2social') ?></h2>
                 </div>
                 <div class="b2s-d-flex text-center b2s-pb-1">
-                    <h4 class="alert alert-warning"><?php esc_html_e('Enter a content of your Wordpress post. Alternatively, you can enter content directly into the  input field. Assistini AI will then create suggestions for your social media post.', 'blog2social') ?></h4>
+                    <h4 class="alert alert-warning"><?php esc_html_e('Enter a content of your Wordpress post. Alternatively, you can enter content directly into the  input field. AI Assistant will then create suggestions for your social media post.', 'blog2social') ?></h4>
                 </div>
             </div>
             <div class="modal-body b2sAssErrorModal-body b2sAssErrorModal-3100-video b2s-pt-0">
@@ -868,7 +868,7 @@ if (isset($_GET['page']) && !empty($_GET['page']) && !in_array($_GET['page'], un
                     <h2 class="b2s-text-bold"><?php esc_html_e('Your video description is empty!', 'blog2social') ?></h2>
                 </div>
                 <div class="b2s-d-flex text-center b2s-pb-1">
-                    <h4 class="alert alert-warning"><?php esc_html_e('Enter a description for your video in the Media Library. Alternatively, you can enter content directly into the  input field. Assistini AI will then create suggestions for your social media post.', 'blog2social') ?></h4>
+                    <h4 class="alert alert-warning"><?php esc_html_e('Enter a description for your video in the Media Library. Alternatively, you can enter content directly into the  input field. AI Assistant will then create suggestions for your social media post.', 'blog2social') ?></h4>
                 </div>
             </div>
             <div class="modal-body b2sAssErrorModal-body b2sAssErrorModal-3001 b2s-pt-0">
@@ -876,7 +876,7 @@ if (isset($_GET['page']) && !empty($_GET['page']) && !in_array($_GET['page'], un
                     <h2 class="b2s-text-bold"><?php esc_html_e('You reached the maximum of generated words for your plan.', 'blog2social') ?></h2>
                 </div>
                 <div class="text-center b2s-pb-1"> 
-                    <a href="https://app.assistini.com/?screen=Plan" target="_blank" id="b2s-ass-limit-upgrade-btn" class="btn b2s-ass-btn b2s-w-80"><?php esc_html_e('Upgrade your plan', 'blog2social') ?></a>
+                    <a href="https://app.assistini.com/?screen=Plan" target="_blank" id="b2s-ass-limit-upgrade-btn" class="btn b2s-ass-btn b2s-w-80"><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg><?php esc_html_e('Upgrade your plan', 'blog2social') ?></a>
                 </div>
             </div>
         </div>
