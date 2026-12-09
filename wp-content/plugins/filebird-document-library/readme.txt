@@ -3,8 +3,8 @@ Contributors: ninjateam
 Donate link: https://1.envato.market/document-library-wordpress
 Tags: elementor, documents, file list, pdf viewer, file
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 3.1.1
+Tested up to: 7.2
+Stable tag: 3.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,12 @@ Happy Library-ing! 😍
 4. Document library published in List layout
 
 == Changelog ==
+
+= Dec 9, 2026 – Version 3.1.2 =
+- Added: Sort button in the folder picker of the block editor and the shortcode generator, to list folders in FileBird's order or by name (A-Z, Z-A)
+- Added: Folder Order option to sort sub-folders in the breadcrumb, nested folders and folder tree by FileBird's order or by name (PRO version)
+- Added: Sort button and search for the folder pickers of the Divi 5 module (PRO version)
+- Improved: Show folder names in the current language (PRO version)
 
 = Oct 10, 2026 – Version 3.1.1 =
 - Added: Native Divi 5 Document Library module (PRO version)

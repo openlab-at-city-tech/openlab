@@ -189,6 +189,106 @@ class DocumentLibrary extends AbstractBlock {
 				'permission_callback' => '__return_true',
 			)
 		);
+
+		register_rest_route(
+			NJFB_REST_URL,
+			'fbdl-editor-folders',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_editor_folders' ),
+				'permission_callback' => function () {
+					return current_user_can( 'upload_files' );
+				},
+				'args'                => array(
+					'order' => array(
+						'type'    => 'string',
+						'enum'    => array( 'default', 'name_asc', 'name_desc' ),
+						'default' => 'default',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Folder picker options for the block editor and the shortcode generator,
+	 * like FileBird's gutenberg-get-folders route but in the order the admin
+	 * picked. Only the admin's picker is affected, not the library output.
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return \WP_REST_Response
+	 */
+	public function get_editor_folders( $request ) {
+		$order   = $request->get_param( 'order' );
+		$folders = array(
+			array(
+				'value'    => 0,
+				'label'    => __( 'Please choose folder', 'filebird-dl' ),
+				'disabled' => true,
+			),
+		);
+
+		if ( ! class_exists( '\FileBird\Classes\Tree' ) ) {
+			return new \WP_REST_Response( $folders );
+		}
+
+		// Flat list in FileBird's own (drag and drop) order, as the picker had it.
+		$flat = \FileBird\Classes\Tree::getFolders( null, null, true );
+
+		if ( in_array( $order, array( 'name_asc', 'name_desc' ), true ) ) {
+			$flat = $this->sort_flat_folders( $flat, 'name_asc' === $order ? 1 : -1 );
+		}
+
+		foreach ( $flat as $folder ) {
+			$folders[] = array(
+				'value' => $folder['id'],
+				'label' => $folder['text'],
+			);
+		}
+
+		return new \WP_REST_Response( $folders );
+	}
+
+	/**
+	 * Sorts sibling folders by name while keeping every folder under its parent.
+	 * Works on the flat list itself, so it does not depend on which FileBird
+	 * version is installed: `title` is the plain name, `text` the indented one.
+	 *
+	 * @param array $flat      Flat folder list in tree order.
+	 * @param int   $direction 1 for A-Z, -1 for Z-A.
+	 * @return array
+	 */
+	private function sort_flat_folders( $flat, $direction ) {
+		$groups = array();
+		foreach ( $flat as $folder ) {
+			$groups[ (int) $folder['parent'] ][] = $folder;
+		}
+
+		foreach ( $groups as $parent => $children ) {
+			usort(
+				$children,
+				function ( $a, $b ) use ( $direction ) {
+					$name_a = $a['title'] ?? ltrim( $a['text'], '-' );
+					$name_b = $b['title'] ?? ltrim( $b['text'], '-' );
+					return strnatcasecmp( $name_a, $name_b ) * $direction;
+				}
+			);
+			$groups[ $parent ] = $children;
+		}
+
+		$roots = array_diff( array_keys( $groups ), array_map( 'intval', array_column( $flat, 'id' ) ) );
+		$sorted = array();
+		$walk   = function ( $parent ) use ( &$walk, &$groups, &$sorted ) {
+			foreach ( $groups[ $parent ] ?? array() as $folder ) {
+				$sorted[] = $folder;
+				$walk( (int) $folder['id'] );
+			}
+		};
+		foreach ( $roots as $root ) {
+			$walk( $root );
+		}
+
+		return $sorted;
 	}
 
 	public function get_attachments( $request ) {
