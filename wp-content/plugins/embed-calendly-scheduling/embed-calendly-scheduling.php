@@ -5,7 +5,7 @@
  * Description: Embed Calendly scheduling pages in WordPress and optimize your booking flow with analytics, availability indicator, and conversion tools.
  * Author: Simpma Solutions
  * Author URI: https://simpma.com/emc/
- * Version: 6.0
+ * Version: 6.1
  * License: GPLv2 or later
  * Text Domain: embed-calendly-scheduling
  */
@@ -55,6 +55,18 @@ function emcs_admin_scripts()
                 [],
                 filemtime(EMCS_DIR . 'assets/css/util.css')
             );
+            wp_enqueue_script(
+                'emcs_admin_js',
+                EMCS_URL . 'assets/js/admin.js',
+                [],
+                filemtime(EMCS_DIR . 'assets/js/admin.js'),
+                true
+            );
+            wp_localize_script('emcs_admin_js', 'emcsAdmin', [
+                'copied'     => __('Copied!', 'embed-calendly-scheduling'),
+                'copyFailed' => __('Press Ctrl+C to copy', 'embed-calendly-scheduling'),
+                'linkUsed'   => __('Added above', 'embed-calendly-scheduling'),
+            ]);
         }
     }
 
@@ -82,6 +94,6 @@ add_action('admin_menu', 'EMCS_Customizer::init');
 include_once(EMCS_INCLUDES . 'settings.php');
 add_action('in_admin_header', 'EMCS_Admin::clear_unwanted_notices', 1000);
 add_action('admin_post_emcs_sync_event_types', 'EMCS_Admin::sync_event_types_button_listener');
-add_action('init', 'EMCS_Availability::init');
+add_action('plugins_loaded', 'EMCS_Availability::init');
 add_action('admin_init', 'EMCS_Promotions::init');
 add_action('admin_menu', 'EMCS_Promotions::init_menu');
