@@ -75,7 +75,6 @@ function openlab_get_hidden_plugins() {
 		'kb-gradebook/kb-gradebook.php',
 		'link-manager/link-manager.php',
 		'mailchimp-for-wp/mailchimp-for-wp.php',
-		'media-cleaner/media-cleaner.php',
 		'openlab-exif-tools/openlab-exif-tools.php', // #3487
 		'openlab-gradebook/GradeBook.php', // #3435
 		'out-of-the-box/out-of-the-box.php',
