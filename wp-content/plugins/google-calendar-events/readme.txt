@@ -4,7 +4,7 @@ Tags: google calendar, outlook, ical, events, add to calendar
 Requires at least: 5.3
 Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 4.3.4
+Stable tag: 4.3.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -219,6 +219,10 @@ We'd love your help! Here's a few things you can do:
 8. Attach a calendar to a post or page
 
 == Changelog ==
+
+= 4.3.5 =
+* Dev: Admin notice for sites running PHP below 8.3, ahead of PHP 8.3 becoming the minimum required version in January 2027.
+* Fix: Monthly List View headings now display the viewed month instead of individual event dates.
 
 = 4.3.4 =
 * Dev: Added a “Hide Events” option under Settings > General that removes the Events post type from the admin menu and from the calendar event source dropdown, for sites that do not author local events. It cannot be enabled while a calendar still uses the SC Event source.
