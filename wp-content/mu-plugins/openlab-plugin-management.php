@@ -115,7 +115,6 @@ function openlab_get_hidden_plugins() {
 		'titan-framework/titan-framework.php',
 		'tablepress-responsive-tables/tablepress-responsive-tables.php', // #3483
 		'translatepress-multilingual/index.php',
-		'ufhealth-require-image-alt-tags/ufhealth-require-image-alt-tags.php',
 		'watupro/watupro.php',
 		'webwork/webwork.php',
 		'webworkqa/webwork.php',
