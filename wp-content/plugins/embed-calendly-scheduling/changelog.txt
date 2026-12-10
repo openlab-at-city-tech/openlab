@@ -4,6 +4,14 @@ Plugin Page: https://wordpress.org/plugins/embed-calendly-scheduling/
 
 == Changelog ==
 
+= 6.1 - 10-12-2026 =
+
+- UI changes.
+- Event types now show their booking links with a "Use this link" shortcut
+- Availability and event type data are cached to keep pages fast
+- Fixed event type status display and other admin fixes
+- Added a capability check to event type sync
+
 = 6.0 - 17-11-2026 =
 
 - Added [calendly_availability] shortcode for displaying weekly availability summary

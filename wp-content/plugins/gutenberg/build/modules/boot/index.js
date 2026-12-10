@@ -1,4 +1,4 @@
-import { privateApis, useNavigate, useSearch } from "@wordpress/route";
+import { privateApis as privateApis$3, useNavigate, useSearch } from "@wordpress/route";
 import { speak } from "@wordpress/a11y";
 
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) {
 		__defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
 	}
-	if (!no_symbols) {
+	if (!(flags & 1)) {
 		__defProp(target, Symbol.toStringTag, { value: "Module" });
 	}
-	return target;
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -661,7 +661,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -920,38 +920,6 @@ function clsx() {
 	for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
 	return n;
 }
-
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.primitives;
-}));
-
-// packages/ui/build-module/icon/icon.mjs
-var import_primitives = require_primitives();
-var import_jsx_runtime = require_jsx_runtime();
-/**
-* Renders an SVG icon with a 24px default size.
-*
-* ```jsx
-* import { wordpress } from '@wordpress/icons';
-*
-* <Icon icon={ wordpress } />
-* ```
-*/
-const Icon$4 = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
-	const mergedStyle = icon.props.style || style ? {
-		...icon.props.style,
-		...style
-	} : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
-		ref,
-		...icon.props,
-		...restProps,
-		...mergedStyle ? { style: mergedStyle } : {},
-		width: size,
-		height: size
-	});
-});
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useForcedRerendering.mjs
 /**
@@ -1456,6 +1424,7 @@ function isHoverOpenEvent(openEventType) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
+var import_jsx_runtime = require_jsx_runtime();
 const FloatingDelayGroupContext = /*#__PURE__*/ import__wp_global_react.createContext({
 	hasProvider: false,
 	timeoutMs: 0,
@@ -3737,8 +3706,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -5474,8 +5442,7 @@ function getOffsetParent(element, polyfill) {
 }
 const getElementRects = async function(data) {
 	const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-	const getDimensionsFn = this.getDimensions;
-	const floatingDimensions = await getDimensionsFn(data.floating);
+	const floatingDimensions = await (0, this.getDimensions)(data.floating);
 	return {
 		reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 		floating: {
@@ -7053,6 +7020,164 @@ var require_compose = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.compose;
 }));
 
+// \0wp-global:@wordpress/primitives
+var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.primitives;
+}));
+
+// packages/ui/build-module/icon/icon.mjs
+var import_primitives = require_primitives();
+/**
+* Renders an SVG icon with a 24px default size.
+*
+* ```jsx
+* import { wordpress } from '@wordpress/icons';
+*
+* <Icon icon={ wordpress } />
+* ```
+*/
+const Icon$4 = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
+	const mergedStyle = icon.props.style || style ? {
+		...icon.props.style,
+		...style
+	} : void 0;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+		ref,
+		...icon.props,
+		...restProps,
+		...mergedStyle ? { style: mergedStyle } : {},
+		width: size,
+		height: size
+	});
+});
+
+// packages/ui/build-module/button/icon.mjs
+const STYLE_HASH_ATTRIBUTE$29 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$29() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$29(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$29(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$29}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$29) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$29(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$29();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$29(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$29, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$29(targetDocument) {
+	const runtime = getRuntime$29();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$29(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$29(hash, css) {
+	const runtime = getRuntime$29();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$29(targetDocument, hash, css);
+}
+registerStyle$29("56597e4013", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._1b33e44880367f47__is-unstyled,._9c4494f15d7c2fd1__button{appearance:none;padding:0}._9c4494f15d7c2fd1__button{--wp-ui-button-font-weight:var(--wpds-typography-font-weight-emphasis,600);--wp-ui-button-background-color:var(--wpds-color-background-interactive-brand-strong,var(--wp-admin-theme-color,#3858e9));--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-brand-strong-disabled,#e5e5e5);--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-brand-strong,#fff);--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-brand-strong-disabled,#8b8b8b);--wp-ui-button-padding-block:var(--wpds-dimension-padding-xs,4px);--wp-ui-button-padding-inline:var(--wpds-dimension-padding-md,12px);--wp-ui-button-height:var(--wpds-dimension-size-lg,40px);--wp-ui-button-aspect-ratio:auto;--wp-ui-button-font-size:var(--wpds-typography-font-size-md,13px);--wp-ui-button-min-width:calc(4ch + var(--wp-ui-button-padding-inline)*2);--wp-ui-button-icon-margin:calc((var(--wpds-dimension-size-2xs, 16px) - var(--wpds-dimension-size-sm, 24px))/2);--wp-ui-button-border-color:var(--wp-ui-button-background-color);--wp-ui-button-border-color-active:var(--wp-ui-button-background-color-active);--wp-ui-button-border-color-disabled:var(--wp-ui-button-background-color-disabled);--_gcd-button-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_gcd-button-font-size:var(--wp-ui-button-font-size);--_gcd-button-font-weight:var(--wp-ui-button-font-weight);align-items:center;aspect-ratio:var(--wp-ui-button-aspect-ratio);background-clip:border-box;background-color:var(--wp-ui-button-background-color);border-color:var(--wp-ui-button-border-color);border-radius:var(--wpds-border-radius-sm,2px);border-style:solid;border-width:1px;color:var(--wp-ui-button-foreground-color);display:inline-flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wp-ui-button-font-size);font-weight:var(--wp-ui-button-font-weight);gap:var(--wpds-dimension-gap-sm,8px);justify-content:center;line-height:var(--wpds-typography-line-height-sm,20px);max-width:100%;min-height:var(--wp-ui-button-height);min-width:var(--wp-ui-button-min-width);overflow-wrap:anywhere;padding-block:var(--wp-ui-button-padding-block);padding-inline:var(--wp-ui-button-padding-inline);position:relative;text-align:center;text-decoration:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}@media not (prefers-reduced-motion){transition:color .1s ease-out;*{transition:opacity .1s ease-out}}&[href]{cursor:pointer}[href]{color:inherit;text-decoration:inherit}&:not([data-disabled]):is(:hover,:active,:focus){background-color:var(--wp-ui-button-background-color-active);border-color:var(--wp-ui-button-border-color-active);color:var(--wp-ui-button-foreground-color-active)}&[data-disabled]:not(._0e4175020775cd0d__is-loading){background-color:var(--wp-ui-button-background-color-disabled);border-color:var(--wp-ui-button-border-color-disabled);color:var(--wp-ui-button-foreground-color-disabled);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}}._69c086920836f4ec__is-small{--wp-ui-button-padding-block:0px;--wp-ui-button-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-button-height:var(--wpds-dimension-size-sm,24px)}._68f43ada43bd1757__icon{flex-shrink:0;margin:var(--wp-ui-button-icon-margin)}._004a7767d702d085__is-brand{&._5bd78ad3f3dd2f46__is-minimal,&.df379c8522fef856__is-outline{--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9));--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-brand-disabled,#8b8b8b)}&.df379c8522fef856__is-outline{--wp-ui-button-background-color:var(--wpds-color-background-interactive-brand-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-brand-weak-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 13%,#fff));--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-brand-weak-disabled,#0000);--wp-ui-button-border-color:var(--wpds-color-stroke-interactive-brand,var(--wp-admin-theme-color,#3858e9));--wp-ui-button-border-color-active:var(--wpds-color-stroke-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 84%,#000));--wp-ui-button-border-color-disabled:var(--wpds-color-stroke-interactive-brand-disabled,#dbdbdb)}&._5bd78ad3f3dd2f46__is-minimal{--wp-ui-button-background-color:var(--wpds-color-background-interactive-brand-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-brand-weak-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 13%,#fff));--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-brand-weak-disabled,#0000)}}.c547d85e87174e1f__is-neutral{&._5bd78ad3f3dd2f46__is-minimal[aria-pressed=true],&._9b748346f174b159__is-solid{--wp-ui-button-background-color:var(--wpds-color-background-interactive-neutral-strong,#1e1e1e);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-neutral-strong-active,#2e2e2e);--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-neutral-strong-disabled,#e5e5e5);--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-neutral-strong,#f0f0f0);--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-neutral-strong-active,#f0f0f0);--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-neutral-strong-disabled,#8b8b8b)}&._5bd78ad3f3dd2f46__is-minimal:not([aria-pressed=true]),&.df379c8522fef856__is-outline{--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b)}&.df379c8522fef856__is-outline{--wp-ui-button-background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);--wp-ui-button-border-color:var(--wpds-color-stroke-interactive-neutral,#8b8b8b);--wp-ui-button-border-color-active:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);--wp-ui-button-border-color-disabled:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb)}&._5bd78ad3f3dd2f46__is-minimal:not([aria-pressed=true]){--wp-ui-button-background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000)}&._5bd78ad3f3dd2f46__is-minimal[aria-pressed=true]:not(._0e4175020775cd0d__is-loading){@media (forced-colors:active){background-color:Highlight;border-bottom-color:ButtonBorder;border-left-color:ButtonBorder;border-right-color:ButtonBorder;border-top-color:ButtonBorder;color:HighlightText;forced-color-adjust:none;outline-color:CanvasText;&[data-disabled]{background-color:GrayText;border-color:GrayText;color:Canvas}}}}._1b33e44880367f47__is-unstyled{background:none;border:none;min-width:unset}.a0af31f2ba898b87__is-compact{--wp-ui-button-height:var(--wpds-dimension-size-md,32px)}._0e4175020775cd0d__is-loading:not(._1b33e44880367f47__is-unstyled){color:transparent;&:not([data-disabled]):is(:hover,:active,:focus){color:transparent}@media (forced-colors:active){color:ButtonFace}>:not(._8379197ecc038a01__spinner){opacity:0}}}@layer compositions{._8379197ecc038a01__spinner{color:var(--wp-ui-button-foreground-color);height:var(--wp-ui-button-font-size);inset:0;margin:auto;pointer-events:none;position:absolute;width:var(--wp-ui-button-font-size);>*{stroke-width:2.75}@media (prefers-reduced-motion){>*{animation:none}}@media (forced-colors:active){>*{stroke:ButtonText}}}}}");
+var style_module_default$28 = {
+	"button": "_9c4494f15d7c2fd1__button",
+	"is-unstyled": "_1b33e44880367f47__is-unstyled",
+	"is-loading": "_0e4175020775cd0d__is-loading",
+	"is-small": "_69c086920836f4ec__is-small",
+	"icon": "_68f43ada43bd1757__icon",
+	"is-brand": "_004a7767d702d085__is-brand",
+	"is-outline": "df379c8522fef856__is-outline",
+	"is-minimal": "_5bd78ad3f3dd2f46__is-minimal",
+	"is-neutral": "c547d85e87174e1f__is-neutral",
+	"is-solid": "_9b748346f174b159__is-solid",
+	"is-compact": "a0af31f2ba898b87__is-compact",
+	"spinner": "_8379197ecc038a01__spinner"
+};
+const ButtonIcon = (0, import_element.forwardRef)(function UnforwardedButtonIcon({ className, icon, ...props }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$4, {
+		ref,
+		icon,
+		className: clsx(style_module_default$28.icon, className),
+		size: 24,
+		...props
+	});
+});
+
 // packages/icons/build-module/library/caution.mjs
 var caution_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
@@ -7157,6 +7282,352 @@ var menu_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives
 });
 
 // packages/ui/build-module/visually-hidden/visually-hidden.mjs
+const STYLE_HASH_ATTRIBUTE$28 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$28() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$28(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$28(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$28}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$28) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$28(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$28();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$28(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$28, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$28(targetDocument) {
+	const runtime = getRuntime$28();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$28(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$28(hash, css) {
+	const runtime = getRuntime$28();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$28(targetDocument, hash, css);
+}
+registerStyle$28("7caae29f9e", ".e2c3cbe6ada7d785__visually-hidden{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal;padding:0;position:absolute;width:1px;word-break:normal}");
+var style_module_default$27 = { "visually-hidden": "e2c3cbe6ada7d785__visually-hidden" };
+/**
+* Visually hides content while keeping it accessible to screen readers.
+* Useful when providing context that's only meaningful to assistive technology.
+*
+* Renders a `<div>` by default. Use the `render` prop to swap the
+* underlying element while preserving the visually-hidden behavior.
+*
+* When composing with another component that uses the `render` prop
+* pattern, keep `VisuallyHidden` as the **host** (outer component) and
+* pass the other component via `render`. This keeps the other
+* component's HTML element and semantics intact, while `VisuallyHidden`
+* only adds its hiding styles:
+*
+* ```jsx
+* // OtherComponent keeps its semantic element (e.g. <h2>).
+* <VisuallyHidden render={ <OtherComponent /> }>
+*   Accessible text
+* </VisuallyHidden>
+* ```
+*/
+const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
+	return useRender({
+		render,
+		ref,
+		props: mergeProps({ className: style_module_default$27["visually-hidden"] }, restProps, { "data-visually-hidden": "" })
+	});
+});
+
+// packages/ui/build-module/utils/keyboard-shortcut.mjs
+/**
+* Returns shortcut accessibility metadata for an interactive element.
+*
+* Render `KeyboardShortcutDescription` with the returned `descriptionId` when
+* a shortcut is provided.
+*/
+function useKeyboardShortcutProps({ "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, shortcut }) {
+	const generatedDescriptionId = (0, import_element.useId)();
+	const descriptionId = shortcut ? generatedDescriptionId : void 0;
+	return {
+		descriptionId,
+		targetProps: {
+			"aria-describedby": [ariaDescribedBy, descriptionId].filter(Boolean).join(" ") || void 0,
+			"aria-keyshortcuts": shortcut?.ariaKeyShortcut ?? ariaKeyShortcuts
+		}
+	};
+}
+/**
+* Renders a localized, visually hidden description for a keyboard shortcut.
+*/
+const KeyboardShortcutDescription = (0, import_element.forwardRef)(function UnforwardedKeyboardShortcutDescription({ descriptionId, shortcut }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
+		id: descriptionId,
+		"aria-hidden": "true",
+		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { ref }),
+		children: (0, import_i18n.sprintf)(
+			/** translators: %s: keyboard shortcut. */
+			(0, import_i18n.__)("Keyboard shortcut: %s"),
+			shortcut.label ?? shortcut.ariaKeyShortcut
+		)
+	});
+});
+/**
+* Renders a visual keyboard shortcut while hiding it from assistive
+* technology.
+*/
+const KeyboardShortcutDisplay = (0, import_element.forwardRef)(function UnforwardedKeyboardShortcutDisplay({ className, shortcut }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		ref,
+		"aria-hidden": "true",
+		className,
+		dir: "ltr",
+		children: shortcut.displayShortcut
+	});
+});
+
+// packages/ui/build-module/text/text.mjs
+const STYLE_HASH_ATTRIBUTE$27 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$27() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$27(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$27(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$27}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$27) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$27(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$27();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$27(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$27, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$27(targetDocument) {
+	const runtime = getRuntime$27();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$27(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$27(hash, css) {
+	const runtime = getRuntime$27();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$27(targetDocument, hash, css);
+}
+registerStyle$27("f1111e65b4", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._071bdd99bfd7971d__text{--_gcd-heading-font-size:var(--_wp-ui-text-font-size);--_gcd-heading-font-weight:var(--_wp-ui-text-font-weight);--_gcd-p-font-size:var(--_wp-ui-text-font-size);--_gcd-p-line-height:var(--_wp-ui-text-line-height);text-wrap:pretty;font-family:var(--_wp-ui-text-font-family);font-size:var(--_wp-ui-text-font-size);font-weight:var(--_wp-ui-text-font-weight);line-height:var(--_wp-ui-text-line-height);margin:0}._044639169be0ddc8__heading-2xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-2xl,32px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-2xl,40px)}._6d09f119bc9d4082__heading-xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xl,20px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-md,24px)}._91d66fab1e491589__heading-lg{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-lg,15px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}.fa45095e6c448022__heading-md{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-md,13px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}._8005563893523539__heading-sm{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xs,11px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xs,16px);text-transform:uppercase}._304c298de3ee1214__body-xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xl,20px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xl,32px)}._739e6a8e329f4d6a__body-lg{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-lg,15px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-md,24px)}._330441fcf3fa3e88__body-md{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-md,13px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}.cf8040c939c453ff__body-sm{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-sm,12px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xs,16px)}}}");
+var style_module_default$26 = {
+	"text": "_071bdd99bfd7971d__text",
+	"heading-2xl": "_044639169be0ddc8__heading-2xl",
+	"heading-xl": "_6d09f119bc9d4082__heading-xl",
+	"heading-lg": "_91d66fab1e491589__heading-lg",
+	"heading-md": "fa45095e6c448022__heading-md",
+	"heading-sm": "_8005563893523539__heading-sm",
+	"body-xl": "_304c298de3ee1214__body-xl",
+	"body-lg": "_739e6a8e329f4d6a__body-lg",
+	"body-md": "_330441fcf3fa3e88__body-md",
+	"body-sm": "cf8040c939c453ff__body-sm"
+};
+registerStyle$27("b92a7a208a", ".b09f93ca9db3975d__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._3b1f4d7ae484fd26__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}.fb17c95f73a15f65__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._9accb800c6690ecb__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._34eaa4d831dd080e__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._582c55aabf0291c9__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.ff54babdded157be__a,.ff54babdded157be__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.a975f2dfdaa36915__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.b653a0298d3bb01d__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span.af98d421cd1131bd__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+var global_css_defense_module_default$1 = {
+	"button": "b09f93ca9db3975d__button",
+	"input": "_3b1f4d7ae484fd26__input",
+	"textarea": "fb17c95f73a15f65__textarea",
+	"div": "_9accb800c6690ecb__div",
+	"p": "_34eaa4d831dd080e__p",
+	"heading": "_582c55aabf0291c9__heading",
+	"a": "ff54babdded157be__a",
+	"ol": "a975f2dfdaa36915__ol",
+	"li": "b653a0298d3bb01d__li",
+	"span": "af98d421cd1131bd__span"
+};
+/**
+* A text component for rendering content with predefined typographic variants.
+* Built on design tokens for consistent typography across the UI.
+*/
+const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+	return useRender({
+		render,
+		defaultTagName: "span",
+		ref,
+		props: mergeProps(props, { className: clsx(style_module_default$26.text, global_css_defense_module_default$1.heading, global_css_defense_module_default$1.p, style_module_default$26[variant], className) })
+	});
+});
+
+// packages/ui/build-module/utils/render-slot-with-children.mjs
+/**
+* Fills an optional "slot" element prop with content by cloning it and
+* injecting the given `children`. When `slot` is undefined, the provided
+* `defaultSlot` is used in its place.
+*
+* Shared by overlay `Popup` components for their slot-shaped customization
+* props (e.g. `portal`, `positioner`), so the merge behavior — defaults,
+* children injection — stays consistent across all of them.
+*
+* Callers should type the slot prop as `ReactElement<Omit<Props, 'children'>>`:
+* any subtree passed on the slot element is overwritten by `children`.
+*
+* @param slot        Optional element from the slot prop (e.g. `<Tooltip.Portal … />`
+*                    or `<Tooltip.Positioner … />`). When omitted, `defaultSlot`
+*                    is used. Injected `children` replace any subtree the caller
+*                    may have passed on the slot element.
+* @param defaultSlot Unpopulated default element used when `slot` is omitted
+*                    (e.g. `<Tooltip.Portal />`).
+* @param children    Content to inject as the slot's children (backdrop,
+*                    positioner, popup subtree, etc.).
+*/
+function renderSlotWithChildren(slot, defaultSlot, children) {
+	return (0, import_element.cloneElement)(slot ?? defaultSlot, { children });
+}
+
+// packages/ui/build-module/utils/wp-compat-overlay-slot.mjs
 const STYLE_HASH_ATTRIBUTE$26 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -7258,82 +7729,96 @@ function registerStyle$26(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$26(targetDocument, hash, css);
 }
-registerStyle$26("7caae29f9e", ".e2c3cbe6ada7d785__visually-hidden{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal;padding:0;position:absolute;width:1px;word-break:normal}");
-var style_module_default$25 = { "visually-hidden": "e2c3cbe6ada7d785__visually-hidden" };
+registerStyle$26("40df669685", "._9e7887c25dedb459__slot{inset:0;isolation:isolate;pointer-events:none;position:fixed;z-index:1000000003}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._9e7887c25dedb459__slot>*{pointer-events:auto}}}");
+var wp_compat_overlay_slot_module_default = { "slot": "_9e7887c25dedb459__slot" };
 /**
-* Visually hides content while keeping it accessible to screen readers.
-* Useful when providing context that's only meaningful to assistive technology.
-*
-* Renders a `<div>` by default. Use the `render` prop to swap the
-* underlying element while preserving the visually-hidden behavior.
-*
-* ## Composing with other components
-*
-* When composing with another component that uses the `render` prop
-* pattern, keep `VisuallyHidden` as the **host** (outer component) and
-* pass the other component via `render`. This keeps the other
-* component's HTML element and semantics intact, while `VisuallyHidden`
-* only adds its hiding styles:
-*
-* ```jsx
-* // OtherComponent keeps its semantic element (e.g. <h2>).
-* <VisuallyHidden render={ <OtherComponent /> }>
-*   Accessible text
-* </VisuallyHidden>
-* ```
+* Marker attribute on the compat overlay slot element.
 */
-const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
-	return useRender({
-		render,
-		ref,
-		props: mergeProps({ className: style_module_default$25["visually-hidden"] }, restProps, { "data-visually-hidden": "" })
-	});
-});
-
-// packages/ui/build-module/utils/keyboard-shortcut.mjs
-/**
-* Returns shortcut accessibility metadata for an interactive element.
-*
-* Render `KeyboardShortcutDescription` with the returned `descriptionId` when
-* a shortcut is provided.
-*/
-function useKeyboardShortcutProps({ "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, shortcut }) {
-	const generatedDescriptionId = (0, import_element.useId)();
-	const descriptionId = shortcut ? generatedDescriptionId : void 0;
-	return {
-		descriptionId,
-		targetProps: {
-			"aria-describedby": [ariaDescribedBy, descriptionId].filter(Boolean).join(" ") || void 0,
-			"aria-keyshortcuts": shortcut?.ariaKeyShortcut ?? ariaKeyShortcuts
-		}
-	};
+const WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE = "data-wp-compat-overlay-slot";
+function resolveOwnerDocument() {
+	return typeof document === "undefined" ? null : document;
+}
+function isInWordPressEnvironment() {
+	let topWp;
+	try {
+		topWp = window.top?.wp;
+	} catch {}
+	const wp = topWp ?? window.wp;
+	return typeof wp?.components === "object" && wp.components !== null;
+}
+let cachedSlot = null;
+function ensureSlotIsAccessible(element) {
+	element.setAttribute("aria-hidden", "false");
+	return element;
+}
+function createSlot(ownerDocument) {
+	const element = ownerDocument.createElement("div");
+	element.setAttribute(WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE, "");
+	if (wp_compat_overlay_slot_module_default.slot) element.classList.add(wp_compat_overlay_slot_module_default.slot);
+	ownerDocument.body.appendChild(element);
+	return element;
 }
 /**
-* Renders a localized, visually hidden description for a keyboard shortcut.
+* Returns the body-level compat overlay slot when the runtime opts in,
+* lazily creating it on first call. Returns `undefined` otherwise — so the
+* return value can be forwarded straight to a `container` prop, leaving the
+* default portal container in effect.
+*
+* Two opt-in paths:
+*
+* - Auto-detected when `window.wp.components` is on the global — the
+*   typical script-loader setup for WordPress plugins and admin screens.
+* - Explicit, via `useEnableWpCompatOverlaySlot()` — for hosts that bundle
+*   `@wordpress/components` (or only `@wordpress/ui`) directly rather than
+*   relying on the global.
+*
+* The slot is a single `<div data-wp-compat-overlay-slot>` appended to the
+* local document's body. Subsequent calls return the same element; if it's
+* been removed it's recreated, and a slot created by another
+* `@wordpress/ui` instance in the same document is adopted rather than
+* duplicated.
 */
-const KeyboardShortcutDescription = (0, import_element.forwardRef)(function UnforwardedKeyboardShortcutDescription({ descriptionId, shortcut }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
-		id: descriptionId,
-		"aria-hidden": "true",
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { ref }),
-		children: (0, import_i18n.sprintf)((0, import_i18n.__)("Keyboard shortcut: %s"), shortcut.label ?? shortcut.ariaKeyShortcut)
-	});
-});
+function getWpCompatOverlaySlot() {
+	if (typeof window === "undefined") return;
+	if (!isInWordPressEnvironment() && window.__wpUiCompatOverlaySlotEnabled !== true) return;
+	const ownerDocument = resolveOwnerDocument();
+	if (!ownerDocument || !ownerDocument.body) return;
+	if (cachedSlot && cachedSlot.ownerDocument === ownerDocument && cachedSlot.isConnected) return ensureSlotIsAccessible(cachedSlot);
+	const existing = ownerDocument.querySelector(`[${WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE}]`);
+	if (existing instanceof HTMLDivElement) {
+		cachedSlot = ensureSlotIsAccessible(existing);
+		return cachedSlot;
+	}
+	if (cachedSlot?.isConnected) cachedSlot.remove();
+	cachedSlot = ensureSlotIsAccessible(createSlot(ownerDocument));
+	return cachedSlot;
+}
+
+// packages/ui/build-module/utils/direction-provider.mjs
 /**
-* Renders a visual keyboard shortcut while hiding it from assistive
-* technology.
+* Provides WordPress's text direction to Base UI components.
 */
-const KeyboardShortcutDisplay = (0, import_element.forwardRef)(function UnforwardedKeyboardShortcutDisplay({ className, shortcut }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		ref,
-		"aria-hidden": "true",
-		className,
-		dir: "ltr",
-		children: shortcut.displayShortcut
+function DirectionProvider({ children }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider$1, {
+		direction: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
+		children
+	});
+}
+
+// packages/ui/build-module/tooltip/portal.mjs
+/**
+* Used to apply custom portal behavior to `Tooltip`'s floating content.
+* `container` defaults to the `@wordpress/ui` compat overlay slot.
+*/
+const Portal = (0, import_element.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPortal, {
+		container: container === void 0 ? getWpCompatOverlaySlot() : container,
+		...restProps,
+		ref
 	});
 });
 
-// packages/ui/build-module/text/text.mjs
+// packages/ui/build-module/tooltip/positioner.mjs
 const STYLE_HASH_ATTRIBUTE$25 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -7435,72 +7920,52 @@ function registerStyle$25(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$25(targetDocument, hash, css);
 }
-registerStyle$25("f1111e65b4", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._071bdd99bfd7971d__text{--_gcd-heading-font-size:var(--_wp-ui-text-font-size);--_gcd-heading-font-weight:var(--_wp-ui-text-font-weight);--_gcd-p-font-size:var(--_wp-ui-text-font-size);--_gcd-p-line-height:var(--_wp-ui-text-line-height);text-wrap:pretty;font-family:var(--_wp-ui-text-font-family);font-size:var(--_wp-ui-text-font-size);font-weight:var(--_wp-ui-text-font-weight);line-height:var(--_wp-ui-text-line-height);margin:0}._044639169be0ddc8__heading-2xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-2xl,32px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-2xl,40px)}._6d09f119bc9d4082__heading-xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xl,20px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-md,24px)}._91d66fab1e491589__heading-lg{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-lg,15px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}.fa45095e6c448022__heading-md{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-md,13px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}._8005563893523539__heading-sm{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xs,11px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xs,16px);text-transform:uppercase}._304c298de3ee1214__body-xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xl,20px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xl,32px)}._739e6a8e329f4d6a__body-lg{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-lg,15px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-md,24px)}._330441fcf3fa3e88__body-md{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-md,13px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}.cf8040c939c453ff__body-sm{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-sm,12px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xs,16px)}}}");
-var style_module_default$24 = {
-	"text": "_071bdd99bfd7971d__text",
-	"heading-2xl": "_044639169be0ddc8__heading-2xl",
-	"heading-xl": "_6d09f119bc9d4082__heading-xl",
-	"heading-lg": "_91d66fab1e491589__heading-lg",
-	"heading-md": "fa45095e6c448022__heading-md",
-	"heading-sm": "_8005563893523539__heading-sm",
-	"body-xl": "_304c298de3ee1214__body-xl",
-	"body-lg": "_739e6a8e329f4d6a__body-lg",
-	"body-md": "_330441fcf3fa3e88__body-md",
-	"body-sm": "cf8040c939c453ff__body-sm"
-};
-registerStyle$25("0a1cfe0066", ".db1aa0d975c98907__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._560ae5870016ca79__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}._7c14c78aca908e56__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}.b752c6b223b319c4__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._56028dfe751232df__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._48f5e2ad729cc233__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.fba8c89ccbfb853b__a,.fba8c89ccbfb853b__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._2933712904448f13__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.c48c21f7371f7cea__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._2348cae4464115af__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
-var global_css_defense_module_default$1 = {
-	"button": "db1aa0d975c98907__button",
-	"input": "_560ae5870016ca79__input",
-	"textarea": "_7c14c78aca908e56__textarea",
-	"div": "b752c6b223b319c4__div",
-	"p": "_56028dfe751232df__p",
-	"heading": "_48f5e2ad729cc233__heading",
-	"a": "fba8c89ccbfb853b__a",
-	"ol": "_2933712904448f13__ol",
-	"li": "c48c21f7371f7cea__li",
-	"span": "_2348cae4464115af__span"
+registerStyle$25("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
+var resets_module_default$1 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
+registerStyle$25("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+var style_module_default$25 = {
+	"positioner": "_51de50fc81438bba__positioner",
+	"popup": "feb6cb21aecbfd94__popup"
 };
 /**
-* A text component for rendering content with predefined typographic variants.
-* Built on design tokens for consistent typography across the UI.
+* Used to apply custom positioning to `Tooltip`'s floating content.
 */
-const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
-	return useRender({
-		render,
-		defaultTagName: "span",
+const Positioner = (0, import_element.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPositioner, {
 		ref,
-		props: mergeProps(props, { className: clsx(style_module_default$24.text, global_css_defense_module_default$1.heading, global_css_defense_module_default$1.p, style_module_default$24[variant], className) })
+		align,
+		side,
+		sideOffset,
+		...props,
+		className: clsx(resets_module_default$1["box-sizing"], style_module_default$25.positioner, className)
 	});
 });
 
-// packages/ui/build-module/utils/render-slot-with-children.mjs
-/**
-* Fills an optional "slot" element prop with content by cloning it and
-* injecting the given `children`. When `slot` is undefined, the provided
-* `defaultSlot` is used in its place.
-*
-* Shared by overlay `Popup` components for their slot-shaped customization
-* props (e.g. `portal`, `positioner`), so the merge behavior — defaults,
-* children injection — stays consistent across all of them.
-*
-* Callers should type the slot prop as `ReactElement<Omit<Props, 'children'>>`:
-* any subtree passed on the slot element is overwritten by `children`.
-*
-* @param slot        Optional element from the slot prop (e.g. `<Tooltip.Portal … />`
-*                    or `<Tooltip.Positioner … />`). When omitted, `defaultSlot`
-*                    is used. Injected `children` replace any subtree the caller
-*                    may have passed on the slot element.
-* @param defaultSlot Unpopulated default element used when `slot` is omitted
-*                    (e.g. `<Tooltip.Portal />`).
-* @param children    Content to inject as the slot's children (backdrop,
-*                    positioner, popup subtree, etc.).
-*/
-function renderSlotWithChildren(slot, defaultSlot, children) {
-	return (0, import_element.cloneElement)(slot ?? defaultSlot, { children });
-}
+// \0wp-global:@wordpress/theme
+var require_theme = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.theme;
+}));
 
-// packages/ui/build-module/utils/wp-compat-overlay-slot.mjs
+// \0wp-global:@wordpress/private-apis
+var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.privateApis;
+}));
+
+// packages/ui/build-module/lock-unlock.mjs
+var import_private_apis = require_private_apis();
+const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
+
+// packages/ui/build-module/utils/theme-provider.mjs
+var import_theme = /* @__PURE__ */ __toESM(require_theme(), 1);
+function getThemeProvider() {
+	const themePackage = import_theme;
+	if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
+	if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
+	return unlock$1(themePackage.privateApis).ThemeProvider;
+}
+const ThemeProvider$2 = getThemeProvider();
+
+// packages/ui/build-module/tooltip/popup.mjs
 const STYLE_HASH_ATTRIBUTE$24 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -7602,96 +8067,58 @@ function registerStyle$24(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$24(targetDocument, hash, css);
 }
-registerStyle$24("40df669685", "._9e7887c25dedb459__slot{inset:0;isolation:isolate;pointer-events:none;position:fixed;z-index:1000000003}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._9e7887c25dedb459__slot>*{pointer-events:auto}}}");
-var wp_compat_overlay_slot_module_default = { "slot": "_9e7887c25dedb459__slot" };
-/**
-* Marker attribute on the compat overlay slot element.
-*/
-const WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE = "data-wp-compat-overlay-slot";
-function resolveOwnerDocument() {
-	return typeof document === "undefined" ? null : document;
-}
-function isInWordPressEnvironment() {
-	let topWp;
-	try {
-		topWp = window.top?.wp;
-	} catch {}
-	const wp = topWp ?? window.wp;
-	return typeof wp?.components === "object" && wp.components !== null;
-}
-let cachedSlot = null;
-function ensureSlotIsAccessible(element) {
-	element.setAttribute("aria-hidden", "false");
-	return element;
-}
-function createSlot(ownerDocument) {
-	const element = ownerDocument.createElement("div");
-	element.setAttribute(WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE, "");
-	if (wp_compat_overlay_slot_module_default.slot) element.classList.add(wp_compat_overlay_slot_module_default.slot);
-	ownerDocument.body.appendChild(element);
-	return element;
-}
-/**
-* Returns the body-level compat overlay slot when the runtime opts in,
-* lazily creating it on first call. Returns `undefined` otherwise — so the
-* return value can be forwarded straight to a `container` prop, leaving the
-* default portal container in effect.
-*
-* Two opt-in paths:
-*
-* - Auto-detected when `window.wp.components` is on the global — the
-*   typical script-loader setup for WordPress plugins and admin screens.
-* - Explicit, via `useEnableWpCompatOverlaySlot()` — for hosts that bundle
-*   `@wordpress/components` (or only `@wordpress/ui`) directly rather than
-*   relying on the global.
-*
-* The slot is a single `<div data-wp-compat-overlay-slot>` appended to the
-* local document's body. Subsequent calls return the same element; if it's
-* been removed it's recreated, and a slot created by another
-* `@wordpress/ui` instance in the same document is adopted rather than
-* duplicated.
-*/
-function getWpCompatOverlaySlot() {
-	if (typeof window === "undefined") return;
-	if (!isInWordPressEnvironment() && window.__wpUiCompatOverlaySlotEnabled !== true) return;
-	const ownerDocument = resolveOwnerDocument();
-	if (!ownerDocument || !ownerDocument.body) return;
-	if (cachedSlot && cachedSlot.ownerDocument === ownerDocument && cachedSlot.isConnected) return ensureSlotIsAccessible(cachedSlot);
-	const existing = ownerDocument.querySelector(`[${WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE}]`);
-	if (existing instanceof HTMLDivElement) {
-		cachedSlot = ensureSlotIsAccessible(existing);
-		return cachedSlot;
-	}
-	if (cachedSlot?.isConnected) cachedSlot.remove();
-	cachedSlot = ensureSlotIsAccessible(createSlot(ownerDocument));
-	return cachedSlot;
-}
-
-// packages/ui/build-module/utils/direction-provider.mjs
-/**
-* Provides WordPress's text direction to Base UI components.
-*/
-function DirectionProvider({ children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider$1, {
-		direction: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
-		children
+registerStyle$24("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+var style_module_default$24 = {
+	"positioner": "_51de50fc81438bba__positioner",
+	"popup": "feb6cb21aecbfd94__popup"
+};
+const POPUP_COLOR = { background: "#1e1e1e" };
+const Popup = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
+	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeProvider$2, {
+		color: POPUP_COLOR,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
+			ref,
+			className: clsx(style_module_default$24.popup, className),
+			...props,
+			children
+		})
 	});
-}
+	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner, {}), popupContent);
+	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {}), positionedPopup);
+});
 
-// packages/ui/build-module/tooltip/portal.mjs
-/**
-* Used to apply custom portal behavior to `Tooltip`'s floating content.
-* `container` defaults to the `@wordpress/ui` compat overlay slot.
-*/
-const Portal = (0, import_element.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPortal, {
-		container: container === void 0 ? getWpCompatOverlaySlot() : container,
-		...restProps,
-		ref
+// packages/ui/build-module/tooltip/trigger.mjs
+const Trigger = (0, import_element.forwardRef)(function TooltipTrigger$1(props, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
+		ref,
+		...props
 	});
 });
 
-// packages/ui/build-module/tooltip/positioner.mjs
+// packages/ui/build-module/tooltip/root.mjs
+/**
+* `Tooltip` is used to visually show the label of an icon button, or other such
+* interactive controls that don't have a visual text label.
+*
+* Tooltip popups are visual-only and not exposed to assistive technologies.
+* The trigger's accessible name (e.g. `aria-label`) is the source of truth
+* for screen reader users. Tooltips are not available on touch devices,
+* and thus should not be used for infotips, descriptions, or dynamic status
+* messages.
+*
+* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-tooltip-usage-guidelines--docs Usage Guidelines}
+* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-iconbutton--docs IconButton}
+*/
+function Root$2(props) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipRoot, { ...props }) });
+}
+
+// packages/ui/build-module/tooltip/provider.mjs
+function Provider({ ...props }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipProvider, { ...props });
+}
+
+// packages/ui/build-module/link/link.mjs
 const STYLE_HASH_ATTRIBUTE$23 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -7794,51 +8221,94 @@ function registerStyle$23(hash, css) {
 	for (const targetDocument of runtime.documents.keys()) injectStyle$23(targetDocument, hash, css);
 }
 registerStyle$23("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
-var resets_module_default$1 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-registerStyle$23("e5b1850198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._6889cbaa814dd733__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._5345eeb049827f3a__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){._5345eeb049827f3a__popup{border:1px solid CanvasText}}}}");
+var resets_module_default = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
+registerStyle$23("c13e206e92", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._0f52be5f1d4ce686__outset-ring--focus-within:focus-within,._8f922cee854f2408__outset-ring--focus-visible:focus-visible,.accedd6ae8fd878e__outset-ring--focus:focus{--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._3ad2c88c126f2bdd__outset-ring--focus-within-except-active:focus-within,.c20f61b115485a7f__outset-ring--focus-except-active:focus{outline:none}._3ad2c88c126f2bdd__outset-ring--focus-within-except-active:focus-within:not(:has(:active)),.c20f61b115485a7f__outset-ring--focus-except-active:focus:not(:active){--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}}");
+var focus_module_default = {
+	"outset-ring--focus": "accedd6ae8fd878e__outset-ring--focus",
+	"outset-ring--focus-visible": "_8f922cee854f2408__outset-ring--focus-visible",
+	"outset-ring--focus-within": "_0f52be5f1d4ce686__outset-ring--focus-within",
+	"outset-ring--focus-except-active": "c20f61b115485a7f__outset-ring--focus-except-active",
+	"outset-ring--focus-within-except-active": "_3ad2c88c126f2bdd__outset-ring--focus-within-except-active"
+};
+registerStyle$23("af1d110bbb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._37fee74d1dbea108__link{--_gcd-a-border-radius:var(--wpds-border-radius-sm,2px);border-radius:var(--wpds-border-radius-sm,2px);text-decoration-thickness:from-font;text-underline-offset:.2em}._2caa5ab8d301aa35__link-with-icon{text-decoration-line:none}._03f6a10e54c8bf7d__link-contents{text-decoration:inherit;text-decoration-line:underline}._3c28bf5c32a6f83e__is-brand,._3c28bf5c32a6f83e__is-brand:visited{--_gcd-a-color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9));color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9))}._3c28bf5c32a6f83e__is-brand:active,._3c28bf5c32a6f83e__is-brand:hover{--_gcd-a-color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}.f753b1750f8ddc4a__is-neutral,.f753b1750f8ddc4a__is-neutral:visited{--_gcd-a-color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);text-decoration-color:var(--wpds-color-stroke-interactive-neutral,#8b8b8b)}.f753b1750f8ddc4a__is-neutral:active,.f753b1750f8ddc4a__is-neutral:hover{--_gcd-a-color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}._46c7919834b1ac73__is-unstyled{--_gcd-a-border-radius:0;--_gcd-a-color:inherit;color:inherit;text-decoration:none}.ce7e7311b7483d3f__link-icon{font-weight:var(--wpds-typography-font-weight-default,400);line-height:1;margin-inline-start:var(--wpds-dimension-padding-xs,4px);text-decoration:none}.ce7e7311b7483d3f__link-icon:after{content:\"\\2060\\2197\"}.ce7e7311b7483d3f__link-icon:dir(rtl):after{content:\"\\2060\\2196\"}}}");
 var style_module_default$23 = {
-	"positioner": "_6889cbaa814dd733__positioner",
-	"popup": "_5345eeb049827f3a__popup"
+	"link": "_37fee74d1dbea108__link",
+	"link-with-icon": "_2caa5ab8d301aa35__link-with-icon",
+	"link-contents": "_03f6a10e54c8bf7d__link-contents",
+	"is-brand": "_3c28bf5c32a6f83e__is-brand",
+	"is-neutral": "f753b1750f8ddc4a__is-neutral",
+	"is-unstyled": "_46c7919834b1ac73__is-unstyled",
+	"link-icon": "ce7e7311b7483d3f__link-icon"
+};
+registerStyle$23("b92a7a208a", ".b09f93ca9db3975d__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._3b1f4d7ae484fd26__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}.fb17c95f73a15f65__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._9accb800c6690ecb__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._34eaa4d831dd080e__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._582c55aabf0291c9__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.ff54babdded157be__a,.ff54babdded157be__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.a975f2dfdaa36915__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.b653a0298d3bb01d__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span.af98d421cd1131bd__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+var global_css_defense_module_default = {
+	"button": "b09f93ca9db3975d__button",
+	"input": "_3b1f4d7ae484fd26__input",
+	"textarea": "fb17c95f73a15f65__textarea",
+	"div": "_9accb800c6690ecb__div",
+	"p": "_34eaa4d831dd080e__p",
+	"heading": "_582c55aabf0291c9__heading",
+	"a": "ff54babdded157be__a",
+	"ol": "a975f2dfdaa36915__ol",
+	"li": "b653a0298d3bb01d__li",
+	"span": "af98d421cd1131bd__span"
 };
 /**
-* Used to apply custom positioning to `Tooltip`'s floating content.
+* A styled anchor element with support for semantic color tones and an
+* unstyled escape hatch.
+*
+* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
+* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Positioner = (0, import_element.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPositioner, {
+const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
+	return useRender({
+		render,
+		defaultTagName: "a",
 		ref,
-		align,
-		side,
-		sideOffset,
-		...props,
-		className: clsx(resets_module_default$1["box-sizing"], style_module_default$23.positioner, className)
+		props: mergeProps(props, {
+			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$23.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$23["link-with-icon"], variant !== "unstyled" && style_module_default$23[`is-${tone}`], variant === "unstyled" && style_module_default$23["is-unstyled"], className),
+			target: target ?? (openInNewTab ? "_blank" : void 0),
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: style_module_default$23["link-contents"],
+				children
+			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: style_module_default$23["link-icon"],
+				role: "img",
+				"aria-label": 
+				/** translators: accessibility text appended to link text */
+				(0, import_i18n.__)("(opens in a new tab)")
+			})] })
+		})
 	});
 });
 
-// \0wp-global:@wordpress/theme
-var require_theme = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.theme;
-}));
-
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.privateApis;
-}));
-
-// packages/ui/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
-
-// packages/ui/build-module/utils/theme-provider.mjs
-var import_theme = /* @__PURE__ */ __toESM(require_theme(), 1);
-function getThemeProvider() {
-	const themePackage = import_theme;
-	if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
-	if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
-	return unlock$1(themePackage.privateApis).ThemeProvider;
+// packages/react-inert-value/build-module/index.mjs
+var import_compose = require_compose();
+const majorVersion = parseInt(import__wp_global_react.version, 10);
+/**
+* Returns a value for the `inert` prop that the running version of React
+* renders as the `inert` HTML attribute.
+*
+* React 19 handles `inert` as a boolean attribute, while React 18 knows nothing
+* about `inert` and ignores `inert={ true }`, so it has to be given the string
+* `'true'` instead.
+*
+* The return type describes what React 19 types accept. React 18 doesn't support
+* `inert` HTML attribute at all, so a TypeScript call site still
+* needs a `@ts-expect-error` annotation.
+*
+* Inspired by the helper of the same name in the Base UI library.
+*
+* @param value Boolean value for the `inert` prop.
+* @return The actual value to pass to the `inert` prop.
+*/
+function inertValue(value) {
+	if (majorVersion >= 19) return value;
+	return value ? "true" : void 0;
 }
-const ThemeProvider$2 = getThemeProvider();
 
-// packages/ui/build-module/tooltip/popup.mjs
+// packages/ui/build-module/stack/stack.mjs
 const STYLE_HASH_ATTRIBUTE$22 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -7940,58 +8410,40 @@ function registerStyle$22(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$22(targetDocument, hash, css);
 }
-registerStyle$22("e5b1850198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._6889cbaa814dd733__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._5345eeb049827f3a__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){._5345eeb049827f3a__popup{border:1px solid CanvasText}}}}");
-var style_module_default$22 = {
-	"positioner": "_6889cbaa814dd733__positioner",
-	"popup": "_5345eeb049827f3a__popup"
+registerStyle$22("67591fa198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._8e8e79c1a2eec43b__stack{display:flex}}}");
+var style_module_default$22 = { "stack": "_8e8e79c1a2eec43b__stack" };
+const gapTokens = {
+	xs: "var(--wpds-dimension-gap-xs, 4px)",
+	sm: "var(--wpds-dimension-gap-sm, 8px)",
+	md: "var(--wpds-dimension-gap-md, 12px)",
+	lg: "var(--wpds-dimension-gap-lg, 16px)",
+	xl: "var(--wpds-dimension-gap-xl, 24px)",
+	"2xl": "var(--wpds-dimension-gap-2xl, 32px)",
+	"3xl": "var(--wpds-dimension-gap-3xl, 40px)"
 };
-const POPUP_COLOR = { background: "#1e1e1e" };
-const Popup = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeProvider$2, {
-		color: POPUP_COLOR,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
-			ref,
-			className: clsx(style_module_default$22.popup, className),
-			...props,
-			children
+/**
+* A flexible layout component using CSS Flexbox for consistent spacing and alignment.
+* Built on design tokens for predictable spacing values.
+*/
+const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+	const style = {
+		gap: gap && gapTokens[gap],
+		alignItems: align,
+		justifyContent: justify,
+		flexDirection: direction,
+		flexWrap: wrap
+	};
+	return useRender({
+		render,
+		ref,
+		props: mergeProps(props, {
+			style,
+			className: style_module_default$22.stack
 		})
 	});
-	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner, {}), popupContent);
-	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {}), positionedPopup);
 });
 
-// packages/ui/build-module/tooltip/trigger.mjs
-const Trigger = (0, import_element.forwardRef)(function TooltipTrigger$1(props, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
-		ref,
-		...props
-	});
-});
-
-// packages/ui/build-module/tooltip/root.mjs
-/**
-* `Tooltip` is used to visually show the label of an icon button, or other such
-* interactive controls that don't have a visual text label.
-*
-* Tooltip popups are visual-only and not exposed to assistive technologies.
-* The trigger's accessible name (e.g. `aria-label`) is the source of truth
-* for screen reader users. Tooltips are not available on touch devices,
-* and thus should not be used for infotips, descriptions, or dynamic status
-* messages.
-*
-* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-tooltip-usage-guidelines--docs Usage Guidelines}
-* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-iconbutton--docs IconButton}
-*/
-function Root$2(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipRoot, { ...props }) });
-}
-
-// packages/ui/build-module/tooltip/provider.mjs
-function Provider({ ...props }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipProvider, { ...props });
-}
-
-// packages/ui/build-module/link/link.mjs
+// packages/ui/build-module/empty-state/root.mjs
 const STYLE_HASH_ATTRIBUTE$21 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8093,93 +8545,31 @@ function registerStyle$21(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$21(targetDocument, hash, css);
 }
-registerStyle$21("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
-var resets_module_default = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-registerStyle$21("c13e206e92", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._0f52be5f1d4ce686__outset-ring--focus-within:focus-within,._8f922cee854f2408__outset-ring--focus-visible:focus-visible,.accedd6ae8fd878e__outset-ring--focus:focus{--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._3ad2c88c126f2bdd__outset-ring--focus-within-except-active:focus-within,.c20f61b115485a7f__outset-ring--focus-except-active:focus{outline:none}._3ad2c88c126f2bdd__outset-ring--focus-within-except-active:focus-within:not(:has(:active)),.c20f61b115485a7f__outset-ring--focus-except-active:focus:not(:active){--_gcd-a-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));--_gcd-div-outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid var(--focus-color,var(--wpds-color-stroke-focus,var(--wp-admin-theme-color,#3858e9)));outline-offset:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}}}");
-var focus_module_default = {
-	"outset-ring--focus": "accedd6ae8fd878e__outset-ring--focus",
-	"outset-ring--focus-visible": "_8f922cee854f2408__outset-ring--focus-visible",
-	"outset-ring--focus-within": "_0f52be5f1d4ce686__outset-ring--focus-within",
-	"outset-ring--focus-except-active": "c20f61b115485a7f__outset-ring--focus-except-active",
-	"outset-ring--focus-within-except-active": "_3ad2c88c126f2bdd__outset-ring--focus-within-except-active"
-};
-registerStyle$21("af1d110bbb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._37fee74d1dbea108__link{--_gcd-a-border-radius:var(--wpds-border-radius-sm,2px);border-radius:var(--wpds-border-radius-sm,2px);text-decoration-thickness:from-font;text-underline-offset:.2em}._2caa5ab8d301aa35__link-with-icon{text-decoration-line:none}._03f6a10e54c8bf7d__link-contents{text-decoration:inherit;text-decoration-line:underline}._3c28bf5c32a6f83e__is-brand,._3c28bf5c32a6f83e__is-brand:visited{--_gcd-a-color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9));color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9))}._3c28bf5c32a6f83e__is-brand:active,._3c28bf5c32a6f83e__is-brand:hover{--_gcd-a-color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}.f753b1750f8ddc4a__is-neutral,.f753b1750f8ddc4a__is-neutral:visited{--_gcd-a-color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);text-decoration-color:var(--wpds-color-stroke-interactive-neutral,#8b8b8b)}.f753b1750f8ddc4a__is-neutral:active,.f753b1750f8ddc4a__is-neutral:hover{--_gcd-a-color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e)}._46c7919834b1ac73__is-unstyled{--_gcd-a-border-radius:0;--_gcd-a-color:inherit;color:inherit;text-decoration:none}.ce7e7311b7483d3f__link-icon{font-weight:var(--wpds-typography-font-weight-default,400);line-height:1;margin-inline-start:var(--wpds-dimension-padding-xs,4px);text-decoration:none}.ce7e7311b7483d3f__link-icon:after{content:\"\\2060\\2197\"}.ce7e7311b7483d3f__link-icon:dir(rtl):after{content:\"\\2060\\2196\"}}}");
+registerStyle$21("bf8cc785d1", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._5f7db30941de28a4__root{text-wrap:balance;align-items:center;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:column;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);gap:var(--wpds-dimension-gap-xs,4px);max-width:var(--wpds-dimension-surface-width-sm,320px);text-align:center}.dde48c3787485ab8__visual{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);display:flex;justify-content:center;line-height:1;margin-block-end:var(--wpds-dimension-gap-xs,4px)}.c1bd14c4506e8867__icon{background-color:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:50%;padding:var(--wpds-dimension-padding-xs,4px)}._4811b2db6b49acd4__title{margin:0}.c0517cde523a2ff3__description{color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);margin:0}._5938278e518844cf__actions{align-items:center;display:flex;flex-direction:column;gap:var(--wpds-dimension-gap-xs,4px);margin-block-start:var(--wpds-dimension-gap-md,12px);@media (min-width:480px){flex-direction:row;justify-content:center}}}@layer compositions{._4811b2db6b49acd4__title,.c0517cde523a2ff3__description{text-wrap:balance}}}");
 var style_module_default$21 = {
-	"link": "_37fee74d1dbea108__link",
-	"link-with-icon": "_2caa5ab8d301aa35__link-with-icon",
-	"link-contents": "_03f6a10e54c8bf7d__link-contents",
-	"is-brand": "_3c28bf5c32a6f83e__is-brand",
-	"is-neutral": "f753b1750f8ddc4a__is-neutral",
-	"is-unstyled": "_46c7919834b1ac73__is-unstyled",
-	"link-icon": "ce7e7311b7483d3f__link-icon"
-};
-registerStyle$21("0a1cfe0066", ".db1aa0d975c98907__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._560ae5870016ca79__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}._7c14c78aca908e56__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}.b752c6b223b319c4__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._56028dfe751232df__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._48f5e2ad729cc233__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.fba8c89ccbfb853b__a,.fba8c89ccbfb853b__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._2933712904448f13__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.c48c21f7371f7cea__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._2348cae4464115af__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
-var global_css_defense_module_default = {
-	"button": "db1aa0d975c98907__button",
-	"input": "_560ae5870016ca79__input",
-	"textarea": "_7c14c78aca908e56__textarea",
-	"div": "b752c6b223b319c4__div",
-	"p": "_56028dfe751232df__p",
-	"heading": "_48f5e2ad729cc233__heading",
-	"a": "fba8c89ccbfb853b__a",
-	"ol": "_2933712904448f13__ol",
-	"li": "c48c21f7371f7cea__li",
-	"span": "_2348cae4464115af__span"
+	"root": "_5f7db30941de28a4__root",
+	"visual": "dde48c3787485ab8__visual",
+	"icon": "c1bd14c4506e8867__icon",
+	"title": "_4811b2db6b49acd4__title",
+	"description": "c0517cde523a2ff3__description",
+	"actions": "_5938278e518844cf__actions"
 };
 /**
-* A styled anchor element with support for semantic color tones and an
-* unstyled escape hatch.
-*
-* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
-* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
+* A message that shows when there is no content to display, such as when a
+* search has no results. It can include a visual, a title, a description, and
+* actions.
 */
-const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
-	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
+const Root$1 = (0, import_element.forwardRef)(function EmptyStateRoot({ render, ...props }, ref) {
+	const className = clsx(style_module_default$21.root);
 	return useRender({
+		defaultTagName: "div",
 		render,
-		defaultTagName: "a",
 		ref,
-		props: mergeProps(props, {
-			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$21.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$21["link-with-icon"], variant !== "unstyled" && style_module_default$21[`is-${tone}`], variant === "unstyled" && style_module_default$21["is-unstyled"], className),
-			target: target ?? (openInNewTab ? "_blank" : void 0),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: style_module_default$21["link-contents"],
-				children
-			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: style_module_default$21["link-icon"],
-				role: "img",
-				"aria-label": (0, import_i18n.__)("(opens in a new tab)")
-			})] })
-		})
+		props: mergeProps({ className }, props)
 	});
 });
 
-// packages/react-inert-value/build-module/index.mjs
-var import_compose = require_compose();
-const majorVersion = parseInt(import__wp_global_react.version, 10);
-/**
-* Returns a value for the `inert` prop that the running version of React
-* renders as the `inert` HTML attribute.
-*
-* React 19 handles `inert` as a boolean attribute, while React 18 knows nothing
-* about `inert` and ignores `inert={ true }`, so it has to be given the string
-* `'true'` instead.
-*
-* The return type describes what React 19 types accept. React 18 doesn't support
-* `inert` HTML attribute at all, so a TypeScript call site still
-* needs a `@ts-expect-error` annotation.
-*
-* Inspired by the helper of the same name in the Base UI library.
-*
-* @param value Boolean value for the `inert` prop.
-* @return The actual value to pass to the `inert` prop.
-*/
-function inertValue(value) {
-	if (majorVersion >= 19) return value;
-	return value ? "true" : void 0;
-}
-
-// packages/ui/build-module/stack/stack.mjs
+// packages/ui/build-module/empty-state/visual.mjs
 const STYLE_HASH_ATTRIBUTE$20 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8281,40 +8671,30 @@ function registerStyle$20(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$20(targetDocument, hash, css);
 }
-registerStyle$20("67591fa198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._8e8e79c1a2eec43b__stack{display:flex}}}");
-var style_module_default$20 = { "stack": "_8e8e79c1a2eec43b__stack" };
-const gapTokens = {
-	xs: "var(--wpds-dimension-gap-xs, 4px)",
-	sm: "var(--wpds-dimension-gap-sm, 8px)",
-	md: "var(--wpds-dimension-gap-md, 12px)",
-	lg: "var(--wpds-dimension-gap-lg, 16px)",
-	xl: "var(--wpds-dimension-gap-xl, 24px)",
-	"2xl": "var(--wpds-dimension-gap-2xl, 32px)",
-	"3xl": "var(--wpds-dimension-gap-3xl, 40px)"
+registerStyle$20("bf8cc785d1", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._5f7db30941de28a4__root{text-wrap:balance;align-items:center;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:column;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);gap:var(--wpds-dimension-gap-xs,4px);max-width:var(--wpds-dimension-surface-width-sm,320px);text-align:center}.dde48c3787485ab8__visual{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);display:flex;justify-content:center;line-height:1;margin-block-end:var(--wpds-dimension-gap-xs,4px)}.c1bd14c4506e8867__icon{background-color:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:50%;padding:var(--wpds-dimension-padding-xs,4px)}._4811b2db6b49acd4__title{margin:0}.c0517cde523a2ff3__description{color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);margin:0}._5938278e518844cf__actions{align-items:center;display:flex;flex-direction:column;gap:var(--wpds-dimension-gap-xs,4px);margin-block-start:var(--wpds-dimension-gap-md,12px);@media (min-width:480px){flex-direction:row;justify-content:center}}}@layer compositions{._4811b2db6b49acd4__title,.c0517cde523a2ff3__description{text-wrap:balance}}}");
+var style_module_default$20 = {
+	"root": "_5f7db30941de28a4__root",
+	"visual": "dde48c3787485ab8__visual",
+	"icon": "c1bd14c4506e8867__icon",
+	"title": "_4811b2db6b49acd4__title",
+	"description": "c0517cde523a2ff3__description",
+	"actions": "_5938278e518844cf__actions"
 };
 /**
-* A flexible layout component using CSS Flexbox for consistent spacing and alignment.
-* Built on design tokens for predictable spacing values.
+* A container for visual content in an empty state (e.g., icons, illustrations).
+* Provides appropriate spacing and alignment for visual elements.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
-	const style = {
-		gap: gap && gapTokens[gap],
-		alignItems: align,
-		justifyContent: justify,
-		flexDirection: direction,
-		flexWrap: wrap
-	};
+const Visual = (0, import_element.forwardRef)(function EmptyStateVisual({ render, ...props }, ref) {
+	const className = clsx(style_module_default$20.visual);
 	return useRender({
+		defaultTagName: "div",
 		render,
 		ref,
-		props: mergeProps(props, {
-			style,
-			className: style_module_default$20.stack
-		})
+		props: mergeProps({ className }, props)
 	});
 });
 
-// packages/ui/build-module/empty-state/root.mjs
+// packages/ui/build-module/empty-state/icon.mjs
 const STYLE_HASH_ATTRIBUTE$19 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8426,19 +8806,19 @@ var style_module_default$19 = {
 	"actions": "_5938278e518844cf__actions"
 };
 /**
-* The root container for an empty state component.
+* An icon visual for empty states. Renders an icon with styling treatment for
+* empty states.
 */
-const Root$1 = (0, import_element.forwardRef)(function EmptyStateRoot({ render, ...props }, ref) {
-	const className = clsx(style_module_default$19.root);
-	return useRender({
-		defaultTagName: "div",
-		render,
+const Icon$3 = (0, import_element.forwardRef)(function EmptyStateIcon({ icon, className, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Visual, {
 		ref,
-		props: mergeProps({ className }, props)
+		className: clsx(style_module_default$19.icon, className),
+		...restProps,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$4, { icon })
 	});
 });
 
-// packages/ui/build-module/empty-state/visual.mjs
+// packages/ui/build-module/empty-state/title.mjs
 const STYLE_HASH_ATTRIBUTE$18 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8549,21 +8929,22 @@ var style_module_default$18 = {
 	"description": "c0517cde523a2ff3__description",
 	"actions": "_5938278e518844cf__actions"
 };
+const DEFAULT_TAG$1 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {});
 /**
-* A container for visual content in an empty state (e.g., icons, illustrations).
-* Provides appropriate spacing and alignment for visual elements.
+* The title is a short heading that communicates the empty state.
 */
-const Visual = (0, import_element.forwardRef)(function EmptyStateVisual({ render, ...props }, ref) {
-	const className = clsx(style_module_default$18.visual);
-	return useRender({
-		defaultTagName: "div",
-		render,
+const Title = (0, import_element.forwardRef)(function EmptyStateTitle({ render = DEFAULT_TAG$1, className, children, ...props }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
 		ref,
-		props: mergeProps({ className }, props)
+		variant: "heading-lg",
+		render,
+		className: clsx(style_module_default$18.title, className),
+		...props,
+		children
 	});
 });
 
-// packages/ui/build-module/empty-state/icon.mjs
+// packages/ui/build-module/empty-state/description.mjs
 const STYLE_HASH_ATTRIBUTE$17 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8674,20 +9055,23 @@ var style_module_default$17 = {
 	"description": "c0517cde523a2ff3__description",
 	"actions": "_5938278e518844cf__actions"
 };
+const DEFAULT_TAG = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {});
 /**
-* An icon visual for empty states. Renders an icon with styling treatment for
-* empty states.
+* The description text for an empty state, providing additional context and
+* guidance on what the user should do next.
 */
-const Icon$3 = (0, import_element.forwardRef)(function EmptyStateIcon({ icon, className, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Visual, {
+const Description = (0, import_element.forwardRef)(function EmptyStateDescription({ render = DEFAULT_TAG, className, children, ...props }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
 		ref,
-		className: clsx(style_module_default$17.icon, className),
-		...restProps,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$4, { icon })
+		variant: "body-md",
+		render,
+		className: clsx(style_module_default$17.description, className),
+		...props,
+		children
 	});
 });
 
-// packages/ui/build-module/empty-state/title.mjs
+// packages/ui/build-module/empty-state/actions.mjs
 const STYLE_HASH_ATTRIBUTE$16 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8798,22 +9182,21 @@ var style_module_default$16 = {
 	"description": "c0517cde523a2ff3__description",
 	"actions": "_5938278e518844cf__actions"
 };
-const DEFAULT_TAG$1 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {});
 /**
-* The title is a short heading that communicates the empty state.
+* A container for action buttons in an empty state. Actions are optional, and
+* can include a primary and optional secondary action button.
 */
-const Title = (0, import_element.forwardRef)(function EmptyStateTitle({ render = DEFAULT_TAG$1, className, children, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
-		ref,
-		variant: "heading-lg",
+const Actions = (0, import_element.forwardRef)(function EmptyStateActions({ render, ...props }, ref) {
+	const className = clsx(style_module_default$16.actions);
+	return useRender({
+		defaultTagName: "div",
 		render,
-		className: clsx(style_module_default$16.title, className),
-		...props,
-		children
+		ref,
+		props: mergeProps({ className }, props)
 	});
 });
 
-// packages/ui/build-module/empty-state/description.mjs
+// packages/ui/build-module/button-link/button-link.mjs
 const STYLE_HASH_ATTRIBUTE$15 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8915,32 +9298,79 @@ function registerStyle$15(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$15(targetDocument, hash, css);
 }
-registerStyle$15("bf8cc785d1", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._5f7db30941de28a4__root{text-wrap:balance;align-items:center;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:column;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);gap:var(--wpds-dimension-gap-xs,4px);max-width:var(--wpds-dimension-surface-width-sm,320px);text-align:center}.dde48c3787485ab8__visual{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);display:flex;justify-content:center;line-height:1;margin-block-end:var(--wpds-dimension-gap-xs,4px)}.c1bd14c4506e8867__icon{background-color:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:50%;padding:var(--wpds-dimension-padding-xs,4px)}._4811b2db6b49acd4__title{margin:0}.c0517cde523a2ff3__description{color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);margin:0}._5938278e518844cf__actions{align-items:center;display:flex;flex-direction:column;gap:var(--wpds-dimension-gap-xs,4px);margin-block-start:var(--wpds-dimension-gap-md,12px);@media (min-width:480px){flex-direction:row;justify-content:center}}}@layer compositions{._4811b2db6b49acd4__title,.c0517cde523a2ff3__description{text-wrap:balance}}}");
-var style_module_default$15 = {
-	"root": "_5f7db30941de28a4__root",
-	"visual": "dde48c3787485ab8__visual",
-	"icon": "c1bd14c4506e8867__icon",
-	"title": "_4811b2db6b49acd4__title",
-	"description": "c0517cde523a2ff3__description",
-	"actions": "_5938278e518844cf__actions"
+registerStyle$15("56597e4013", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._1b33e44880367f47__is-unstyled,._9c4494f15d7c2fd1__button{appearance:none;padding:0}._9c4494f15d7c2fd1__button{--wp-ui-button-font-weight:var(--wpds-typography-font-weight-emphasis,600);--wp-ui-button-background-color:var(--wpds-color-background-interactive-brand-strong,var(--wp-admin-theme-color,#3858e9));--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-brand-strong-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 93%,#000));--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-brand-strong-disabled,#e5e5e5);--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-brand-strong,#fff);--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-brand-strong-active,#fff);--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-brand-strong-disabled,#8b8b8b);--wp-ui-button-padding-block:var(--wpds-dimension-padding-xs,4px);--wp-ui-button-padding-inline:var(--wpds-dimension-padding-md,12px);--wp-ui-button-height:var(--wpds-dimension-size-lg,40px);--wp-ui-button-aspect-ratio:auto;--wp-ui-button-font-size:var(--wpds-typography-font-size-md,13px);--wp-ui-button-min-width:calc(4ch + var(--wp-ui-button-padding-inline)*2);--wp-ui-button-icon-margin:calc((var(--wpds-dimension-size-2xs, 16px) - var(--wpds-dimension-size-sm, 24px))/2);--wp-ui-button-border-color:var(--wp-ui-button-background-color);--wp-ui-button-border-color-active:var(--wp-ui-button-background-color-active);--wp-ui-button-border-color-disabled:var(--wp-ui-button-background-color-disabled);--_gcd-button-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_gcd-button-font-size:var(--wp-ui-button-font-size);--_gcd-button-font-weight:var(--wp-ui-button-font-weight);align-items:center;aspect-ratio:var(--wp-ui-button-aspect-ratio);background-clip:border-box;background-color:var(--wp-ui-button-background-color);border-color:var(--wp-ui-button-border-color);border-radius:var(--wpds-border-radius-sm,2px);border-style:solid;border-width:1px;color:var(--wp-ui-button-foreground-color);display:inline-flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wp-ui-button-font-size);font-weight:var(--wp-ui-button-font-weight);gap:var(--wpds-dimension-gap-sm,8px);justify-content:center;line-height:var(--wpds-typography-line-height-sm,20px);max-width:100%;min-height:var(--wp-ui-button-height);min-width:var(--wp-ui-button-min-width);overflow-wrap:anywhere;padding-block:var(--wp-ui-button-padding-block);padding-inline:var(--wp-ui-button-padding-inline);position:relative;text-align:center;text-decoration:none;&:not([data-disabled]){cursor:var(--wpds-cursor-control,pointer)}@media not (prefers-reduced-motion){transition:color .1s ease-out;*{transition:opacity .1s ease-out}}&[href]{cursor:pointer}[href]{color:inherit;text-decoration:inherit}&:not([data-disabled]):is(:hover,:active,:focus){background-color:var(--wp-ui-button-background-color-active);border-color:var(--wp-ui-button-border-color-active);color:var(--wp-ui-button-foreground-color-active)}&[data-disabled]:not(._0e4175020775cd0d__is-loading){background-color:var(--wp-ui-button-background-color-disabled);border-color:var(--wp-ui-button-border-color-disabled);color:var(--wp-ui-button-foreground-color-disabled);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}}._69c086920836f4ec__is-small{--wp-ui-button-padding-block:0px;--wp-ui-button-padding-inline:var(--wpds-dimension-padding-sm,8px);--wp-ui-button-height:var(--wpds-dimension-size-sm,24px)}._68f43ada43bd1757__icon{flex-shrink:0;margin:var(--wp-ui-button-icon-margin)}._004a7767d702d085__is-brand{&._5bd78ad3f3dd2f46__is-minimal,&.df379c8522fef856__is-outline{--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9));--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-brand-disabled,#8b8b8b)}&.df379c8522fef856__is-outline{--wp-ui-button-background-color:var(--wpds-color-background-interactive-brand-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-brand-weak-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 13%,#fff));--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-brand-weak-disabled,#0000);--wp-ui-button-border-color:var(--wpds-color-stroke-interactive-brand,var(--wp-admin-theme-color,#3858e9));--wp-ui-button-border-color-active:var(--wpds-color-stroke-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 84%,#000));--wp-ui-button-border-color-disabled:var(--wpds-color-stroke-interactive-brand-disabled,#dbdbdb)}&._5bd78ad3f3dd2f46__is-minimal{--wp-ui-button-background-color:var(--wpds-color-background-interactive-brand-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-brand-weak-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 13%,#fff));--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-brand-weak-disabled,#0000)}}.c547d85e87174e1f__is-neutral{&._5bd78ad3f3dd2f46__is-minimal[aria-pressed=true],&._9b748346f174b159__is-solid{--wp-ui-button-background-color:var(--wpds-color-background-interactive-neutral-strong,#1e1e1e);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-neutral-strong-active,#2e2e2e);--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-neutral-strong-disabled,#e5e5e5);--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-neutral-strong,#f0f0f0);--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-neutral-strong-active,#f0f0f0);--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-neutral-strong-disabled,#8b8b8b)}&._5bd78ad3f3dd2f46__is-minimal:not([aria-pressed=true]),&.df379c8522fef856__is-outline{--wp-ui-button-foreground-color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);--wp-ui-button-foreground-color-active:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);--wp-ui-button-foreground-color-disabled:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b)}&.df379c8522fef856__is-outline{--wp-ui-button-background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);--wp-ui-button-border-color:var(--wpds-color-stroke-interactive-neutral,#8b8b8b);--wp-ui-button-border-color-active:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);--wp-ui-button-border-color-disabled:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb)}&._5bd78ad3f3dd2f46__is-minimal:not([aria-pressed=true]){--wp-ui-button-background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);--wp-ui-button-background-color-active:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);--wp-ui-button-background-color-disabled:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000)}&._5bd78ad3f3dd2f46__is-minimal[aria-pressed=true]:not(._0e4175020775cd0d__is-loading){@media (forced-colors:active){background-color:Highlight;border-bottom-color:ButtonBorder;border-left-color:ButtonBorder;border-right-color:ButtonBorder;border-top-color:ButtonBorder;color:HighlightText;forced-color-adjust:none;outline-color:CanvasText;&[data-disabled]{background-color:GrayText;border-color:GrayText;color:Canvas}}}}._1b33e44880367f47__is-unstyled{background:none;border:none;min-width:unset}.a0af31f2ba898b87__is-compact{--wp-ui-button-height:var(--wpds-dimension-size-md,32px)}._0e4175020775cd0d__is-loading:not(._1b33e44880367f47__is-unstyled){color:transparent;&:not([data-disabled]):is(:hover,:active,:focus){color:transparent}@media (forced-colors:active){color:ButtonFace}>:not(._8379197ecc038a01__spinner){opacity:0}}}@layer compositions{._8379197ecc038a01__spinner{color:var(--wp-ui-button-foreground-color);height:var(--wp-ui-button-font-size);inset:0;margin:auto;pointer-events:none;position:absolute;width:var(--wp-ui-button-font-size);>*{stroke-width:2.75}@media (prefers-reduced-motion){>*{animation:none}}@media (forced-colors:active){>*{stroke:ButtonText}}}}}");
+var style_module_default$1$2 = {
+	"button": "_9c4494f15d7c2fd1__button",
+	"is-unstyled": "_1b33e44880367f47__is-unstyled",
+	"is-loading": "_0e4175020775cd0d__is-loading",
+	"is-small": "_69c086920836f4ec__is-small",
+	"icon": "_68f43ada43bd1757__icon",
+	"is-brand": "_004a7767d702d085__is-brand",
+	"is-outline": "df379c8522fef856__is-outline",
+	"is-minimal": "_5bd78ad3f3dd2f46__is-minimal",
+	"is-neutral": "c547d85e87174e1f__is-neutral",
+	"is-solid": "_9b748346f174b159__is-solid",
+	"is-compact": "a0af31f2ba898b87__is-compact",
+	"spinner": "_8379197ecc038a01__spinner"
 };
-const DEFAULT_TAG = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {});
+registerStyle$15("3eccb80605", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer compositions{._536f317cc24e88ad__button-link{--_gcd-a-color:var(--wp-ui-button-foreground-color);--_gcd-a-border-radius:var(--wpds-border-radius-sm,2px);&:visited{--_gcd-a-color:var(--wp-ui-button-foreground-color)}&:is(:hover,:active,:focus){--_gcd-a-color:var(--wp-ui-button-foreground-color-active)}}}}");
+var style_module_default$15 = { "button-link": "_536f317cc24e88ad__button-link" };
 /**
-* The description text for an empty state, providing additional context and
-* guidance on what the user should do next.
+* A link that looks like a `Button`. Prefer `Link` for navigation unless
+* button prominence is intentional.
+*
+* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
+* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Description = (0, import_element.forwardRef)(function EmptyStateDescription({ render = DEFAULT_TAG, className, children, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+const ForwardedButtonLink = (0, import_element.forwardRef)(function ButtonLink({ tone = "brand", variant = "solid", size = "default", className, children, ...props }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 		ref,
-		variant: "body-md",
-		render,
-		className: clsx(style_module_default$15.description, className),
+		variant: "unstyled",
+		className: clsx(style_module_default$15["button-link"], variant !== "unstyled" && style_module_default$1$2.button, style_module_default$1$2[`is-${tone}`], style_module_default$1$2[`is-${variant}`], style_module_default$1$2[`is-${size}`], className),
 		...props,
 		children
 	});
 });
 
-// packages/ui/build-module/empty-state/actions.mjs
+// packages/ui/build-module/button-link/icon.mjs
+const ForwardedButtonLinkIcon = (0, import_element.forwardRef)(function ButtonLinkIcon(props, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ButtonIcon, {
+		ref,
+		...props
+	});
+});
+
+// packages/ui/build-module/button-link/index.mjs
+ForwardedButtonLinkIcon.displayName = "ButtonLink.Icon";
+/**
+* A link that looks like a `Button`. Prefer `Link` for navigation unless
+* button prominence is intentional.
+*
+* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
+* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
+*/
+const ButtonLink = Object.assign(ForwardedButtonLink, { 
+/**
+* An icon component specifically designed to work well when rendered inside
+* a `ButtonLink` component.
+*/
+Icon: ForwardedButtonLinkIcon });
+
+// packages/admin-ui/build-module/navigable-region/index.mjs
+const NavigableRegion = (0, import_element.forwardRef)(({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, {
+		ref,
+		className: clsx("admin-ui-navigable-region", className),
+		"aria-label": ariaLabel,
+		role: "region",
+		tabIndex: "-1",
+		...props,
+		children
+	});
+});
+NavigableRegion.displayName = "NavigableRegion";
+
+// packages/admin-ui/build-module/navigation/index.mjs
 const STYLE_HASH_ATTRIBUTE$14 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -9042,44 +9472,64 @@ function registerStyle$14(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$14(targetDocument, hash, css);
 }
-registerStyle$14("bf8cc785d1", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._5f7db30941de28a4__root{text-wrap:balance;align-items:center;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:column;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);gap:var(--wpds-dimension-gap-xs,4px);max-width:var(--wpds-dimension-surface-width-sm,320px);text-align:center}.dde48c3787485ab8__visual{align-items:center;color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);display:flex;justify-content:center;line-height:1;margin-block-end:var(--wpds-dimension-gap-xs,4px)}.c1bd14c4506e8867__icon{background-color:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:50%;padding:var(--wpds-dimension-padding-xs,4px)}._4811b2db6b49acd4__title{margin:0}.c0517cde523a2ff3__description{color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);margin:0}._5938278e518844cf__actions{align-items:center;display:flex;flex-direction:column;gap:var(--wpds-dimension-gap-xs,4px);margin-block-start:var(--wpds-dimension-gap-md,12px);@media (min-width:480px){flex-direction:row;justify-content:center}}}@layer compositions{._4811b2db6b49acd4__title,.c0517cde523a2ff3__description{text-wrap:balance}}}");
+registerStyle$14("50915012c9", "._7712e691febe28ed__list{--focus-ring-size:calc(var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))*2);list-style:none;margin:calc(var(--focus-ring-size)*-1);overflow-x:auto;padding:var(--focus-ring-size);scroll-padding:var(--focus-ring-size)}.ccd070cc3f1689cf__li{flex-shrink:0}.e850dabb78bfc419__item{align-items:center;color:var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e);display:flex;font-weight:var(--wpds-typography-font-weight-default,400);min-block-size:44px;min-inline-size:44px;text-decoration:none}.e850dabb78bfc419__item:hover,.e850dabb78bfc419__item[aria-current=page]{color:var(--wpds-color-foreground-interactive-neutral-weak-active,#1e1e1e)}.e850dabb78bfc419__item[aria-current=page]{font-weight:var(--wpds-typography-font-weight-emphasis,600)}");
 var style_module_default$14 = {
-	"root": "_5f7db30941de28a4__root",
-	"visual": "dde48c3787485ab8__visual",
-	"icon": "c1bd14c4506e8867__icon",
-	"title": "_4811b2db6b49acd4__title",
-	"description": "c0517cde523a2ff3__description",
-	"actions": "_5938278e518844cf__actions"
+	"list": "_7712e691febe28ed__list",
+	"li": "ccd070cc3f1689cf__li",
+	"item": "e850dabb78bfc419__item"
 };
 /**
-* A container for action buttons in an empty state. Actions are optional, and
-* can include a primary and optional secondary action button.
+* Renders a horizontal list of links for navigating between the sections of a
+* screen. The item whose `href` matches `currentHref` is marked with
+* `aria-current="page"`.
+*
+* Internal to the package: configured through the `Page` `navigation` prop.
 */
-const Actions = (0, import_element.forwardRef)(function EmptyStateActions({ render, ...props }, ref) {
-	const className = clsx(style_module_default$14.actions);
-	return useRender({
-		defaultTagName: "div",
-		render,
-		ref,
-		props: mergeProps({ className }, props)
-	});
-});
-
-// packages/admin-ui/build-module/navigable-region/index.mjs
-const NavigableRegion = (0, import_element.forwardRef)(({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, {
-		ref,
-		className: clsx("admin-ui-navigable-region", className),
+const Navigation$1 = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Sections"), linkComponent, className }) => {
+	if (!items.length) return null;
+	const LinkComponent = linkComponent ?? "a";
+	{
+		const invalidItem = items.find((item) => typeof item.href !== "string");
+		if (invalidItem) throw new Error(`Navigation: item "${invalidItem.label}" is missing an \`href\` prop.`);
+		const duplicate = items.find((item, index) => items.findIndex((other) => other.href === item.href) !== index);
+		if (duplicate) throw new Error(`Navigation: duplicate \`href\` "${duplicate.href}". Each item must have a unique \`href\` so a single item receives \`aria-current="page"\`.`);
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 		"aria-label": ariaLabel,
-		role: "region",
-		tabIndex: "-1",
-		...props,
-		children
+		className,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { role: "list" }),
+			direction: "row",
+			align: "center",
+			gap: "md",
+			className: style_module_default$14.list,
+			children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+				className: style_module_default$14.li,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+					variant: "body-md",
+					className: style_module_default$14.item,
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						variant: "unstyled",
+						"aria-current": item.href === currentHref ? "page" : void 0,
+						render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkComponent, { href: item.href })
+					}),
+					children: item.label
+				})
+			}, item.href))
+		})
 	});
-});
-NavigableRegion.displayName = "NavigableRegion";
+};
 
-// packages/admin-ui/build-module/navigation/index.mjs
+// \0wp-global:@wordpress/components
+var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.components;
+}));
+
+// packages/admin-ui/build-module/page/sidebar-toggle-slot.mjs
+var import_components = require_components();
+const { Fill: SidebarToggleFill, Slot: SidebarToggleSlot } = (0, import_components.createSlotFill)("SidebarToggle");
+
+// packages/admin-ui/build-module/page/header.mjs
 const STYLE_HASH_ATTRIBUTE$13 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -9181,64 +9631,83 @@ function registerStyle$13(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$13(targetDocument, hash, css);
 }
-registerStyle$13("50915012c9", "._7712e691febe28ed__list{--focus-ring-size:calc(var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))*2);list-style:none;margin:calc(var(--focus-ring-size)*-1);overflow-x:auto;padding:var(--focus-ring-size);scroll-padding:var(--focus-ring-size)}.ccd070cc3f1689cf__li{flex-shrink:0}.e850dabb78bfc419__item{align-items:center;color:var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e);display:flex;font-weight:var(--wpds-typography-font-weight-default,400);min-block-size:44px;min-inline-size:44px;text-decoration:none}.e850dabb78bfc419__item:hover,.e850dabb78bfc419__item[aria-current=page]{color:var(--wpds-color-foreground-interactive-neutral-weak-active,#1e1e1e)}.e850dabb78bfc419__item[aria-current=page]{font-weight:var(--wpds-typography-font-weight-emphasis,600)}");
+registerStyle$13("05dfc7076f", "._52bf6d26b2cc898d__page{text-wrap:pretty;background-color:var(--wpds-color-background-surface-neutral,#fcfcfc);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-flow:column;height:100%;position:relative;z-index:1}._24667cfed9f43255__header{background:var(--wpds-color-background-surface-neutral-strong,#fff);border-block-end:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);inset-block-start:0;padding:var(--wpds-dimension-padding-lg,16px) var(--wpds-dimension-padding-2xl,24px);position:sticky;z-index:1}.f92719188634c5d6__header-content{min-height:var(--wpds-dimension-size-md,32px)}._141425854f032b21__header-actions{flex-shrink:0}._4d5abf3b39fc4e47__header-lockup{min-width:0}._939fd173dcd6f7b5__header-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}._2ebb2614e76305a3__header-visual{display:grid;flex-shrink:0;grid-template-columns:1fr;grid-template-rows:1fr;height:var(--wpds-dimension-size-sm,24px);width:var(--wpds-dimension-size-sm,24px);>*{grid-column:1/-1;grid-row:1/-1;max-height:100%;max-width:100%}}._3ee1b13e76b21c76__sidebar-toggle-slot:empty{display:none}._3e0a8b957270846f__header-subtitle{color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);padding-block-end:var(--wpds-dimension-padding-xs,4px)}._24667cfed9f43255__header.b230252b347a13f0__has-navigation,._24667cfed9f43255__header.b230252b347a13f0__has-navigation ._3e0a8b957270846f__header-subtitle{padding-block-end:0}._08493e4139885090__header-navigation{margin-block-start:var(--wpds-dimension-gap-md,12px)}._164a4cfa881f76f7__content{display:flex;flex-direction:column;flex-grow:1;overflow:auto;&._2859463eef17c76b__has-padding{padding:var(--wpds-dimension-padding-lg,16px) var(--wpds-dimension-padding-2xl,24px)}}");
 var style_module_default$13 = {
-	"list": "_7712e691febe28ed__list",
-	"li": "ccd070cc3f1689cf__li",
-	"item": "e850dabb78bfc419__item"
+	"page": "_52bf6d26b2cc898d__page",
+	"header": "_24667cfed9f43255__header",
+	"header-content": "f92719188634c5d6__header-content",
+	"header-actions": "_141425854f032b21__header-actions",
+	"header-lockup": "_4d5abf3b39fc4e47__header-lockup",
+	"header-title": "_939fd173dcd6f7b5__header-title",
+	"header-visual": "_2ebb2614e76305a3__header-visual",
+	"sidebar-toggle-slot": "_3ee1b13e76b21c76__sidebar-toggle-slot",
+	"header-subtitle": "_3e0a8b957270846f__header-subtitle",
+	"has-navigation": "b230252b347a13f0__has-navigation",
+	"header-navigation": "_08493e4139885090__header-navigation",
+	"content": "_164a4cfa881f76f7__content",
+	"has-padding": "_2859463eef17c76b__has-padding"
 };
-/**
-* Renders a horizontal list of links for navigating between the sections of a
-* screen. The item whose `href` matches `currentHref` is marked with
-* `aria-current="page"`.
-*
-* Internal to the package: configured through the `Page` `navigation` prop.
-*/
-const Navigation$1 = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Sections"), linkComponent, className }) => {
-	if (!items.length) return null;
-	const LinkComponent = linkComponent ?? "a";
-	{
-		const invalidItem = items.find((item) => typeof item.href !== "string");
-		if (invalidItem) throw new Error(`Navigation: item "${invalidItem.label}" is missing an \`href\` prop.`);
-		const duplicate = items.find((item, index) => items.findIndex((other) => other.href === item.href) !== index);
-		if (duplicate) throw new Error(`Navigation: duplicate \`href\` "${duplicate.href}". Each item must have a unique \`href\` so a single item receives \`aria-current="page"\`.`);
-	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-		"aria-label": ariaLabel,
-		className,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { role: "list" }),
-			direction: "row",
-			align: "center",
-			gap: "md",
-			className: style_module_default$13.list,
-			children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
-				className: style_module_default$13.li,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
-					variant: "body-md",
-					className: style_module_default$13.item,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						variant: "unstyled",
-						"aria-current": item.href === currentHref ? "page" : void 0,
-						render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkComponent, { href: item.href })
-					}),
-					children: item.label
-				})
-			}, item.href))
-		})
+function Header({ headingLevel = 1, breadcrumbs, badges, visual, title, subTitle, actions, navigation, components, showSidebarToggle = true }) {
+	const HeadingTag = `h${headingLevel}`;
+	const hasNavigation = !!navigation?.items?.length;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		direction: "column",
+		className: clsx(style_module_default$13.header, hasNavigation && style_module_default$13["has-navigation"]),
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+				className: style_module_default$13["header-content"],
+				direction: "row",
+				gap: "sm",
+				justify: "space-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+					direction: "row",
+					gap: "sm",
+					align: "center",
+					justify: "start",
+					className: style_module_default$13["header-lockup"],
+					children: [
+						showSidebarToggle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarToggleSlot, {
+							bubblesVirtually: true,
+							className: style_module_default$13["sidebar-toggle-slot"]
+						}),
+						visual && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: style_module_default$13["header-visual"],
+							"aria-hidden": "true",
+							children: visual
+						}),
+						title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+							className: style_module_default$13["header-title"],
+							render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadingTag, {}),
+							variant: "heading-lg",
+							children: title
+						}),
+						breadcrumbs,
+						badges
+					]
+				}), actions && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+					align: "center",
+					className: style_module_default$13["header-actions"],
+					direction: "row",
+					gap: "sm",
+					children: actions
+				})]
+			}),
+			subTitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
+				variant: "body-md",
+				className: style_module_default$13["header-subtitle"],
+				children: subTitle
+			}),
+			hasNavigation && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation$1, {
+				...navigation,
+				linkComponent: components?.link,
+				className: style_module_default$13["header-navigation"]
+			})
+		]
 	});
-};
+}
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.components;
-}));
-
-// packages/admin-ui/build-module/page/sidebar-toggle-slot.mjs
-var import_components = require_components();
-const { Fill: SidebarToggleFill, Slot: SidebarToggleSlot } = (0, import_components.createSlotFill)("SidebarToggle");
-
-// packages/admin-ui/build-module/page/header.mjs
+// packages/admin-ui/build-module/page/index.mjs
 const STYLE_HASH_ATTRIBUTE$12 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -9356,191 +9825,13 @@ var style_module_default$12 = {
 	"content": "_164a4cfa881f76f7__content",
 	"has-padding": "_2859463eef17c76b__has-padding"
 };
-function Header({ headingLevel = 1, breadcrumbs, badges, visual, title, subTitle, actions, navigation, components, showSidebarToggle = true }) {
-	const HeadingTag = `h${headingLevel}`;
-	const hasNavigation = !!navigation?.items?.length;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
-		direction: "column",
-		className: clsx(style_module_default$12.header, hasNavigation && style_module_default$12["has-navigation"]),
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
-				className: style_module_default$12["header-content"],
-				direction: "row",
-				gap: "sm",
-				justify: "space-between",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
-					direction: "row",
-					gap: "sm",
-					align: "center",
-					justify: "start",
-					className: style_module_default$12["header-lockup"],
-					children: [
-						showSidebarToggle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarToggleSlot, {
-							bubblesVirtually: true,
-							className: style_module_default$12["sidebar-toggle-slot"]
-						}),
-						visual && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: style_module_default$12["header-visual"],
-							"aria-hidden": "true",
-							children: visual
-						}),
-						title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
-							className: style_module_default$12["header-title"],
-							render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadingTag, {}),
-							variant: "heading-lg",
-							children: title
-						}),
-						breadcrumbs,
-						badges
-					]
-				}), actions && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
-					align: "center",
-					className: style_module_default$12["header-actions"],
-					direction: "row",
-					gap: "sm",
-					children: actions
-				})]
-			}),
-			subTitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
-				variant: "body-md",
-				className: style_module_default$12["header-subtitle"],
-				children: subTitle
-			}),
-			hasNavigation && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation$1, {
-				...navigation,
-				linkComponent: components?.link,
-				className: style_module_default$12["header-navigation"]
-			})
-		]
-	});
-}
-
-// packages/admin-ui/build-module/page/index.mjs
-const STYLE_HASH_ATTRIBUTE$11 = "data-wp-hash";
-/**
-* Returns the shared style runtime registry.
-*
-* The registry is stored on `globalThis` so separately bundled copies of this
-* package can coordinate through the same document and style maps.
-*
-* @return The shared runtime registry.
-*/
-function getRuntime$11() {
-	const globalScope = globalThis;
-	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
-	globalScope.__wpStyleRuntime = {
-		documents: /* @__PURE__ */ new Map(),
-		styles: /* @__PURE__ */ new Map(),
-		injectedStyles: /* @__PURE__ */ new WeakMap()
-	};
-	if (typeof document !== "undefined") registerDocument$11(document);
-	return globalScope.__wpStyleRuntime;
-}
-/**
-* Checks whether a document already contains a style tag for a hash.
-*
-* @param targetDocument Document to inspect.
-* @param hash           Stable hash for the transformed CSS.
-*
-* @return Whether the style hash already exists in the document.
-*/
-function documentContainsStyleHash$11(targetDocument, hash) {
-	if (!targetDocument.head) return false;
-	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$11}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$11) === hash) return true;
-	return false;
-}
-/**
-* Injects a registered style into a document, unless that document already
-* contains a style tag for the same hash.
-*
-* @param targetDocument Document to inject the style into.
-* @param hash           Stable hash for the transformed CSS.
-* @param css            CSS text to inject.
-*/
-function injectStyle$11(targetDocument, hash, css) {
-	if (!targetDocument.head) return;
-	const runtime = getRuntime$11();
-	let injectedStyles = runtime.injectedStyles.get(targetDocument);
-	if (!injectedStyles) {
-		injectedStyles = /* @__PURE__ */ new Set();
-		runtime.injectedStyles.set(targetDocument, injectedStyles);
-	}
-	if (injectedStyles.has(hash)) return;
-	if (documentContainsStyleHash$11(targetDocument, hash)) {
-		injectedStyles.add(hash);
-		return;
-	}
-	const style = targetDocument.createElement("style");
-	style.setAttribute(STYLE_HASH_ATTRIBUTE$11, hash);
-	style.appendChild(targetDocument.createTextNode(css));
-	targetDocument.head.appendChild(style);
-	injectedStyles.add(hash);
-}
-/**
-* Registers a document as a style injection target.
-*
-* Existing registered styles are replayed into the document immediately.
-* Documents are reference-counted so multiple providers can safely register the
-* same document without one cleanup removing it while another registration is
-* still active.
-*
-* @param targetDocument Document to receive registered styles.
-* @return Cleanup function that unregisters this document registration.
-*/
-function registerDocument$11(targetDocument) {
-	const runtime = getRuntime$11();
-	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
-	for (const [hash, css] of runtime.styles) injectStyle$11(targetDocument, hash, css);
-	return () => {
-		const count = runtime.documents.get(targetDocument);
-		if (count === void 0) return;
-		if (count <= 1) {
-			runtime.documents.delete(targetDocument);
-			return;
-		}
-		runtime.documents.set(targetDocument, count - 1);
-	};
-}
-/**
-* Registers a style and injects it into all registered documents.
-*
-* The hash is used as the deduplication key, so calling this repeatedly with
-* the same hash will not add duplicate style tags to a document.
-* Registered styles are retained for the lifetime of the page so they can be
-* replayed into documents that are registered later.
-*
-* @param hash Stable hash for the transformed CSS.
-* @param css  CSS text to inject.
-*/
-function registerStyle$11(hash, css) {
-	const runtime = getRuntime$11();
-	runtime.styles.set(hash, css);
-	for (const targetDocument of runtime.documents.keys()) injectStyle$11(targetDocument, hash, css);
-}
-registerStyle$11("05dfc7076f", "._52bf6d26b2cc898d__page{text-wrap:pretty;background-color:var(--wpds-color-background-surface-neutral,#fcfcfc);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-flow:column;height:100%;position:relative;z-index:1}._24667cfed9f43255__header{background:var(--wpds-color-background-surface-neutral-strong,#fff);border-block-end:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);inset-block-start:0;padding:var(--wpds-dimension-padding-lg,16px) var(--wpds-dimension-padding-2xl,24px);position:sticky;z-index:1}.f92719188634c5d6__header-content{min-height:var(--wpds-dimension-size-md,32px)}._141425854f032b21__header-actions{flex-shrink:0}._4d5abf3b39fc4e47__header-lockup{min-width:0}._939fd173dcd6f7b5__header-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}._2ebb2614e76305a3__header-visual{display:grid;flex-shrink:0;grid-template-columns:1fr;grid-template-rows:1fr;height:var(--wpds-dimension-size-sm,24px);width:var(--wpds-dimension-size-sm,24px);>*{grid-column:1/-1;grid-row:1/-1;max-height:100%;max-width:100%}}._3ee1b13e76b21c76__sidebar-toggle-slot:empty{display:none}._3e0a8b957270846f__header-subtitle{color:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);padding-block-end:var(--wpds-dimension-padding-xs,4px)}._24667cfed9f43255__header.b230252b347a13f0__has-navigation,._24667cfed9f43255__header.b230252b347a13f0__has-navigation ._3e0a8b957270846f__header-subtitle{padding-block-end:0}._08493e4139885090__header-navigation{margin-block-start:var(--wpds-dimension-gap-md,12px)}._164a4cfa881f76f7__content{display:flex;flex-direction:column;flex-grow:1;overflow:auto;&._2859463eef17c76b__has-padding{padding:var(--wpds-dimension-padding-lg,16px) var(--wpds-dimension-padding-2xl,24px)}}");
-var style_module_default$11 = {
-	"page": "_52bf6d26b2cc898d__page",
-	"header": "_24667cfed9f43255__header",
-	"header-content": "f92719188634c5d6__header-content",
-	"header-actions": "_141425854f032b21__header-actions",
-	"header-lockup": "_4d5abf3b39fc4e47__header-lockup",
-	"header-title": "_939fd173dcd6f7b5__header-title",
-	"header-visual": "_2ebb2614e76305a3__header-visual",
-	"sidebar-toggle-slot": "_3ee1b13e76b21c76__sidebar-toggle-slot",
-	"header-subtitle": "_3e0a8b957270846f__header-subtitle",
-	"has-navigation": "b230252b347a13f0__has-navigation",
-	"header-navigation": "_08493e4139885090__header-navigation",
-	"content": "_164a4cfa881f76f7__content",
-	"has-padding": "_2859463eef17c76b__has-padding"
-};
 /**
 * A standard layout for admin screens. It includes a header with support for
 * a title or breadcrumbs, badges, actions such as a Save button, and tab-style
 * links to the sections of the screen. The page content shows below the header.
 */
 function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, children, className, actions, navigation, components, ariaLabel, hasPadding = false, showSidebarToggle = true }) {
-	const classes = clsx(style_module_default$11.page, className);
+	const classes = clsx(style_module_default$12.page, className);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavigableRegion, {
 		className: classes,
 		ariaLabel: ariaLabel ?? (typeof title === "string" ? title : ""),
@@ -9556,7 +9847,7 @@ function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, chil
 			components,
 			showSidebarToggle
 		}), hasPadding ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: clsx(style_module_default$11.content, style_module_default$11["has-padding"]),
+			className: clsx(style_module_default$12.content, style_module_default$12["has-padding"]),
 			children
 		}) : children]
 	});
@@ -9566,17 +9857,17 @@ Page.SidebarToggleFill = SidebarToggleFill;
 // packages/admin-ui/build-module/admin-theme-colors/index.mjs
 const DEFAULT_THEME_COLORS = {
 	primary: "#3858e9",
-	background: "#222524"
+	background: "#121514"
 };
 const ADMIN_THEME_COLORS = /* @__PURE__ */ new Map([
 	["modern", DEFAULT_THEME_COLORS],
 	["fresh", {
-		primary: "#007cba",
-		background: "#25292b"
+		primary: "#006daa",
+		background: "#121618"
 	}],
 	["midnight", {
-		primary: "#cf4339",
-		background: "#3d4042"
+		primary: "#bf332b",
+		background: "#111416"
 	}],
 	["coffee", {
 		primary: "#916745",
@@ -9588,15 +9879,15 @@ const ADMIN_THEME_COLORS = /* @__PURE__ */ new Map([
 	}],
 	["blue", {
 		primary: "#437aa8",
-		background: "#3876a8"
+		background: "#24567e"
 	}],
 	["ectoplasm", {
-		primary: "#646c3e",
-		background: "#4f386e"
+		primary: "#606e00",
+		background: "#544769"
 	}],
 	["sunrise", {
 		primary: "#ad631e",
-		background: "#cc4541"
+		background: "#933330"
 	}],
 	["light", {
 		primary: "#007cba",
@@ -9626,15 +9917,9 @@ var require_notices = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.notices;
 }));
 
-// \0wp-global:@wordpress/editor
-var require_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.editor;
-}));
-
 // packages/boot/build-module/store/reducer.mjs
 var import_core_data = require_core_data();
 var import_notices = require_notices();
-var import_editor = require_editor();
 const initialState = {
 	menuItems: {},
 	routes: [],
@@ -9781,7 +10066,7 @@ const store = (0, import_data.createReduxStore)(STORE_NAME, {
 const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/boot");
 
 // packages/boot/build-module/components/navigation/router-link-item.mjs
-const { createLink } = unlock(privateApis);
+const { createLink } = unlock(privateApis$3);
 function AnchorOnlyItem(props, forwardedRef) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
 		as: "a",
@@ -9844,6 +10129,134 @@ function wrapIcon(icon, shouldShowPlaceholder = true) {
 }
 
 // packages/boot/build-module/components/navigation/navigation-item/index.mjs
+const STYLE_HASH_ATTRIBUTE$11 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$11() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$11(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$11(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$11}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$11) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$11(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$11();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$11(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$11, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$11(targetDocument) {
+	const runtime = getRuntime$11();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$11(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$11(hash, css) {
+	const runtime = getRuntime$11();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$11(targetDocument, hash, css);
+}
+registerStyle$11("b211302088", ".f2cce29625927c0c__item.f2cce29625927c0c__item{align-items:center;border:none;border-radius:var(--wpds-border-radius-sm,2px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);line-height:var(--wpds-typography-line-height-sm,20px);margin-block-end:4px;margin-inline:12px;min-height:32px;padding-block:0;padding-inline:4px;width:calc(100% - 24px)}.f2cce29625927c0c__item.f2cce29625927c0c__item svg:last-child{padding:4px}.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=page],.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=true],.f2cce29625927c0c__item.f2cce29625927c0c__item[data-status=active]{color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9))}.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=page],.f2cce29625927c0c__item.f2cce29625927c0c__item[data-status=active]{font-weight:var(--wpds-typography-font-weight-emphasis,600)}.f2cce29625927c0c__item.f2cce29625927c0c__item:focus,.f2cce29625927c0c__item.f2cce29625927c0c__item:hover{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}.f2cce29625927c0c__item.f2cce29625927c0c__item:focus-visible{transform:translateZ(0)}.f2cce29625927c0c__item._5c6a45f7e5600635__is-compact{min-height:24px}");
+var style_module_default$11 = {
+	"item": "f2cce29625927c0c__item",
+	"is-compact": "_5c6a45f7e5600635__is-compact"
+};
+function NavigationItem({ className, icon, shouldShowPlaceholder = true, children, to }) {
+	const isExternal = !String(new URL(to, window.location.origin)).startsWith(window.location.origin);
+	const content = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+		justify: "flex-start",
+		spacing: 2,
+		style: { flexGrow: "1" },
+		children: [wrapIcon(icon, shouldShowPlaceholder), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children })]
+	});
+	if (isExternal) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
+		as: "a",
+		href: to,
+		className: clsx(style_module_default$11.item, className),
+		children: content
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RouterLinkItem, {
+		to,
+		className: clsx(style_module_default$11.item, className),
+		children: content
+	});
+}
+
+// packages/boot/build-module/components/navigation/drilldown-item/index.mjs
 const STYLE_HASH_ATTRIBUTE$10 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -9945,33 +10358,36 @@ function registerStyle$10(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$10(targetDocument, hash, css);
 }
-registerStyle$10("8d0506d52b", "._873b0f189db62fa3__item._873b0f189db62fa3__item{align-items:center;border:none;border-radius:var(--wpds-border-radius-sm,2px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);line-height:var(--wpds-typography-line-height-sm,20px);margin-block-end:4px;margin-inline:12px;min-height:32px;padding-block:0;padding-inline:4px;width:calc(100% - 24px)}._873b0f189db62fa3__item._873b0f189db62fa3__item:focus,._873b0f189db62fa3__item._873b0f189db62fa3__item:hover,._873b0f189db62fa3__item._873b0f189db62fa3__item[aria-current=true]{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}._873b0f189db62fa3__item._873b0f189db62fa3__item svg:last-child{padding:4px}._873b0f189db62fa3__item._873b0f189db62fa3__item[aria-current=page],._873b0f189db62fa3__item._873b0f189db62fa3__item[data-status=active]{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));font-weight:var(--wpds-typography-font-weight-emphasis,600)}._873b0f189db62fa3__item._873b0f189db62fa3__item:focus-visible{transform:translateZ(0)}._873b0f189db62fa3__item._1ac4ca98dd21cec1__is-compact{min-height:24px}");
+registerStyle$10("b211302088", ".f2cce29625927c0c__item.f2cce29625927c0c__item{align-items:center;border:none;border-radius:var(--wpds-border-radius-sm,2px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);line-height:var(--wpds-typography-line-height-sm,20px);margin-block-end:4px;margin-inline:12px;min-height:32px;padding-block:0;padding-inline:4px;width:calc(100% - 24px)}.f2cce29625927c0c__item.f2cce29625927c0c__item svg:last-child{padding:4px}.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=page],.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=true],.f2cce29625927c0c__item.f2cce29625927c0c__item[data-status=active]{color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9))}.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=page],.f2cce29625927c0c__item.f2cce29625927c0c__item[data-status=active]{font-weight:var(--wpds-typography-font-weight-emphasis,600)}.f2cce29625927c0c__item.f2cce29625927c0c__item:focus,.f2cce29625927c0c__item.f2cce29625927c0c__item:hover{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}.f2cce29625927c0c__item.f2cce29625927c0c__item:focus-visible{transform:translateZ(0)}.f2cce29625927c0c__item._5c6a45f7e5600635__is-compact{min-height:24px}");
 var style_module_default$10 = {
-	"item": "_873b0f189db62fa3__item",
-	"is-compact": "_1ac4ca98dd21cec1__is-compact"
+	"item": "f2cce29625927c0c__item",
+	"is-compact": "_5c6a45f7e5600635__is-compact"
 };
-function NavigationItem({ className, icon, shouldShowPlaceholder = true, children, to }) {
-	const isExternal = !String(new URL(to, window.location.origin)).startsWith(window.location.origin);
-	const content = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
-		justify: "flex-start",
-		spacing: 2,
-		style: { flexGrow: "1" },
-		children: [wrapIcon(icon, shouldShowPlaceholder), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children })]
-	});
-	if (isExternal) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
-		as: "a",
-		href: to,
+function DrilldownItem({ className, id, icon, shouldShowPlaceholder = true, children, onNavigate }) {
+	const handleClick = (e) => {
+		e.preventDefault();
+		onNavigate({
+			id,
+			direction: "forward"
+		});
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
 		className: clsx(style_module_default$10.item, className),
-		children: content
-	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RouterLinkItem, {
-		to,
-		className: clsx(style_module_default$10.item, className),
-		children: content
+		onClick: handleClick,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+			justify: "flex-start",
+			spacing: 2,
+			style: { flexGrow: "1" },
+			children: [
+				wrapIcon(icon, shouldShowPlaceholder),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Icon, { icon: (0, import_i18n.isRTL)() ? chevron_left_small_default : chevron_right_small_default })
+			]
+		})
 	});
 }
 
-// packages/boot/build-module/components/navigation/drilldown-item/index.mjs
+// packages/boot/build-module/components/navigation/dropdown-item/index.mjs
 const STYLE_HASH_ATTRIBUTE$9 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -10073,36 +10489,69 @@ function registerStyle$9(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$9(targetDocument, hash, css);
 }
-registerStyle$9("8d0506d52b", "._873b0f189db62fa3__item._873b0f189db62fa3__item{align-items:center;border:none;border-radius:var(--wpds-border-radius-sm,2px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);line-height:var(--wpds-typography-line-height-sm,20px);margin-block-end:4px;margin-inline:12px;min-height:32px;padding-block:0;padding-inline:4px;width:calc(100% - 24px)}._873b0f189db62fa3__item._873b0f189db62fa3__item:focus,._873b0f189db62fa3__item._873b0f189db62fa3__item:hover,._873b0f189db62fa3__item._873b0f189db62fa3__item[aria-current=true]{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}._873b0f189db62fa3__item._873b0f189db62fa3__item svg:last-child{padding:4px}._873b0f189db62fa3__item._873b0f189db62fa3__item[aria-current=page],._873b0f189db62fa3__item._873b0f189db62fa3__item[data-status=active]{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));font-weight:var(--wpds-typography-font-weight-emphasis,600)}._873b0f189db62fa3__item._873b0f189db62fa3__item:focus-visible{transform:translateZ(0)}._873b0f189db62fa3__item._1ac4ca98dd21cec1__is-compact{min-height:24px}");
-var style_module_default$9 = {
-	"item": "_873b0f189db62fa3__item",
-	"is-compact": "_1ac4ca98dd21cec1__is-compact"
+registerStyle$9("b211302088", ".f2cce29625927c0c__item.f2cce29625927c0c__item{align-items:center;border:none;border-radius:var(--wpds-border-radius-sm,2px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);line-height:var(--wpds-typography-line-height-sm,20px);margin-block-end:4px;margin-inline:12px;min-height:32px;padding-block:0;padding-inline:4px;width:calc(100% - 24px)}.f2cce29625927c0c__item.f2cce29625927c0c__item svg:last-child{padding:4px}.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=page],.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=true],.f2cce29625927c0c__item.f2cce29625927c0c__item[data-status=active]{color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9))}.f2cce29625927c0c__item.f2cce29625927c0c__item[aria-current=page],.f2cce29625927c0c__item.f2cce29625927c0c__item[data-status=active]{font-weight:var(--wpds-typography-font-weight-emphasis,600)}.f2cce29625927c0c__item.f2cce29625927c0c__item:focus,.f2cce29625927c0c__item.f2cce29625927c0c__item:hover{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}.f2cce29625927c0c__item.f2cce29625927c0c__item:focus-visible{transform:translateZ(0)}.f2cce29625927c0c__item._5c6a45f7e5600635__is-compact{min-height:24px}");
+var style_module_default$1$1 = {
+	"item": "f2cce29625927c0c__item",
+	"is-compact": "_5c6a45f7e5600635__is-compact"
 };
-function DrilldownItem({ className, id, icon, shouldShowPlaceholder = true, children, onNavigate }) {
-	const handleClick = (e) => {
-		e.preventDefault();
-		onNavigate({
-			id,
-			direction: "forward"
-		});
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
-		className: clsx(style_module_default$9.item, className),
-		onClick: handleClick,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
-			justify: "flex-start",
-			spacing: 2,
-			style: { flexGrow: "1" },
-			children: [
-				wrapIcon(icon, shouldShowPlaceholder),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Icon, { icon: (0, import_i18n.isRTL)() ? chevron_left_small_default : chevron_right_small_default })
-			]
-		})
+registerStyle$9("afe932ce31", "._51fbf12353b41bfd__dropdown{display:block}.d62b19ea84deb921__dropdown-children{display:flex;flex-direction:column;margin-block-end:2px;margin-block-start:-2px;margin-inline-start:30px;overflow:hidden;padding:2px}._32fed855b8f13ebb__chevron._3ab794a15eff17b0__is-up{transform:rotate(180deg)}");
+var style_module_default$9 = {
+	"dropdown": "_51fbf12353b41bfd__dropdown",
+	"dropdown-children": "d62b19ea84deb921__dropdown-children",
+	"chevron": "_32fed855b8f13ebb__chevron",
+	"is-up": "_3ab794a15eff17b0__is-up"
+};
+const ANIMATION_DURATION$1 = .2;
+function DropdownItem({ className, id, icon, children, isExpanded, onToggle }) {
+	const items = (0, import_data.useSelect)((select) => select(STORE_NAME).getMenuItems(), []).filter((item) => item.parent === id);
+	const disableMotion = (0, import_compose.useReducedMotion)();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: style_module_default$9.dropdown,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
+			className: clsx(style_module_default$1$1.item, className),
+			onClick: (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				onToggle();
+			},
+			onMouseDown: (e) => e.preventDefault(),
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+				justify: "flex-start",
+				spacing: 2,
+				style: { flexGrow: "1" },
+				children: [
+					wrapIcon(icon, false),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Icon, {
+						icon: chevron_down_small_default,
+						className: clsx(style_module_default$9.chevron, { [style_module_default$9["is-up"]]: isExpanded })
+					})
+				]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableAnimatePresence, {
+			initial: false,
+			children: isExpanded && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableMotion.div, {
+				initial: { height: 0 },
+				animate: { height: "auto" },
+				exit: { height: 0 },
+				transition: {
+					type: "tween",
+					duration: disableMotion ? 0 : ANIMATION_DURATION$1,
+					ease: "easeOut"
+				},
+				className: style_module_default$9["dropdown-children"],
+				children: items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationItem, {
+					className: style_module_default$1$1["is-compact"],
+					to: item.to,
+					shouldShowPlaceholder: false,
+					children: item.label
+				}, index))
+			})
+		})]
 	});
 }
 
-// packages/boot/build-module/components/navigation/dropdown-item/index.mjs
+// packages/boot/build-module/components/navigation/navigation-screen/index.mjs
 const STYLE_HASH_ATTRIBUTE$8 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -10204,69 +10653,326 @@ function registerStyle$8(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$8(targetDocument, hash, css);
 }
-registerStyle$8("8d0506d52b", "._873b0f189db62fa3__item._873b0f189db62fa3__item{align-items:center;border:none;border-radius:var(--wpds-border-radius-sm,2px);color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);display:flex;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-md,13px);font-weight:var(--wpds-typography-font-weight-default,400);line-height:var(--wpds-typography-line-height-sm,20px);margin-block-end:4px;margin-inline:12px;min-height:32px;padding-block:0;padding-inline:4px;width:calc(100% - 24px)}._873b0f189db62fa3__item._873b0f189db62fa3__item:focus,._873b0f189db62fa3__item._873b0f189db62fa3__item:hover,._873b0f189db62fa3__item._873b0f189db62fa3__item[aria-current=true]{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000))}._873b0f189db62fa3__item._873b0f189db62fa3__item svg:last-child{padding:4px}._873b0f189db62fa3__item._873b0f189db62fa3__item[aria-current=page],._873b0f189db62fa3__item._873b0f189db62fa3__item[data-status=active]{color:var(--wpds-color-foreground-interactive-brand-active,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 52%,#000));font-weight:var(--wpds-typography-font-weight-emphasis,600)}._873b0f189db62fa3__item._873b0f189db62fa3__item:focus-visible{transform:translateZ(0)}._873b0f189db62fa3__item._1ac4ca98dd21cec1__is-compact{min-height:24px}");
-var style_module_default$1$1 = {
-	"item": "_873b0f189db62fa3__item",
-	"is-compact": "_1ac4ca98dd21cec1__is-compact"
-};
-registerStyle$8("afe932ce31", "._51fbf12353b41bfd__dropdown{display:block}.d62b19ea84deb921__dropdown-children{display:flex;flex-direction:column;margin-block-end:2px;margin-block-start:-2px;margin-inline-start:30px;overflow:hidden;padding:2px}._32fed855b8f13ebb__chevron._3ab794a15eff17b0__is-up{transform:rotate(180deg)}");
+registerStyle$8("238635cb9f", "._0b9fa044c30b3008__screen{padding-block-end:4px}._0b9fa044c30b3008__screen .components-text{color:var(--wpds-color-foreground-content-neutral,#1e1e1e)}.b175c7232dd81174__title-icon{padding-block-end:8px;padding-block-start:12px;padding-inline-end:16px;padding-inline-start:16px;position:sticky;top:0}.b2dc4838239d6dd4__title{flex-grow:1;overflow-wrap:break-word}.b2dc4838239d6dd4__title.b2dc4838239d6dd4__title,.b2dc4838239d6dd4__title.b2dc4838239d6dd4__title .b2dc4838239d6dd4__title{color:var(--wpds-color-foreground-content-neutral,#1e1e1e);line-height:var(--wpds-typography-line-height-xl,32px)}._19318fbfc6c5a033__actions{display:flex;flex-shrink:0}");
 var style_module_default$8 = {
-	"dropdown": "_51fbf12353b41bfd__dropdown",
-	"dropdown-children": "d62b19ea84deb921__dropdown-children",
-	"chevron": "_32fed855b8f13ebb__chevron",
-	"is-up": "_3ab794a15eff17b0__is-up"
+	"screen": "_0b9fa044c30b3008__screen",
+	"title-icon": "b175c7232dd81174__title-icon",
+	"title": "b2dc4838239d6dd4__title",
+	"actions": "_19318fbfc6c5a033__actions"
 };
-const ANIMATION_DURATION$1 = .2;
-function DropdownItem({ className, id, icon, children, isExpanded, onToggle }) {
-	const items = (0, import_data.useSelect)((select) => select(STORE_NAME).getMenuItems(), []).filter((item) => item.parent === id);
+const ANIMATION_DURATION = .3;
+const slideVariants = {
+	initial: (direction) => ({
+		x: (direction === "forward" ? 100 : -100) * ((0, import_i18n.isRTL)() ? -1 : 1),
+		opacity: 0
+	}),
+	animate: {
+		x: 0,
+		opacity: 1
+	},
+	exit: (direction) => ({
+		x: (direction === "forward" ? 100 : -100) * ((0, import_i18n.isRTL)() ? -1 : 1),
+		opacity: 0
+	})
+};
+function NavigationScreen({ isRoot, title, actions, content, description, animationDirection, backMenuItem, backButtonRef, navigationKey, onNavigate }) {
+	const icon = (0, import_i18n.isRTL)() ? chevron_right_default : chevron_left_default;
 	const disableMotion = (0, import_compose.useReducedMotion)();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: style_module_default$8.dropdown,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
-			className: clsx(style_module_default$1$1.item, className),
-			onClick: (e) => {
-				e.preventDefault();
-				e.stopPropagation();
-				onToggle();
-			},
-			onMouseDown: (e) => e.preventDefault(),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
-				justify: "flex-start",
-				spacing: 2,
-				style: { flexGrow: "1" },
-				children: [
-					wrapIcon(icon, false),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Icon, {
-						icon: chevron_down_small_default,
-						className: clsx(style_module_default$8.chevron, { [style_module_default$8["is-up"]]: isExpanded })
-					})
-				]
-			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableAnimatePresence, {
+	const handleBackClick = (e) => {
+		e.preventDefault();
+		onNavigate({
+			id: backMenuItem,
+			direction: "backward"
+		});
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: style_module_default$8.screen,
+		style: {
+			overflow: "hidden",
+			position: "relative",
+			display: "grid",
+			gridTemplateColumns: "1fr",
+			gridTemplateRows: "1fr"
+		},
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableAnimatePresence, {
 			initial: false,
-			children: isExpanded && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableMotion.div, {
-				initial: { height: 0 },
-				animate: { height: "auto" },
-				exit: { height: 0 },
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__unstableMotion.div, {
+				custom: animationDirection,
+				variants: slideVariants,
+				initial: "initial",
+				animate: "animate",
+				exit: "exit",
 				transition: {
 					type: "tween",
-					duration: disableMotion ? 0 : ANIMATION_DURATION$1,
-					ease: "easeOut"
+					duration: disableMotion ? 0 : ANIMATION_DURATION,
+					ease: [
+						.33,
+						0,
+						0,
+						1
+					]
 				},
-				className: style_module_default$8["dropdown-children"],
-				children: items.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationItem, {
-					className: style_module_default$1$1["is-compact"],
-					to: item.to,
-					shouldShowPlaceholder: false,
-					children: item.label
-				}, index))
-			})
-		})]
+				style: {
+					width: "100%",
+					gridColumn: "1",
+					gridRow: "1"
+				},
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+						spacing: 2,
+						className: style_module_default$8["title-icon"],
+						children: [
+							!isRoot && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+								ref: backButtonRef,
+								icon,
+								onClick: handleBackClick,
+								label: (0, import_i18n.__)("Back"),
+								size: "small",
+								variant: "tertiary"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHeading, {
+								className: style_module_default$8.title,
+								level: 1,
+								size: "15px",
+								children: title
+							}),
+							actions && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: style_module_default$8.actions,
+								children: actions
+							})
+						]
+					}),
+					description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: description }),
+					content
+				]
+			}, navigationKey)
+		})
 	});
 }
 
-// packages/boot/build-module/components/navigation/navigation-screen/index.mjs
+// packages/boot/build-module/components/navigation/path-matching.mjs
+/**
+* Checks if a menu path is a valid parent path of the current path.
+* A valid parent path must be a complete path prefix, not just share segments.
+*
+* @param currentPath - Current page path
+* @param menuPath    - Menu item path to check as potential parent
+* @return True if menuPath is a parent of currentPath
+*/
+const isValidParentPath = (currentPath, menuPath) => {
+	if (!menuPath || menuPath === currentPath) return false;
+	const normalizePath = (path) => {
+		const normalized = path.startsWith("/") ? path : "/" + path;
+		return normalized.endsWith("/") && normalized.length > 1 ? normalized.slice(0, -1) : normalized;
+	};
+	const normalizedCurrent = normalizePath(currentPath);
+	const normalizedMenu = normalizePath(menuPath);
+	return normalizedCurrent.startsWith(normalizedMenu) && (normalizedCurrent[normalizedMenu.length] === "/" || normalizedMenu === "/");
+};
+/**
+* Finds the menu item that is the closest parent of the current path.
+* Only considers menu items that have a 'to' path defined and are valid parents.
+*
+* @param currentPath - Current page path
+* @param menuItems   - Array of all menu items
+* @return Menu item that is the closest parent, or null if no valid parent found
+*/
+const findClosestMenuItem = (currentPath, menuItems) => {
+	const exactMatch = menuItems.find((item) => item.to === currentPath);
+	if (exactMatch) return exactMatch;
+	let bestMatch = null;
+	let bestPathLength = 0;
+	for (const item of menuItems) {
+		if (!item.to) continue;
+		if (isValidParentPath(currentPath, item.to)) {
+			if (item.to.length > bestPathLength) {
+				bestMatch = item;
+				bestPathLength = item.to.length;
+			}
+		}
+	}
+	return bestMatch;
+};
+/**
+* Finds the drilldown parent of a menu item by traversing up the menu tree.
+*
+* @param id        - The ID of the menu item to find the drilldown parent for
+* @param menuItems - Array of all menu items
+* @return The ID of the drilldown parent, or undefined if none found
+*/
+const findDrilldownParent = (id, menuItems) => {
+	if (!id) return;
+	const currentItem = menuItems.find((item) => item.id === id);
+	if (!currentItem) return;
+	if (currentItem.parent) {
+		const parentItem = menuItems.find((item) => item.id === currentItem.parent);
+		if (parentItem?.parent_type === "drilldown") return parentItem.id;
+		if (parentItem) return findDrilldownParent(parentItem.id, menuItems);
+	}
+};
+/**
+* Finds the dropdown parent of a menu item.
+*
+* @param id        - The ID of the menu item to find the dropdown parent for
+* @param menuItems - Array of all menu items
+* @return The ID of the dropdown parent, or undefined if none found
+*/
+const findDropdownParent = (id, menuItems) => {
+	if (!id) return;
+	const currentItem = menuItems.find((item) => item.id === id);
+	if (!currentItem) return;
+	if (currentItem.parent) {
+		const parentItem = menuItems.find((item) => item.id === currentItem.parent);
+		if (parentItem?.parent_type === "dropdown") return parentItem.id;
+	}
+};
+
+// packages/boot/build-module/components/navigation/use-sidebar-parent.mjs
+const { useRouter: useRouter$1, useMatches: useMatches$3 } = unlock(privateApis$3);
+/**
+* The `useSidebarParent` hook returns the ID of the parent menu item
+* to render in the sidebar based on the current route.
+*
+* - It finds the closest matching menu item when exact path matches fail
+* - It allows the user to navigate in the sidebar (local state) without changing the URL.
+* - If the URL changes, it will update the parent ID to ensure the correct drilldown level is displayed.
+*
+* @return The ID of the parent menu item to render in the sidebar.
+*/
+function useSidebarParent() {
+	const matches = useMatches$3();
+	const router = useRouter$1();
+	const menuItems = (0, import_data.useSelect)((select) => select(STORE_NAME).getMenuItems(), []);
+	const currentPath = matches[matches.length - 1].pathname.slice(router.options.basepath?.length ?? 0);
+	const currentMenuItem = findClosestMenuItem(currentPath, menuItems);
+	const [parentId, setParentId] = (0, import_element.useState)(findDrilldownParent(currentMenuItem?.id, menuItems));
+	const [parentDropdownId, setParentDropdownId] = (0, import_element.useState)(findDropdownParent(currentMenuItem?.id, menuItems));
+	(0, import_element.useEffect)(() => {
+		const matchedMenuItem = findClosestMenuItem(currentPath, menuItems);
+		const updatedParentId = findDrilldownParent(matchedMenuItem?.id, menuItems);
+		const updatedDropdownParent = findDropdownParent(matchedMenuItem?.id, menuItems);
+		setParentId(updatedParentId);
+		setParentDropdownId(updatedDropdownParent);
+	}, [currentPath, menuItems]);
+	return [
+		parentId,
+		setParentId,
+		parentDropdownId,
+		setParentDropdownId
+	];
+}
+
+// packages/boot/build-module/components/navigation/index.mjs
+function Navigation() {
+	const backButtonRef = (0, import_element.useRef)(null);
+	const [animationDirection, setAnimationDirection] = (0, import_element.useState)(null);
+	const [parentId, setParentId, parentDropdownId, setParentDropdownId] = useSidebarParent();
+	const menuItems = (0, import_data.useSelect)((select) => select(STORE_NAME).getMenuItems(), []);
+	const parent = (0, import_element.useMemo)(() => menuItems.find((item) => item.id === parentId), [menuItems, parentId]);
+	const navigationKey = parent ? `drilldown-${parent.id}` : "root";
+	const handleNavigate = ({ id, direction }) => {
+		setAnimationDirection(direction);
+		setParentId(id);
+	};
+	const handleDropdownToggle = (dropdownId) => {
+		setParentDropdownId(parentDropdownId === dropdownId ? void 0 : dropdownId);
+	};
+	const items = (0, import_element.useMemo)(() => menuItems.filter((item) => item.parent === parentId), [menuItems, parentId]);
+	const hasRealIcons = items.some((item) => !!item.icon);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationScreen, {
+		isRoot: !parent,
+		title: parent ? parent.label : "",
+		backMenuItem: parent?.parent,
+		backButtonRef,
+		animationDirection: animationDirection || void 0,
+		navigationKey,
+		onNavigate: handleNavigate,
+		content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			role: "list",
+			children: items.map((item) => {
+				if (item.parent_type === "dropdown") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownItem, {
+					id: item.id,
+					icon: item.icon,
+					shouldShowPlaceholder: hasRealIcons,
+					isExpanded: parentDropdownId === item.id,
+					onToggle: () => handleDropdownToggle(item.id),
+					children: item.label
+				}, item.id);
+				if (item.parent_type === "drilldown") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DrilldownItem, {
+					id: item.id,
+					icon: item.icon,
+					shouldShowPlaceholder: hasRealIcons,
+					onNavigate: handleNavigate,
+					children: item.label
+				}, item.id);
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationItem, {
+					to: item.to,
+					icon: item.icon,
+					shouldShowPlaceholder: hasRealIcons,
+					children: item.label
+				}, item.id);
+			})
+		})
+	});
+}
+
+// \0wp-global:@wordpress/keycodes
+var require_keycodes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.keycodes;
+}));
+
+// \0wp-global:@wordpress/keyboard-shortcuts
+var require_keyboard_shortcuts = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.keyboardShortcuts;
+}));
+
+// \0wp-global:@wordpress/editor
+var require_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.editor;
+}));
+
+// packages/boot/build-module/components/save-panel/use-save-shortcut.mjs
+var import_keycodes = require_keycodes();
+var import_keyboard_shortcuts = require_keyboard_shortcuts();
+var import_editor = require_editor();
+const shortcutName = "core/boot/save";
+/**
+* Register the save keyboard shortcut in view mode.
+*
+* @param param0               Object containing the function to open the save panel.
+* @param param0.openSavePanel Function to open the save panel.
+*/
+function useSaveShortcut({ openSavePanel }) {
+	const { __experimentalGetDirtyEntityRecords, isSavingEntityRecord } = (0, import_data.useSelect)(import_core_data.store);
+	const { hasNonPostEntityChanges, isPostSavingLocked } = (0, import_data.useSelect)(import_editor.store);
+	const { savePost } = (0, import_data.useDispatch)(import_editor.store);
+	const { registerShortcut, unregisterShortcut } = (0, import_data.useDispatch)(import_keyboard_shortcuts.store);
+	(0, import_element.useEffect)(() => {
+		registerShortcut({
+			name: shortcutName,
+			category: "global",
+			description: (0, import_i18n.__)("Save your changes."),
+			keyCombination: {
+				modifier: "primary",
+				character: "s"
+			}
+		});
+		return () => {
+			unregisterShortcut(shortcutName);
+		};
+	}, [registerShortcut, unregisterShortcut]);
+	(0, import_keyboard_shortcuts.useShortcut)(shortcutName, (event) => {
+		event.preventDefault();
+		const dirtyEntityRecords = __experimentalGetDirtyEntityRecords();
+		const hasDirtyEntities = !!dirtyEntityRecords.length;
+		const isSaving = dirtyEntityRecords.some((record) => isSavingEntityRecord(record.kind, record.name, record.key));
+		if (!hasDirtyEntities || isSaving) return;
+		if (hasNonPostEntityChanges()) openSavePanel();
+		else if (!isPostSavingLocked()) savePost();
+	});
+}
+
+// packages/boot/build-module/components/save-button/index.mjs
 const STYLE_HASH_ATTRIBUTE$7 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -10368,320 +11074,85 @@ function registerStyle$7(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$7(targetDocument, hash, css);
 }
-registerStyle$7("587e8bd148", "._8ee768104cd6989d__screen{padding-block-end:4px}._8ee768104cd6989d__screen .components-text{color:var(--wpds-color-foreground-content-neutral,#1e1e1e)}._86eaeab8cbb71ab3__title-icon{padding-block-end:8px;padding-block-start:12px;padding-inline-end:16px;padding-inline-start:16px;position:sticky;top:0}.c70a3969756ff3ce__title{flex-grow:1;overflow-wrap:break-word}.c70a3969756ff3ce__title.c70a3969756ff3ce__title,.c70a3969756ff3ce__title.c70a3969756ff3ce__title .c70a3969756ff3ce__title{color:var(--wpds-color-foreground-content-neutral,#1e1e1e);line-height:32px}.f21c64ba84799e5c__actions{display:flex;flex-shrink:0}");
+registerStyle$7("da0f7c3ff6", "._4e8b2ecc322dfc1f__save-button{width:100%}._0e6f3a8336688e3f__shortcut:not(:first-child){margin-inline-start:8px}");
 var style_module_default$7 = {
-	"screen": "_8ee768104cd6989d__screen",
-	"title-icon": "_86eaeab8cbb71ab3__title-icon",
-	"title": "c70a3969756ff3ce__title",
-	"actions": "f21c64ba84799e5c__actions"
+	"save-button": "_4e8b2ecc322dfc1f__save-button",
+	"shortcut": "_0e6f3a8336688e3f__shortcut"
 };
-const ANIMATION_DURATION = .3;
-const slideVariants = {
-	initial: (direction) => ({
-		x: (direction === "forward" ? 100 : -100) * ((0, import_i18n.isRTL)() ? -1 : 1),
-		opacity: 0
-	}),
-	animate: {
-		x: 0,
-		opacity: 1
-	},
-	exit: (direction) => ({
-		x: (direction === "forward" ? 100 : -100) * ((0, import_i18n.isRTL)() ? -1 : 1),
-		opacity: 0
-	})
-};
-function NavigationScreen({ isRoot, title, actions, content, description, animationDirection, backMenuItem, backButtonRef, navigationKey, onNavigate }) {
-	const icon = (0, import_i18n.isRTL)() ? chevron_right_default : chevron_left_default;
-	const disableMotion = (0, import_compose.useReducedMotion)();
-	const handleBackClick = (e) => {
-		e.preventDefault();
-		onNavigate({
-			id: backMenuItem,
-			direction: "backward"
-		});
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: style_module_default$7.screen,
-		style: {
-			overflow: "hidden",
-			position: "relative",
-			display: "grid",
-			gridTemplateColumns: "1fr",
-			gridTemplateRows: "1fr"
-		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableAnimatePresence, {
-			initial: false,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__unstableMotion.div, {
-				custom: animationDirection,
-				variants: slideVariants,
-				initial: "initial",
-				animate: "animate",
-				exit: "exit",
-				transition: {
-					type: "tween",
-					duration: disableMotion ? 0 : ANIMATION_DURATION,
-					ease: [
-						.33,
-						0,
-						0,
-						1
-					]
-				},
-				style: {
-					width: "100%",
-					gridColumn: "1",
-					gridRow: "1"
-				},
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
-						spacing: 2,
-						className: style_module_default$7["title-icon"],
-						children: [
-							!isRoot && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
-								ref: backButtonRef,
-								icon,
-								onClick: handleBackClick,
-								label: (0, import_i18n.__)("Back"),
-								size: "small",
-								variant: "tertiary"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHeading, {
-								className: style_module_default$7.title,
-								level: 1,
-								size: "15px",
-								children: title
-							}),
-							actions && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: style_module_default$7.actions,
-								children: actions
-							})
-						]
-					}),
-					description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: description }),
-					content
-				]
-			}, navigationKey)
-		})
-	});
-}
-
-// packages/boot/build-module/components/navigation/path-matching.mjs
-/**
-* Checks if a menu path is a valid parent path of the current path.
-* A valid parent path must be a complete path prefix, not just share segments.
-*
-* @param currentPath - Current page path
-* @param menuPath    - Menu item path to check as potential parent
-* @return True if menuPath is a parent of currentPath
-*/
-const isValidParentPath = (currentPath, menuPath) => {
-	if (!menuPath || menuPath === currentPath) return false;
-	const normalizePath = (path) => {
-		const normalized = path.startsWith("/") ? path : "/" + path;
-		return normalized.endsWith("/") && normalized.length > 1 ? normalized.slice(0, -1) : normalized;
-	};
-	const normalizedCurrent = normalizePath(currentPath);
-	const normalizedMenu = normalizePath(menuPath);
-	return normalizedCurrent.startsWith(normalizedMenu) && (normalizedCurrent[normalizedMenu.length] === "/" || normalizedMenu === "/");
-};
-/**
-* Finds the menu item that is the closest parent of the current path.
-* Only considers menu items that have a 'to' path defined and are valid parents.
-*
-* @param currentPath - Current page path
-* @param menuItems   - Array of all menu items
-* @return Menu item that is the closest parent, or null if no valid parent found
-*/
-const findClosestMenuItem = (currentPath, menuItems) => {
-	const exactMatch = menuItems.find((item) => item.to === currentPath);
-	if (exactMatch) return exactMatch;
-	let bestMatch = null;
-	let bestPathLength = 0;
-	for (const item of menuItems) {
-		if (!item.to) continue;
-		if (isValidParentPath(currentPath, item.to)) {
-			if (item.to.length > bestPathLength) {
-				bestMatch = item;
-				bestPathLength = item.to.length;
-			}
-		}
-	}
-	return bestMatch;
-};
-/**
-* Finds the drilldown parent of a menu item by traversing up the menu tree.
-*
-* @param id        - The ID of the menu item to find the drilldown parent for
-* @param menuItems - Array of all menu items
-* @return The ID of the drilldown parent, or undefined if none found
-*/
-const findDrilldownParent = (id, menuItems) => {
-	if (!id) return;
-	const currentItem = menuItems.find((item) => item.id === id);
-	if (!currentItem) return;
-	if (currentItem.parent) {
-		const parentItem = menuItems.find((item) => item.id === currentItem.parent);
-		if (parentItem?.parent_type === "drilldown") return parentItem.id;
-		if (parentItem) return findDrilldownParent(parentItem.id, menuItems);
-	}
-};
-/**
-* Finds the dropdown parent of a menu item.
-*
-* @param id        - The ID of the menu item to find the dropdown parent for
-* @param menuItems - Array of all menu items
-* @return The ID of the dropdown parent, or undefined if none found
-*/
-const findDropdownParent = (id, menuItems) => {
-	if (!id) return;
-	const currentItem = menuItems.find((item) => item.id === id);
-	if (!currentItem) return;
-	if (currentItem.parent) {
-		const parentItem = menuItems.find((item) => item.id === currentItem.parent);
-		if (parentItem?.parent_type === "dropdown") return parentItem.id;
-	}
-};
-
-// packages/boot/build-module/components/navigation/use-sidebar-parent.mjs
-const { useRouter: useRouter$1, useMatches: useMatches$3 } = unlock(privateApis);
-/**
-* The `useSidebarParent` hook returns the ID of the parent menu item
-* to render in the sidebar based on the current route.
-*
-* - It finds the closest matching menu item when exact path matches fail
-* - It allows the user to navigate in the sidebar (local state) without changing the URL.
-* - If the URL changes, it will update the parent ID to ensure the correct drilldown level is displayed.
-*
-* @return The ID of the parent menu item to render in the sidebar.
-*/
-function useSidebarParent() {
-	const matches = useMatches$3();
-	const router = useRouter$1();
-	const menuItems = (0, import_data.useSelect)((select) => select(STORE_NAME).getMenuItems(), []);
-	const currentPath = matches[matches.length - 1].pathname.slice(router.options.basepath?.length ?? 0);
-	const currentMenuItem = findClosestMenuItem(currentPath, menuItems);
-	const [parentId, setParentId] = (0, import_element.useState)(findDrilldownParent(currentMenuItem?.id, menuItems));
-	const [parentDropdownId, setParentDropdownId] = (0, import_element.useState)(findDropdownParent(currentMenuItem?.id, menuItems));
-	(0, import_element.useEffect)(() => {
-		const matchedMenuItem = findClosestMenuItem(currentPath, menuItems);
-		const updatedParentId = findDrilldownParent(matchedMenuItem?.id, menuItems);
-		const updatedDropdownParent = findDropdownParent(matchedMenuItem?.id, menuItems);
-		setParentId(updatedParentId);
-		setParentDropdownId(updatedDropdownParent);
-	}, [currentPath, menuItems]);
-	return [
-		parentId,
-		setParentId,
-		parentDropdownId,
-		setParentDropdownId
-	];
-}
-
-// packages/boot/build-module/components/navigation/index.mjs
-function Navigation() {
-	const backButtonRef = (0, import_element.useRef)(null);
-	const [animationDirection, setAnimationDirection] = (0, import_element.useState)(null);
-	const [parentId, setParentId, parentDropdownId, setParentDropdownId] = useSidebarParent();
-	const menuItems = (0, import_data.useSelect)((select) => select(STORE_NAME).getMenuItems(), []);
-	const parent = (0, import_element.useMemo)(() => menuItems.find((item) => item.id === parentId), [menuItems, parentId]);
-	const navigationKey = parent ? `drilldown-${parent.id}` : "root";
-	const handleNavigate = ({ id, direction }) => {
-		setAnimationDirection(direction);
-		setParentId(id);
-	};
-	const handleDropdownToggle = (dropdownId) => {
-		setParentDropdownId(parentDropdownId === dropdownId ? void 0 : dropdownId);
-	};
-	const items = (0, import_element.useMemo)(() => menuItems.filter((item) => item.parent === parentId), [menuItems, parentId]);
-	const hasRealIcons = items.some((item) => !!item.icon);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationScreen, {
-		isRoot: !parent,
-		title: parent ? parent.label : "",
-		backMenuItem: parent?.parent,
-		backButtonRef,
-		animationDirection: animationDirection || void 0,
-		navigationKey,
-		onNavigate: handleNavigate,
-		content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			role: "list",
-			children: items.map((item) => {
-				if (item.parent_type === "dropdown") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownItem, {
-					id: item.id,
-					icon: item.icon,
-					shouldShowPlaceholder: hasRealIcons,
-					isExpanded: parentDropdownId === item.id,
-					onToggle: () => handleDropdownToggle(item.id),
-					children: item.label
-				}, item.id);
-				if (item.parent_type === "drilldown") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DrilldownItem, {
-					id: item.id,
-					icon: item.icon,
-					shouldShowPlaceholder: hasRealIcons,
-					onNavigate: handleNavigate,
-					children: item.label
-				}, item.id);
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationItem, {
-					to: item.to,
-					icon: item.icon,
-					shouldShowPlaceholder: hasRealIcons,
-					children: item.label
-				}, item.id);
-			})
-		})
-	});
-}
-
-// \0wp-global:@wordpress/keycodes
-var require_keycodes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.keycodes;
-}));
-
-// \0wp-global:@wordpress/keyboard-shortcuts
-var require_keyboard_shortcuts = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.keyboardShortcuts;
-}));
-
-// packages/boot/build-module/components/save-panel/use-save-shortcut.mjs
-var import_keycodes = require_keycodes();
-var import_keyboard_shortcuts = require_keyboard_shortcuts();
-const shortcutName = "core/boot/save";
-/**
-* Register the save keyboard shortcut in view mode.
-*
-* @param param0               Object containing the function to open the save panel.
-* @param param0.openSavePanel Function to open the save panel.
-*/
-function useSaveShortcut({ openSavePanel }) {
-	const { __experimentalGetDirtyEntityRecords, isSavingEntityRecord } = (0, import_data.useSelect)(import_core_data.store);
-	const { hasNonPostEntityChanges, isPostSavingLocked } = (0, import_data.useSelect)(import_editor.store);
-	const { savePost } = (0, import_data.useDispatch)(import_editor.store);
-	const { registerShortcut, unregisterShortcut } = (0, import_data.useDispatch)(import_keyboard_shortcuts.store);
-	(0, import_element.useEffect)(() => {
-		registerShortcut({
-			name: shortcutName,
-			category: "global",
-			description: (0, import_i18n.__)("Save your changes."),
-			keyCombination: {
-				modifier: "primary",
-				character: "s"
-			}
-		});
-		return () => {
-			unregisterShortcut(shortcutName);
-		};
-	}, [registerShortcut, unregisterShortcut]);
-	(0, import_keyboard_shortcuts.useShortcut)(shortcutName, (event) => {
-		event.preventDefault();
+const { EntitiesSavedStates: EntitiesSavedStates$1 } = unlock(import_core_data.privateApis);
+function SaveButton() {
+	const [isSaveViewOpen, setIsSaveViewOpened] = (0, import_element.useState)(false);
+	const { isSaving, dirtyEntityRecordsCount } = (0, import_data.useSelect)((select) => {
+		const { isSavingEntityRecord, __experimentalGetDirtyEntityRecords } = select(import_core_data.store);
 		const dirtyEntityRecords = __experimentalGetDirtyEntityRecords();
-		const hasDirtyEntities = !!dirtyEntityRecords.length;
-		const isSaving = dirtyEntityRecords.some((record) => isSavingEntityRecord(record.kind, record.name, record.key));
-		if (!hasDirtyEntities || isSaving) return;
-		if (hasNonPostEntityChanges()) openSavePanel();
-		else if (!isPostSavingLocked()) savePost();
-	});
+		return {
+			isSaving: dirtyEntityRecords.some((record) => isSavingEntityRecord(record.kind, record.name, record.key)),
+			dirtyEntityRecordsCount: dirtyEntityRecords.length
+		};
+	}, []);
+	const [showSavedState, setShowSavedState] = (0, import_element.useState)(false);
+	(0, import_element.useEffect)(() => {
+		if (isSaving) setShowSavedState(true);
+	}, [isSaving]);
+	const hasChanges = dirtyEntityRecordsCount > 0;
+	(0, import_element.useEffect)(() => {
+		if (!isSaving && hasChanges) setShowSavedState(false);
+	}, [isSaving, hasChanges]);
+	function hideSavedState() {
+		if (showSavedState) setShowSavedState(false);
+	}
+	const shouldShowButton = hasChanges || showSavedState;
+	useSaveShortcut({ openSavePanel: () => setIsSaveViewOpened(true) });
+	const shortcut = {
+		displayShortcut: import_keycodes.displayShortcut.primary("s"),
+		ariaKeyShortcut: import_keycodes.ariaKeyShortcut.primary("s"),
+		label: import_keycodes.shortcutAriaLabel.primary("s")
+	};
+	const { descriptionId, targetProps } = useKeyboardShortcutProps({ shortcut });
+	if (!shouldShowButton) return null;
+	const isInSavedState = showSavedState && !hasChanges;
+	const disabled = isSaving || isInSavedState;
+	const getLabel = () => {
+		if (isInSavedState) return (0, import_i18n.__)("Saved");
+		return (0, import_i18n.sprintf)(
+			/** translators: %d: number of unsaved changes (number). */
+			(0, import_i18n._n)("Review %d change…", "Review %d changes…", dirtyEntityRecordsCount),
+			dirtyEntityRecordsCount
+		);
+	};
+	const label = getLabel();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$2, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger, {
+		...targetProps,
+		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			variant: "primary",
+			size: "compact",
+			onClick: () => setIsSaveViewOpened(true),
+			onBlur: hideSavedState,
+			disabled,
+			accessibleWhenDisabled: true,
+			isBusy: isSaving,
+			className: style_module_default$7["save-button"],
+			icon: isInSavedState ? check_default : void 0
+		}),
+		children: [label, descriptionId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDescription, {
+			descriptionId,
+			shortcut
+		})]
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popup, { children: [hasChanges && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDisplay, {
+		className: style_module_default$7.shortcut,
+		shortcut
+	})] })] }), isSaveViewOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Modal, {
+		title: (0, import_i18n.__)("Review changes"),
+		onRequestClose: () => setIsSaveViewOpened(false),
+		size: "small",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EntitiesSavedStates$1, {
+			close: () => setIsSaveViewOpened(false),
+			variant: "inline"
+		})
+	})] });
 }
 
-// packages/boot/build-module/components/save-button/index.mjs
+// packages/boot/build-module/components/sidebar/index.mjs
 const STYLE_HASH_ATTRIBUTE$6 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -10783,80 +11254,42 @@ function registerStyle$6(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$6(targetDocument, hash, css);
 }
-registerStyle$6("da0f7c3ff6", "._4e8b2ecc322dfc1f__save-button{width:100%}._0e6f3a8336688e3f__shortcut:not(:first-child){margin-inline-start:8px}");
+registerStyle$6("af10b27344", "._102c48b38f288206__scrollable{display:flex;flex-direction:column;height:100%;overflow:auto;position:relative}._3597f06eb43ce6f6__content{contain:content;flex-grow:1;position:relative}.a5292b69e9e562b6__footer{padding-block-end:8px;padding-block-start:16px;padding-inline-end:8px;padding-inline-start:16px}.ac9ccd553de41d59__back-button{justify-content:flex-start;margin-block-end:8px;margin-block-start:16px;margin-inline-end:12px;margin-inline-start:12px}");
 var style_module_default$6 = {
-	"save-button": "_4e8b2ecc322dfc1f__save-button",
-	"shortcut": "_0e6f3a8336688e3f__shortcut"
+	"scrollable": "_102c48b38f288206__scrollable",
+	"content": "_3597f06eb43ce6f6__content",
+	"footer": "a5292b69e9e562b6__footer",
+	"back-button": "ac9ccd553de41d59__back-button"
 };
-function SaveButton() {
-	const [isSaveViewOpen, setIsSaveViewOpened] = (0, import_element.useState)(false);
-	const { isSaving, dirtyEntityRecordsCount } = (0, import_data.useSelect)((select) => {
-		const { isSavingEntityRecord, __experimentalGetDirtyEntityRecords } = select(import_core_data.store);
-		const dirtyEntityRecords = __experimentalGetDirtyEntityRecords();
-		return {
-			isSaving: dirtyEntityRecords.some((record) => isSavingEntityRecord(record.kind, record.name, record.key)),
-			dirtyEntityRecordsCount: dirtyEntityRecords.length
-		};
-	}, []);
-	const [showSavedState, setShowSavedState] = (0, import_element.useState)(false);
-	(0, import_element.useEffect)(() => {
-		if (isSaving) setShowSavedState(true);
-	}, [isSaving]);
-	const hasChanges = dirtyEntityRecordsCount > 0;
-	(0, import_element.useEffect)(() => {
-		if (!isSaving && hasChanges) setShowSavedState(false);
-	}, [isSaving, hasChanges]);
-	function hideSavedState() {
-		if (showSavedState) setShowSavedState(false);
-	}
-	const shouldShowButton = hasChanges || showSavedState;
-	useSaveShortcut({ openSavePanel: () => setIsSaveViewOpened(true) });
-	const shortcut = {
-		displayShortcut: import_keycodes.displayShortcut.primary("s"),
-		ariaKeyShortcut: import_keycodes.ariaKeyShortcut.primary("s"),
-		label: import_keycodes.shortcutAriaLabel.primary("s")
-	};
-	const { descriptionId, targetProps } = useKeyboardShortcutProps({ shortcut });
-	if (!shouldShowButton) return null;
-	const isInSavedState = showSavedState && !hasChanges;
-	const disabled = isSaving || isInSavedState;
-	const getLabel = () => {
-		if (isInSavedState) return (0, import_i18n.__)("Saved");
-		return (0, import_i18n.sprintf)((0, import_i18n._n)("Review %d change…", "Review %d changes…", dirtyEntityRecordsCount), dirtyEntityRecordsCount);
-	};
-	const label = getLabel();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$2, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger, {
-		...targetProps,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
-			variant: "primary",
-			size: "compact",
-			onClick: () => setIsSaveViewOpened(true),
-			onBlur: hideSavedState,
-			disabled,
-			accessibleWhenDisabled: true,
-			isBusy: isSaving,
-			className: style_module_default$6["save-button"],
-			icon: isInSavedState ? check_default : void 0
-		}),
-		children: [label, descriptionId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDescription, {
-			descriptionId,
-			shortcut
-		})]
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popup, { children: [hasChanges && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDisplay, {
-		className: style_module_default$6.shortcut,
-		shortcut
-	})] })] }), isSaveViewOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Modal, {
-		title: (0, import_i18n.__)("Review changes"),
-		onRequestClose: () => setIsSaveViewOpened(false),
-		size: "small",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_editor.EntitiesSavedStates, {
-			close: () => setIsSaveViewOpened(false),
-			variant: "inline"
-		})
-	})] });
+function DashboardBackButton() {
+	const dashboardLink = (0, import_data.useSelect)((select) => select(store).getDashboardLink(), []);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ButtonLink, {
+		variant: "minimal",
+		tone: "neutral",
+		className: style_module_default$6["back-button"],
+		href: dashboardLink || "/",
+		"aria-label": (0, import_i18n.__)("Go to the Dashboard"),
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ButtonLink.Icon, { icon: (0, import_i18n.isRTL)() ? chevron_right_default : chevron_left_default }), (0, import_i18n.__)("Dashboard")]
+	});
+}
+function Sidebar() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: style_module_default$6.scrollable,
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DashboardBackButton, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: style_module_default$6.content,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation, {})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: style_module_default$6.footer,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SaveButton, {})
+			})
+		]
+	});
 }
 
-// packages/boot/build-module/components/sidebar/index.mjs
+// packages/boot/build-module/components/save-panel/index.mjs
 const STYLE_HASH_ATTRIBUTE$5 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -10958,155 +11391,19 @@ function registerStyle$5(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$5(targetDocument, hash, css);
 }
-registerStyle$5("040f861d87", ".e805c0d27c9fe7b6__scrollable{display:flex;flex-direction:column;height:100%;overflow:auto;position:relative}._16abc09ab6556b14__content{contain:content;flex-grow:1;position:relative}._7d16636622fe90e5__footer{padding-block-end:8px;padding-block-start:16px;padding-inline-end:8px;padding-inline-start:16px}._6058c5869f31f9bd__back-button{margin-block-end:8px;margin-block-start:16px;margin-inline-end:12px;margin-inline-start:12px}");
-var style_module_default$5 = {
-	"scrollable": "e805c0d27c9fe7b6__scrollable",
-	"content": "_16abc09ab6556b14__content",
-	"footer": "_7d16636622fe90e5__footer",
-	"back-button": "_6058c5869f31f9bd__back-button"
-};
-function DashboardBackButton() {
-	const dashboardLink = (0, import_data.useSelect)((select) => select(store).getDashboardLink(), []);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
-		__next40pxDefaultSize: true,
-		className: style_module_default$5["back-button"],
-		href: dashboardLink || "/",
-		icon: (0, import_i18n.isRTL)() ? chevron_right_default : chevron_left_default,
-		label: (0, import_i18n.__)("Go to the Dashboard"),
-		children: (0, import_i18n.__)("Dashboard")
-	});
-}
-function Sidebar() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: style_module_default$5.scrollable,
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DashboardBackButton, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: style_module_default$5.content,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation, {})
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: style_module_default$5.footer,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SaveButton, {})
-			})
-		]
-	});
-}
-
-// packages/boot/build-module/components/save-panel/index.mjs
-const STYLE_HASH_ATTRIBUTE$4 = "data-wp-hash";
-/**
-* Returns the shared style runtime registry.
-*
-* The registry is stored on `globalThis` so separately bundled copies of this
-* package can coordinate through the same document and style maps.
-*
-* @return The shared runtime registry.
-*/
-function getRuntime$4() {
-	const globalScope = globalThis;
-	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
-	globalScope.__wpStyleRuntime = {
-		documents: /* @__PURE__ */ new Map(),
-		styles: /* @__PURE__ */ new Map(),
-		injectedStyles: /* @__PURE__ */ new WeakMap()
-	};
-	if (typeof document !== "undefined") registerDocument$4(document);
-	return globalScope.__wpStyleRuntime;
-}
-/**
-* Checks whether a document already contains a style tag for a hash.
-*
-* @param targetDocument Document to inspect.
-* @param hash           Stable hash for the transformed CSS.
-*
-* @return Whether the style hash already exists in the document.
-*/
-function documentContainsStyleHash$4(targetDocument, hash) {
-	if (!targetDocument.head) return false;
-	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$4}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$4) === hash) return true;
-	return false;
-}
-/**
-* Injects a registered style into a document, unless that document already
-* contains a style tag for the same hash.
-*
-* @param targetDocument Document to inject the style into.
-* @param hash           Stable hash for the transformed CSS.
-* @param css            CSS text to inject.
-*/
-function injectStyle$4(targetDocument, hash, css) {
-	if (!targetDocument.head) return;
-	const runtime = getRuntime$4();
-	let injectedStyles = runtime.injectedStyles.get(targetDocument);
-	if (!injectedStyles) {
-		injectedStyles = /* @__PURE__ */ new Set();
-		runtime.injectedStyles.set(targetDocument, injectedStyles);
-	}
-	if (injectedStyles.has(hash)) return;
-	if (documentContainsStyleHash$4(targetDocument, hash)) {
-		injectedStyles.add(hash);
-		return;
-	}
-	const style = targetDocument.createElement("style");
-	style.setAttribute(STYLE_HASH_ATTRIBUTE$4, hash);
-	style.appendChild(targetDocument.createTextNode(css));
-	targetDocument.head.appendChild(style);
-	injectedStyles.add(hash);
-}
-/**
-* Registers a document as a style injection target.
-*
-* Existing registered styles are replayed into the document immediately.
-* Documents are reference-counted so multiple providers can safely register the
-* same document without one cleanup removing it while another registration is
-* still active.
-*
-* @param targetDocument Document to receive registered styles.
-* @return Cleanup function that unregisters this document registration.
-*/
-function registerDocument$4(targetDocument) {
-	const runtime = getRuntime$4();
-	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
-	for (const [hash, css] of runtime.styles) injectStyle$4(targetDocument, hash, css);
-	return () => {
-		const count = runtime.documents.get(targetDocument);
-		if (count === void 0) return;
-		if (count <= 1) {
-			runtime.documents.delete(targetDocument);
-			return;
-		}
-		runtime.documents.set(targetDocument, count - 1);
-	};
-}
-/**
-* Registers a style and injects it into all registered documents.
-*
-* The hash is used as the deduplication key, so calling this repeatedly with
-* the same hash will not add duplicate style tags to a document.
-* Registered styles are retained for the lifetime of the page so they can be
-* replayed into documents that are registered later.
-*
-* @param hash Stable hash for the transformed CSS.
-* @param css  CSS text to inject.
-*/
-function registerStyle$4(hash, css) {
-	const runtime = getRuntime$4();
-	runtime.styles.set(hash, css);
-	for (const targetDocument of runtime.documents.keys()) injectStyle$4(targetDocument, hash, css);
-}
-registerStyle$4("e8f942db13", "@media (min-width:600px){._1bb5b45e7ea3b538__modal{width:600px}}");
-var style_module_default$4 = { "modal": "_1bb5b45e7ea3b538__modal" };
+registerStyle$5("e8f942db13", "@media (min-width:600px){._1bb5b45e7ea3b538__modal{width:600px}}");
+var style_module_default$5 = { "modal": "_1bb5b45e7ea3b538__modal" };
+const { EntitiesSavedStates } = unlock(import_core_data.privateApis);
 function SavePanel() {
 	const [isOpen, setIsOpen] = (0, import_element.useState)(false);
 	useSaveShortcut({ openSavePanel: () => setIsOpen(true) });
 	if (!isOpen) return false;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Modal, {
-		className: style_module_default$4.modal,
+		className: style_module_default$5.modal,
 		onRequestClose: () => setIsOpen(false),
 		title: (0, import_i18n.__)("Review changes"),
 		size: "small",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_editor.EntitiesSavedStates, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EntitiesSavedStates, {
 			close: () => setIsOpen(false),
 			variant: "inline"
 		})
@@ -11216,7 +11513,7 @@ function getDeviceType(viewport) {
 }
 
 // packages/boot/build-module/components/canvas/use-navigate-to-entity-record.mjs
-const { useCanGoBack, useRouter } = unlock(privateApis);
+const { useCanGoBack, useRouter } = unlock(privateApis$3);
 /**
 * Builds the editor's entity navigation callbacks.
 *
@@ -11226,9 +11523,11 @@ const { useCanGoBack, useRouter } = unlock(privateApis);
 * gates the inspector's edit affordance and `onNavigateToPreviousEntityRecord`
 * gates the document bar's back button.
 *
+* @param postType Post type rendered in the canvas, if the route names one.
+* @param postId   Post ID rendered in the canvas, if the route names one.
 * @return The two callbacks, for spreading into the editor settings.
 */
-function useNavigateToEntityRecord() {
+function useNavigateToEntityRecord(postType, postId) {
 	const navigate = useNavigate();
 	const search = useSearch({ strict: false });
 	const registry = (0, import_data.useRegistry)();
@@ -11236,9 +11535,10 @@ function useNavigateToEntityRecord() {
 	const router = useRouter();
 	const canGoBack = useCanGoBack();
 	const onNavigateToEntityRecord = (0, import_element.useCallback)((params) => {
-		const currentPostType = registry.select(import_editor.store).getCurrentPostType();
-		const currentPostId = registry.select(import_editor.store).getCurrentPostId();
-		const selectedBlock = registry.select(import_core_data.store).getEntityRecordEdits("postType", currentPostType, currentPostId)?.selection?.selectionStart?.clientId;
+		const homePage = postType || postId ? null : unlock(registry.select(import_core_data.store)).getHomePage();
+		const currentPostType = postType || homePage?.postType;
+		const currentPostId = postId || homePage?.postId;
+		const selectedBlock = (currentPostType && currentPostId ? registry.select(import_core_data.store).getEntityRecordEdits("postType", currentPostType, currentPostId) : void 0)?.selection?.selectionStart?.clientId;
 		if (selectedBlock) navigate({
 			search: (previous) => ({
 				...previous,
@@ -11259,7 +11559,9 @@ function useNavigateToEntityRecord() {
 	}, [
 		navigate,
 		registry,
-		getEntityLink
+		getEntityLink,
+		postType,
+		postId
 	]);
 	const isFocusMode = !!search.focusMode;
 	return {
@@ -11302,7 +11604,11 @@ function useActionPerformed(postType) {
 				const to = getEntityLink(newItem.type, newItem.id);
 				if (!to) break;
 				const title = typeof newItem.title === "string" ? newItem.title : newItem.title?.rendered;
-				createSuccessNotice((0, import_i18n.sprintf)((0, import_i18n.__)("\"%s\" successfully created."), (0, import_html_entities.decodeEntities)(title ?? "") || (0, import_i18n.__)("(no title)")), {
+				createSuccessNotice((0, import_i18n.sprintf)(
+					/** translators: %s: Title of the created post, e.g: "Hello world". */
+					(0, import_i18n.__)("\"%s\" successfully created."),
+					(0, import_html_entities.decodeEntities)(title ?? "") || (0, import_i18n.__)("(no title)")
+				), {
 					type: "snackbar",
 					id: "duplicate-post-action",
 					actions: [{
@@ -11332,7 +11638,7 @@ function useActionPerformed(postType) {
 function Canvas({ canvas }) {
 	const [Editor, setEditor] = (0, import_element.useState)(null);
 	const navigate = useNavigate();
-	const { onNavigateToEntityRecord, onNavigateToPreviousEntityRecord } = useNavigateToEntityRecord();
+	const { onNavigateToEntityRecord, onNavigateToPreviousEntityRecord } = useNavigateToEntityRecord(canvas.postType, canvas.postId);
 	const onActionPerformed = useActionPerformed(canvas.postType);
 	const viewport = useSearch({
 		strict: false,
@@ -11459,6 +11765,241 @@ function CanvasRenderer({ canvas, routeContentModule }) {
 }
 
 // packages/boot/build-module/components/error-boundary/index.mjs
+const STYLE_HASH_ATTRIBUTE$4 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$4() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$4(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$4(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$4}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$4) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$4(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$4();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$4(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$4, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$4(targetDocument) {
+	const runtime = getRuntime$4();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$4(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$4(hash, css) {
+	const runtime = getRuntime$4();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$4(targetDocument, hash, css);
+}
+registerStyle$4("f23470a71f", "._69e0fe7ecf360e98__error-boundary{align-items:center;box-sizing:border-box;display:flex;justify-content:center;min-height:100%;padding:16px}");
+var style_module_default$4 = { "error-boundary": "_69e0fe7ecf360e98__error-boundary" };
+const COPY_FEEDBACK_TIMEOUT = 2e3;
+const RESULT_ICON = {
+	idle: copy_default,
+	copied: check_default,
+	error: error_default
+};
+function CopyErrorButton({ error }) {
+	const [feedback, setFeedback] = (0, import_element.useState)({
+		result: "idle",
+		id: 0
+	});
+	(0, import_element.useEffect)(() => {
+		if (feedback.result === "idle") return;
+		const timeoutId = setTimeout(() => setFeedback({
+			result: "idle",
+			id: 0
+		}), COPY_FEEDBACK_TIMEOUT);
+		return () => clearTimeout(timeoutId);
+	}, [feedback]);
+	function report(result, message) {
+		setFeedback((current) => ({
+			result,
+			id: current.id + 1
+		}));
+		speak(message);
+	}
+	const ref = (0, import_compose.useCopyToClipboard)(() => error.stack ?? String(error), () => report("copied", (0, import_i18n.__)("Copied to clipboard")), () => report("error", (0, import_i18n.__)("Couldn't copy to clipboard.")));
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+		__next40pxDefaultSize: true,
+		variant: "secondary",
+		ref,
+		icon: RESULT_ICON[feedback.result],
+		children: (0, import_i18n._x)("Copy error", "button label")
+	});
+}
+/**
+* Contains a failure to one surface, so a screen keeps working around it.
+*
+* Wrapping each surface separately means a stage that throws leaves the
+* navigation, the canvas and the way to save reachable, rather than taking the
+* whole screen down with it.
+*/
+var ErrorBoundary = class extends import_element.Component {
+	constructor(props) {
+		super(props);
+		this.state = { error: null };
+	}
+	static getDerivedStateFromError(error) {
+		return { error };
+	}
+	render() {
+		const { error } = this.state;
+		if (!error) return this.props.children;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: style_module_default$4["error-boundary"],
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$1, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$3, { icon: caution_default }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title, { children: (0, import_i18n.__)("Something went wrong") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, { children: (0, import_i18n.__)("This part of the screen could not be displayed. Reloading the page may help.") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CopyErrorButton, { error }) })
+			] })
+		});
+	}
+};
+
+// \0wp-global:@wordpress/plugins
+var require_plugins = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.plugins;
+}));
+
+// packages/boot/build-module/components/plugin-area/index.mjs
+var import_plugins = require_plugins();
+/**
+* Mounts every plugin registered with `registerPlugin`, so the fills they
+* render reach their slots.
+*
+* Sits at the root rather than with the editor: a plugin's fills mostly target
+* editor slots, but the component holding them is also where it registers
+* commands and extends a list, which the routes without a canvas need too.
+*
+* @return The mount point. Renders whatever the plugins do, and nothing itself.
+*/
+function PluginArea() {
+	const { createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_plugins.PluginArea, { onError: (name) => {
+		createErrorNotice((0, import_i18n.sprintf)(
+			/** translators: %s: plugin name */
+			(0, import_i18n.__)("The \"%s\" plugin has encountered an error and cannot be rendered."),
+			name
+		));
+	} });
+}
+
+// packages/boot/build-module/components/app/use-route-title.mjs
+const { useLocation: useLocation$1, useMatches: useMatches$2 } = unlock(privateApis$3);
+/**
+* Hook that manages document title updates based on route changes.
+* Formats titles with WordPress conventions and announces them to screen readers.
+*
+* This hook should be called from the Root component to ensure it runs on every route.
+*/
+function useRouteTitle() {
+	const location = useLocation$1();
+	const matches = useMatches$2();
+	const routeTitle = (matches[matches.length - 1]?.loaderData)?.title;
+	const siteTitle = (0, import_data.useSelect)((select) => select(import_core_data.store).getEntityRecord("root", "__unstableBase")?.name, []);
+	const isInitialLocationRef = (0, import_element.useRef)(true);
+	(0, import_element.useEffect)(() => {
+		isInitialLocationRef.current = false;
+	}, [location]);
+	(0, import_element.useEffect)(() => {
+		if (isInitialLocationRef.current) return;
+		if (routeTitle && typeof routeTitle === "string" && siteTitle && typeof siteTitle === "string") {
+			const decodedRouteTitle = (0, import_html_entities.decodeEntities)(routeTitle);
+			const decodedSiteTitle = (0, import_html_entities.decodeEntities)(siteTitle);
+			const formattedTitle = (0, import_i18n.sprintf)(
+				/** translators: Admin document title. 1: Admin screen name, 2: Site name. */
+				(0, import_i18n.__)("%1$s ‹ %2$s — WordPress"),
+				decodedRouteTitle,
+				decodedSiteTitle
+			);
+			document.title = formattedTitle;
+			if (decodedRouteTitle) speak(decodedRouteTitle, "assertive");
+		}
+	}, [
+		routeTitle,
+		siteTitle,
+		location
+	]);
+}
+
+// packages/boot/build-module/components/app/use-route-focus.mjs
 const STYLE_HASH_ATTRIBUTE$3 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -11560,128 +12101,57 @@ function registerStyle$3(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$3(targetDocument, hash, css);
 }
-registerStyle$3("f23470a71f", "._69e0fe7ecf360e98__error-boundary{align-items:center;box-sizing:border-box;display:flex;justify-content:center;min-height:100%;padding:16px}");
-var style_module_default$3 = { "error-boundary": "_69e0fe7ecf360e98__error-boundary" };
-const COPY_FEEDBACK_TIMEOUT = 2e3;
-const RESULT_ICON = {
-	idle: copy_default,
-	copied: check_default,
-	error: error_default
+registerStyle$3("a1e6beedc4", ".ec570fbb2868f496__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){.ec570fbb2868f496__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){.ec570fbb2868f496__layout{min-height:calc(100vh - 32px)}body:has(.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas) .ec570fbb2868f496__layout{min-height:100vh}}:where(.ec570fbb2868f496__layout) img{height:auto;max-width:100%}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .components-snackbar,.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .d4a42c38e09753ae__components-snackbar{margin-inline:auto}._8e41abc61ab38a0b__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._9c70c6016411e369__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._9c70c6016411e369__sidebar.b5ec24928c8da36b__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}.ed28d4367377467b__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._452d7ff5ac74eb84__layout-single-page .ed28d4367377467b__mobile-sidebar-drawer{top:46px}.ed28d4367377467b__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}.e6b2ba021c702ffb__canvas._7cfa87f7a2463610__has-mobile-drawer{padding-top:65px;position:relative}._0ec9efcb29281d50__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._0ec9efcb29281d50__surfaces{margin:8px}._452d7ff5ac74eb84__layout-single-page ._0ec9efcb29281d50__surfaces{height:calc(100vh - 40px);margin-top:0;margin-inline-start:0;position:sticky;top:32px}}.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:auto}}.a7bbf3aae333d0d8__stage{z-index:2}@media (min-width:782px){.a7bbf3aae333d0d8__stage{z-index:auto}}.e674251381793b5f__inspector{z-index:3}@media (min-width:782px){.e674251381793b5f__inspector{z-index:auto}}.e6b2ba021c702ffb__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.e6b2ba021c702ffb__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:auto}.e674251381793b5f__inspector,.ec570fbb2868f496__layout._15176d330d368459__has-canvas .a7bbf3aae333d0d8__stage{max-width:400px}}.e6b2ba021c702ffb__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas ._0ec9efcb29281d50__surfaces{gap:0;margin:0}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .a7bbf3aae333d0d8__stage,.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e674251381793b5f__inspector{display:none}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:46px}@media (min-width:782px){._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:32px}}@media (max-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector,.e6b2ba021c702ffb__canvas:not(._7cfa87f7a2463610__has-mobile-drawer){height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}.ed28d4367377467b__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){.e6b2ba021c702ffb__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}.e6b2ba021c702ffb__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.a7bbf3aae333d0d8__stage{view-transition-name:boot--stage}.e674251381793b5f__inspector{view-transition-name:boot--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.a7bbf3aae333d0d8__stage{view-transition-name:boot-safari--stage}.e674251381793b5f__inspector{view-transition-name:boot-safari--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(.ec570fbb2868f496__layout) *{view-transition-name:none!important}}:root:has(.ec570fbb2868f496__layout)::view-transition-new(root),:root:has(.ec570fbb2868f496__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(.ec570fbb2868f496__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-header),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-sidebar),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:_5a1779b2f2c90caf__zoomOut;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_4e45a7a3e5f56197__zoomIn;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_537b6d2e5041d8b9__slideFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:db499c91f24ad370__slideToRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_6b902826dce37697__slideHeaderFromTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:_8e9025331ac47b17__slideHeaderToTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:_08fb3da5295b47f8__slideSidebarFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:a0bb8b58f3887328__slideSidebarToRight;will-change:transform}@keyframes _5a1779b2f2c90caf__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _4e45a7a3e5f56197__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _537b6d2e5041d8b9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes db499c91f24ad370__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _6b902826dce37697__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes _8e9025331ac47b17__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes _08fb3da5295b47f8__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes a0bb8b58f3887328__slideSidebarToRight{to{transform:translateX(100%)}}");
+var style_module_default$3 = {
+	"layout": "ec570fbb2868f496__layout",
+	"has-full-canvas": "_412c860698817aa8__has-full-canvas",
+	"notices-snackbar": "_1c9a312567e28b20__notices-snackbar",
+	"components-snackbar": "d4a42c38e09753ae__components-snackbar",
+	"sidebar-backdrop": "_8e41abc61ab38a0b__sidebar-backdrop",
+	"sidebar": "_9c70c6016411e369__sidebar",
+	"is-mobile": "b5ec24928c8da36b__is-mobile",
+	"mobile-sidebar-drawer": "ed28d4367377467b__mobile-sidebar-drawer",
+	"layout-single-page": "_452d7ff5ac74eb84__layout-single-page",
+	"canvas": "e6b2ba021c702ffb__canvas",
+	"has-mobile-drawer": "_7cfa87f7a2463610__has-mobile-drawer",
+	"surfaces": "_0ec9efcb29281d50__surfaces",
+	"stage": "a7bbf3aae333d0d8__stage",
+	"inspector": "e674251381793b5f__inspector",
+	"has-canvas": "_15176d330d368459__has-canvas",
+	"zoomOut": "_5a1779b2f2c90caf__zoomOut",
+	"zoomIn": "_4e45a7a3e5f56197__zoomIn",
+	"slideFromRight": "_537b6d2e5041d8b9__slideFromRight",
+	"slideToRight": "db499c91f24ad370__slideToRight",
+	"slideHeaderFromTop": "_6b902826dce37697__slideHeaderFromTop",
+	"slideHeaderToTop": "_8e9025331ac47b17__slideHeaderToTop",
+	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
+	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-function CopyErrorButton({ error }) {
-	const [feedback, setFeedback] = (0, import_element.useState)({
-		result: "idle",
-		id: 0
-	});
-	(0, import_element.useEffect)(() => {
-		if (feedback.result === "idle") return;
-		const timeoutId = setTimeout(() => setFeedback({
-			result: "idle",
-			id: 0
-		}), COPY_FEEDBACK_TIMEOUT);
-		return () => clearTimeout(timeoutId);
-	}, [feedback]);
-	function report(result, message) {
-		setFeedback((current) => ({
-			result,
-			id: current.id + 1
-		}));
-		speak(message);
-	}
-	const ref = (0, import_compose.useCopyToClipboard)(() => error.stack ?? String(error), () => report("copied", (0, import_i18n.__)("Copied to clipboard")), () => report("error", (0, import_i18n.__)("Couldn't copy to clipboard.")));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
-		__next40pxDefaultSize: true,
-		variant: "secondary",
-		ref,
-		icon: RESULT_ICON[feedback.result],
-		children: (0, import_i18n._x)("Copy error", "button label")
-	});
-}
+const { useRouterState } = unlock(privateApis$3);
 /**
-* Contains a failure to one surface, so a screen keeps working around it.
+* Hook that moves focus to the new page when a navigation removes the focused
+* element, such as a breadcrumb link that becomes the new page's heading.
+* Otherwise focus falls back to the document body, and keyboard and screen
+* reader users lose their place.
 *
-* Wrapping each surface separately means a stage that throws leaves the
-* navigation, the canvas and the way to save reachable, rather than taking the
-* whole screen down with it.
+* It runs in an effect after the route resolves. Effects of the page content
+* run before it, so the page can move focus itself first.
+*
+* @param layoutRef Ref to the layout element that contains the stage.
 */
-var ErrorBoundary = class extends import_element.Component {
-	constructor(props) {
-		super(props);
-		this.state = { error: null };
-	}
-	static getDerivedStateFromError(error) {
-		return { error };
-	}
-	render() {
-		const { error } = this.state;
-		if (!error) return this.props.children;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: style_module_default$3["error-boundary"],
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$1, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$3, { icon: caution_default }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title, { children: (0, import_i18n.__)("Something went wrong") }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, { children: (0, import_i18n.__)("This part of the screen could not be displayed. Reloading the page may help.") }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CopyErrorButton, { error }) })
-			] })
-		});
-	}
-};
-
-// \0wp-global:@wordpress/plugins
-var require_plugins = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.plugins;
-}));
-
-// packages/boot/build-module/components/plugin-area/index.mjs
-var import_plugins = require_plugins();
-/**
-* Mounts every plugin registered with `registerPlugin`, so the fills they
-* render reach their slots.
-*
-* Sits at the root rather than with the editor: a plugin's fills mostly target
-* editor slots, but the component holding them is also where it registers
-* commands and extends a list, which the routes without a canvas need too.
-*
-* @return The mount point. Renders whatever the plugins do, and nothing itself.
-*/
-function PluginArea() {
-	const { createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_plugins.PluginArea, { onError: (name) => {
-		createErrorNotice((0, import_i18n.sprintf)((0, import_i18n.__)("The \"%s\" plugin has encountered an error and cannot be rendered."), name));
-	} });
-}
-
-// packages/boot/build-module/components/app/use-route-title.mjs
-const { useLocation: useLocation$1, useMatches: useMatches$2 } = unlock(privateApis);
-/**
-* Hook that manages document title updates based on route changes.
-* Formats titles with WordPress conventions and announces them to screen readers.
-*
-* This hook should be called from the Root component to ensure it runs on every route.
-*/
-function useRouteTitle() {
-	const location = useLocation$1();
-	const matches = useMatches$2();
-	const routeTitle = (matches[matches.length - 1]?.loaderData)?.title;
-	const siteTitle = (0, import_data.useSelect)((select) => select(import_core_data.store).getEntityRecord("root", "__unstableBase")?.name, []);
-	const isInitialLocationRef = (0, import_element.useRef)(true);
+function useRouteFocus(layoutRef) {
+	const href = useRouterState({ select: (state) => state.resolvedLocation?.href });
+	const previousHrefRef = (0, import_element.useRef)(href);
 	(0, import_element.useEffect)(() => {
-		isInitialLocationRef.current = false;
-	}, [location]);
-	(0, import_element.useEffect)(() => {
-		if (isInitialLocationRef.current) return;
-		if (routeTitle && typeof routeTitle === "string" && siteTitle && typeof siteTitle === "string") {
-			const decodedRouteTitle = (0, import_html_entities.decodeEntities)(routeTitle);
-			const decodedSiteTitle = (0, import_html_entities.decodeEntities)(siteTitle);
-			const formattedTitle = (0, import_i18n.sprintf)((0, import_i18n.__)("%1$s ‹ %2$s — WordPress"), decodedRouteTitle, decodedSiteTitle);
-			document.title = formattedTitle;
-			if (decodedRouteTitle) speak(decodedRouteTitle, "assertive");
-		}
-	}, [
-		routeTitle,
-		siteTitle,
-		location
-	]);
+		const previousHref = previousHrefRef.current;
+		previousHrefRef.current = href;
+		if (!previousHref || href === previousHref) return;
+		const layout = layoutRef.current;
+		if (!layout) return;
+		const { activeElement, body } = layout.ownerDocument;
+		if (activeElement && activeElement !== body) return;
+		layout.querySelector(`.${style_module_default$3.stage} [role="region"]`)?.focus();
+	}, [href, layoutRef]);
 }
 
 // packages/boot/build-module/components/root/use-sync-body-background.mjs
@@ -11814,33 +12284,34 @@ function registerStyle$2(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$2(targetDocument, hash, css);
 }
-registerStyle$2("5af927cba5", "._56935e6282cea626__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){._56935e6282cea626__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){._56935e6282cea626__layout{min-height:calc(100vh - 32px)}body:has(._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas) ._56935e6282cea626__layout{min-height:100vh}}:where(._56935e6282cea626__layout) img{height:auto;max-width:100%}._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar .components-snackbar,._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar .efa1f12116c3fb44__components-snackbar{margin-inline:auto}.a42f10ffa1623b1a__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._24ece5d7d830027c__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._24ece5d7d830027c__sidebar.ea25e130be9dcc55__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}._46722ab62d8eeeca__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._5021a5c25e2952a7__layout-single-page ._46722ab62d8eeeca__mobile-sidebar-drawer{top:46px}._46722ab62d8eeeca__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}._690b80eca9eb9eb6__canvas._47abeba36a2c03ed__has-mobile-drawer{padding-top:65px;position:relative}._52f74c33fd2757fc__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._52f74c33fd2757fc__surfaces{margin:8px}._5021a5c25e2952a7__layout-single-page ._52f74c33fd2757fc__surfaces{margin-top:0;margin-inline-start:0}}._8510aae3042dca12__inspector,.ed02476df88803b9__stage{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._5021a5c25e2952a7__layout-single-page ._8510aae3042dca12__inspector,._5021a5c25e2952a7__layout-single-page .ed02476df88803b9__stage{height:calc(100vh - 46px);top:46px}@media (min-width:782px){._8510aae3042dca12__inspector,.ed02476df88803b9__stage{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._5021a5c25e2952a7__layout-single-page ._8510aae3042dca12__inspector,._5021a5c25e2952a7__layout-single-page .ed02476df88803b9__stage{height:auto}}.ed02476df88803b9__stage{z-index:2}@media (min-width:782px){.ed02476df88803b9__stage{z-index:auto}}._8510aae3042dca12__inspector{z-index:3}@media (min-width:782px){._8510aae3042dca12__inspector{z-index:auto}}._690b80eca9eb9eb6__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._5021a5c25e2952a7__layout-single-page ._690b80eca9eb9eb6__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){._690b80eca9eb9eb6__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._5021a5c25e2952a7__layout-single-page ._690b80eca9eb9eb6__canvas{height:auto}._56935e6282cea626__layout.b4c4ba65515802c9__has-canvas .ed02476df88803b9__stage,._8510aae3042dca12__inspector{max-width:400px}}._690b80eca9eb9eb6__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._52f74c33fd2757fc__surfaces{gap:0;margin:0}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._8510aae3042dca12__inspector,._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas .ed02476df88803b9__stage{display:none}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._5021a5c25e2952a7__layout-single-page ._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{top:46px}@media (min-width:782px){._5021a5c25e2952a7__layout-single-page ._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{top:32px}}@media (max-width:782px){._690b80eca9eb9eb6__canvas:not(._47abeba36a2c03ed__has-mobile-drawer),._8510aae3042dca12__inspector,.ed02476df88803b9__stage{height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}._46722ab62d8eeeca__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){._690b80eca9eb9eb6__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}._690b80eca9eb9eb6__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.ed02476df88803b9__stage{view-transition-name:boot--stage}._8510aae3042dca12__inspector{view-transition-name:boot--inspector}._690b80eca9eb9eb6__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.ed02476df88803b9__stage{view-transition-name:boot-safari--stage}._8510aae3042dca12__inspector{view-transition-name:boot-safari--inspector}._690b80eca9eb9eb6__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(._56935e6282cea626__layout) *{view-transition-name:none!important}}:root:has(._56935e6282cea626__layout)::view-transition-new(root),:root:has(._56935e6282cea626__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(._56935e6282cea626__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas-header),:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas-sidebar),:root:has(._56935e6282cea626__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--canvas),:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--inspector),:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--stage),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--inspector),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-new(boot--inspector),:root:has(._56935e6282cea626__layout)::view-transition-new(boot--stage),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--inspector),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot--stage):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:ab73776591f19033__zoomOut;will-change:transform,opacity}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot--stage):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_10c071ed4bf0c4f2__zoomIn;will-change:transform,opacity}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_30a8540aba2100e9__slideFromRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:aea85e2dfc564485__slideToRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_8ad9a41739bd9fbe__slideHeaderFromTop;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:f56b26b5d5c9bc72__slideHeaderToTop;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:a2ba8d5a4515e038__slideSidebarFromRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:_6ddf6cb6adc49ad6__slideSidebarToRight;will-change:transform}@keyframes ab73776591f19033__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _10c071ed4bf0c4f2__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _30a8540aba2100e9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes aea85e2dfc564485__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _8ad9a41739bd9fbe__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes f56b26b5d5c9bc72__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes a2ba8d5a4515e038__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes _6ddf6cb6adc49ad6__slideSidebarToRight{to{transform:translateX(100%)}}");
+registerStyle$2("a1e6beedc4", ".ec570fbb2868f496__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){.ec570fbb2868f496__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){.ec570fbb2868f496__layout{min-height:calc(100vh - 32px)}body:has(.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas) .ec570fbb2868f496__layout{min-height:100vh}}:where(.ec570fbb2868f496__layout) img{height:auto;max-width:100%}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .components-snackbar,.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .d4a42c38e09753ae__components-snackbar{margin-inline:auto}._8e41abc61ab38a0b__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._9c70c6016411e369__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._9c70c6016411e369__sidebar.b5ec24928c8da36b__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}.ed28d4367377467b__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._452d7ff5ac74eb84__layout-single-page .ed28d4367377467b__mobile-sidebar-drawer{top:46px}.ed28d4367377467b__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}.e6b2ba021c702ffb__canvas._7cfa87f7a2463610__has-mobile-drawer{padding-top:65px;position:relative}._0ec9efcb29281d50__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._0ec9efcb29281d50__surfaces{margin:8px}._452d7ff5ac74eb84__layout-single-page ._0ec9efcb29281d50__surfaces{height:calc(100vh - 40px);margin-top:0;margin-inline-start:0;position:sticky;top:32px}}.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:auto}}.a7bbf3aae333d0d8__stage{z-index:2}@media (min-width:782px){.a7bbf3aae333d0d8__stage{z-index:auto}}.e674251381793b5f__inspector{z-index:3}@media (min-width:782px){.e674251381793b5f__inspector{z-index:auto}}.e6b2ba021c702ffb__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.e6b2ba021c702ffb__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:auto}.e674251381793b5f__inspector,.ec570fbb2868f496__layout._15176d330d368459__has-canvas .a7bbf3aae333d0d8__stage{max-width:400px}}.e6b2ba021c702ffb__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas ._0ec9efcb29281d50__surfaces{gap:0;margin:0}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .a7bbf3aae333d0d8__stage,.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e674251381793b5f__inspector{display:none}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:46px}@media (min-width:782px){._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:32px}}@media (max-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector,.e6b2ba021c702ffb__canvas:not(._7cfa87f7a2463610__has-mobile-drawer){height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}.ed28d4367377467b__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){.e6b2ba021c702ffb__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}.e6b2ba021c702ffb__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.a7bbf3aae333d0d8__stage{view-transition-name:boot--stage}.e674251381793b5f__inspector{view-transition-name:boot--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.a7bbf3aae333d0d8__stage{view-transition-name:boot-safari--stage}.e674251381793b5f__inspector{view-transition-name:boot-safari--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(.ec570fbb2868f496__layout) *{view-transition-name:none!important}}:root:has(.ec570fbb2868f496__layout)::view-transition-new(root),:root:has(.ec570fbb2868f496__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(.ec570fbb2868f496__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-header),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-sidebar),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:_5a1779b2f2c90caf__zoomOut;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_4e45a7a3e5f56197__zoomIn;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_537b6d2e5041d8b9__slideFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:db499c91f24ad370__slideToRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_6b902826dce37697__slideHeaderFromTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:_8e9025331ac47b17__slideHeaderToTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:_08fb3da5295b47f8__slideSidebarFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:a0bb8b58f3887328__slideSidebarToRight;will-change:transform}@keyframes _5a1779b2f2c90caf__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _4e45a7a3e5f56197__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _537b6d2e5041d8b9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes db499c91f24ad370__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _6b902826dce37697__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes _8e9025331ac47b17__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes _08fb3da5295b47f8__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes a0bb8b58f3887328__slideSidebarToRight{to{transform:translateX(100%)}}");
 var style_module_default$2 = {
-	"layout": "_56935e6282cea626__layout",
-	"has-full-canvas": "_8fc7f864ef1ff9d4__has-full-canvas",
-	"notices-snackbar": "_4b753b79328f00f2__notices-snackbar",
-	"components-snackbar": "efa1f12116c3fb44__components-snackbar",
-	"sidebar-backdrop": "a42f10ffa1623b1a__sidebar-backdrop",
-	"sidebar": "_24ece5d7d830027c__sidebar",
-	"is-mobile": "ea25e130be9dcc55__is-mobile",
-	"mobile-sidebar-drawer": "_46722ab62d8eeeca__mobile-sidebar-drawer",
-	"layout-single-page": "_5021a5c25e2952a7__layout-single-page",
-	"canvas": "_690b80eca9eb9eb6__canvas",
-	"has-mobile-drawer": "_47abeba36a2c03ed__has-mobile-drawer",
-	"surfaces": "_52f74c33fd2757fc__surfaces",
-	"stage": "ed02476df88803b9__stage",
-	"inspector": "_8510aae3042dca12__inspector",
-	"has-canvas": "b4c4ba65515802c9__has-canvas",
-	"zoomOut": "ab73776591f19033__zoomOut",
-	"zoomIn": "_10c071ed4bf0c4f2__zoomIn",
-	"slideFromRight": "_30a8540aba2100e9__slideFromRight",
-	"slideToRight": "aea85e2dfc564485__slideToRight",
-	"slideHeaderFromTop": "_8ad9a41739bd9fbe__slideHeaderFromTop",
-	"slideHeaderToTop": "f56b26b5d5c9bc72__slideHeaderToTop",
-	"slideSidebarFromRight": "a2ba8d5a4515e038__slideSidebarFromRight",
-	"slideSidebarToRight": "_6ddf6cb6adc49ad6__slideSidebarToRight"
+	"layout": "ec570fbb2868f496__layout",
+	"has-full-canvas": "_412c860698817aa8__has-full-canvas",
+	"notices-snackbar": "_1c9a312567e28b20__notices-snackbar",
+	"components-snackbar": "d4a42c38e09753ae__components-snackbar",
+	"sidebar-backdrop": "_8e41abc61ab38a0b__sidebar-backdrop",
+	"sidebar": "_9c70c6016411e369__sidebar",
+	"is-mobile": "b5ec24928c8da36b__is-mobile",
+	"mobile-sidebar-drawer": "ed28d4367377467b__mobile-sidebar-drawer",
+	"layout-single-page": "_452d7ff5ac74eb84__layout-single-page",
+	"canvas": "e6b2ba021c702ffb__canvas",
+	"has-mobile-drawer": "_7cfa87f7a2463610__has-mobile-drawer",
+	"surfaces": "_0ec9efcb29281d50__surfaces",
+	"stage": "a7bbf3aae333d0d8__stage",
+	"inspector": "e674251381793b5f__inspector",
+	"has-canvas": "_15176d330d368459__has-canvas",
+	"zoomOut": "_5a1779b2f2c90caf__zoomOut",
+	"zoomIn": "_4e45a7a3e5f56197__zoomIn",
+	"slideFromRight": "_537b6d2e5041d8b9__slideFromRight",
+	"slideToRight": "db499c91f24ad370__slideToRight",
+	"slideHeaderFromTop": "_6b902826dce37697__slideHeaderFromTop",
+	"slideHeaderToTop": "_8e9025331ac47b17__slideHeaderToTop",
+	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
+	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { useLocation, useMatches: useMatches$1, Outlet: Outlet$1 } = unlock(privateApis);
+const { useLocation, useMatches: useMatches$1, Outlet: Outlet$1 } = unlock(privateApis$3);
+const { UnsavedChangesWarning: UnsavedChangesWarning$1 } = unlock(import_core_data.privateApis);
 function Root() {
 	const matches = useMatches$1();
 	const location = useLocation();
@@ -11857,6 +12328,7 @@ function Root() {
 	}, [location.pathname, isMobileViewport]);
 	const themeColors = (0, import_element.useMemo)(getAdminThemeColors, []);
 	const layoutRef = useSyncBodyBackground();
+	useRouteFocus(layoutRef);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.SlotFillProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Provider, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PluginArea, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_theme.ThemeProvider, {
 		isRoot: true,
 		color: {
@@ -11872,7 +12344,7 @@ function Root() {
 					[style_module_default$2["has-full-canvas"]]: isFullScreen
 				}),
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_editor.UnsavedChangesWarning, {}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UnsavedChangesWarning$1, {}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SavePanel, {}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, { className: style_module_default$2["notices-snackbar"] }),
 					isMobileViewport && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Page.SidebarToggleFill, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
@@ -12047,33 +12519,33 @@ function registerStyle$1(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$1(targetDocument, hash, css);
 }
-registerStyle$1("5af927cba5", "._56935e6282cea626__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){._56935e6282cea626__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){._56935e6282cea626__layout{min-height:calc(100vh - 32px)}body:has(._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas) ._56935e6282cea626__layout{min-height:100vh}}:where(._56935e6282cea626__layout) img{height:auto;max-width:100%}._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar .components-snackbar,._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar .efa1f12116c3fb44__components-snackbar{margin-inline:auto}.a42f10ffa1623b1a__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._24ece5d7d830027c__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._24ece5d7d830027c__sidebar.ea25e130be9dcc55__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}._46722ab62d8eeeca__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._5021a5c25e2952a7__layout-single-page ._46722ab62d8eeeca__mobile-sidebar-drawer{top:46px}._46722ab62d8eeeca__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}._690b80eca9eb9eb6__canvas._47abeba36a2c03ed__has-mobile-drawer{padding-top:65px;position:relative}._52f74c33fd2757fc__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._52f74c33fd2757fc__surfaces{margin:8px}._5021a5c25e2952a7__layout-single-page ._52f74c33fd2757fc__surfaces{margin-top:0;margin-inline-start:0}}._8510aae3042dca12__inspector,.ed02476df88803b9__stage{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._5021a5c25e2952a7__layout-single-page ._8510aae3042dca12__inspector,._5021a5c25e2952a7__layout-single-page .ed02476df88803b9__stage{height:calc(100vh - 46px);top:46px}@media (min-width:782px){._8510aae3042dca12__inspector,.ed02476df88803b9__stage{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._5021a5c25e2952a7__layout-single-page ._8510aae3042dca12__inspector,._5021a5c25e2952a7__layout-single-page .ed02476df88803b9__stage{height:auto}}.ed02476df88803b9__stage{z-index:2}@media (min-width:782px){.ed02476df88803b9__stage{z-index:auto}}._8510aae3042dca12__inspector{z-index:3}@media (min-width:782px){._8510aae3042dca12__inspector{z-index:auto}}._690b80eca9eb9eb6__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._5021a5c25e2952a7__layout-single-page ._690b80eca9eb9eb6__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){._690b80eca9eb9eb6__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._5021a5c25e2952a7__layout-single-page ._690b80eca9eb9eb6__canvas{height:auto}._56935e6282cea626__layout.b4c4ba65515802c9__has-canvas .ed02476df88803b9__stage,._8510aae3042dca12__inspector{max-width:400px}}._690b80eca9eb9eb6__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._52f74c33fd2757fc__surfaces{gap:0;margin:0}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._8510aae3042dca12__inspector,._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas .ed02476df88803b9__stage{display:none}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._5021a5c25e2952a7__layout-single-page ._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{top:46px}@media (min-width:782px){._5021a5c25e2952a7__layout-single-page ._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{top:32px}}@media (max-width:782px){._690b80eca9eb9eb6__canvas:not(._47abeba36a2c03ed__has-mobile-drawer),._8510aae3042dca12__inspector,.ed02476df88803b9__stage{height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}._46722ab62d8eeeca__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){._690b80eca9eb9eb6__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}._690b80eca9eb9eb6__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.ed02476df88803b9__stage{view-transition-name:boot--stage}._8510aae3042dca12__inspector{view-transition-name:boot--inspector}._690b80eca9eb9eb6__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.ed02476df88803b9__stage{view-transition-name:boot-safari--stage}._8510aae3042dca12__inspector{view-transition-name:boot-safari--inspector}._690b80eca9eb9eb6__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(._56935e6282cea626__layout) *{view-transition-name:none!important}}:root:has(._56935e6282cea626__layout)::view-transition-new(root),:root:has(._56935e6282cea626__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(._56935e6282cea626__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas-header),:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas-sidebar),:root:has(._56935e6282cea626__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--canvas),:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--inspector),:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--stage),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--inspector),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-new(boot--inspector),:root:has(._56935e6282cea626__layout)::view-transition-new(boot--stage),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--inspector),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot--stage):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:ab73776591f19033__zoomOut;will-change:transform,opacity}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot--stage):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_10c071ed4bf0c4f2__zoomIn;will-change:transform,opacity}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_30a8540aba2100e9__slideFromRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:aea85e2dfc564485__slideToRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_8ad9a41739bd9fbe__slideHeaderFromTop;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:f56b26b5d5c9bc72__slideHeaderToTop;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:a2ba8d5a4515e038__slideSidebarFromRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:_6ddf6cb6adc49ad6__slideSidebarToRight;will-change:transform}@keyframes ab73776591f19033__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _10c071ed4bf0c4f2__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _30a8540aba2100e9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes aea85e2dfc564485__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _8ad9a41739bd9fbe__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes f56b26b5d5c9bc72__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes a2ba8d5a4515e038__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes _6ddf6cb6adc49ad6__slideSidebarToRight{to{transform:translateX(100%)}}");
+registerStyle$1("a1e6beedc4", ".ec570fbb2868f496__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){.ec570fbb2868f496__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){.ec570fbb2868f496__layout{min-height:calc(100vh - 32px)}body:has(.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas) .ec570fbb2868f496__layout{min-height:100vh}}:where(.ec570fbb2868f496__layout) img{height:auto;max-width:100%}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .components-snackbar,.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .d4a42c38e09753ae__components-snackbar{margin-inline:auto}._8e41abc61ab38a0b__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._9c70c6016411e369__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._9c70c6016411e369__sidebar.b5ec24928c8da36b__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}.ed28d4367377467b__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._452d7ff5ac74eb84__layout-single-page .ed28d4367377467b__mobile-sidebar-drawer{top:46px}.ed28d4367377467b__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}.e6b2ba021c702ffb__canvas._7cfa87f7a2463610__has-mobile-drawer{padding-top:65px;position:relative}._0ec9efcb29281d50__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._0ec9efcb29281d50__surfaces{margin:8px}._452d7ff5ac74eb84__layout-single-page ._0ec9efcb29281d50__surfaces{height:calc(100vh - 40px);margin-top:0;margin-inline-start:0;position:sticky;top:32px}}.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:auto}}.a7bbf3aae333d0d8__stage{z-index:2}@media (min-width:782px){.a7bbf3aae333d0d8__stage{z-index:auto}}.e674251381793b5f__inspector{z-index:3}@media (min-width:782px){.e674251381793b5f__inspector{z-index:auto}}.e6b2ba021c702ffb__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.e6b2ba021c702ffb__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:auto}.e674251381793b5f__inspector,.ec570fbb2868f496__layout._15176d330d368459__has-canvas .a7bbf3aae333d0d8__stage{max-width:400px}}.e6b2ba021c702ffb__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas ._0ec9efcb29281d50__surfaces{gap:0;margin:0}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .a7bbf3aae333d0d8__stage,.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e674251381793b5f__inspector{display:none}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:46px}@media (min-width:782px){._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:32px}}@media (max-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector,.e6b2ba021c702ffb__canvas:not(._7cfa87f7a2463610__has-mobile-drawer){height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}.ed28d4367377467b__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){.e6b2ba021c702ffb__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}.e6b2ba021c702ffb__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.a7bbf3aae333d0d8__stage{view-transition-name:boot--stage}.e674251381793b5f__inspector{view-transition-name:boot--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.a7bbf3aae333d0d8__stage{view-transition-name:boot-safari--stage}.e674251381793b5f__inspector{view-transition-name:boot-safari--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(.ec570fbb2868f496__layout) *{view-transition-name:none!important}}:root:has(.ec570fbb2868f496__layout)::view-transition-new(root),:root:has(.ec570fbb2868f496__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(.ec570fbb2868f496__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-header),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-sidebar),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:_5a1779b2f2c90caf__zoomOut;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_4e45a7a3e5f56197__zoomIn;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_537b6d2e5041d8b9__slideFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:db499c91f24ad370__slideToRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_6b902826dce37697__slideHeaderFromTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:_8e9025331ac47b17__slideHeaderToTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:_08fb3da5295b47f8__slideSidebarFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:a0bb8b58f3887328__slideSidebarToRight;will-change:transform}@keyframes _5a1779b2f2c90caf__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _4e45a7a3e5f56197__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _537b6d2e5041d8b9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes db499c91f24ad370__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _6b902826dce37697__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes _8e9025331ac47b17__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes _08fb3da5295b47f8__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes a0bb8b58f3887328__slideSidebarToRight{to{transform:translateX(100%)}}");
 var style_module_default$1 = {
-	"layout": "_56935e6282cea626__layout",
-	"has-full-canvas": "_8fc7f864ef1ff9d4__has-full-canvas",
-	"notices-snackbar": "_4b753b79328f00f2__notices-snackbar",
-	"components-snackbar": "efa1f12116c3fb44__components-snackbar",
-	"sidebar-backdrop": "a42f10ffa1623b1a__sidebar-backdrop",
-	"sidebar": "_24ece5d7d830027c__sidebar",
-	"is-mobile": "ea25e130be9dcc55__is-mobile",
-	"mobile-sidebar-drawer": "_46722ab62d8eeeca__mobile-sidebar-drawer",
-	"layout-single-page": "_5021a5c25e2952a7__layout-single-page",
-	"canvas": "_690b80eca9eb9eb6__canvas",
-	"has-mobile-drawer": "_47abeba36a2c03ed__has-mobile-drawer",
-	"surfaces": "_52f74c33fd2757fc__surfaces",
-	"stage": "ed02476df88803b9__stage",
-	"inspector": "_8510aae3042dca12__inspector",
-	"has-canvas": "b4c4ba65515802c9__has-canvas",
-	"zoomOut": "ab73776591f19033__zoomOut",
-	"zoomIn": "_10c071ed4bf0c4f2__zoomIn",
-	"slideFromRight": "_30a8540aba2100e9__slideFromRight",
-	"slideToRight": "aea85e2dfc564485__slideToRight",
-	"slideHeaderFromTop": "_8ad9a41739bd9fbe__slideHeaderFromTop",
-	"slideHeaderToTop": "f56b26b5d5c9bc72__slideHeaderToTop",
-	"slideSidebarFromRight": "a2ba8d5a4515e038__slideSidebarFromRight",
-	"slideSidebarToRight": "_6ddf6cb6adc49ad6__slideSidebarToRight"
+	"layout": "ec570fbb2868f496__layout",
+	"has-full-canvas": "_412c860698817aa8__has-full-canvas",
+	"notices-snackbar": "_1c9a312567e28b20__notices-snackbar",
+	"components-snackbar": "d4a42c38e09753ae__components-snackbar",
+	"sidebar-backdrop": "_8e41abc61ab38a0b__sidebar-backdrop",
+	"sidebar": "_9c70c6016411e369__sidebar",
+	"is-mobile": "b5ec24928c8da36b__is-mobile",
+	"mobile-sidebar-drawer": "ed28d4367377467b__mobile-sidebar-drawer",
+	"layout-single-page": "_452d7ff5ac74eb84__layout-single-page",
+	"canvas": "e6b2ba021c702ffb__canvas",
+	"has-mobile-drawer": "_7cfa87f7a2463610__has-mobile-drawer",
+	"surfaces": "_0ec9efcb29281d50__surfaces",
+	"stage": "a7bbf3aae333d0d8__stage",
+	"inspector": "e674251381793b5f__inspector",
+	"has-canvas": "_15176d330d368459__has-canvas",
+	"zoomOut": "_5a1779b2f2c90caf__zoomOut",
+	"zoomIn": "_4e45a7a3e5f56197__zoomIn",
+	"slideFromRight": "_537b6d2e5041d8b9__slideFromRight",
+	"slideToRight": "db499c91f24ad370__slideToRight",
+	"slideHeaderFromTop": "_6b902826dce37697__slideHeaderFromTop",
+	"slideHeaderToTop": "_8e9025331ac47b17__slideHeaderToTop",
+	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
+	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { createLazyRoute, createRouter, createRootRoute, createRoute, RouterProvider, createBrowserHistory, parseHref, useLoaderData } = unlock(privateApis);
+const { createLazyRoute, createRouter, createRootRoute, createRoute, RouterProvider, createBrowserHistory, parseHref, useLoaderData } = unlock(privateApis$3);
 function NotFoundComponent() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: style_module_default$1.stage,
@@ -12298,33 +12770,34 @@ function registerStyle(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle(targetDocument, hash, css);
 }
-registerStyle("5af927cba5", "._56935e6282cea626__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){._56935e6282cea626__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){._56935e6282cea626__layout{min-height:calc(100vh - 32px)}body:has(._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas) ._56935e6282cea626__layout{min-height:100vh}}:where(._56935e6282cea626__layout) img{height:auto;max-width:100%}._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar .components-snackbar,._56935e6282cea626__layout ._4b753b79328f00f2__notices-snackbar .efa1f12116c3fb44__components-snackbar{margin-inline:auto}.a42f10ffa1623b1a__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._24ece5d7d830027c__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._24ece5d7d830027c__sidebar.ea25e130be9dcc55__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}._46722ab62d8eeeca__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._5021a5c25e2952a7__layout-single-page ._46722ab62d8eeeca__mobile-sidebar-drawer{top:46px}._46722ab62d8eeeca__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}._690b80eca9eb9eb6__canvas._47abeba36a2c03ed__has-mobile-drawer{padding-top:65px;position:relative}._52f74c33fd2757fc__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._52f74c33fd2757fc__surfaces{margin:8px}._5021a5c25e2952a7__layout-single-page ._52f74c33fd2757fc__surfaces{margin-top:0;margin-inline-start:0}}._8510aae3042dca12__inspector,.ed02476df88803b9__stage{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._5021a5c25e2952a7__layout-single-page ._8510aae3042dca12__inspector,._5021a5c25e2952a7__layout-single-page .ed02476df88803b9__stage{height:calc(100vh - 46px);top:46px}@media (min-width:782px){._8510aae3042dca12__inspector,.ed02476df88803b9__stage{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._5021a5c25e2952a7__layout-single-page ._8510aae3042dca12__inspector,._5021a5c25e2952a7__layout-single-page .ed02476df88803b9__stage{height:auto}}.ed02476df88803b9__stage{z-index:2}@media (min-width:782px){.ed02476df88803b9__stage{z-index:auto}}._8510aae3042dca12__inspector{z-index:3}@media (min-width:782px){._8510aae3042dca12__inspector{z-index:auto}}._690b80eca9eb9eb6__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._5021a5c25e2952a7__layout-single-page ._690b80eca9eb9eb6__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){._690b80eca9eb9eb6__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._5021a5c25e2952a7__layout-single-page ._690b80eca9eb9eb6__canvas{height:auto}._56935e6282cea626__layout.b4c4ba65515802c9__has-canvas .ed02476df88803b9__stage,._8510aae3042dca12__inspector{max-width:400px}}._690b80eca9eb9eb6__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._52f74c33fd2757fc__surfaces{gap:0;margin:0}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._8510aae3042dca12__inspector,._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas .ed02476df88803b9__stage{display:none}._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._5021a5c25e2952a7__layout-single-page ._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{top:46px}@media (min-width:782px){._5021a5c25e2952a7__layout-single-page ._56935e6282cea626__layout._8fc7f864ef1ff9d4__has-full-canvas ._690b80eca9eb9eb6__canvas{top:32px}}@media (max-width:782px){._690b80eca9eb9eb6__canvas:not(._47abeba36a2c03ed__has-mobile-drawer),._8510aae3042dca12__inspector,.ed02476df88803b9__stage{height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}._46722ab62d8eeeca__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){._690b80eca9eb9eb6__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}._690b80eca9eb9eb6__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.ed02476df88803b9__stage{view-transition-name:boot--stage}._8510aae3042dca12__inspector{view-transition-name:boot--inspector}._690b80eca9eb9eb6__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.ed02476df88803b9__stage{view-transition-name:boot-safari--stage}._8510aae3042dca12__inspector{view-transition-name:boot-safari--inspector}._690b80eca9eb9eb6__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(._56935e6282cea626__layout) *{view-transition-name:none!important}}:root:has(._56935e6282cea626__layout)::view-transition-new(root),:root:has(._56935e6282cea626__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(._56935e6282cea626__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas-header),:root:has(._56935e6282cea626__layout)::view-transition-group(boot--canvas-sidebar),:root:has(._56935e6282cea626__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--canvas),:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--inspector),:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--stage),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--inspector),:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-new(boot--inspector),:root:has(._56935e6282cea626__layout)::view-transition-new(boot--stage),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--inspector),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas),:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot--stage):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:ab73776591f19033__zoomOut;will-change:transform,opacity}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot--stage):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_10c071ed4bf0c4f2__zoomIn;will-change:transform,opacity}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas):only-child,:root:has(._56935e6282cea626__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_30a8540aba2100e9__slideFromRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas):only-child,:root:has(._56935e6282cea626__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:aea85e2dfc564485__slideToRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_8ad9a41739bd9fbe__slideHeaderFromTop;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:f56b26b5d5c9bc72__slideHeaderToTop;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:a2ba8d5a4515e038__slideSidebarFromRight;will-change:transform}:root:has(._56935e6282cea626__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:_6ddf6cb6adc49ad6__slideSidebarToRight;will-change:transform}@keyframes ab73776591f19033__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _10c071ed4bf0c4f2__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _30a8540aba2100e9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes aea85e2dfc564485__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _8ad9a41739bd9fbe__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes f56b26b5d5c9bc72__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes a2ba8d5a4515e038__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes _6ddf6cb6adc49ad6__slideSidebarToRight{to{transform:translateX(100%)}}");
+registerStyle("a1e6beedc4", ".ec570fbb2868f496__layout{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);display:flex;flex-direction:row;height:100%;isolation:isolate;width:100%}@media (min-width:600px){.ec570fbb2868f496__layout{bottom:0;inset-inline-end:0;inset-inline-start:0;min-height:calc(100vh - 46px);position:absolute;top:0}}@media (min-width:782px){.ec570fbb2868f496__layout{min-height:calc(100vh - 32px)}body:has(.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas) .ec570fbb2868f496__layout{min-height:100vh}}:where(.ec570fbb2868f496__layout) img{height:auto;max-width:100%}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar{bottom:var(--wpds-dimension-size-md,32px);box-sizing:border-box;display:flex;flex-direction:column;left:0;padding-inline:16px;pointer-events:none;position:fixed;right:0}.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .components-snackbar,.ec570fbb2868f496__layout ._1c9a312567e28b20__notices-snackbar .d4a42c38e09753ae__components-snackbar{margin-inline:auto}._8e41abc61ab38a0b__sidebar-backdrop{background-color:rgba(0,0,0,.5);bottom:0;cursor:var(--wpds-cursor-control,pointer);inset-inline-end:0;inset-inline-start:0;position:fixed;top:0;z-index:100002}._9c70c6016411e369__sidebar{flex-shrink:0;height:100%;overflow:hidden;position:relative;width:240px}._9c70c6016411e369__sidebar.b5ec24928c8da36b__is-mobile{background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);bottom:0;box-shadow:0 0 8px rgba(0,0,0,.2);inset-inline-start:0;max-width:85vw;position:fixed;top:0;width:300px;z-index:100003}.ed28d4367377467b__mobile-sidebar-drawer{inset-inline-end:0;inset-inline-start:0;position:fixed;top:0}._452d7ff5ac74eb84__layout-single-page .ed28d4367377467b__mobile-sidebar-drawer{top:46px}.ed28d4367377467b__mobile-sidebar-drawer{align-items:center;background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-bottom:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);display:flex;justify-content:flex-start;padding:16px;z-index:3}.e6b2ba021c702ffb__canvas._7cfa87f7a2463610__has-mobile-drawer{padding-top:65px;position:relative}._0ec9efcb29281d50__surfaces{display:flex;flex-grow:1;gap:8px;margin:0}@media (min-width:782px){._0ec9efcb29281d50__surfaces{margin:8px}._452d7ff5ac74eb84__layout-single-page ._0ec9efcb29281d50__surfaces{height:calc(100vh - 40px);margin-top:0;margin-inline-start:0;position:sticky;top:32px}}.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border-radius:0;bottom:0;color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector{border-radius:var(--wpds-border-radius-xl,12px);height:auto;margin:0;position:static;width:auto}._452d7ff5ac74eb84__layout-single-page .a7bbf3aae333d0d8__stage,._452d7ff5ac74eb84__layout-single-page .e674251381793b5f__inspector{height:auto}}.a7bbf3aae333d0d8__stage{z-index:2}@media (min-width:782px){.a7bbf3aae333d0d8__stage{z-index:auto}}.e674251381793b5f__inspector{z-index:3}@media (min-width:782px){.e674251381793b5f__inspector{z-index:auto}}.e6b2ba021c702ffb__canvas{background:var(--wpds-color-background-surface-neutral,#fcfcfc);border:1px solid var(--wpds-color-stroke-surface-neutral-weak,#f0f0f0);border-radius:0;bottom:0;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);flex:1;height:100vh;inset-inline-end:0;inset-inline-start:0;margin:0;overflow-y:auto;position:relative;position:fixed;top:0;width:100vw;z-index:1}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:calc(100vh - 46px);top:46px}@media (min-width:782px){.e6b2ba021c702ffb__canvas{border-radius:var(--wpds-border-radius-xl,12px);height:auto;position:static;width:auto;z-index:auto}._452d7ff5ac74eb84__layout-single-page .e6b2ba021c702ffb__canvas{height:auto}.e674251381793b5f__inspector,.ec570fbb2868f496__layout._15176d330d368459__has-canvas .a7bbf3aae333d0d8__stage{max-width:400px}}.e6b2ba021c702ffb__canvas .interface-interface-skeleton{height:100%;inset-inline-start:0!important;position:relative;top:0!important}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas ._0ec9efcb29281d50__surfaces{gap:0;margin:0}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .a7bbf3aae333d0d8__stage,.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e674251381793b5f__inspector{display:none}.ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{border:none;border-radius:0;bottom:0;box-shadow:none;inset-inline-end:0;inset-inline-start:0;margin:0;max-width:none;overflow:hidden;position:fixed;top:var(--wp-admin--admin-bar--height,0)}._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:46px}@media (min-width:782px){._452d7ff5ac74eb84__layout-single-page .ec570fbb2868f496__layout._412c860698817aa8__has-full-canvas .e6b2ba021c702ffb__canvas{top:32px}}@media (max-width:782px){.a7bbf3aae333d0d8__stage,.e674251381793b5f__inspector,.e6b2ba021c702ffb__canvas:not(._7cfa87f7a2463610__has-mobile-drawer){height:calc(100vh - var(--wp-admin--admin-bar--height, 0px));top:var(--wp-admin--admin-bar--height,0)}.ed28d4367377467b__mobile-sidebar-drawer{top:var(--wp-admin--admin-bar--height,0)}}@media not (prefers-reduced-motion:reduce){.e6b2ba021c702ffb__canvas .interface-interface-skeleton__header{view-transition-name:boot--canvas-header}.e6b2ba021c702ffb__canvas .interface-interface-skeleton__sidebar{view-transition-name:boot--canvas-sidebar}.a7bbf3aae333d0d8__stage{view-transition-name:boot--stage}.e674251381793b5f__inspector{view-transition-name:boot--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot--canvas}@supports (-webkit-hyphens:none) and (not (-moz-appearance:none)){.a7bbf3aae333d0d8__stage{view-transition-name:boot-safari--stage}.e674251381793b5f__inspector{view-transition-name:boot-safari--inspector}.e6b2ba021c702ffb__canvas{view-transition-name:boot-safari--canvas}}}@media (max-width:782px){:root:has(.ec570fbb2868f496__layout) *{view-transition-name:none!important}}:root:has(.ec570fbb2868f496__layout)::view-transition-new(root),:root:has(.ec570fbb2868f496__layout)::view-transition-old(root){animation-duration:.25s}@media not (prefers-reduced-motion:reduce){:root:has(.ec570fbb2868f496__layout) .components-popover:first-of-type{view-transition-name:boot--components-popover}}:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-header),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot--canvas-sidebar),:root:has(.ec570fbb2868f496__layout)::view-transition-group(boot-safari--canvas){z-index:1}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage){width:auto}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage){background:#fff;border-radius:var(--wpds-border-radius-xl,12px);height:100%;object-fit:none;object-position:left top;overflow:hidden;width:100%}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas),:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas){object-position:center top}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--stage):only-child{animation-name:_5a1779b2f2c90caf__zoomOut;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--stage):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--inspector):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--stage):only-child{animation-name:_4e45a7a3e5f56197__zoomIn;will-change:transform,opacity}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot-safari--canvas):only-child{animation-name:_537b6d2e5041d8b9__slideFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas):only-child,:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot-safari--canvas):only-child{animation-name:db499c91f24ad370__slideToRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-header):only-child{animation-name:_6b902826dce37697__slideHeaderFromTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-header):only-child{animation-name:_8e9025331ac47b17__slideHeaderToTop;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-new(boot--canvas-sidebar):only-child{animation-name:_08fb3da5295b47f8__slideSidebarFromRight;will-change:transform}:root:has(.ec570fbb2868f496__layout)::view-transition-old(boot--canvas-sidebar):only-child{animation-name:a0bb8b58f3887328__slideSidebarToRight;will-change:transform}@keyframes _5a1779b2f2c90caf__zoomOut{0%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.9)}}@keyframes _4e45a7a3e5f56197__zoomIn{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}@keyframes _537b6d2e5041d8b9__slideFromRight{0%{transform:translateX(100vw)}to{transform:translateX(0)}}@keyframes db499c91f24ad370__slideToRight{0%{transform:translateX(0)}to{transform:translateX(100vw)}}@keyframes _6b902826dce37697__slideHeaderFromTop{0%{transform:translateY(-100%)}}@keyframes _8e9025331ac47b17__slideHeaderToTop{to{transform:translateY(-100%)}}@keyframes _08fb3da5295b47f8__slideSidebarFromRight{0%{transform:translateX(100%)}}@keyframes a0bb8b58f3887328__slideSidebarToRight{to{transform:translateX(100%)}}");
 var style_module_default = {
-	"layout": "_56935e6282cea626__layout",
-	"has-full-canvas": "_8fc7f864ef1ff9d4__has-full-canvas",
-	"notices-snackbar": "_4b753b79328f00f2__notices-snackbar",
-	"components-snackbar": "efa1f12116c3fb44__components-snackbar",
-	"sidebar-backdrop": "a42f10ffa1623b1a__sidebar-backdrop",
-	"sidebar": "_24ece5d7d830027c__sidebar",
-	"is-mobile": "ea25e130be9dcc55__is-mobile",
-	"mobile-sidebar-drawer": "_46722ab62d8eeeca__mobile-sidebar-drawer",
-	"layout-single-page": "_5021a5c25e2952a7__layout-single-page",
-	"canvas": "_690b80eca9eb9eb6__canvas",
-	"has-mobile-drawer": "_47abeba36a2c03ed__has-mobile-drawer",
-	"surfaces": "_52f74c33fd2757fc__surfaces",
-	"stage": "ed02476df88803b9__stage",
-	"inspector": "_8510aae3042dca12__inspector",
-	"has-canvas": "b4c4ba65515802c9__has-canvas",
-	"zoomOut": "ab73776591f19033__zoomOut",
-	"zoomIn": "_10c071ed4bf0c4f2__zoomIn",
-	"slideFromRight": "_30a8540aba2100e9__slideFromRight",
-	"slideToRight": "aea85e2dfc564485__slideToRight",
-	"slideHeaderFromTop": "_8ad9a41739bd9fbe__slideHeaderFromTop",
-	"slideHeaderToTop": "f56b26b5d5c9bc72__slideHeaderToTop",
-	"slideSidebarFromRight": "a2ba8d5a4515e038__slideSidebarFromRight",
-	"slideSidebarToRight": "_6ddf6cb6adc49ad6__slideSidebarToRight"
+	"layout": "ec570fbb2868f496__layout",
+	"has-full-canvas": "_412c860698817aa8__has-full-canvas",
+	"notices-snackbar": "_1c9a312567e28b20__notices-snackbar",
+	"components-snackbar": "d4a42c38e09753ae__components-snackbar",
+	"sidebar-backdrop": "_8e41abc61ab38a0b__sidebar-backdrop",
+	"sidebar": "_9c70c6016411e369__sidebar",
+	"is-mobile": "b5ec24928c8da36b__is-mobile",
+	"mobile-sidebar-drawer": "ed28d4367377467b__mobile-sidebar-drawer",
+	"layout-single-page": "_452d7ff5ac74eb84__layout-single-page",
+	"canvas": "e6b2ba021c702ffb__canvas",
+	"has-mobile-drawer": "_7cfa87f7a2463610__has-mobile-drawer",
+	"surfaces": "_0ec9efcb29281d50__surfaces",
+	"stage": "a7bbf3aae333d0d8__stage",
+	"inspector": "e674251381793b5f__inspector",
+	"has-canvas": "_15176d330d368459__has-canvas",
+	"zoomOut": "_5a1779b2f2c90caf__zoomOut",
+	"zoomIn": "_4e45a7a3e5f56197__zoomIn",
+	"slideFromRight": "_537b6d2e5041d8b9__slideFromRight",
+	"slideToRight": "db499c91f24ad370__slideToRight",
+	"slideHeaderFromTop": "_6b902826dce37697__slideHeaderFromTop",
+	"slideHeaderToTop": "_8e9025331ac47b17__slideHeaderToTop",
+	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
+	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { useMatches, Outlet } = unlock(privateApis);
+const { useMatches, Outlet } = unlock(privateApis$3);
+const { UnsavedChangesWarning } = unlock(import_core_data.privateApis);
 /**
 * Root component for single page mode (no sidebar).
 * Used when rendering pages within wp-admin without taking over the full page.
@@ -12338,6 +12811,7 @@ function RootSinglePage() {
 	useRouteTitle();
 	const themeColors = (0, import_element.useMemo)(getAdminThemeColors, []);
 	const layoutRef = useSyncBodyBackground();
+	useRouteFocus(layoutRef);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.SlotFillProvider, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PluginArea, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_theme.ThemeProvider, {
 		isRoot: true,
 		color: {
@@ -12353,7 +12827,7 @@ function RootSinglePage() {
 					[style_module_default["has-full-canvas"]]: isFullScreen
 				}),
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_editor.UnsavedChangesWarning, {}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UnsavedChangesWarning, {}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SavePanel, {}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, { className: style_module_default["notices-snackbar"] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {

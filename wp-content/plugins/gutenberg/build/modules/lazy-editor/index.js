@@ -153,6 +153,9 @@ const VALID_SETTINGS = [
 	"spacing.margin",
 	"spacing.padding",
 	"spacing.units",
+	"transform.rotate",
+	"transform.translate",
+	"transform.scale",
 	"typography.fluid",
 	"typography.customFontSize",
 	"typography.defaultFontSizes",
@@ -730,7 +733,7 @@ function getBlockSelector(blockType, target = "root", options = {}) {
 	return null;
 }
 
-// node_modules/.store/colord@2.10.0-Qx66Amv6c9C3nDPQDizV6Q/node_modules/colord/index.mjs
+// node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/index.mjs
 for (var r = {
 	grad: .9,
 	turn: 360,
@@ -739,146 +742,153 @@ for (var r = {
 	return "string" == typeof r ? r.length > 0 : "number" == typeof r;
 }, n = function(r, t, n) {
 	return void 0 === t && (t = 0), void 0 === n && (n = Math.pow(10, t)), Math.round(n * r) / n + 0;
+}, e = function(r) {
+	var t = Math.round(100 * r) / 100;
+	return Math.round(255 * t) === 255 * r ? t : Math.round(1e3 * r) / 1e3;
 }, u = function(r, t, n) {
 	return void 0 === t && (t = 0), void 0 === n && (n = 1), r > n ? n : r > t ? r : t;
-}, e = function(r) {
+}, o = function(r) {
 	return (r = isFinite(r) ? r % 360 : 0) < 0 ? r + 360 : r;
-}, o = function(r, t) {
+}, a = function(r, t) {
 	return void 0 === t && (t = 0), n(r, t) % 360;
-}, a = function(r) {
+}, i = function(r) {
 	return {
 		r: u(r.r, 0, 255),
 		g: u(r.g, 0, 255),
 		b: u(r.b, 0, 255),
 		a: u(r.a)
 	};
-}, i = function(r) {
+}, s = function(r) {
 	return {
 		r: n(r.r),
 		g: n(r.g),
 		b: n(r.b),
-		a: n(r.a, 3)
+		a: e(r.a)
 	};
-}, s = /^#([0-9a-f]{3,8})$/i, d = function(r, t) {
+}, d = /^#([0-9a-f]{3,8})$/i, h = function(r, t) {
 	var n = r.charCodeAt(t);
 	return (15 & n) + 9 * (n >> 6);
-}, h = function(r, t) {
-	return d(r, t) << 4 | d(r, t + 1);
-}, b = [], f = 0; f < 256; f++) b.push((f < 16 ? "0" : "") + f.toString(16));
-var g = function(r) {
+}, f = function(r, t) {
+	return h(r, t) << 4 | h(r, t + 1);
+}, b = [], l = 0; l < 256; l++) b.push((l < 16 ? "0" : "") + l.toString(16));
+var v = function(r) {
 	return b[u(r, 0, 255)];
 };
 var c = function(r) {
-	var t = r.r, n = r.g, u = r.b, e = r.a, o = Math.max(t, n, u), a = o - Math.min(t, n, u), i = a ? o === t ? (n - u) / a : o === n ? 2 + (u - t) / a : 4 + (t - n) / a : 0;
+	var t = r.r, n = r.g, e = r.b, u = r.a, o = Math.max(t, n, e), a = o - Math.min(t, n, e), i = a ? o === t ? (n - e) / a : o === n ? 2 + (e - t) / a : 4 + (t - n) / a : 0;
 	return {
 		h: 60 * (i < 0 ? i + 6 : i),
 		s: o ? a / o * 100 : 0,
 		v: o / 255 * 100,
-		a: e
+		a: u
 	};
 };
-var v = function(r) {
-	var t = r.h, n = r.s, u = r.v, e = r.a;
-	t = t / 360 * 6, n /= 100, u /= 100;
-	var o = Math.floor(t), a = u * (1 - n), i = u * (1 - (t - o) * n), s = u * (1 - (1 - t + o) * n), d = o % 6;
+var g = function(r) {
+	var t = r.h, n = r.s, e = r.v, u = r.a;
+	t = t / 360 * 6, n /= 100, e /= 100;
+	var o = Math.floor(t), a = e * (1 - n), i = e * (1 - (t - o) * n), s = e * (1 - (1 - t + o) * n), d = o % 6, h = function(r) {
+		return Math.round(255e9 * r) / 1e9 + 0;
+	};
 	return {
-		r: 255 * [
-			u,
+		r: h([
+			e,
 			i,
 			a,
 			a,
 			s,
-			u
-		][d],
-		g: 255 * [
+			e
+		][d]),
+		g: h([
 			s,
-			u,
-			u,
+			e,
+			e,
 			i,
 			a,
 			a
-		][d],
-		b: 255 * [
+		][d]),
+		b: h([
 			a,
 			a,
 			s,
-			u,
-			u,
+			e,
+			e,
 			i
-		][d],
-		a: e
-	};
-};
-var l = function(r) {
-	return {
-		h: e(r.h),
-		s: u(r.s, 0, 100),
-		l: u(r.l, 0, 100),
-		a: u(r.a)
+		][d]),
+		a: u
 	};
 };
 var p = function(r) {
 	return {
 		h: o(r.h),
-		s: n(r.s),
-		l: n(r.l),
-		a: n(r.a, 3)
+		s: u(r.s, 0, 100),
+		l: u(r.l, 0, 100),
+		a: u(r.a)
 	};
 };
 var m = function(r) {
-	return v((n = (t = r).s, {
-		h: t.h,
-		s: (n *= ((u = t.l) < 50 ? u : 100 - u) / 100) > 0 ? 2 * n / (u + n) * 100 : 0,
-		v: u + n,
-		a: t.a
-	}));
-	var t, n, u;
+	return {
+		h: a(r.h),
+		s: n(r.s),
+		l: n(r.l),
+		a: e(r.a)
+	};
 };
 var y = function(r) {
+	return g((n = (t = r).s, {
+		h: t.h,
+		s: (n *= ((e = t.l) < 50 ? e : 100 - e) / 100) > 0 ? 2 * n / (e + n) * 100 : 0,
+		v: e + n,
+		a: t.a
+	}));
+	var t, n, e;
+};
+var N = function(r) {
 	return {
 		h: (t = c(r)).h,
-		s: (e = (200 - (n = t.s)) * (u = t.v) / 100) > 0 && e < 200 ? n * u / 100 / (e <= 100 ? e : 200 - e) * 100 : 0,
-		l: e / 2,
+		s: (u = (200 - (n = t.s)) * (e = t.v) / 100) > 0 && u < 200 ? n * e / 100 / (u <= 100 ? u : 200 - u) * 100 : 0,
+		l: u / 2,
 		a: t.a
 	};
-	var t, n, u, e;
+	var t, n, e, u;
 };
-var N = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var x = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s+([+-]?(?:\d*\.\d+|\d+))%\s+([+-]?(?:\d*\.\d+|\d+))%\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var M = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var H = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var $ = {
+var M = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var x = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var H = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var $ = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var w = {
 	string: [
 		[function(r) {
-			if (!s.test(r)) return null;
+			if (!d.test(r)) return null;
 			var t = r.length;
 			return t <= 5 ? {
-				r: 17 * d(r, 1),
-				g: 17 * d(r, 2),
-				b: 17 * d(r, 3),
-				a: 5 === t ? n(17 * d(r, 4) / 255, 2) : 1
+				r: 17 * h(r, 1),
+				g: 17 * h(r, 2),
+				b: 17 * h(r, 3),
+				a: 5 === t ? 17 * h(r, 4) / 255 : 1
 			} : 7 === t || 9 === t ? {
-				r: h(r, 1),
-				g: h(r, 3),
-				b: h(r, 5),
-				a: 9 === t ? n(h(r, 7) / 255, 2) : 1
+				r: f(r, 1),
+				g: f(r, 3),
+				b: f(r, 5),
+				a: 9 === t ? f(r, 7) / 255 : 1
 			} : null;
 		}, "hex"],
 		[function(r) {
-			var t = M.exec(r) || H.exec(r);
-			return t ? t[2] !== t[4] || t[4] !== t[6] ? null : a({
-				r: Number(t[1]) / (t[2] ? 100 / 255 : 1),
-				g: Number(t[3]) / (t[4] ? 100 / 255 : 1),
-				b: Number(t[5]) / (t[6] ? 100 / 255 : 1),
-				a: void 0 === t[7] ? 1 : Number(t[7]) / (t[8] ? 100 : 1)
+			var t = H.exec(r);
+			if (t && (t[2] !== t[4] || t[4] !== t[6])) return null;
+			var n = t || $.exec(r);
+			return n ? i({
+				r: Number(n[1]) / (n[2] ? 100 / 255 : 1),
+				g: Number(n[3]) / (n[4] ? 100 / 255 : 1),
+				b: Number(n[5]) / (n[6] ? 100 / 255 : 1),
+				a: void 0 === n[7] ? 1 : Number(n[7]) / (n[8] ? 100 : 1)
 			}) : null;
 		}, "rgb"],
 		[function(t) {
-			var n = N.exec(t) || x.exec(t);
+			var n = M.exec(t) || x.exec(t);
 			if (!n) return null;
-			var u, e;
-			return m(l({
-				h: (u = n[1], e = n[2], void 0 === e && (e = "deg"), Number(u) * (r[e] || 1)),
+			var e, u;
+			return y(p({
+				h: (e = n[1], u = n[2], void 0 === u && (u = "deg"), Number(e) * (r[u.toLowerCase()] || 1)),
 				s: Number(n[3]),
 				l: Number(n[4]),
 				a: void 0 === n[5] ? 1 : Number(n[5]) / (n[6] ? 100 : 1)
@@ -887,37 +897,37 @@ var $ = {
 	],
 	object: [
 		[function(r) {
-			var n = r.r, u = r.g, e = r.b, o = r.a, i = void 0 === o ? 1 : o;
-			return t(n) && t(u) && t(e) ? a({
+			var n = r.r, e = r.g, u = r.b, o = r.a, a = void 0 === o ? 1 : o;
+			return t(n) && t(e) && t(u) ? i({
 				r: Number(n),
-				g: Number(u),
-				b: Number(e),
-				a: Number(i)
+				g: Number(e),
+				b: Number(u),
+				a: Number(a)
 			}) : null;
 		}, "rgb"],
 		[function(r) {
-			var n = r.h, u = r.s, e = r.l, o = r.a, a = void 0 === o ? 1 : o;
-			if (!t(n) || !t(u) || !t(e)) return null;
-			return m(l({
+			var n = r.h, e = r.s, u = r.l, o = r.a, a = void 0 === o ? 1 : o;
+			if (!t(n) || !t(e) || !t(u)) return null;
+			return y(p({
 				h: Number(n),
-				s: Number(u),
-				l: Number(e),
+				s: Number(e),
+				l: Number(u),
 				a: Number(a)
 			}));
 		}, "hsl"],
 		[function(r) {
-			var n = r.h, o = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
-			if (!t(n) || !t(o) || !t(a)) return null;
-			return v(function(r) {
+			var n = r.h, e = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
+			if (!t(n) || !t(e) || !t(a)) return null;
+			return g(function(r) {
 				return {
-					h: e(r.h),
+					h: o(r.h),
 					s: u(r.s, 0, 100),
 					v: u(r.v, 0, 100),
 					a: u(r.a)
 				};
 			}({
 				h: Number(n),
-				s: Number(o),
+				s: Number(e),
 				v: Number(a),
 				a: Number(s)
 			}));
@@ -926,38 +936,38 @@ var $ = {
 };
 var j = function(r, t) {
 	for (var n = 0; n < t.length; n++) {
-		var u = t[n][0](r);
-		if (u) return [u, t[n][1]];
+		var e = t[n][0](r);
+		if (e) return [e, t[n][1]];
 	}
 	return [null, void 0];
 };
-var w = function(r) {
-	return "string" == typeof r ? j(r.trim(), $.string) : "object" == typeof r && null !== r ? j(r, $.object) : [null, void 0];
+var S = function(r) {
+	return "string" == typeof r ? j(r.trim(), w.string) : "object" == typeof r && null !== r ? j(r, w.object) : [null, void 0];
 };
-var k = function(r, t) {
-	var n = y(r);
+var C = function(r, t, n) {
+	var e = N(r);
 	return {
-		h: n.h,
-		s: u(n.s + 100 * t, 0, 100),
-		l: n.l,
-		a: n.a
+		h: e.h,
+		s: u(e.s + t * (n ? e.s : 100), 0, 100),
+		l: e.l,
+		a: e.a
 	};
 };
 var E = function(r) {
 	return (299 * r.r + 587 * r.g + 114 * r.b) / 1e3 / 255;
 };
-var R = function(r, t) {
-	var n = y(r);
+var L = function(r, t, n) {
+	var e = N(r);
 	return {
-		h: n.h,
-		s: n.s,
-		l: u(n.l + 100 * t, 0, 100),
-		a: n.a
+		h: e.h,
+		s: e.s,
+		l: u(e.l + t * (n ? e.l : 100), 0, 100),
+		a: e.a
 	};
 };
-var q = function() {
+var R = function() {
 	function r(r) {
-		this.parsed = w(r)[0], this.rgba = this.parsed || {
+		this.parsed = S(r)[0], this.rgba = this.parsed || {
 			r: 0,
 			g: 0,
 			b: 0,
@@ -973,68 +983,68 @@ var q = function() {
 	}, r.prototype.isLight = function() {
 		return E(this.rgba) >= .5;
 	}, r.prototype.toHex = function() {
-		return r = i(this.rgba), t = r.r, u = r.g, e = r.b, a = (o = r.a) < 1 ? g(n(255 * o)) : "", "#" + g(t) + g(u) + g(e) + a;
-		var r, t, u, e, o, a;
+		return r = s(this.rgba), t = r.r, e = r.g, u = r.b, a = (o = r.a) < 1 ? v(n(255 * o)) : "", "#" + v(t) + v(e) + v(u) + a;
+		var r, t, e, u, o, a;
 	}, r.prototype.toRgb = function() {
-		return i(this.rgba);
+		return s(this.rgba);
 	}, r.prototype.toRgbString = function() {
-		return r = i(this.rgba), t = r.r, n = r.g, u = r.b, (e = r.a) < 1 ? "rgba(" + t + ", " + n + ", " + u + ", " + e + ")" : "rgb(" + t + ", " + n + ", " + u + ")";
-		var r, t, n, u, e;
+		return r = s(this.rgba), t = r.r, n = r.g, e = r.b, (u = r.a) < 1 ? "rgba(" + t + ", " + n + ", " + e + ", " + u + ")" : "rgb(" + t + ", " + n + ", " + e + ")";
+		var r, t, n, e, u;
 	}, r.prototype.toHsl = function() {
-		return p(y(this.rgba));
+		return m(N(this.rgba));
 	}, r.prototype.toHslString = function() {
-		return r = p(y(this.rgba)), t = r.h, n = r.s, u = r.l, (e = r.a) < 1 ? "hsla(" + t + ", " + n + "%, " + u + "%, " + e + ")" : "hsl(" + t + ", " + n + "%, " + u + "%)";
-		var r, t, n, u, e;
+		return r = m(N(this.rgba)), t = r.h, n = r.s, e = r.l, (u = r.a) < 1 ? "hsla(" + t + ", " + n + "%, " + e + "%, " + u + ")" : "hsl(" + t + ", " + n + "%, " + e + "%)";
+		var r, t, n, e, u;
 	}, r.prototype.toHsv = function() {
 		return r = c(this.rgba), {
-			h: o(r.h),
+			h: a(r.h),
 			s: n(r.s),
 			v: n(r.v),
-			a: n(r.a, 3)
+			a: e(r.a)
 		};
 		var r;
 	}, r.prototype.invert = function() {
-		return A({
+		return q({
 			r: 255 - (r = this.rgba).r,
 			g: 255 - r.g,
 			b: 255 - r.b,
 			a: r.a
 		});
 		var r;
-	}, r.prototype.saturate = function(r) {
-		return void 0 === r && (r = .1), A(k(this.rgba, r));
-	}, r.prototype.desaturate = function(r) {
-		return void 0 === r && (r = .1), A(k(this.rgba, -r));
+	}, r.prototype.saturate = function(r, t) {
+		return void 0 === r && (r = .1), q(C(this.rgba, r, null == t ? void 0 : t.relative));
+	}, r.prototype.desaturate = function(r, t) {
+		return void 0 === r && (r = .1), q(C(this.rgba, -r, null == t ? void 0 : t.relative));
 	}, r.prototype.grayscale = function() {
-		return A(k(this.rgba, -1));
-	}, r.prototype.lighten = function(r) {
-		return void 0 === r && (r = .1), A(R(this.rgba, r));
-	}, r.prototype.darken = function(r) {
-		return void 0 === r && (r = .1), A(R(this.rgba, -r));
+		return q(C(this.rgba, -1));
+	}, r.prototype.lighten = function(r, t) {
+		return void 0 === r && (r = .1), q(L(this.rgba, r, null == t ? void 0 : t.relative));
+	}, r.prototype.darken = function(r, t) {
+		return void 0 === r && (r = .1), q(L(this.rgba, -r, null == t ? void 0 : t.relative));
 	}, r.prototype.rotate = function(r) {
-		return void 0 === r && (r = 15), this.hue(y(this.rgba).h + r);
+		return void 0 === r && (r = 15), this.hue(N(this.rgba).h + r);
 	}, r.prototype.alpha = function(r) {
-		return "number" == typeof r ? A({
+		return "number" == typeof r ? q({
 			r: (t = this.rgba).r,
 			g: t.g,
 			b: t.b,
 			a: r
-		}) : n(this.rgba.a, 3);
+		}) : e(this.rgba.a);
 		var t;
 	}, r.prototype.hue = function(r) {
-		var t = y(this.rgba);
-		return "number" == typeof r ? A({
+		var t = N(this.rgba);
+		return "number" == typeof r ? q({
 			h: r,
 			s: t.s,
 			l: t.l,
 			a: t.a
-		}) : o(t.h);
+		}) : a(t.h);
 	}, r.prototype.isEqual = function(r) {
-		return this.toHex() === A(r).toHex();
+		return this.toHex() === q(r).toHex();
 	}, r;
 }();
-var A = function(r) {
-	return r instanceof q ? r : new q(r);
+var q = function(r) {
+	return r instanceof R ? r : new R(r);
 };
 
 // packages/global-styles-engine/build-module/utils/duotone.mjs
@@ -1053,7 +1063,7 @@ function getValuesFromColors(colors = []) {
 		a: []
 	};
 	colors.forEach((color) => {
-		const rgbColor = A(color).toRgb();
+		const rgbColor = q(color).toRgb();
 		values.r.push(rgbColor.r / 255);
 		values.g.push(rgbColor.g / 255);
 		values.b.push(rgbColor.b / 255);
@@ -1407,6 +1417,19 @@ function getResponsiveMediaQueries(configOrSettings) {
 	if (breakpoints.mobile) mediaQueries["@mobile"] = `@media (width <= ${breakpoints.mobile})`;
 	if (breakpoints.tablet) mediaQueries["@tablet"] = breakpoints.mobile ? `@media (${breakpoints.mobile} < width <= ${breakpoints.tablet})` : `@media (width <= ${breakpoints.tablet})`;
 	return mediaQueries;
+}
+
+// packages/global-styles-engine/build-module/utils/transform.mjs
+const ZERO_ANGLE_PATTERN = /^[+-]?(?:0+(?:\.0+)?|\.0+)(?:deg|grad|rad|turn)?$/i;
+/**
+* Checks whether a rotation is a zero angle, such as `0`, `0deg` or `-0turn`,
+* which turns nothing.
+*
+* @param rotate Rotation value.
+* @return Whether the rotation is a zero angle.
+*/
+function isZeroRotation(rotate) {
+	return typeof rotate === "string" && ZERO_ANGLE_PATTERN.test(rotate);
 }
 
 // packages/global-styles-engine/build-module/core/render.mjs
@@ -1787,7 +1810,8 @@ const STYLE_KEYS = [
 	"filter",
 	"outline",
 	"shadow",
-	"background"
+	"background",
+	"transform"
 ];
 function pickStyleKeys(treeToPickFrom, responsiveMediaQueries) {
 	return pickStyleAndPseudoKeys(treeToPickFrom, void 0, responsiveMediaQueries);
@@ -1816,9 +1840,14 @@ function getPseudoStyleNodes(node) {
 	return pseudoSelectors.flatMap((pseudoSelector) => {
 		const pseudoStyles = styles?.[pseudoSelector];
 		if (!pseudoStyles || typeof pseudoStyles !== "object") return [];
+		const defaultPseudoStyles = name && mediaQuery ? baseStyles?.[0]?.[pseudoSelector] : null;
 		return [{
 			styles: JSON.parse(JSON.stringify(pseudoStyles)),
-			baseStyles: [sourceStyles ?? styles, ...baseStyles ?? []],
+			baseStyles: [
+				...defaultPseudoStyles ? [defaultPseudoStyles] : [],
+				sourceStyles ?? styles,
+				...baseStyles ?? []
+			],
 			sourceStyles: sourceStyles?.[pseudoSelector],
 			selector,
 			selectorSuffix: pseudoSelector,
@@ -2107,6 +2136,48 @@ const generateCustomProperties = (tree, blockSelectors) => {
 	}
 	return ruleset;
 };
+const FIT_CONTENT_EXCLUSIONS = ":not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)";
+const TEXT_ALIGN_MARGINS = {
+	center: "margin-left: auto !important;margin-right: auto !important;",
+	right: "margin-left: auto !important;",
+	left: "margin-right: auto !important;"
+};
+/**
+* Returns a ruleset that fits a rotated block to its content, like the
+* `.has-rotation` rule in the block library common styles. Only children
+* of a flow layout fit, since other layouts and classic themes set margins
+* that would move the narrower box. A block with its own rotation is
+* skipped: `.has-rotation` fits it, and `0deg` keeps its full width.
+* The fitted box moves to where its text alignment puts the text.
+* Mirror of `get_rotation_fit_content_ruleset()` in PHP.
+*
+* @param selector     Block or block style variation selector.
+* @param declarations The node's declarations.
+* @param nodes        The node and the nodes it layers over, nearest first.
+* @param blockName    Block name, whose `transform.fitContent` support opts in.
+* @return The ruleset, or an empty string.
+*/
+function getRotationFitContentRuleset(selector, declarations, nodes, blockName) {
+	const getDeclaration = (property) => declarations.find((declaration) => declaration.startsWith(`${property}:`))?.slice(property.length + 1).trim();
+	const rotate = getDeclaration("rotate");
+	if (!rotate && !getDeclaration("text-align") || nodes.some((node) => node?.dimensions?.width !== void 0) || !(0, import_blocks.getBlockSupport)(blockName, "transform.fitContent", false)) return "";
+	let ruleset = "";
+	if (rotate && !isZeroRotation(rotate)) {
+		const fitSelector = `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not([style*="rotate:"])`)})`;
+		ruleset += `${fitSelector}{width: fit-content;}`;
+		Object.entries(TEXT_ALIGN_MARGINS).forEach(([textAlign, margins]) => {
+			ruleset += `${fitSelector}:where(.has-text-align-${textAlign}){${margins}}`;
+		});
+	}
+	const findNearest = (getValue) => nodes.map(getValue).find((value) => value !== void 0);
+	const textAlign = findNearest((node) => node?.typography?.textAlign);
+	if (typeof textAlign === "string" && Object.hasOwn(TEXT_ALIGN_MARGINS, textAlign)) {
+		const nearestRotate = rotate ?? findNearest((node) => node?.transform?.rotate);
+		const rotated = nearestRotate !== void 0 && !isZeroRotation(nearestRotate) ? ":where(.has-rotation, :not([style*=\"rotate:\"]))" : ".has-rotation";
+		ruleset += `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not(.has-text-align-left):not(.has-text-align-center):not(.has-text-align-right)${rotated}`)}){${TEXT_ALIGN_MARGINS[textAlign]}}`;
+	}
+	return ruleset;
+}
 /**
 * Renders CSS rules for a single style node.
 *
@@ -2125,7 +2196,7 @@ const generateCustomProperties = (tree, blockSelectors) => {
 * @return Rendered CSS rules for the node.
 */
 function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles, hasBlockGapSupport, hasFallbackGapSupport, disableRootPadding }) {
-	const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, variationName } = node;
+	const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, elementName, variationName } = node;
 	let ruleset = "";
 	const effectiveSelector = selectorSuffix ? appendToSelector(selector, selectorSuffix) : selector;
 	const textClipEscapes = getStateTextClipEscapes(sourceStyles ?? styles, baseStyles);
@@ -2170,13 +2241,15 @@ function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles
 		hasFallbackGapSupport,
 		fallbackGapValue
 	});
-	const styleDeclarations = [...getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding), ...ownTextClipEscapes];
+	const declarations = getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding);
+	const styleDeclarations = [...declarations, ...ownTextClipEscapes];
 	if (styleDeclarations?.length) {
 		let generalSelector = `:root :where(${effectiveSelector})`;
 		if (skipSelectorWrapper) generalSelector = effectiveSelector;
 		else if (selectorSuffix) generalSelector = getPseudoRuleSelector(selector, selectorSuffix);
 		ruleset += `${generalSelector}{${styleDeclarations.join(";")};}`;
 	}
+	if (name && !elementName && !selectorSuffix) ruleset += getRotationFitContentRuleset(effectiveSelector, declarations, [sourceStyles ?? styles, ...baseStyles ?? []], name);
 	if (styles?.css) {
 		const cssFeatureSelector = featureSelectors && typeof featureSelectors === "object" ? featureSelectors.css : void 0;
 		let resolvedCssSelector;
@@ -2699,7 +2772,7 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 
 // packages/lazy-editor/build-module/components/editor/index.mjs
 var import_jsx_runtime = require_jsx_runtime();
-const { Editor: PrivateEditor, BackButton, PreferencesModal, ToolsMoreMenuGroup, SiteExport } = unlock(import_editor.privateApis);
+const { Editor: PrivateEditor, BackButton, PreferencesModal, ToolsMoreMenuGroup, SiteExport, UploadProgressSnackbar } = unlock(import_editor.privateApis);
 /**
 * Lazy-loading editor component that handles asset loading and settings initialization.
 *
@@ -2743,7 +2816,7 @@ function Editor({ postType, postId, settings, backButton, onActionPerformed, ini
 		},
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PrivateEditor, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PrivateEditor, {
 		postType: resolvedPostType,
 		postId: resolvedPostId,
 		templateId,
@@ -2757,7 +2830,7 @@ function Editor({ postType, postId, settings, backButton, onActionPerformed, ini
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreferencesModal, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolsMoreMenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteExport, {}) })
 		]
-	});
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UploadProgressSnackbar, {})] });
 }
 
 // \0wp-global:@wordpress/block-editor

@@ -130,6 +130,18 @@
   outline: 1px solid transparent;
 }
 
+.block-library-utils__media-control__inspector-icon-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.block-library-utils__media-control__inspector-icon-indicator svg {
+  flex-shrink: 0;
+}
+
 .block-library-utils__media-control__reset {
   position: absolute;
   left: 0;
@@ -996,7 +1008,7 @@ html :where(.wp-block-column) {
 }
 
 .wp-block-icon__inserter-grid-icons-list-item-title {
-  font-size: 12px;
+  font-size: var(--wpds-typography-font-size-sm, 12px);
   padding: 4px 4px 8px;
   overflow-wrap: break-word;
 }
@@ -1058,6 +1070,10 @@ figure.wp-block-image:not(.wp-block) {
 }
 .wp-block-image .components-resizable-box__handle {
   pointer-events: auto;
+}
+
+.is-root-container:has(.wp-block-image .components-resizable-box__container) {
+  overflow-x: clip;
 }
 
 .wp-block-image__placeholder {
@@ -1217,7 +1233,7 @@ figure.wp-block-image:not(.wp-block) {
 }
 .wp-block-more .rich-text {
   position: relative;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
@@ -1413,7 +1429,7 @@ figure.wp-block-image:not(.wp-block) {
   display: flex;
   align-items: center;
   min-width: 96px;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
 .wp-block-navigation.is-selected .wp-block-navigation-placeholder__preview {
@@ -1507,7 +1523,7 @@ figure.wp-block-image:not(.wp-block) {
 
 .wp-block-navigation-placeholder__actions {
   display: flex;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   gap: 6px;
   align-items: center;
@@ -1960,7 +1976,7 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
   white-space: nowrap;
 }
 .wp-block-nextpage > span {
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   position: relative;
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
@@ -2118,7 +2134,7 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
 }
 @media (min-width: 600px) {
   .blocks-shortcode__textarea {
-    font-size: 13px !important;
+    font-size: var(--wpds-typography-font-size-md, 13px) !important;
   }
 }
 .blocks-shortcode__textarea:focus {
@@ -2663,7 +2679,7 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
   border-radius: 50%;
   position: relative;
   background: var(--wp-admin-theme-color);
-  border-color: var(--wp-admin-theme-color);
+  border-color: #fff;
   border-style: solid;
   color: #fff;
 }

@@ -3,18 +3,18 @@
 "use strict";
 // \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 
 // packages/upload-media/build-module/store/types.mjs
@@ -37,6 +37,8 @@
 		Type["RevokeBlobUrls"] = "REVOKE_BLOB_URLS";
 		Type["UpdateProgress"] = "UPDATE_PROGRESS";
 		Type["AccumulateSubSize"] = "ACCUMULATE_SUB_SIZE";
+		Type["RecordSubSizeError"] = "RECORD_SUB_SIZE_ERROR";
+		Type["AddWarning"] = "ADD_WARNING";
 		Type["UpdateSettings"] = "UPDATE_SETTINGS";
 		return Type;
 	}({});
@@ -61,6 +63,54 @@
 		OperationType["DetectUltraHdr"] = "DETECT_ULTRAHDR";
 		return OperationType;
 	}({});
+
+// packages/upload-media/build-module/upload-error.mjs
+/**
+	* Error codes for upload operations.
+	*
+	* These codes categorize the different types of failures that can occur
+	* during the upload process, enabling user-friendly error messages.
+	*/
+	let ErrorCode = /* @__PURE__ */ function(ErrorCode) {
+		ErrorCode["EMPTY_FILE"] = "EMPTY_FILE";
+		ErrorCode["SIZE_ABOVE_LIMIT"] = "SIZE_ABOVE_LIMIT";
+		ErrorCode["MIME_TYPE_NOT_SUPPORTED"] = "MIME_TYPE_NOT_SUPPORTED";
+		ErrorCode["MIME_TYPE_NOT_ALLOWED_FOR_USER"] = "MIME_TYPE_NOT_ALLOWED_FOR_USER";
+		ErrorCode["HEIC_DECODE_ERROR"] = "HEIC_DECODE_ERROR";
+		ErrorCode["IMAGE_TRANSCODING_ERROR"] = "IMAGE_TRANSCODING_ERROR";
+		ErrorCode["IMAGE_ROTATION_ERROR"] = "IMAGE_ROTATION_ERROR";
+		ErrorCode["MEDIA_TRANSCODING_ERROR"] = "MEDIA_TRANSCODING_ERROR";
+		ErrorCode["GIF_TRANSCODING_ERROR"] = "GIF_TRANSCODING_ERROR";
+		ErrorCode["MEDIA_FINALIZE_ERROR"] = "MEDIA_FINALIZE_ERROR";
+		ErrorCode["STORAGE_LIMIT_REACHED"] = "STORAGE_LIMIT_REACHED";
+		ErrorCode["GENERAL"] = "GENERAL";
+		return ErrorCode;
+	}({});
+	/**
+	* MediaError class.
+	*
+	* Small wrapper around the `Error` class
+	* to hold an error code and a reference to a file object.
+	*/
+	var UploadError = class extends Error {
+		code;
+		file;
+		constructor({ code, message, file, cause }) {
+			super(message, { cause });
+			Object.setPrototypeOf(this, new.target.prototype);
+			this.code = code;
+			this.file = file;
+		}
+	};
+	/**
+	* Tells whether an error is the site's storage limit rejecting a file.
+	*
+	* @param error The error to check.
+	* @return Whether the storage limit caused the error.
+	*/
+	function isStorageLimitError(error) {
+		return error?.code === "STORAGE_LIMIT_REACHED";
+	}
 
 // packages/upload-media/build-module/store/constants.mjs
 	const STORE_NAME = "core/upload-media";
@@ -112,7 +162,8 @@
 			maxConcurrentImageProcessing: 2,
 			retry: { ...DEFAULT_RETRY_SETTINGS }
 		},
-		failureCount: 0
+		failureCount: 0,
+		warnings: []
 	};
 	function reducer(state = DEFAULT_STATE, action = { type: Type.Unknown }) {
 		switch (action.type) {
@@ -249,6 +300,20 @@
 					subSizes: [...item.subSizes || [], action.subSize]
 				} : item)
 			};
+			case Type.RecordSubSizeError: return {
+				...state,
+				queue: state.queue.map((item) => {
+					if (item.id !== action.id) return item;
+					return item.subSizeError && (isStorageLimitError(item.subSizeError) || !isStorageLimitError(action.error)) ? item : {
+						...item,
+						subSizeError: action.error
+					};
+				})
+			};
+			case Type.AddWarning: return {
+				...state,
+				warnings: [...state.warnings, action.warning]
+			};
 			case Type.UpdateSettings: return {
 				...state,
 				settings: {
@@ -335,6 +400,7 @@
 		getPendingImageProcessing: () => getPendingImageProcessing,
 		getPendingUploads: () => getPendingUploads,
 		getPendingVideoProcessing: () => getPendingVideoProcessing,
+		getWarnings: () => getWarnings,
 		hasPendingItemsByParentId: () => hasPendingItemsByParentId,
 		isBatchUploaded: () => isBatchUploaded,
 		isPaused: () => isPaused
@@ -363,6 +429,19 @@
 	*/
 	function getFailureCount(state) {
 		return state.failureCount;
+	}
+	/**
+	* Returns the uploads that succeeded without all of their sub-sizes.
+	*
+	* The list only ever grows, so consumers keep track of how many they have
+	* already handled.
+	*
+	* @param state Upload state.
+	*
+	* @return Upload warnings since the editor loaded.
+	*/
+	function getWarnings(state) {
+		return state.warnings;
 	}
 	/**
 	* Returns a specific item given its unique ID.
@@ -515,20 +594,20 @@
 		return state.queue.find((i) => i.id === id)?.progress;
 	}
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/stringify.js
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/stringify.js
 	const byteToHex = [];
 	for (let i = 0; i < 256; ++i) byteToHex.push((i + 256).toString(16).slice(1));
 	function unsafeStringify(arr, offset = 0) {
 		return (byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + "-" + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + "-" + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + "-" + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + "-" + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]]).toLowerCase();
 	}
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/rng.js
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/rng.js
 	const rnds8 = /* @__PURE__ */ new Uint8Array(16);
 	function rng() {
 		return crypto.getRandomValues(rnds8);
 	}
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/v4.js
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/v4.js
 	function v4(options, buf, offset) {
 		if (!buf && !options && crypto.randomUUID) return crypto.randomUUID();
 		return _v4(options, buf, offset);
@@ -790,7 +869,7 @@
 	* memory. A generous ~1.5 GiB budget acts as a backstop against extreme sizes
 	* while leaving the vast majority of real-world uploads on the client.
 	*/
-	const BASELINE_MEMORY_BUDGET = 1610612736;
+	const BASELINE_MEMORY_BUDGET = 0x60000000;
 	/**
 	* Determines whether an image is too large to process client-side.
 	*
@@ -1105,8 +1184,7 @@
 		const { vipsEncodePixelsAsJpeg: encodePixelsAsJpeg } = await loadVipsModule();
 		const ctx = canvas.getContext("2d");
 		if (!ctx) throw new Error("Could not get canvas 2d context");
-		const pixels = ctx.getImageData(0, 0, width, height).data.buffer;
-		const buffer = await encodePixelsAsJpeg(id, pixels, width, height, {
+		const buffer = await encodePixelsAsJpeg(id, ctx.getImageData(0, 0, width, height).data.buffer, width, height, {
 			quality,
 			metadataSource: await source.arrayBuffer()
 		});
@@ -1472,44 +1550,6 @@
 		} catch {}
 	}
 
-// packages/upload-media/build-module/upload-error.mjs
-/**
-	* Error codes for upload operations.
-	*
-	* These codes categorize the different types of failures that can occur
-	* during the upload process, enabling user-friendly error messages.
-	*/
-	let ErrorCode = /* @__PURE__ */ function(ErrorCode) {
-		ErrorCode["EMPTY_FILE"] = "EMPTY_FILE";
-		ErrorCode["SIZE_ABOVE_LIMIT"] = "SIZE_ABOVE_LIMIT";
-		ErrorCode["MIME_TYPE_NOT_SUPPORTED"] = "MIME_TYPE_NOT_SUPPORTED";
-		ErrorCode["MIME_TYPE_NOT_ALLOWED_FOR_USER"] = "MIME_TYPE_NOT_ALLOWED_FOR_USER";
-		ErrorCode["HEIC_DECODE_ERROR"] = "HEIC_DECODE_ERROR";
-		ErrorCode["IMAGE_TRANSCODING_ERROR"] = "IMAGE_TRANSCODING_ERROR";
-		ErrorCode["IMAGE_ROTATION_ERROR"] = "IMAGE_ROTATION_ERROR";
-		ErrorCode["MEDIA_TRANSCODING_ERROR"] = "MEDIA_TRANSCODING_ERROR";
-		ErrorCode["GIF_TRANSCODING_ERROR"] = "GIF_TRANSCODING_ERROR";
-		ErrorCode["MEDIA_FINALIZE_ERROR"] = "MEDIA_FINALIZE_ERROR";
-		ErrorCode["GENERAL"] = "GENERAL";
-		return ErrorCode;
-	}({});
-	/**
-	* MediaError class.
-	*
-	* Small wrapper around the `Error` class
-	* to hold an error code and a reference to a file object.
-	*/
-	var UploadError = class extends Error {
-		code;
-		file;
-		constructor({ code, message, file, cause }) {
-			super(message, { cause });
-			Object.setPrototypeOf(this, new.target.prototype);
-			this.code = code;
-			this.file = file;
-		}
-	};
-
 // packages/upload-media/build-module/validate-mime-type.mjs
 /**
 	* Verifies if the caller (e.g. a block) supports this mime type.
@@ -1525,7 +1565,11 @@
 		});
 		if (file.type && !isAllowedType) throw new UploadError({
 			code: ErrorCode.MIME_TYPE_NOT_SUPPORTED,
-			message: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s: Sorry, this file type is not supported here."), file.name),
+			message: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: file name. */
+				(0, _wordpress_i18n.__)("%s: Sorry, this file type is not supported here."),
+				file.name
+			),
 			file
 		});
 	}
@@ -1562,7 +1606,11 @@
 		const isAllowedMimeTypeForUser = allowedMimeTypesForUser.includes(file.type);
 		if (file.type && !isAllowedMimeTypeForUser) throw new UploadError({
 			code: ErrorCode.MIME_TYPE_NOT_ALLOWED_FOR_USER,
-			message: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s: Sorry, you are not allowed to upload this file type."), file.name),
+			message: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: file name. */
+				(0, _wordpress_i18n.__)("%s: Sorry, you are not allowed to upload this file type."),
+				file.name
+			),
 			file
 		});
 	}
@@ -1577,12 +1625,20 @@
 	function validateFileSize(file, maxUploadFileSize) {
 		if (file.size <= 0) throw new UploadError({
 			code: ErrorCode.EMPTY_FILE,
-			message: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s: This file is empty."), file.name),
+			message: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: file name. */
+				(0, _wordpress_i18n.__)("%s: This file is empty."),
+				file.name
+			),
 			file
 		});
 		if (maxUploadFileSize && file.size > maxUploadFileSize) throw new UploadError({
 			code: ErrorCode.SIZE_ABOVE_LIMIT,
-			message: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s: This file exceeds the maximum upload size for this site."), file.name),
+			message: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: file name. */
+				(0, _wordpress_i18n.__)("%s: This file exceeds the maximum upload size for this site."),
+				file.name
+			),
 			file
 		});
 	}
@@ -1688,9 +1744,15 @@
 				const parentItem = select.getItem(parentId);
 				if (parentItem) {
 					const isOptionalCompanion = item.additionalData?.image_size === "animated_video" || item.additionalData?.image_size === "animated_video_poster";
+					if (!silent && error && !isOptionalCompanion) dispatch({
+						type: Type.RecordSubSizeError,
+						id: parentId,
+						error
+					});
+					const isOutOfStorage = isStorageLimitError(error) || isStorageLimitError(parentItem.subSizeError);
 					if (select.hasPendingItemsByParentId(parentId)) {
 						if (parentItem.operations && parentItem.operations.length > 0) dispatch.processItem(parentId);
-					} else if (parentItem.subSizes && parentItem.subSizes.length > 0 || isOptionalCompanion) {
+					} else if (parentItem.subSizes && parentItem.subSizes.length > 0 || isOptionalCompanion || isOutOfStorage) {
 						if (parentItem.operations && parentItem.operations.length > 0) dispatch.processItem(parentId);
 					} else {
 						const parentAttachmentId = parentItem.attachment?.id;
@@ -1994,8 +2056,7 @@
 		r.pos += 3;
 		const entryCount = version === 0 ? r.u16() : r.u32();
 		const itemTypes = /* @__PURE__ */ new Map();
-		const entriesStart = r.pos;
-		const infeBoxes = findBoxes(r, entriesStart, box.offset + box.size);
+		const infeBoxes = findBoxes(r, r.pos, box.offset + box.size);
 		for (let i = 0; i < Math.min(entryCount, infeBoxes.length); i++) {
 			const infe = infeBoxes[i];
 			if (infe.type !== "infe") continue;
@@ -2044,10 +2105,10 @@
 	* @param n 32-bit unsigned integer.
 	*/
 	function reverseBits32(n) {
-		n = n >>> 1 & 1431655765 | (n & 1431655765) << 1;
+		n = n >>> 1 & 0x55555555 | (n & 0x55555555) << 1;
 		n = n >>> 2 & 858993459 | (n & 858993459) << 2;
-		n = n >>> 4 & 252645135 | (n & 252645135) << 4;
-		n = n >>> 8 & 16711935 | (n & 16711935) << 8;
+		n = n >>> 4 & 0xf0f0f0f | (n & 0xf0f0f0f) << 4;
+		n = n >>> 8 & 0xff00ff | (n & 0xff00ff) << 8;
 		n = n >>> 16 | n << 16;
 		return n >>> 0;
 	}
@@ -2152,8 +2213,7 @@
 	*/
 	function parseHeic(buffer) {
 		const r = new Reader(buffer);
-		const fileEnd = buffer.byteLength;
-		const metaBox = findBox(r, 0, fileEnd, "meta");
+		const metaBox = findBox(r, 0, buffer.byteLength, "meta");
 		if (!metaBox) throw new Error("No meta box found in HEIC file");
 		const children = findBoxes(r, metaBox.offset + metaBox.headerSize + 4, metaBox.offset + metaBox.size);
 		const pitmBox = children.find((b) => b.type === "pitm");
@@ -2495,9 +2555,21 @@
 		let cause;
 		if (platform === "linux") cause = (0, _wordpress_i18n.__)("HEIC photos can't be decoded on Linux, so unfortunately we couldn't convert this one.");
 		else if (family === "firefox") cause = (0, _wordpress_i18n.__)("Firefox can't read HEIC photos, so we couldn't convert this one.");
-		else if (browserName && platform === "windows") cause = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s couldn't decode HEIC on this PC, so we couldn't convert this one."), browserName);
-		else if (browserName && platform === "macos") cause = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s couldn't decode HEIC on this Mac, so we couldn't convert this one."), browserName);
-		else if (browserName) cause = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s couldn't decode HEIC on this device, so we couldn't convert this one."), browserName);
+		else if (browserName && platform === "windows") cause = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: browser name, e.g. "Chrome". */
+			(0, _wordpress_i18n.__)("%s couldn't decode HEIC on this PC, so we couldn't convert this one."),
+			browserName
+		);
+		else if (browserName && platform === "macos") cause = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: browser name, e.g. "Safari". */
+			(0, _wordpress_i18n.__)("%s couldn't decode HEIC on this Mac, so we couldn't convert this one."),
+			browserName
+		);
+		else if (browserName) cause = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: browser name, e.g. "Chrome". */
+			(0, _wordpress_i18n.__)("%s couldn't decode HEIC on this device, so we couldn't convert this one."),
+			browserName
+		);
 		else cause = (0, _wordpress_i18n.__)("This browser can't read HEIC photos, so we couldn't convert this one.");
 		return `${cause} ${getHeicConversionAdvice()}`;
 	}
@@ -2831,7 +2903,7 @@
 			const buffer = await file.slice(0, headerBytes).arrayBuffer();
 			const view = new DataView(buffer);
 			if (view.byteLength >= 3 && view.getUint16(0) === 65496) return parseJpeg(view);
-			if (view.byteLength >= 8 && view.getUint32(0) === 2303741511 && view.getUint32(4) === 218765834) return parsePng(view);
+			if (view.byteLength >= 8 && view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0xd0a1a0a) return parsePng(view);
 			return null;
 		} catch {
 			return null;
@@ -2844,6 +2916,151 @@
 			super([], fileName);
 		}
 	};
+
+// packages/upload-media/build-module/error-messages.mjs
+/**
+	* User-friendly error messages for upload failures.
+	*
+	* Provides localized, human-readable messages for all error codes
+	* with actionable guidance for users.
+	*/
+	/**
+	* Gets a user-friendly error message configuration for an error code.
+	*
+	* @param code     The error code from UploadError.
+	* @param fileName The name of the file that failed to upload.
+	* @return Error message configuration with title, description, and action.
+	*/
+	function getErrorMessage(code, fileName) {
+		return {
+			[ErrorCode.EMPTY_FILE]: {
+				title: (0, _wordpress_i18n.__)("Empty file"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("\"%s\" is empty."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Please choose a different file.")
+			},
+			[ErrorCode.SIZE_ABOVE_LIMIT]: {
+				title: (0, _wordpress_i18n.__)("File too large"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("\"%s\" exceeds the maximum upload size."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Please reduce the file size and try again.")
+			},
+			[ErrorCode.MIME_TYPE_NOT_SUPPORTED]: {
+				title: (0, _wordpress_i18n.__)("Unsupported file type"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("\"%s\" is not a supported file type."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Please upload a different file format.")
+			},
+			[ErrorCode.MIME_TYPE_NOT_ALLOWED_FOR_USER]: {
+				title: (0, _wordpress_i18n.__)("File type not allowed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("You are not allowed to upload \"%s\"."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Please contact your site administrator.")
+			},
+			[ErrorCode.HEIC_DECODE_ERROR]: {
+				title: (0, _wordpress_i18n.__)("HEIC decode failed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("Failed to decode HEIC file \"%s\"."),
+					fileName
+				),
+				action: getHeicConversionAdvice()
+			},
+			[ErrorCode.IMAGE_TRANSCODING_ERROR]: {
+				title: (0, _wordpress_i18n.__)("Image processing failed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("Failed to process \"%s\"."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("The image may be corrupted. Try a different file.")
+			},
+			[ErrorCode.IMAGE_ROTATION_ERROR]: {
+				title: (0, _wordpress_i18n.__)("Image rotation failed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("Failed to rotate \"%s\"."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("The image may be corrupted. Try a different file.")
+			},
+			[ErrorCode.MEDIA_TRANSCODING_ERROR]: {
+				title: (0, _wordpress_i18n.__)("Media processing failed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("Failed to convert \"%s\" to the target format."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("The file may be corrupted. Try a different file.")
+			},
+			[ErrorCode.MEDIA_FINALIZE_ERROR]: {
+				title: (0, _wordpress_i18n.__)("Upload failed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("Could not finalize the upload of \"%s\"."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Please try again.")
+			},
+			[ErrorCode.STORAGE_LIMIT_REACHED]: {
+				title: (0, _wordpress_i18n.__)("Out of storage space"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("\"%s\" could not be uploaded because this site is out of storage space."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Delete some files or contact your administrator.")
+			},
+			[ErrorCode.GENERAL]: {
+				title: (0, _wordpress_i18n.__)("Upload failed"),
+				description: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: file name */
+					(0, _wordpress_i18n.__)("Failed to upload \"%s\"."),
+					fileName
+				),
+				action: (0, _wordpress_i18n.__)("Please try again.")
+			}
+		}[code] || {
+			title: (0, _wordpress_i18n.__)("Upload failed"),
+			description: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: file name */
+				(0, _wordpress_i18n.__)("Failed to upload \"%s\"."),
+				fileName
+			),
+			action: (0, _wordpress_i18n.__)("Please try again.")
+		};
+	}
+	/**
+	* Gets the message for an image that uploaded without all of its image sizes.
+	*
+	* @param code     The error code of the failure that left a file out.
+	* @param fileName The name of the uploaded file.
+	* @return Message telling the user which file is incomplete, and why if known.
+	*/
+	function getIncompleteUploadMessage(code, fileName) {
+		if (code === ErrorCode.STORAGE_LIMIT_REACHED) return (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: file name */
+			(0, _wordpress_i18n.__)("\"%s\" was uploaded, but some of the image sizes could not be saved because this site is out of storage space."),
+			fileName
+		);
+		return (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: file name */
+			(0, _wordpress_i18n.__)("\"%s\" was uploaded, but some of the image sizes could not be saved."),
+			fileName
+		);
+	}
 
 // packages/upload-media/build-module/store/private-actions.mjs
 	var private_actions_exports = /* @__PURE__ */ __exportAll({
@@ -3817,6 +4034,17 @@
 				}));
 				return;
 			}
+			if (item.subSizeError) {
+				const code = isStorageLimitError(item.subSizeError) ? ErrorCode.STORAGE_LIMIT_REACHED : ErrorCode.GENERAL;
+				dispatch({
+					type: Type.AddWarning,
+					warning: {
+						id,
+						code,
+						message: getIncompleteUploadMessage(code, (item.originalHeicFile ?? item.sourceFile).name)
+					}
+				});
+			}
 			dispatch.finishOperation(id, updates);
 		};
 	}
@@ -3930,79 +4158,6 @@
 		}, [settings, updateSettings]);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children });
 	});
-
-// packages/upload-media/build-module/error-messages.mjs
-/**
-	* User-friendly error messages for upload failures.
-	*
-	* Provides localized, human-readable messages for all error codes
-	* with actionable guidance for users.
-	*/
-	/**
-	* Gets a user-friendly error message configuration for an error code.
-	*
-	* @param code     The error code from UploadError.
-	* @param fileName The name of the file that failed to upload.
-	* @return Error message configuration with title, description, and action.
-	*/
-	function getErrorMessage(code, fileName) {
-		return {
-			[ErrorCode.EMPTY_FILE]: {
-				title: (0, _wordpress_i18n.__)("Empty file"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("\"%s\" is empty."), fileName),
-				action: (0, _wordpress_i18n.__)("Please choose a different file.")
-			},
-			[ErrorCode.SIZE_ABOVE_LIMIT]: {
-				title: (0, _wordpress_i18n.__)("File too large"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("\"%s\" exceeds the maximum upload size."), fileName),
-				action: (0, _wordpress_i18n.__)("Please reduce the file size and try again.")
-			},
-			[ErrorCode.MIME_TYPE_NOT_SUPPORTED]: {
-				title: (0, _wordpress_i18n.__)("Unsupported file type"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("\"%s\" is not a supported file type."), fileName),
-				action: (0, _wordpress_i18n.__)("Please upload a different file format.")
-			},
-			[ErrorCode.MIME_TYPE_NOT_ALLOWED_FOR_USER]: {
-				title: (0, _wordpress_i18n.__)("File type not allowed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("You are not allowed to upload \"%s\"."), fileName),
-				action: (0, _wordpress_i18n.__)("Please contact your site administrator.")
-			},
-			[ErrorCode.HEIC_DECODE_ERROR]: {
-				title: (0, _wordpress_i18n.__)("HEIC decode failed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Failed to decode HEIC file \"%s\"."), fileName),
-				action: getHeicConversionAdvice()
-			},
-			[ErrorCode.IMAGE_TRANSCODING_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Image processing failed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Failed to process \"%s\"."), fileName),
-				action: (0, _wordpress_i18n.__)("The image may be corrupted. Try a different file.")
-			},
-			[ErrorCode.IMAGE_ROTATION_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Image rotation failed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Failed to rotate \"%s\"."), fileName),
-				action: (0, _wordpress_i18n.__)("The image may be corrupted. Try a different file.")
-			},
-			[ErrorCode.MEDIA_TRANSCODING_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Media processing failed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Failed to convert \"%s\" to the target format."), fileName),
-				action: (0, _wordpress_i18n.__)("The file may be corrupted. Try a different file.")
-			},
-			[ErrorCode.MEDIA_FINALIZE_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Upload failed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Could not finalize the upload of \"%s\"."), fileName),
-				action: (0, _wordpress_i18n.__)("Please try again.")
-			},
-			[ErrorCode.GENERAL]: {
-				title: (0, _wordpress_i18n.__)("Upload failed"),
-				description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Failed to upload \"%s\"."), fileName),
-				action: (0, _wordpress_i18n.__)("Please try again.")
-			}
-		}[code] || {
-			title: (0, _wordpress_i18n.__)("Upload failed"),
-			description: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Failed to upload \"%s\"."), fileName),
-			action: (0, _wordpress_i18n.__)("Please try again.")
-		};
-	}
 
 exports.ErrorCode = ErrorCode;
 exports.MediaUploadProvider = MediaUploadProvider;

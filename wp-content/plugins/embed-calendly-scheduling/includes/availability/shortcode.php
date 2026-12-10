@@ -126,7 +126,7 @@ class EMCS_Availability
     /**
      * Prepare and sanitize shortcode attributes.
      */
-    private static function prepare_attributes(array $atts)
+    protected static function prepare_attributes(array $atts)
     {
         $defaults = array(
             'theme'    => 'default',

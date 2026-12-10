@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('wp-deprecated'), 'version' => '23cce4761968b21c19a3');
+<?php return array('dependencies' => array('wp-deprecated', 'wp-private-apis'), 'version' => 'b807649b76e1412f360e');

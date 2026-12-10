@@ -517,7 +517,7 @@
 	}));
 
 // node_modules/.store/is-promise@4.0.0-DcZ_LsgUAVaKHNNDXMEENg/node_modules/is-promise/index.mjs
-var import_dist = require_dist();
+	var import_dist = require_dist();
 	function isPromise(obj) {
 		return !!obj && (typeof obj === "object" || typeof obj === "function") && typeof obj.then === "function";
 	}

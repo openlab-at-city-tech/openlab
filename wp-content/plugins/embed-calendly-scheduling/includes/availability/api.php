@@ -6,8 +6,12 @@ include_once(EMCS_INCLUDES . 'api.php');
 
 class EMCS_Availability_Api
 {
+    const CACHE_TRANSIENT = 'emcs_availability_cache';
+
     /**
      * Get the current Calendly user's availability, grouped by day name.
+     *
+     * Results are cached so the shortcode doesn't call Calendly on every page view.
      */
     public static function get_availability($api_key = '')
     {
@@ -21,6 +25,36 @@ class EMCS_Availability_Api
             }
         }
 
+        $cache_key = md5($api_key);
+        $cached = get_transient(self::CACHE_TRANSIENT);
+
+        if (is_array($cached) && isset($cached['key'], $cached['data']) && $cached['key'] === $cache_key) {
+            return $cached['data'];
+        }
+
+        $availability = self::fetch_availability($api_key);
+
+        // Cache failures briefly so a Calendly outage doesn't slow every page view.
+        $ttl = ($availability === false) ? 5 * MINUTE_IN_SECONDS : (int) apply_filters('emcs_availability_cache_ttl', HOUR_IN_SECONDS);
+
+        set_transient(self::CACHE_TRANSIENT, array('key' => $cache_key, 'data' => $availability), $ttl);
+
+        return $availability;
+    }
+
+    /**
+     * Clear cached availability, e.g. after a sync or a new API key.
+     */
+    public static function clear_cache()
+    {
+        delete_transient(self::CACHE_TRANSIENT);
+    }
+
+    /**
+     * Fetch availability from Calendly, grouped by day name.
+     */
+    private static function fetch_availability($api_key)
+    {
         $decrypted_key = self::decrypt_key($api_key);
 
         if (empty($decrypted_key)) {

@@ -113,12 +113,12 @@
 }
 
 body.admin-color-fresh {
-  --wp-admin-theme-color: #007cba;
-  --wp-admin-theme-color--rgb: 0, 124, 186;
-  --wp-admin-theme-color-darker-10: rgb(0, 107, 160.5);
-  --wp-admin-theme-color-darker-10--rgb: 0, 107, 160.5;
-  --wp-admin-theme-color-darker-20: #005a87;
-  --wp-admin-theme-color-darker-20--rgb: 0, 90, 135;
+  --wp-admin-theme-color: #006daa;
+  --wp-admin-theme-color--rgb: 0, 109, 170;
+  --wp-admin-theme-color-darker-10: rgb(0, 92.65, 144.5);
+  --wp-admin-theme-color-darker-10--rgb: 0, 92.65, 144.5;
+  --wp-admin-theme-color-darker-20: rgb(0, 76.3, 119);
+  --wp-admin-theme-color-darker-20--rgb: 0, 76.3, 119;
   --wp-admin-border-width-focus: 2px;
 }
 @media (min-resolution: 192dpi) {
@@ -155,7 +155,7 @@ body.admin-color-fresh {
   margin: 8px 0;
 }
 .wp-block-legacy-widget__edit-form .widget-inside.widget-inside label {
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   line-height: 2.1;
 }
 .wp-block-legacy-widget__edit-form .widget-inside.widget-inside label,
@@ -189,7 +189,7 @@ body.admin-color-fresh {
   display: block;
   margin: 0;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: 400;
   line-height: 1;
   min-height: 30px;
@@ -240,7 +240,7 @@ body.admin-color-fresh {
 
 .wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview, .wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview h3, .wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview p {
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
 }
 .wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview.wp-block-legacy-widget__edit-no-preview {
   background: #f0f0f0;

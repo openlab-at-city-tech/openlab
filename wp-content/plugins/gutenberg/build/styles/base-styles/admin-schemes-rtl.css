@@ -94,12 +94,12 @@
  * @param {String} $size - The size of the squares in the checkerboard pattern. Default is 12px.
  */
 body.admin-color-fresh {
-  --wp-admin-theme-color: #007cba;
-  --wp-admin-theme-color--rgb: 0, 124, 186;
-  --wp-admin-theme-color-darker-10: rgb(0, 107, 160.5);
-  --wp-admin-theme-color-darker-10--rgb: 0, 107, 160.5;
-  --wp-admin-theme-color-darker-20: #005a87;
-  --wp-admin-theme-color-darker-20--rgb: 0, 90, 135;
+  --wp-admin-theme-color: #006daa;
+  --wp-admin-theme-color--rgb: 0, 109, 170;
+  --wp-admin-theme-color-darker-10: rgb(0, 92.65, 144.5);
+  --wp-admin-theme-color-darker-10--rgb: 0, 92.65, 144.5;
+  --wp-admin-theme-color-darker-20: rgb(0, 76.3, 119);
+  --wp-admin-theme-color-darker-20--rgb: 0, 76.3, 119;
   --wp-admin-border-width-focus: 2px;
 }
 @media (min-resolution: 192dpi) {
@@ -169,12 +169,12 @@ body.admin-color-coffee {
 }
 
 body.admin-color-ectoplasm {
-  --wp-admin-theme-color: #646c3e;
-  --wp-admin-theme-color--rgb: 100, 108, 62;
-  --wp-admin-theme-color-darker-10: rgb(85, 91.8, 52.7);
-  --wp-admin-theme-color-darker-10--rgb: 85, 91.8, 52.7;
-  --wp-admin-theme-color-darker-20: rgb(70, 75.6, 43.4);
-  --wp-admin-theme-color-darker-20--rgb: 70, 75.6, 43.4;
+  --wp-admin-theme-color: #606e00;
+  --wp-admin-theme-color--rgb: 96, 110, 0;
+  --wp-admin-theme-color-darker-10: rgb(73.7454545455, 84.5, 0);
+  --wp-admin-theme-color-darker-10--rgb: 73.7454545455, 84.5, 0;
+  --wp-admin-theme-color-darker-20: rgb(51.4909090909, 59, 0);
+  --wp-admin-theme-color-darker-20--rgb: 51.4909090909, 59, 0;
   --wp-admin-border-width-focus: 2px;
 }
 @media (min-resolution: 192dpi) {
@@ -184,12 +184,12 @@ body.admin-color-ectoplasm {
 }
 
 body.admin-color-midnight {
-  --wp-admin-theme-color: #cf4339;
-  --wp-admin-theme-color--rgb: 207, 67, 57;
-  --wp-admin-theme-color-darker-10: rgb(191.9634146341, 56.2317073171, 46.5365853659);
-  --wp-admin-theme-color-darker-10--rgb: 191.9634146341, 56.2317073171, 46.5365853659;
-  --wp-admin-theme-color-darker-20: rgb(171.4390243902, 50.2195121951, 41.5609756098);
-  --wp-admin-theme-color-darker-20--rgb: 171.4390243902, 50.2195121951, 41.5609756098;
+  --wp-admin-theme-color: #bf332b;
+  --wp-admin-theme-color--rgb: 191, 51, 43;
+  --wp-admin-theme-color-darker-10: rgb(170.1858974359, 45.4423076923, 38.3141025641);
+  --wp-admin-theme-color-darker-10--rgb: 170.1858974359, 45.4423076923, 38.3141025641;
+  --wp-admin-theme-color-darker-20: rgb(149.3717948718, 39.8846153846, 33.6282051282);
+  --wp-admin-theme-color-darker-20--rgb: 149.3717948718, 39.8846153846, 33.6282051282;
   --wp-admin-border-width-focus: 2px;
 }
 @media (min-resolution: 192dpi) {

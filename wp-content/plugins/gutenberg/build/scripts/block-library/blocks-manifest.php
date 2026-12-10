@@ -1494,7 +1494,7 @@ return array(
 	'comment-author-avatar' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => 'fse',
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/comment-author-avatar',
 		'title' => 'Comment Author Avatar (deprecated)',
 		'category' => 'theme',
@@ -3260,6 +3260,11 @@ return array(
 				)
 			),
 			'shadow' => true,
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true
+			),
 			'spacing' => array(
 				'margin' => array(
 					'top',
@@ -3386,6 +3391,12 @@ return array(
 				'minWidth' => true
 			),
 			'shadow' => true,
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true,
+				'fitContent' => true
+			),
 			'spacing' => array(
 				'margin' => true,
 				'padding' => true,
@@ -5636,7 +5647,8 @@ return array(
 			'interactivity' => array(
 				'clientNavigation' => true
 			),
-			'reusable' => false
+			'reusable' => false,
+			'visibility' => false
 		),
 		'style' => 'wp-block-playlist-track'
 	),
@@ -5887,7 +5899,7 @@ return array(
 	'post-comment' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => 'fse',
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/post-comment',
 		'title' => 'Comment (deprecated)',
 		'category' => 'theme',
@@ -6965,6 +6977,7 @@ return array(
 				'__experimentalTextTransform' => true,
 				'__experimentalTextDecoration' => true,
 				'__experimentalLetterSpacing' => true,
+				'textShadow' => true,
 				'fitText' => true,
 				'__experimentalDefaultControls' => array(
 					'fontSize' => true
@@ -8364,6 +8377,16 @@ return array(
 					'padding' => false
 				)
 			),
+			'__experimentalBorder' => array(
+				'__experimentalSkipSerialization' => true,
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'shadow' => array(
+				'__experimentalSkipSerialization' => true
+			),
 			'interactivity' => array(
 				'clientNavigation' => true
 			),
@@ -8383,6 +8406,8 @@ return array(
 			)
 		),
 		'selectors' => array(
+			'border' => '.wp-block-site-logo img, .wp-block-site-logo .components-placeholder',
+			'shadow' => '.wp-block-site-logo img, .wp-block-site-logo .components-placeholder',
 			'filter' => array(
 				'duotone' => '.wp-block-site-logo img, .wp-block-site-logo .components-placeholder__illustration, .wp-block-site-logo .components-placeholder::before'
 			)
@@ -9310,7 +9335,7 @@ return array(
 	'table-of-contents' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => true,
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/table-of-contents',
 		'title' => 'Table of Contents',
 		'category' => 'design',
@@ -10240,14 +10265,27 @@ return array(
 			'shadow' => array(
 				'__experimentalSkipSerialization' => true
 			),
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true
+			),
 			'dimensions' => array(
 				'minWidth' => true,
 				'minHeight' => true,
+				'__experimentalSkipSerialization' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
 				'__experimentalSkipSerialization' => true
 			)
 		),
 		'selectors' => array(
 			'dimensions' => '.wp-block-video video',
+			'border' => '.wp-block-video video, .wp-block-video .components-placeholder',
 			'shadow' => '.wp-block-video video',
 			'filter' => array(
 				'duotone' => '.wp-block-video video'

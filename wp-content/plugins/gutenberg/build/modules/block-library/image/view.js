@@ -9,7 +9,7 @@ import { getConfig, getContext, getElement, splitTask, store, withScope, withSyn
 * reads the preference once; callers that need to react to it changing should
 * watch the media query themselves.
 *
-* @return {boolean} Whether reduced motion is preferred.
+* @return Whether reduced motion is preferred.
 */
 function prefersReducedMotion() {
 	return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
@@ -19,15 +19,11 @@ function prefersReducedMotion() {
 /**
 * Tracks whether user is touching screen; used to differentiate behavior for
 * touch and mouse input.
-*
-* @type {boolean}
 */
 let isTouching = false;
 /**
 * Tracks the last time the screen was touched; used to differentiate behavior
 * for touch and mouse input.
-*
-* @type {number}
 */
 let lastTouchTime = 0;
 const touchStartEvent = {
@@ -38,15 +34,11 @@ const touchStartEvent = {
 /**
 * Elements made inert while the lightbox is open, so only those are restored
 * when it closes.
-*
-* @type {Element[]}
 */
 let inertElements = [];
 /**
 * Timer for the cleanup that runs after the close animation. Reopening the
 * lightbox cancels it, so it can't clear the new selection.
-*
-* @type {number|undefined}
 */
 let closeCleanupTimer;
 /**
@@ -72,6 +64,19 @@ const HORIZONTAL_DOMINANCE_RATIO = 1.5;
 const COMMIT_DISTANCE_RATIO = .2;
 const FLICK_DISTANCE_PX = 50;
 const FLICK_MAX_DURATION_MS = 300;
+const WHEEL_LINE_HEIGHT_PX = 16;
+/**
+* Converts wheel deltas to pixels for `scrollTop`.
+*
+* @param event    The wheel event.
+* @param scroller The scroll container.
+* @return The scroll distance in pixels.
+*/
+function getWheelDeltaPx(event, scroller) {
+	if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) return event.deltaY * WHEEL_LINE_HEIGHT_PX;
+	if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) return event.deltaY * scroller.clientHeight;
+	return event.deltaY;
+}
 /**
 * How far a committed swipe travels before the image is swapped.
 *
@@ -80,7 +85,7 @@ const FLICK_MAX_DURATION_MS = 300;
 * and marks the single place that would change if the images were ever laid
 * out as a strip rather than one at a time.
 *
-* @return {number} The slide pitch in pixels.
+* @return The slide pitch in pixels.
 */
 function getSlidePitch() {
 	return window.innerWidth;
@@ -91,8 +96,8 @@ function getSlidePitch() {
 * Mirrors the `transform` the stylesheet gives `.lightbox-image-container`, so
 * an animation can start and end on values the element would hold on its own.
 *
-* @param {number} offset Offset from the resting position, in pixels.
-* @return {string} A CSS transform value.
+* @param offset Offset from the resting position, in pixels.
+* @return A CSS transform value.
 */
 function slideTransform(offset) {
 	return `translate(calc(-50% + ${offset}px), -50%)`;
@@ -100,8 +105,8 @@ function slideTransform(offset) {
 /**
 * Places the slides at a horizontal offset from rest.
 *
-* @param {Element[]} els    The slide elements.
-* @param {number}    offset Offset in pixels; 0 returns them to rest.
+* @param els    The slide elements.
+* @param offset Offset in pixels; 0 returns them to rest.
 */
 function setDragOffset(els, offset) {
 	els.forEach((el) => {
@@ -133,8 +138,8 @@ function resetTouchDrag() {
 /**
 * Resolves once an image is ready to be painted.
 *
-* @param {HTMLImageElement|null} img The image to wait for.
-* @return {Promise<void>} Resolves when the image is decoded or has failed.
+* @param img The image to wait for.
+* @return Resolves when the image is decoded or has failed.
 */
 async function waitForImage(img) {
 	await splitTask();
@@ -142,12 +147,21 @@ async function waitForImage(img) {
 		await img?.decode();
 	} catch {}
 }
-const focusableSelectors = [".wp-lightbox-close-button", ".wp-lightbox-navigation-button"];
+/**
+* Finds tabbable caption links and lightbox buttons.
+*
+* @param overlay The lightbox dialog.
+* @return Elements in sequential focus order.
+*/
+function getTabbableElements(overlay) {
+	return Array.from(overlay.querySelectorAll("a[href], button")).filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && !element.closest("[inert]") && element.getClientRects().length > 0 && window.getComputedStyle(element).visibility === "visible").sort((a, b) => (a.tabIndex || Number.MAX_SAFE_INTEGER) - (b.tabIndex || Number.MAX_SAFE_INTEGER));
+}
 /**
 * Returns the appropriate src URL for an image.
 *
-* @param {string} uploadedSrc - Full size image src.
-* @return {string} The source URL.
+* @param root0             Image metadata.
+* @param root0.uploadedSrc Full size image src.
+* @return The source URL.
 */
 function getImageSrc({ uploadedSrc }) {
 	return uploadedSrc || "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
@@ -155,8 +169,9 @@ function getImageSrc({ uploadedSrc }) {
 /**
 * Returns the appropriate srcset for an image.
 *
-* @param {string} lightboxSrcset - Image srcset.
-* @return {string} The srcset value.
+* @param root0                Image metadata.
+* @param root0.lightboxSrcset Image srcset.
+* @return The srcset value.
 */
 function getImageSrcset({ lightboxSrcset }) {
 	return lightboxSrcset || "";
@@ -166,8 +181,8 @@ function getImageSrcset({ lightboxSrcset }) {
 * context, so only own properties of `state.metadata` are returned, never an
 * inherited one.
 *
-* @param {string} imageId Image ID.
-* @return {Object|undefined} The image metadata, if it exists.
+* @param imageId Image ID.
+* @return The image metadata, if it exists.
 */
 function getImageMetadata(imageId) {
 	const metadata = state.metadata[imageId];
@@ -295,21 +310,21 @@ const { state, actions, callbacks } = store("core/image", {
 				else if (event.key === "ArrowLeft") actions.showPreviousImage(event);
 				else if (event.key === "ArrowRight") actions.showNextImage(event);
 				else if (event.key === "Tab") {
-					const focusableElements = Array.from(document.querySelectorAll(focusableSelectors));
-					const firstFocusableElement = focusableElements[0];
-					const lastFocusableElement = focusableElements[focusableElements.length - 1];
-					if (event.shiftKey && event.target === firstFocusableElement) {
-						event.preventDefault();
-						lastFocusableElement.focus();
-					} else if (!event.shiftKey && event.target === lastFocusableElement) {
-						event.preventDefault();
-						firstFocusableElement.focus();
-					}
+					const { ref } = getElement();
+					if (!ref || event.defaultPrevented) return;
+					const tabbableElements = getTabbableElements(ref);
+					const index = tabbableElements.findIndex((element) => element === event.target);
+					const step = event.shiftKey ? -1 : 1;
+					const wrapTo = event.shiftKey ? tabbableElements.at(-1) : tabbableElements[0];
+					const next = tabbableElements[index + step] ?? wrapTo;
+					event.preventDefault();
+					next?.focus();
 				}
 			}
 		}),
 		handleTouchMove: withSyncEvent((event) => {
 			if (!state.overlayEnabled) return;
+			if (event.target instanceof Element && event.target.closest(".wp-lightbox-caption-scroll")) return;
 			event.preventDefault();
 			const t = event.touches && event.touches[0];
 			if (!t || !state.hasNavigation) return;
@@ -339,6 +354,15 @@ const { state, actions, callbacks } = store("core/image", {
 			stopDragAnimations();
 			resetTouchDrag();
 		},
+		handleCaptionWheel: withSyncEvent((event) => {
+			const { currentTarget, target } = event;
+			if (!state.overlayEnabled || event.ctrlKey || !(currentTarget instanceof Element)) return;
+			const scroller = currentTarget.querySelector(".wp-lightbox-caption-scroll");
+			if (!scroller || scroller.hidden) return;
+			if (target instanceof Node && scroller.contains(target)) return;
+			scroller.scrollTop += getWheelDeltaPx(event, scroller);
+			event.preventDefault();
+		}),
 		handleTouchCancel() {
 			stopDragAnimations();
 			setDragOffset(touchDrag.slideEls, 0);
@@ -459,8 +483,8 @@ const { state, actions, callbacks } = store("core/image", {
 					originalWidth = widthWithoutSpace;
 				}
 			}
-			const imgMaxWidth = parseFloat(state.selectedImage.targetWidth && state.selectedImage.targetWidth !== "none" ? state.selectedImage.targetWidth : naturalWidth);
-			const imgMaxHeight = parseFloat(state.selectedImage.targetHeight && state.selectedImage.targetHeight !== "none" ? state.selectedImage.targetHeight : naturalHeight);
+			const imgMaxWidth = parseFloat(state.selectedImage.targetWidth && state.selectedImage.targetWidth !== "none" ? state.selectedImage.targetWidth : String(naturalWidth));
+			const imgMaxHeight = parseFloat(state.selectedImage.targetHeight && state.selectedImage.targetHeight !== "none" ? state.selectedImage.targetHeight : String(naturalHeight));
 			const fullSizeRatio = imgMaxWidth / imgMaxHeight;
 			let containerWidth = imgMaxWidth;
 			let containerHeight = imgMaxHeight;
@@ -478,6 +502,8 @@ const { state, actions, callbacks } = store("core/image", {
 				horizontalPadding = state.hasNavigation ? 320 : 80;
 				verticalPadding = 80;
 			}
+			horizontalPadding += 48;
+			verticalPadding += 48;
 			const targetMaxWidth = Math.min(window.innerWidth - horizontalPadding, containerWidth);
 			const targetMaxHeight = Math.min(window.innerHeight - verticalPadding, containerHeight);
 			if (fullSizeRatio > targetMaxWidth / targetMaxHeight) {
@@ -487,6 +513,8 @@ const { state, actions, callbacks } = store("core/image", {
 				containerHeight = targetMaxHeight;
 				containerWidth = containerHeight * fullSizeRatio;
 			}
+			containerWidth = Math.round(containerWidth);
+			containerHeight = Math.round(containerHeight);
 			const hasCroppedSource = naturalRatio.toFixed(2) !== fullSizeRatio.toFixed(2);
 			const sourceRatio = hasCroppedSource ? naturalRatio : fullSizeRatio;
 			const containerScale = Math.max(originalWidth / containerWidth, originalHeight / containerHeight, originalWidth / (containerHeight * sourceRatio), originalHeight * sourceRatio / containerWidth);
@@ -499,8 +527,8 @@ const { state, actions, callbacks } = store("core/image", {
 			state.overlayStyles = `
 					--wp--lightbox-initial-top-position: ${screenPosY}px;
 					--wp--lightbox-initial-left-position: ${screenPosX}px;
-					--wp--lightbox-container-width: ${containerWidth + 1}px;
-					--wp--lightbox-container-height: ${containerHeight + 1}px;
+					--wp--lightbox-container-width: ${containerWidth}px;
+					--wp--lightbox-container-height: ${containerHeight}px;
 					--wp--lightbox-image-width: ${containerWidth}px;
 					--wp--lightbox-image-height: ${containerHeight}px;
 					--wp--lightbox-initial-clip: inset(${cropY}px ${cropX}px);
@@ -574,6 +602,12 @@ const { state, actions, callbacks } = store("core/image", {
 			const { ref } = getElement();
 			const imageMetadata = getImageMetadata(imageId);
 			if (imageMetadata) imageMetadata.buttonRef = ref;
+		},
+		setCaption() {
+			const { ref } = getElement();
+			if (!ref) return;
+			const caption = state.selectedImage?.caption || "";
+			if (ref.innerHTML !== caption) ref.innerHTML = caption;
 		}
 	}
 }, { lock: true });

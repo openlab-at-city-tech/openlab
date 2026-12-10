@@ -113,12 +113,12 @@
 }
 
 body.admin-color-fresh {
-  --wp-admin-theme-color: #007cba;
-  --wp-admin-theme-color--rgb: 0, 124, 186;
-  --wp-admin-theme-color-darker-10: rgb(0, 107, 160.5);
-  --wp-admin-theme-color-darker-10--rgb: 0, 107, 160.5;
-  --wp-admin-theme-color-darker-20: #005a87;
-  --wp-admin-theme-color-darker-20--rgb: 0, 90, 135;
+  --wp-admin-theme-color: #006daa;
+  --wp-admin-theme-color--rgb: 0, 109, 170;
+  --wp-admin-theme-color-darker-10: rgb(0, 92.65, 144.5);
+  --wp-admin-theme-color-darker-10--rgb: 0, 92.65, 144.5;
+  --wp-admin-theme-color-darker-20: rgb(0, 76.3, 119);
+  --wp-admin-theme-color-darker-20--rgb: 0, 76.3, 119;
   --wp-admin-border-width-focus: 2px;
 }
 @media (min-resolution: 192dpi) {
@@ -223,9 +223,6 @@ body.admin-color-fresh {
   flex-basis: 0%;
   isolation: isolate;
 }
-.has-metaboxes .interface-interface-skeleton__content .editor-visual-editor {
-  overflow: hidden;
-}
 .has-metaboxes .interface-interface-skeleton__content .editor-text-editor {
   overflow: auto;
 }
@@ -283,7 +280,7 @@ body.admin-color-fresh {
 .edit-post-meta-boxes-area #poststuff h2.hndle { /* WordPress selectors yolo */
   box-sizing: border-box;
   color: #1e1e1e;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   outline: none;
   padding: 0 24px;
@@ -353,7 +350,7 @@ body.admin-color-fresh {
 }
 .edit-post-welcome-guide__text,
 .edit-template-welcome-guide__text {
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   line-height: 1.4;
   margin: 0 0 24px 0;
   padding: 0 24px;

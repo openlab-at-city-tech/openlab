@@ -232,9 +232,9 @@
   align-items: center;
   gap: 2px;
   max-width: 100%;
-  font-size: 12px;
+  font-size: var(--wpds-typography-font-size-sm, 12px);
   font-weight: 400;
-  line-height: 20px;
+  line-height: var(--wpds-typography-line-height-sm, 20px);
 }
 
 .components-badge__icon {
@@ -305,7 +305,7 @@
   display: inline-flex;
   text-decoration: none;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   margin: 0;
   cursor: var(--wpds-cursor-control, pointer);
@@ -567,7 +567,7 @@ p + .components-button.is-tertiary {
   margin-inline: -1px;
 }
 .components-button.is-pressed {
-  --_wp-components-button-pressed-background: var(--wpds-color-background-interactive-neutral-strong-active, #1e1e1e);
+  --_wp-components-button-pressed-background: var(--wpds-color-background-interactive-neutral-strong-active, #2e2e2e);
 }
 .components-button.is-pressed, .components-button.is-pressed:hover, .components-button.is-pressed.is-busy {
   color: var(--wpds-color-foreground-interactive-neutral-strong-active, #f0f0f0);
@@ -593,8 +593,8 @@ p + .components-button.is-tertiary {
     forced-color-adjust: none;
     outline-color: CanvasText !important;
     border-color: ButtonBorder !important;
-    background: SelectedItem !important;
-    color: SelectedItemText !important;
+    background: Highlight !important;
+    color: HighlightText !important;
   }
   .components-button.is-pressed:disabled, .components-button.is-pressed[aria-disabled=true] {
     border-color: GrayText !important;
@@ -639,7 +639,7 @@ p + .components-button.is-tertiary {
 }
 @media (min-width: 600px) {
   .components-checkbox-control__input[type=checkbox] {
-    font-size: 13px;
+    font-size: var(--wpds-typography-font-size-md, 13px);
     /* Override core line-height. To be reviewed. */
     line-height: normal;
   }
@@ -961,7 +961,7 @@ input.components-combobox-control__input[type=text]:focus {
 }
 @media (min-width: 600px) {
   .components-combobox-control__suggestions-container {
-    font-size: 13px;
+    font-size: var(--wpds-typography-font-size-md, 13px);
     /* Override core line-height. To be reviewed. */
     line-height: normal;
   }
@@ -1029,7 +1029,7 @@ input.components-combobox-control__input[type=text]:focus {
   padding: 12px 16px;
   border-radius: 0 0 4px 4px;
   position: relative;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.2), inset -1px 0 0 0 rgba(0, 0, 0, 0.2), inset 1px 0 0 0 rgba(0, 0, 0, 0.2);
 }
 
@@ -1204,7 +1204,7 @@ input.components-combobox-control__input[type=text]:focus {
 
 .components-drop-zone__content-text {
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
 }
 
 .components-dropdown {
@@ -1253,31 +1253,55 @@ input.components-combobox-control__input[type=text]:focus {
 }
 .components-dropdown__content .components-popover__content:has(.components-menu-group) .components-dropdown-menu__menu > .components-menu-item__button,
 .components-dropdown__content .components-popover__content:has(.components-menu-group) > .components-menu-item__button {
-  margin: 8px;
+  margin: var(--wpds-dimension-padding-xs, 4px);
   width: auto;
 }
 .components-dropdown__content [role=menuitem] {
   white-space: nowrap;
 }
 .components-dropdown__content .components-menu-group {
-  padding: 8px;
+  padding: var(--wpds-dimension-padding-xs, 4px);
 }
 .components-dropdown__content .components-menu-group + .components-menu-group {
-  border-top: 1px solid #ccc;
-  padding: 8px;
+  padding-top: 0;
+  border-top: none;
 }
-.components-dropdown__content.is-alternate .components-menu-group + .components-menu-group {
-  border-color: #1e1e1e;
+.components-dropdown__content .components-menu-group + .components-menu-group::before {
+  content: "";
+  display: block;
+  margin: 0 var(--wpds-dimension-padding-sm, 8px) var(--wpds-dimension-gap-xs, 4px);
+  border-top: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
+}
+.components-dropdown__content .components-menu-group + .components-menu-group.has-hidden-separator::before {
+  content: none;
+}
+.components-dropdown__content.is-alternate .components-menu-group + .components-menu-group::before {
+  border-top-color: #1e1e1e;
+}
+.components-dropdown__content .components-menu-group__label {
+  display: flex;
+  align-items: center;
+  min-height: var(--wpds-dimension-size-sm, 24px);
+  margin: 0;
+  padding: var(--wpds-dimension-padding-xs, 4px) var(--wpds-dimension-padding-sm, 8px);
+  box-sizing: border-box;
+  color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
+  font-size: var(--wpds-typography-font-size-xs, 11px);
+  line-height: var(--wpds-typography-line-height-xs, 16px);
 }
 
 .components-dropdown-menu__toggle {
   vertical-align: top;
 }
 
+.components-dropdown-menu__popover > .components-popover__content {
+  padding: var(--wpds-dimension-padding-xs, 4px);
+}
+
 .components-dropdown-menu__menu {
   width: 100%;
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   line-height: 1.4;
 }
 .components-dropdown-menu__menu .components-dropdown-menu__menu-item,
@@ -1289,9 +1313,13 @@ input.components-combobox-control__input[type=text]:focus {
   white-space: nowrap;
   font-weight: var(--wpds-typography-font-weight-default, 400);
 }
+.components-dropdown-menu__menu .components-dropdown-menu__menu-item:not(.is-icon-only),
+.components-dropdown-menu__menu .components-menu-item:not(.is-icon-only) {
+  padding-inline: var(--wpds-dimension-padding-sm, 8px);
+}
 .components-dropdown-menu__menu .components-dropdown-menu__menu-item.has-separator,
 .components-dropdown-menu__menu .components-menu-item.has-separator {
-  margin-top: 6px;
+  margin-top: calc(2 * var(--wpds-dimension-gap-xs, 4px) + var(--wpds-border-width-xs, 1px));
   position: relative;
   overflow: visible;
 }
@@ -1300,12 +1328,17 @@ input.components-combobox-control__input[type=text]:focus {
   display: block;
   content: "";
   box-sizing: content-box;
-  background-color: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  background-color: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
   position: absolute;
-  top: -3px;
-  right: 0;
-  left: 0;
-  height: 1px;
+  top: calc(-1 * (var(--wpds-dimension-gap-xs, 4px) + var(--wpds-border-width-xs, 1px)));
+  inset-inline: var(--wpds-dimension-padding-sm, 8px);
+  height: var(--wpds-border-width-xs, 1px);
+}
+@media (forced-colors: active) {
+  .components-dropdown-menu__menu .components-dropdown-menu__menu-item.has-separator::before,
+  .components-dropdown-menu__menu .components-menu-item.has-separator::before {
+    background-color: CanvasText;
+  }
 }
 .components-dropdown-menu__menu .components-dropdown-menu__menu-item.is-active svg,
 .components-dropdown-menu__menu .components-dropdown-menu__menu-item.is-active .dashicon,
@@ -1482,7 +1515,7 @@ input.components-combobox-control__input[type=text]:focus {
   border: 1px solid var(--wpds-color-stroke-interactive-neutral, #8b8b8b);
   border-radius: 8px;
   background-color: var(--wpds-color-background-thumb-neutral, #f0f0f0);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02), 0 3px 3px rgba(0, 0, 0, 0.02), 0 4px 4px rgba(0, 0, 0, 0.01);
+  box-shadow: var(--wpds-shadow-outer-xs, 0px 1px 1px #00000008, 0px 1px 2px #00000005, 0px 3px 3px #00000005, 0px 4px 4px #00000003);
 }
 @media not (prefers-reduced-motion) {
   .components-form-toggle .components-form-toggle__thumb {
@@ -1627,7 +1660,7 @@ input.components-combobox-control__input[type=text]:focus {
 }
 @media (min-width: 600px) {
   .components-form-token-field__input-container {
-    font-size: 13px;
+    font-size: var(--wpds-typography-font-size-md, 13px);
     /* Override core line-height. To be reviewed. */
     line-height: normal;
   }
@@ -1692,7 +1725,7 @@ input.components-combobox-control__input[type=text]:focus {
 }
 
 .components-form-token-field__token {
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   display: flex;
   color: #1e1e1e;
   max-width: 100%;
@@ -1796,7 +1829,7 @@ input.components-combobox-control__input[type=text]:focus {
 .components-form-token-field__suggestion {
   color: var(--wpds-color-foreground-interactive-neutral, #1e1e1e);
   display: block;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   padding: 8px 12px;
   min-height: 32px;
   margin: 0;
@@ -2073,12 +2106,19 @@ input.components-combobox-control__input[type=text]:focus {
 .components-menu-item__button.components-button.is-primary .components-menu-item__item {
   margin-left: 0;
 }
-.components-menu-item__button:disabled.is-tertiary, .components-menu-item__button[aria-disabled=true].is-tertiary,
-.components-menu-item__button.components-button:disabled.is-tertiary,
-.components-menu-item__button.components-button[aria-disabled=true].is-tertiary {
-  background: none;
-  color: var(--wp-components-color-accent-darker-10, var(--wp-admin-theme-color-darker-10, #2145e6));
-  opacity: 0.3;
+@media (forced-colors: active) {
+  .components-menu-item__button[aria-disabled=true]:not(.is-pressed),
+  .components-menu-item__button.components-button[aria-disabled=true]:not(.is-pressed) {
+    color: GrayText !important;
+  }
+  .components-menu-item__button[aria-disabled=true]:not(.is-pressed) .components-menu-item__info,
+  .components-menu-item__button.components-button[aria-disabled=true]:not(.is-pressed) .components-menu-item__info {
+    color: inherit;
+  }
+}
+.components-menu-item__button.is-pressed .components-menu-item__info,
+.components-menu-item__button.components-button.is-pressed .components-menu-item__info {
+  color: inherit;
 }
 
 .components-menu-item__info-wrapper {
@@ -2187,7 +2227,7 @@ body.modal-open {
   width: 100%;
   max-height: calc(100% - var(--wpds-dimension-gap-3xl, 40px));
   background: var(--wpds-color-background-surface-neutral-strong, #fff);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08), 0 15px 27px rgba(0, 0, 0, 0.07), 0 30px 36px rgba(0, 0, 0, 0.04), 0 50px 43px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--wpds-shadow-outer-lg, 0px 5px 15px #00000014, 0px 15px 27px #00000012, 0px 30px 36px #0000000a, 0px 50px 43px #00000005);
 }
 @media (forced-colors: active) {
   .components-modal__frame {
@@ -2453,8 +2493,9 @@ body.modal-open {
 }
 
 .components-panel {
-  background: #fff;
-  border: 1px solid #e0e0e0;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  border: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
 .components-panel > .components-panel__header:first-child,
 .components-panel > .components-panel__body:first-child {
@@ -2464,14 +2505,17 @@ body.modal-open {
 .components-panel > .components-panel__body:last-child {
   border-bottom-width: 0;
 }
+.components-panel > .components-panel__header:last-child {
+  height: 47px;
+}
 
 .components-panel + .components-panel {
   margin-top: -1px;
 }
 
 .components-panel__body {
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
+  border-top: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  border-bottom: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
 .components-panel__body h3 {
   margin: 0 0 0.5em;
@@ -2487,8 +2531,8 @@ body.modal-open {
   align-items: center;
   padding: 0 16px;
   border-bottom: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
-  box-sizing: content-box;
-  height: 47px;
+  box-sizing: border-box;
+  height: 48px;
 }
 .components-panel__header h2 {
   margin: 0;
@@ -2522,7 +2566,7 @@ body.modal-open {
 }
 
 .components-panel__body > .components-panel__body-title:hover {
-  background: #f0f0f0;
+  background: var(--wpds-color-background-interactive-neutral-weak-active, #ececec);
   border: none;
 }
 
@@ -2532,7 +2576,7 @@ body.modal-open {
   width: 100%;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   text-align: right;
-  color: #1e1e1e;
+  color: var(--wpds-color-foreground-interactive-neutral, #1e1e1e);
 }
 @media not (prefers-reduced-motion) {
   .components-panel__body-toggle.components-button {
@@ -2546,12 +2590,28 @@ body.modal-open {
   outline-offset: calc(var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) * -1);
   border-radius: 0;
 }
+.components-panel__body-toggle.components-button:not(:disabled, [aria-disabled=true]):is(:hover,
+:active,
+:focus-visible) {
+  color: var(--wpds-color-foreground-interactive-neutral-active, #1e1e1e);
+}
+.components-panel__body-toggle.components-button:not(:disabled, [aria-disabled=true]):is(:hover,
+:active,
+:focus-visible) .components-panel__icon {
+  color: var(--wpds-color-foreground-interactive-neutral-weak-active, #1e1e1e);
+}
+.components-panel__body-toggle.components-button:disabled, .components-panel__body-toggle.components-button[aria-disabled=true] {
+  color: var(--wpds-color-foreground-interactive-neutral-disabled, #8b8b8b);
+}
+.components-panel__body-toggle.components-button:disabled .components-panel__icon, .components-panel__body-toggle.components-button[aria-disabled=true] .components-panel__icon {
+  color: var(--wpds-color-foreground-interactive-neutral-weak-disabled, #8b8b8b);
+}
 .components-panel__body-toggle.components-button .components-panel__arrow {
   position: absolute;
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #1e1e1e;
+  color: inherit;
   fill: currentColor;
 }
 @media not (prefers-reduced-motion) {
@@ -2569,7 +2629,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
 }
 
 .components-panel__icon {
-  color: #757575;
+  color: var(--wpds-color-foreground-interactive-neutral-weak, #6e6e6e);
   margin: -2px 6px -2px 0;
 }
 
@@ -2606,7 +2666,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
 }
 
 .components-placeholder.components-placeholder {
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   box-sizing: border-box;
   position: relative;
   padding: 24px;
@@ -2630,7 +2690,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
 .components-placeholder__label,
 .components-placeholder__fieldset {
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   letter-spacing: initial;
   line-height: initial;
   text-transform: none;
@@ -2664,7 +2724,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
 .components-placeholder__fieldset p,
 .components-placeholder__fieldset form p {
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
 }
 
 .components-placeholder__fieldset.is-column-layout,
@@ -2684,7 +2744,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
 }
 @media (min-width: 600px) {
   .components-placeholder__input[type=url] {
-    font-size: 13px;
+    font-size: var(--wpds-typography-font-size-md, 13px);
     /* Override core line-height. To be reviewed. */
     line-height: normal;
   }
@@ -2831,7 +2891,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
 
 .components-popover__content {
   background: var(--wpds-color-background-surface-neutral-strong, #fff);
-  box-shadow: 0 0 0 var(--wpds-border-width-xs, 1px) var(--wpds-color-stroke-surface-neutral, #dbdbdb), 0 2px 3px rgba(0, 0, 0, 0.05), 0 4px 5px rgba(0, 0, 0, 0.04), 0 12px 12px rgba(0, 0, 0, 0.03), 0 16px 16px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 0 0 var(--wpds-border-width-xs, 1px) var(--wpds-color-stroke-surface-neutral, #dbdbdb), var(--wpds-shadow-outer-md, 0px 2px 3px #0000000d, 0px 4px 5px #0000000a, 0px 12px 12px #00000008, 0px 16px 16px #00000005);
   border-radius: var(--wpds-border-radius-md, 4px);
   box-sizing: border-box;
   width: min-content;
@@ -2949,7 +3009,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
   margin: 0;
   padding: 0;
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
 }
 
 .components-radio-control__help {
@@ -3095,8 +3155,9 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
   position: absolute;
   top: calc(50% - 8px);
   left: calc(50% - 8px);
-  box-shadow: inset 0 0 0 var(--wp-admin-border-width-focus) var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9)), 0 1px 1px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02), 0 3px 3px rgba(0, 0, 0, 0.02), 0 4px 4px rgba(0, 0, 0, 0.01);
+  box-shadow: inset 0 0 0 var(--wp-admin-border-width-focus) var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9)), var(--wpds-shadow-outer-xs, 0px 1px 1px #00000008, 0px 1px 2px #00000005, 0px 3px 3px #00000005, 0px 4px 4px #00000003);
   outline: 2px solid transparent;
+  scale: var(--wp-components-resizable-box-handle-dot-scale);
 }
 
 .components-resizable-box__side-handle::before {
@@ -3256,7 +3317,7 @@ body.lockscroll {
 
 .components-snackbar {
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(16px) saturate(180%);
   border-radius: 4px;
@@ -3288,7 +3349,7 @@ body.lockscroll {
 .components-snackbar .components-snackbar__icon {
   position: absolute;
   right: -8px;
-  top: calc((5.8px) / -2);
+  top: calc((24px - var(--wpds-typography-font-size-md, 13px) * 1.4) / -2);
 }
 .components-snackbar .components-snackbar__dismiss-button {
   margin-right: 24px;
@@ -3386,6 +3447,11 @@ body.lockscroll {
   height: calc(0 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
   border-radius: 0;
 }
+@media (forced-colors: active) {
+  .components-tab-panel__tabs-item::after {
+    background: CanvasText;
+  }
+}
 @media not (prefers-reduced-motion) {
   .components-tab-panel__tabs-item::after {
     transition: height 0.1s linear;
@@ -3393,25 +3459,22 @@ body.lockscroll {
 }
 .components-tab-panel__tabs-item.is-active::after {
   height: calc(1 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
-  outline: 2px solid transparent;
-  outline-offset: -1px;
 }
 .components-tab-panel__tabs-item::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: var(--wpds-dimension-padding-md, 12px);
+  inset: calc((48px - var(--wpds-dimension-size-md, 32px)) / 2);
   pointer-events: none;
   border-radius: var(--wpds-border-radius-sm, 2px);
 }
 .components-tab-panel__tabs-item:focus-visible::before {
   outline: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) solid var(--focus-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
   outline-offset: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
-  outline-offset: 0;
+  outline-offset: calc(-1 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
 }
 .components-tab-panel__tabs[aria-orientation=vertical] .components-tab-panel__tabs-item::before {
   inset: 0;
-  outline-offset: calc(-1 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
 }
 .components-tab-panel__tabs[aria-orientation=vertical] .components-tab-panel__tabs-item .components-tab-panel__tabs-item-label {
   position: relative;
@@ -3442,6 +3505,11 @@ body.lockscroll {
   background: currentColor;
   pointer-events: none;
 }
+@media (forced-colors: active) {
+  .components-tab-panel__tabs[aria-orientation=vertical] .components-tab-panel__tabs-item .components-tab-panel__tabs-item-label::after {
+    background: CanvasText;
+  }
+}
 @media not (prefers-reduced-motion) {
   .components-tab-panel__tabs[aria-orientation=vertical] .components-tab-panel__tabs-item .components-tab-panel__tabs-item-label::after {
     transition: width 0.1s linear;
@@ -3449,8 +3517,6 @@ body.lockscroll {
 }
 .components-tab-panel__tabs[aria-orientation=vertical] .components-tab-panel__tabs-item.is-active::after, .components-tab-panel__tabs[aria-orientation=vertical] .components-tab-panel__tabs-item.is-active .components-tab-panel__tabs-item-label::after {
   width: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
-  outline: 2px solid transparent;
-  outline-offset: -1px;
 }
 
 .components-tab-panel__tab-content:focus {
@@ -3505,7 +3571,7 @@ body.lockscroll {
   .components-text-control__input[type=email],
   .components-text-control__input[type=month],
   .components-text-control__input[type=number] {
-    font-size: 13px;
+    font-size: var(--wpds-typography-font-size-md, 13px);
     /* Override core line-height. To be reviewed. */
     line-height: normal;
   }
@@ -3795,7 +3861,7 @@ body.lockscroll {
   }
   .components-accessible-toolbar .components-button.is-pressed::before,
   .components-toolbar .components-button.is-pressed::before {
-    background: SelectedItem;
+    background: Highlight;
   }
   .components-accessible-toolbar .components-button.is-pressed:disabled::before, .components-accessible-toolbar .components-button.is-pressed[aria-disabled=true]::before,
   .components-toolbar .components-button.is-pressed:disabled::before,
@@ -3837,7 +3903,7 @@ body.lockscroll {
 .components-toolbar__control.components-button[data-subscript]::after {
   content: attr(data-subscript);
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 13px;
+  font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   line-height: 12px;
   position: absolute;
@@ -3924,18 +3990,18 @@ div.components-toolbar > div + div.has-left-divider::before {
   font-size: 12px;
   padding: 4px 8px;
   z-index: 1000002;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 3px rgba(0, 0, 0, 0.04), 0 6px 6px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--wpds-shadow-outer-sm, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
 }
 
 .components-tooltip__shortcut {
   margin-right: 8px;
 }
 
-.components-validated-control__wrapper-with-error-delegate:has(input:invalid[data-validity-visible]) .components-validated-control__content-editable :has(> [role=textbox]), .components-validated-control__wrapper-with-error-delegate:has(select:invalid[data-validity-visible]) .components-input-control__backdrop, .components-validated-control textarea:invalid[data-validity-visible], .components-validated-control:has(:is(input, select):invalid[data-validity-visible]) .components-input-control__backdrop {
+.components-validated-control__wrapper-with-error-delegate:has(input:invalid[data-validity-visible]) .components-validated-control__content-editable :has(> [role=textbox]), .components-validated-control textarea:invalid[data-validity-visible], .components-validated-control:has(input:invalid[data-validity-visible]) .components-input-control__backdrop {
   --focus-color: var(--wpds-color-stroke-interactive-error, #cc1818);
 }
 
-.components-validated-control__wrapper-with-error-delegate:has(input:invalid[data-validity-visible]) .components-validated-control__content-editable :has(> [role=textbox]), .components-validated-control__wrapper-with-error-delegate:has(select:invalid[data-validity-visible]) .components-input-control__backdrop, .components-validated-control textarea:invalid[data-validity-visible], .components-validated-control:has(:is(input, select):invalid[data-validity-visible]) .components-input-control__backdrop {
+.components-validated-control__wrapper-with-error-delegate:has(input:invalid[data-validity-visible]) .components-validated-control__content-editable :has(> [role=textbox]), .components-validated-control textarea:invalid[data-validity-visible], .components-validated-control:has(input:invalid[data-validity-visible]) .components-input-control__backdrop {
   border-color: var(--wpds-color-stroke-interactive-error, #cc1818);
 }
 

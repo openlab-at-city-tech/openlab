@@ -1,4 +1,4 @@
-/*! Simple Calendar - 4.3.4
+/*! Simple Calendar - 4.3.5
  * https://simplecalendar.io
  * Copyright (c) Xtendify Technologies 2026
  * Licensed GPLv2+ */

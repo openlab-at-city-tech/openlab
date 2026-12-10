@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_deprecated, _wordpress_components, _wordpress_i18n, _wordpress_element, _wordpress_primitives, react_jsx_runtime, _wordpress_a11y, _wordpress_compose, _wordpress_private_apis) {
+(function(exports, _wordpress_data, _wordpress_deprecated, _wordpress_components, react_jsx_runtime, _wordpress_i18n, _wordpress_compose, _wordpress_element, _wordpress_primitives, _wordpress_private_apis, _wordpress_a11y) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,27 +8,27 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -315,10 +315,18 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const { toggle } = (0, _wordpress_data.useDispatch)(store);
 		const speakMessage = () => {
 			if (isActive) {
-				const message = messageDeactivated || (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Preference deactivated - %s"), label);
+				const message = messageDeactivated || (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: preference name, e.g. 'Fullscreen mode' */
+					(0, _wordpress_i18n.__)("Preference deactivated - %s"),
+					label
+				);
 				(0, _wordpress_a11y.speak)(message);
 			} else {
-				const message = messageActivated || (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Preference activated - %s"), label);
+				const message = messageActivated || (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: preference name, e.g. 'Fullscreen mode' */
+					(0, _wordpress_i18n.__)("Preference activated - %s"),
+					label
+				);
 				(0, _wordpress_a11y.speak)(message);
 			}
 		};
@@ -511,5 +519,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).preferences = exports;
 return exports;
-})({}, window.wp.data, window.wp.deprecated, window.wp.components, window.wp.i18n, window.wp.element, window.wp.primitives, window.ReactJSXRuntime, window.wp.a11y, window.wp.compose, window.wp.privateApis);
+})({}, window.wp.data, window.wp.deprecated, window.wp.components, window.ReactJSXRuntime, window.wp.i18n, window.wp.compose, window.wp.element, window.wp.primitives, window.wp.privateApis, window.wp.a11y);
 //# sourceMappingURL=index.js.map

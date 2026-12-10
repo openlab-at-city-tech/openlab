@@ -14,11 +14,11 @@ const focusableSelectors = [
 * Gets all visible focusable elements within a container.
 * Filters out elements that are hidden.
 *
-* @param {HTMLElement} ref - The container element to search within
-* @return {HTMLElement[]} Array of visible focusable elements
+* @param ref - The container element to search within
+* @return Array of visible focusable elements
 */
 function getFocusableElements(ref) {
-	const focusableElements = ref.querySelectorAll(focusableSelectors);
+	const focusableElements = ref.querySelectorAll(focusableSelectors.join(","));
 	return Array.from(focusableElements).filter((element) => {
 		if (typeof element.checkVisibility === "function") return element.checkVisibility({
 			checkOpacity: false,
@@ -37,8 +37,8 @@ function prefersReducedMotion() {
 * overlay has no animation, e.g. when a theme sets `animation: none`. The
 * fade-out uses the same duration as the fade-in.
 *
-* @param {Element} modal The overlay element.
-* @return {number} The animation duration in milliseconds.
+* @param modal The overlay element.
+* @return The animation duration in milliseconds.
 */
 function getOverlayAnimationDuration(modal) {
 	const { animationName, animationDuration } = window.getComputedStyle(modal);
@@ -52,7 +52,7 @@ function getOverlayAnimationDuration(modal) {
 * Ends the overlay fade-out: stops displaying the overlay and releases the
 * page scroll lock.
 *
-* @param {Object} ctx The navigation overlay context.
+* @param ctx The navigation overlay context.
 */
 function finishClosingOverlay(ctx) {
 	clearTimeout(ctx.closingTimeout);
@@ -132,6 +132,7 @@ const { state, actions } = store("core/navigation", {
 			const { type, firstFocusableElement, lastFocusableElement } = getContext();
 			if (state.menuOpenedBy.click) {
 				if (event.key === "Escape") {
+					if (event.isComposing || event.keyCode === 229) return;
 					event.stopPropagation();
 					actions.closeMenu("click");
 					actions.closeMenu("focus");
