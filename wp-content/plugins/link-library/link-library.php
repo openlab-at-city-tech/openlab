@@ -3,10 +3,12 @@
 Plugin Name: Link Library
 Plugin URI: https://ylefebvre.github.io/wordpress-plugins/link-library/
 Description: Display links on pages with a variety of options
-Version: 7.10.1
+Version: 7.10.8
 Author: Yannick Lefebvre
 Author URI: http://ylefebvre.github.io/
 Text Domain: link-library
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 A plugin for the blogging MySQL/PHP-based WordPress.
 Copyright 2026 Yannick Lefebvre
@@ -65,7 +67,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 		if ( $settings > $genoptions['numberstylesets'] ) {
 			$settings = 1;
 		}
-		
+
 		return $settings;
 	}
 
@@ -313,7 +315,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 			add_filter( 'block_categories_all', array( $this, 'll_block_categories' ), 10, 2 );
 			add_action( 'rest_api_init', array( $this, 'll_rest_api_init' ) );
-			
+
 
 			// Re-write rules filters to allow for custom permalinks
 			add_filter( 'rewrite_rules_array', array( $this, 'll_insertMyRewriteRules' ) );
@@ -389,7 +391,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 		function ll_rest_settings_list( WP_REST_Request $request ) {
 			$genoptions = get_option( 'LinkLibraryGeneral' );
 			$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
-			
+
 			if ( empty( $genoptions['numberstylesets'] ) ) {
 				$numberofsets = 1;
 			} else {
@@ -399,7 +401,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			for ( $counter = 1; $counter <= $numberofsets; $counter ++ ) {
 				$tempoptionname = "LinkLibraryPP" . $counter;
 				$tempoptions          = get_option( $tempoptionname );
-				
+
 				if ( ! empty( $tempoptions ) && isset( $tempoptions['settingssetname'] ) ) {
 					$settings_array[$counter] = $tempoptions['settingssetname'];
 				}
@@ -416,7 +418,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				array(
 					array(
 						'slug' => 'link-library',
-						'title' => __( 'Link Library', 'link-library' ),
+						'title' => esc_html__( 'Link Library', 'link-library' ),
 						'icon'  => 'wordpress',
 					),
 				)
@@ -442,7 +444,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			} elseif ( isset( $qv['feed'] ) && isset( $qv['post_type'] ) ) {
 				$qv['post_type'][] = 'link_library_links';
 			}
-				
+
 			return $qv;
 		}
 
@@ -492,21 +494,21 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 			$post_type_args = array(
 				'labels' => array(
-					'name' => __( 'Link Library', 'link-library' ),
-					'singular_name' => __( 'Link', 'link-library' ),
-					'add_new' => __( 'Add New', 'link-library' ),
-					'add_new_item' => __( 'Add New Link', 'link-library' ),
-					'edit' => __( 'Edit', 'link-library' ),
-					'edit_item' => __( 'Edit Link', 'link-library' ),
-					'new_item' => __( 'New Link', 'link-library' ),
-					'view' => __( 'View', 'link-library' ),
-					'view_item' => __( 'View Link', 'link-library' ),
-					'search_items' => __( 'Search Links', 'link-library' ),
-					'not_found' => __( 'No Links found', 'link-library' ),
-					'not_found_in_trash' => __( 'No Links found in Trash', 'link-library' ),
-					'parent' => __( 'Parent Link', 'link-library' ),
-					'all_items' => __( 'All Links', 'link-library' ),
-					'menu_name' => _x('Link Library %%PENDING_COUNT%%', 'Link Library', 'link-library'),
+					'name' => esc_html__( 'Link Library', 'link-library' ),
+					'singular_name' => esc_html__( 'Link', 'link-library' ),
+					'add_new' => esc_html__( 'Add New', 'link-library' ),
+					'add_new_item' => esc_html__( 'Add New Link', 'link-library' ),
+					'edit' => esc_html__( 'Edit', 'link-library' ),
+					'edit_item' => esc_html__( 'Edit Link', 'link-library' ),
+					'new_item' => esc_html__( 'New Link', 'link-library' ),
+					'view' => esc_html__( 'View', 'link-library' ),
+					'view_item' => esc_html__( 'View Link', 'link-library' ),
+					'search_items' => esc_html__( 'Search Links', 'link-library' ),
+					'not_found' => esc_html__( 'No Links found', 'link-library' ),
+					'not_found_in_trash' => esc_html__( 'No Links found in Trash', 'link-library' ),
+					'parent' => esc_html__( 'Parent Link', 'link-library' ),
+					'all_items' => esc_html__( 'All Links', 'link-library' ),
+					'menu_name' => esc_html_x('Link Library %%PENDING_COUNT%%', 'Link Library', 'link-library'),
 				),
 				'show_in_nav_menu' => true,
 				'show_ui' => true,
@@ -527,7 +529,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$post_type_args['hierarchical'] = true;
 				$post_type_args['graphql_single_name'] = 'linklibrary';
 				$post_type_args['graphql_plural_name'] = 'linklibrary';
-			}		
+			}
 
 			if ( $genoptions['exclude_from_search'] && $genoptions['publicly_queryable'] ) {
 				unset( $post_type_args['exclude_from_search'] );
@@ -546,9 +548,9 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				'link_library_links',
 				array(
 					'labels' => array(
-						'name' => __( 'Link Library Categories', 'link-library' ),
-						'add_new_item' => __( 'Add New Link Library Category', 'link-library' ),
-						'new_item_name' => __( 'New Link Library Category', 'link-library' )
+						'name' => esc_html__( 'Link Library Categories', 'link-library' ),
+						'add_new_item' => esc_html__( 'Add New Link Library Category', 'link-library' ),
+						'new_item_name' => esc_html__( 'New Link Library Category', 'link-library' )
 					),
 					'show_ui' => ( $genoptions['cattaxonomy'] == 'link_library_category' ? true : false ),
 					'show_tagcloud' => false,
@@ -563,9 +565,9 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				'link_library_links',
 				array(
 					'hierarchical' => false,
-					'labels' => array( 'name' => __( 'Tags', 'link-library' ),
-									'add_new_item' => __( 'Add New Link Library Tag', 'link-library' ),
-									'new_item_name' => __( 'New Link Library Tag', 'link-library' ) ),
+					'labels' => array( 'name' => esc_html__( 'Tags', 'link-library' ),
+									'add_new_item' => esc_html__( 'Add New Link Library Tag', 'link-library' ),
+									'new_item_name' => esc_html__( 'New Link Library Tag', 'link-library' ) ),
 					'show_ui' => ( $genoptions['tagtaxonomy'] == 'link_library_tags' ? true : false ),
 					'rewrite' => false,
 					'show_in_rest' => true
@@ -576,15 +578,15 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 			if ( function_exists( 'register_block_type' ) ) {
 				$asset_file = include( plugin_dir_path( __FILE__ ) . 'build/index.asset.php');
-		
+
 				wp_register_script(
 					'link-library-block',
 					plugins_url( 'build/index.js', __FILE__ ),
 					$asset_file['dependencies'],
 					$asset_file['version']
 				);
-			
-				register_block_type( 'link-library/link-block', array( 
+
+				register_block_type( 'link-library/link-block', array(
 					'editor_script' => 'link-library-block',
 					'render_callback' => array( $this, 'link_library_func' ),
 					'attributes'  => array(
@@ -699,7 +701,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 						),
 					),
 				) );
-				
+
 				register_block_type( 'link-library/addlink-block', array(
 					'editor_script' => 'link-library-block',
 					'render_callback' => array( $this, 'link_library_addlink_func' ),
@@ -732,7 +734,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 						),
 					),
 				) );
-			}	
+			}
 		}
 
 		function link_library_block_callback( $attributes ) {
@@ -742,23 +744,23 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$settings = $attributes['settingsid'];
 				$settings = link_library_validate_settings_number( $settings );
 			}
-			
+
 			$genoptions = get_option( 'LinkLibraryGeneral' );
 			$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
 
 			$linkcount = 1;
-			
+
 			$settingsname = 'LinkLibraryPP' . $settings;
 			$options = get_option( $settingsname );
 			$options = wp_parse_args( $options, ll_reset_options( 1, 'list', 'return' ) );
 
 			if ( isset( $attributes['categoryOverrideArray'] ) && !empty( $attributes['categoryOverrideArray'] ) ) {
 				$options['categorylist_cpt'] = implode( ',', $attributes['categoryOverrideArray'] );
-			}		
+			}
 
 			require_once plugin_dir_path( __FILE__ ) . 'render-link-library-sc.php';
-		
-			return RenderLinkLibrary( $linkcount, $this, $genoptions, $options, $settings, false, 0, 0, true, false );	  
+
+			return RenderLinkLibrary( $linkcount, $this, $genoptions, $options, $settings, false, 0, 0, true, false );
 		}
 
 		function link_library_cats_block_callback( $attributes ) {
@@ -768,24 +770,24 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$settings = $attributes['settingsid'];
 				$settings = link_library_validate_settings_number( $settings );
 			}
-			
+
 			$genoptions = get_option( 'LinkLibraryGeneral' );
 			$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
 
 			$linkcount = 1;
-			
+
 			$settingsname = 'LinkLibraryPP' . $settings;
 			$options = get_option( $settingsname );
 			$options = wp_parse_args( $options, ll_reset_options( 1, 'list', 'return' ) );
 
 			if ( isset( $attributes['categoryOverrideArray'] ) && !empty( $attributes['categoryOverrideArray'] ) ) {
 				$options['categorylist_cpt'] = implode( ',', $attributes['categoryOverrideArray'] );
-			}		
+			}
 			$targetlibrary = $settings;
 
 			require_once plugin_dir_path( __FILE__ ) . 'render-link-library-cats-sc.php';
-		
-			return RenderLinkLibraryCategories( $this, $genoptions, $options, $settings, $targetlibrary );	  
+
+			return RenderLinkLibraryCategories( $this, $genoptions, $options, $settings, $targetlibrary );
 		}
 
 		function ll_update_60() {
@@ -829,7 +831,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 					if ( !current_user_can( 'manage_options' ) ) {
 						return;
 					}
-					
+
 					require plugin_dir_path( __FILE__ ) . 'link-library-update-60.php';
 					link_library_60_update( $this );
 				}
@@ -1047,10 +1049,10 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$options = get_option( $settingsname );
 				$options = wp_parse_args( $options, ll_reset_options( 1, 'list', 'return' ) );
 
-				$feedtitle = ( empty( $options['rssfeedtitle'] ) ? __('Link Library Generated Feed', 'link-library') : $options['rssfeedtitle'] );
+				$feedtitle = ( empty( $options['rssfeedtitle'] ) ? esc_html__('Link Library Generated Feed', 'link-library') : $options['rssfeedtitle'] );
 
 				$xpath = $this->relativePath( dirname( __FILE__ ), ABSPATH );
-				echo '<link rel="alternate" type="application/rss+xml" title="' . esc_html( stripslashes( $feedtitle ) ) . '" href="' . home_url('/feed/linklibraryfeed?settingsset=' . $rss_settings/* . '&xpath=' . $xpath*/) . '" />';
+				echo '<link rel="alternate" type="application/rss+xml" title="' . esc_html( stripslashes( $feedtitle ) ) . '" href="' . esc_url( home_url('/feed/linklibraryfeed?settingsset=' . $rss_settings/* . '&xpath=' . $xpath*/) ) . '" />';
 				unset( $xpath );
 			}
 
@@ -1058,7 +1060,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$genoptions = get_option( 'LinkLibraryGeneral' );
 				if ( isset( $genoptions['fullstylesheet'] ) ) {
 					echo "<style id='LinkLibraryStyle' type='text/css'>\n";
-					echo stripslashes( sanitize_text_field( $genoptions['fullstylesheet'] ) );
+					echo wp_strip_all_tags( stripslashes( sanitize_text_field( $genoptions['fullstylesheet'] ) ) );
 					echo "</style>\n";
 				}
 			}
@@ -1074,11 +1076,11 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 						$options = wp_parse_args( $options, ll_reset_options( 1, 'list', 'return' ) );
 
 						if ( !empty( $options['stylesheet'] ) ) {
-							echo "<style id='LinkLibrarySettings" . $setting . "Style' type='text/css'>\n";
-							echo stripslashes( sanitize_text_field( $options['stylesheet'] ) ) . "\n";
+							echo "<style id='LinkLibrarySettings" . intval( $setting ) . "Style' type='text/css'>\n";
+							echo wp_strip_all_tags( stripslashes( sanitize_text_field( $options['stylesheet'] ) ) ) . "\n";
 							echo "</style>\n";
 						}
-					}				
+					}
 				}
 			}
 		}
@@ -1126,11 +1128,11 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 					if ( !empty( $link_url ) ) {
 						return $link_url;
-					}	
+					}
 				}
 			}
 
-			return $url;		
+			return $url;
 		}
 
 		function ll_get_title( $title, $id = null ) {
@@ -1141,7 +1143,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$post = get_post( $id );
 				if ( $post instanceof WP_Post && !empty( $genoptions['globalsearchresultstitleprefix'] ) ) {
 					return $genoptions['globalsearchresultstitleprefix'] . $title;
-				}			
+				}
 			}
 
 			return $title;
@@ -1247,7 +1249,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 						if ( $original_host_segments[ sizeof( $original_host_segments ) - 1 ] == $actual_host_segments[ sizeof( $actual_host_segments ) - 1] && $original_host_segments[ sizeof( $original_host_segments ) - 2 ] == $actual_host_segments[ sizeof( $actual_host_segments ) - 2] ) {
 							return 'exists_subdomain_redirect';
 						}
-					}				
+					}
 				}
 
 				if ( ( 'broken' == $request_type || 'rss' == $request_type || 'secondary' == $request_type || 'image' == $request_type ) && $parse_original_url['host'] == $parse_actual_url['host'] && $link_url_without_protocol != $response_url_without_protocol ) {
@@ -1256,9 +1258,9 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 						return 'exists_redirected_fileurl';
 					} else {
 						return 'exists_redirected_subfolder';
-					}				
+					}
 				}
-				
+
 				if ( ( 'broken' == $request_type || 'rss' == $request_type || 'secondary' == $request_type || 'image' == $request_type ) && $link_url_without_protocol != $response_url_without_protocol ) {
 					return 'exists_redirected';
 				} elseif ( ( 'broken' == $request_type || 'rss' == $request_type || 'secondary' == $request_type || 'image' == $request_type ) && !empty( $original_protocol ) && !empty( $actual_protocol ) && $original_protocol != $actual_protocol ) {
@@ -1267,8 +1269,8 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 					return 'exists_notfound';
 				} else {
 					return 'exists_found';
-				} 			
-				
+				}
+
 				if ( 'reciprocal' == $request_type && strpos( $response['body'], $RecipCheckAddress ) === false ) {
 					return 'exists_notfound';
 				} elseif ( 'reciprocal' == $request_type && strpos( $response['body'], $RecipCheckAddress ) !== false ) {
@@ -1282,11 +1284,11 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 		/* Output for users trying to directly call Link Library function, as was possible in pre-1.0 versions */
 
 		function LinkLibraryCategories() {
-			return __( 'Link Library no longer supports calling this function with individual arguments. Please use the admin panel to configure Link Library and the do_shortcode function to use Link Library output in your code.', 'link-library' );
+			return esc_html__( 'Link Library no longer supports calling this function with individual arguments. Please use the admin panel to configure Link Library and the do_shortcode function to use Link Library output in your code.', 'link-library' );
 		}
 
 		function LinkLibrary() {
-			return __( 'Link Library no longer supports calling this function with individual arguments. Please use the admin panel to configure Link Library and the do_shortcode function to use Link Library output in your code.', 'link-library' );
+			return esc_html__( 'Link Library no longer supports calling this function with individual arguments. Please use the admin panel to configure Link Library and the do_shortcode function to use Link Library output in your code.', 'link-library' );
 		}
 
 		/********************************************** Function to Process [link-library-cats] shortcode *********************************************/
@@ -1553,7 +1555,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			} elseif ( 'popup' == $options['addlinkformdisplaymode'] ) {
 				return RenderLinkLibraryAddLinkButton( $this, $genoptions, $options, intval( $settings ), $code );
 			}
-			
+
 		}
 
 		/********************************************** Function to Process [link-library-count] shortcode ***************************************/
@@ -1644,10 +1646,10 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				'includetagsids' => '',
 				'excludetagsids' => '',
 				'showtagfilters' => true,
-				'taglabel' => __( 'Tag', 'link-library' ),
+				'taglabel' => esc_html__( 'Tag', 'link-library' ),
 				'showpricefilters' => true,
-				'pricelabel' => __( 'Price', 'link-library' ),
-				'alphabeticlabel' => __( 'Link Name', 'link-library' ),
+				'pricelabel' => esc_html__( 'Price', 'link-library' ),
+				'alphabeticlabel' => esc_html__( 'Link Name', 'link-library' ),
 				'showalphabeticfilters' => true,
 				'showapplybutton' => false,
 				'settings' => ''
@@ -1723,10 +1725,10 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			if ( isset( $atts['taglistoverride'] ) && !empty( $atts['taglistoverride'] ) && is_array( $atts['taglistoverride'] ) ) {
 				$atts['taglistoverride'] = implode( ',', $atts['taglistoverride'] );
 			}
-			
+
 			if ( isset( $atts['taglistoverrideCSV'] ) && !empty( $atts['taglistoverrideCSV'] ) ) {
 				$atts['taglistoverride'] = $atts['taglistoverrideCSV'];
-			}	
+			}
 
 			extract( shortcode_atts( array(
 				'categorylistoverride' => '',
@@ -1952,14 +1954,14 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				echo $linklibraryoutput;
 
 				if ( $genoptions['debugmode'] ) {
-					echo "\n<!-- Execution Time: " . ( microtime( true ) - $mainoutputstarttime ) . "-->\n";
+					echo "\n<!-- Execution Time: " . esc_html( microtime( true ) - $mainoutputstarttime ) . "-->\n";
 				}
 				exit;
 			} else {
 				if ( $genoptions['debugmode'] ) {
 					$timeoutput = "\n<!-- [link-library] shortcode execution time: " . ( microtime( true ) - $mainoutputstarttime ) . "-->\n";
 				}
-				return $linklibraryoutput . ( true == $genoptions['debugmode'] ? $timeoutput : '' );
+				return $linklibraryoutput . esc_html( true == $genoptions['debugmode'] ? $timeoutput : '' );
 			}
 		}
 
@@ -1990,10 +1992,10 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			if ( isset( $atts['taglistoverride'] ) && !empty( $atts['taglistoverride'] ) && is_array( $atts['taglistoverride'] ) ) {
 				$atts['taglistoverride'] = implode( ',', $atts['taglistoverride'] );
 			}
-			
+
 			if ( isset( $atts['taglistoverrideCSV'] ) && !empty( $atts['taglistoverrideCSV'] ) ) {
 				$atts['taglistoverride'] = $atts['taglistoverrideCSV'];
-			}	
+			}
 
 			extract( shortcode_atts( array(
 				'settings' => '',
@@ -2129,12 +2131,12 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				$timeoutput = "\n<!-- [link-library] shortcode execution time: " . ( microtime( true ) - $mainoutputstarttime ) . "-->\n";
 			}
 			return $linklibraryoutput . ( true == $genoptions['debugmode'] ? $timeoutput : '' );
-		}	
+		}
 
 		function link_library_tagcloud( $atts = '' ) {
 			$genoptions = get_option( 'LinkLibraryGeneral' );
 			$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
-			
+
 			$link_library_terms = get_terms( array( 'taxonomy' => $genoptions['cattaxonomy'] ) );
 			$output = wp_generate_tag_cloud( $link_library_terms );
 			return $output;
@@ -2188,30 +2190,30 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 											foreach ( $atts_list as $key => $value ) {
 												if ( $key = 'settings' && ( empty( $settingssetsids ) || false === array_search( $value, $settingssetsids ) ) ) {
 													$settingssetsids[] = intval( $value );
-												}							 
-											}								
+												}
+											}
 										} else {
 											$settingssetsids[] = 1;
 										}
-										
-									}							
-								}						
+
+									}
+								}
 							}
 						}
 
 						if ( function_exists( 'has_blocks' ) && function_exists( 'parse_blocks' ) ) {
 							if ( has_blocks( $post->ID ) ) {
 								$blocks = parse_blocks( $post->post_content );
-			
+
 								foreach ( $blocks as $block ) {
 									if ( in_array( $block['blockName'], array( 'link-library/link-block', 'link-library/cat-block', 'link-library/search-block', 'link-library/addlink-block', 'link-library/count-block' ) ) ) {
 										$load_style = true;
 									}
-		
+
 									if ( in_array( $block['blockName'], array( 'link-library/addlink-block' ) ) ) {
 										$load_recaptcha = true;
 									}
-		
+
 									if ( isset( $block['attr']['settings'] ) && false === array_search( $block['attr']['settings'], $settingssetsids ) ) {
 										$settingssetsids[] = $block['attr']['settings'];
 									} elseif ( !isset( $block['attr']['settings'] ) ) {
@@ -2219,7 +2221,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 									}
 								}
 							}
-						}					
+						}
 					}
 				}
 
@@ -2293,13 +2295,13 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 				wp_enqueue_style( 'colorboxstyle', plugins_url( 'colorbox/colorbox.css', __FILE__ ) );
 			}
 
-			if ( $load_recaptcha && $genoptions['captchagenerator'] ) {
+			if ( $load_recaptcha && $genoptions['captchagenerator'] == 'recaptcha' ) {
 				wp_enqueue_script( 'google_recaptcha', 'https://www.google.com/recaptcha/api.js', array(), false, true );
 			}
 
 			if ( $load_masonry ) {
 				wp_enqueue_script( 'jquery-masonry' );
-			}		
+			}
 
 			return $posts;
 		}
@@ -2371,12 +2373,12 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
 
 			if ( ( is_search() || is_feed() ) && 'link_library_links' == get_post_type() ) {
-				$content = htmlspecialchars_decode( stripslashes( $genoptions['global_search_results_layout'] ) );	
+				$content = htmlspecialchars_decode( stripslashes( $genoptions['global_search_results_layout'] ) );
 			} elseif ( is_single() && 'link_library_links' == get_post_type() ) {
 				$content = htmlspecialchars_decode( stripslashes( $genoptions['single_link_layout'] ) );
 			} else {
 				return $content;
-			}		
+			}
 
 			$item_id = get_the_ID();
 			if ( !empty( $item_id ) ) {
@@ -2438,7 +2440,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 						$content = str_replace( '[link_price_or_free]', $link_price, $content );
 						$content = $this->ll_replace_all_between( '[currency_or_free]', '[/currency_or_free]', $content, $link_price_currency_or_free );
 					} else {
-						$content = str_replace( '[link_price_or_free]', __( 'Free', 'link-library' ), $content );
+						$content = str_replace( '[link_price_or_free]', esc_html__( 'Free', 'link-library' ), $content );
 						$content = $this->ll_replace_all_between( '[currency_or_free]', '[/currency_or_free]', $content, '' );
 					}
 
@@ -2447,11 +2449,6 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 					$content = str_replace( '[link_category]', $link_terms_list, $content );
 				}
 			}
-
-			global $wp_embed;
-			$content = $wp_embed->run_shortcode( $content );
-
-			$content = do_shortcode( $content );
 
 			//return nl2br( $content );
 			return $content;
@@ -2533,19 +2530,19 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			$category_list_override = ( !empty( $instance['cat_list_override'] ) ? esc_attr( $instance['cat_list_override'] ) : '' );
 			?>
 			<p>
-				<label for="<?php echo $this->get_field_id( 'widget_title' ); ?>">
+				<label for="<?php echo esc_attr( $this->get_field_id( 'widget_title' ) ); ?>">
 					<?php echo 'Widget Title:'; ?>
 					<input type="text"
-						id="<?php echo $this->get_field_id( 'widget_title' );?>"
-						name="<?php echo $this->get_field_name( 'widget_title' ); ?>"
-						value="<?php echo $widget_title; ?>" />
+						id="<?php echo esc_attr( $this->get_field_id( 'widget_title' ) );?>"
+						name="<?php echo esc_attr( $this->get_field_name( 'widget_title' ) ); ?>"
+						value="<?php echo esc_attr( $widget_title ); ?>" />
 				</label>
 			</p>
 			<p>
-				<label for="<?php echo $this->get_field_id( 'selected_library' ); ?>">
+				<label for="<?php echo esc_attr( $this->get_field_id( 'selected_library' ) ); ?>">
 					<?php echo 'Select library configuration to display:'; ?>
-					<select id="<?php echo $this->get_field_id( 'selected_library' ); ?>"
-							name="<?php echo $this->get_field_name( 'selected_library' ); ?>">
+					<select id="<?php echo esc_attr( $this->get_field_id( 'selected_library' ) ); ?>"
+							name="<?php echo esc_attr( $this->get_field_name( 'selected_library' ) ); ?>">
 						<?php if ( empty( $genoptions['numberstylesets'] ) ) {
 							$numberofsets = 1;
 						} else {
@@ -2557,19 +2554,19 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 							$tempoptions          = get_option( $tempoptionname );
 							$tempoptions = wp_parse_args( $tempoptions, ll_reset_options( 1, 'list', 'return' ) );
 
-							echo '<option value="' . $counter . '" ' . selected( $selected_library, $counter ) . '>' . $tempoptions['settingssetname'] . '</option>';
+							echo '<option value="' . intval( $counter ) . '" ' . selected( $selected_library, $counter ) . '>' . esc_html( $tempoptions['settingssetname'] ) . '</option>';
 						}
 						?>
 					</select>
 				</label>
 			</p>
 			<p>
-				<label for="<?php echo $this->get_field_id( 'cat_list_override' ); ?>">
+				<label for="<?php echo esc_attr( $this->get_field_id( 'cat_list_override' ) ); ?>">
 					<?php echo 'Comma-separated list of categories to display:'; ?>
 					<input type="text"
-						id="<?php echo $this->get_field_id( 'cat_list_override' );?>"
-						name="<?php echo $this->get_field_name( 'cat_list_override' ); ?>"
-						value="<?php echo $category_list_override; ?>" />
+						id="<?php echo esc_attr( $this->get_field_id( 'cat_list_override' ) );?>"
+						name="<?php echo esc_attr( $this->get_field_name( 'cat_list_override' ) ); ?>"
+						value="<?php echo esc_attr( $category_list_override ); ?>" />
 				</label>
 			</p>
 		<?php }
@@ -2584,7 +2581,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 
 			// Display widget title
 			echo $before_widget . $before_title;
-			echo apply_filters( 'widget_title', $widget_title );
+			echo esc_html( apply_filters( 'widget_title', $widget_title ) );
 			echo $after_title;
 
 			$shortcode_string = '[link-library settings="' . $selected_library . '"';
@@ -2592,7 +2589,7 @@ if ( !function_exists( 'is_login' ) || ( function_exists( 'is_login' ) && !is_lo
 			if ( !empty( $category_list_override ) ) {
 				$shortcode_string .= ' categorylistoverride="' . $category_list_override . '"';
 			}
-			
+
 			$shortcode_string .= ']';
 
 			echo do_shortcode( $shortcode_string );
@@ -2617,7 +2614,7 @@ add_filter('wp_get_object_terms', function($terms, $object_ids, $taxonomies, $ar
     if ( !$terms && basename( $_SERVER['PHP_SELF'] ) == 'post-new.php' ) {
 
         // Category - note: only 1 category is supported currently
-        if ( $taxonomies == "'link_library_category'" && isset( $_REQUEST['link_library_cat'] ) ) {			
+        if ( $taxonomies == "'link_library_category'" && isset( $_REQUEST['link_library_cat'] ) ) {
             $id = intval( $_REQUEST['link_library_cat'] );
 
             if ( $id ) {

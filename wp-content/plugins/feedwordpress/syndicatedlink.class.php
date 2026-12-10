@@ -198,7 +198,12 @@ class SyndicatedLink {
 
 			$update = array();
 			if ( ! $this->hardcode('url') and isset($channel['link'])) :
-				$update[] = "link_url = '".esc_sql($channel['link'])."'";
+				// If the feed's link has a scheme that isn't allowed, keep the
+				// current homepage, unless that one isn't allowed either.
+				$homepage = SyndicatedPost::sanitize_url($channel['link'], 'source');
+				if ( '' !== $homepage or '' === SyndicatedPost::sanitize_url($this->link->link_url, 'source') ) :
+					$update[] = "link_url = '".esc_sql($homepage)."'";
+				endif;
 			endif;
 
 			if ( ! $this->hardcode('name') and isset($channel['title'])) :

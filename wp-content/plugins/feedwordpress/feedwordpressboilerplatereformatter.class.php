@@ -22,9 +22,9 @@ class FeedWordPressBoilerplateReformatter {
 		return array(
 			'source' => 'source_link',
 			'source-name' => 'source_name',
-			'source-url' => 'source_url',
+			'source-url' => 'source_url_shortcode',
 			'original-link' => 'original_link',
-			'original-url' => 'original_url',
+			'original-url' => 'original_url_shortcode',
 			'author' => 'source_author_link',
 			'author-name' => 'source_author',
 			'feed-setting' => 'source_setting',
@@ -60,6 +60,10 @@ class FeedWordPressBoilerplateReformatter {
 		), $atts);
 		return get_syndication_source_link($param['original'], $this->id);
 	}
+	function source_url_shortcode ($atts) {
+		// Shortcode output goes into HTML, possibly into an attribute
+		return esc_url($this->source_url($atts));
+	}
 	function source_link ($atts) {
 		$arg0 = (( is_array($atts) and isset($atts[0]) ) ? strtolower($atts[0]) : '' );
 		switch ($arg0) :
@@ -67,7 +71,7 @@ class FeedWordPressBoilerplateReformatter {
 			$ret = $this->source_name($atts);
 			break;
 		case '-url' :
-			$ret = $this->source_url($atts);
+			$ret = $this->source_url_shortcode($atts);
 			break;
 		default :
 			/** @var array  Never used. */
@@ -79,7 +83,11 @@ class FeedWordPressBoilerplateReformatter {
 			if ('title' == $this->element) :
 				$ret = $this->source_name( $atts );
 			else :
-				$ret = '<a href="'.htmlspecialchars($this->source_url($atts)).'">'.htmlspecialchars($this->source_name($atts)).'</a>';
+				$url = esc_url($this->source_url($atts));
+				$ret = htmlspecialchars($this->source_name($atts));
+				if ('' !== $url) :
+					$ret = '<a href="'.$url.'">'.$ret.'</a>';
+				endif;
 			endif;
 		endswitch;
 		return $ret;
@@ -92,11 +100,19 @@ class FeedWordPressBoilerplateReformatter {
 		return get_feed_meta($param['key'], $this->id);
 	}
 	function original_link ($atts, $text) {
-		$url = $this->original_url($atts);
-		return '<a href="'.esc_url($url).'">'.do_shortcode($text).'</a>';
+		$url = esc_url($this->original_url($atts));
+		$ret = do_shortcode($text);
+		if ('' !== $url) :
+			$ret = '<a href="'.$url.'">'.$ret.'</a>';
+		endif;
+		return $ret;
 	}
 	function original_url ($atts) {
 		return get_syndication_permalink($this->id);
+	}
+	function original_url_shortcode ($atts) {
+		// Shortcode output goes into HTML, possibly into an attribute
+		return esc_url($this->original_url($atts));
 	}
 	function source_author ($atts) {
 		return get_the_author();

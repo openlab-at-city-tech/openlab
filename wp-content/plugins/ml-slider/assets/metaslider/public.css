@@ -561,3 +561,20 @@ div.metaslider .slider-wrapper .nivo-controlNav a {
         text-indent: 0 !important;
     }
 }
+
+/* Keyboard focus - only shows for keyboard users */
+.metaslider[tabindex]:focus-visible,
+.metaslider .flex-direction-nav a:focus-visible,
+.metaslider .flex-control-nav a:focus-visible,
+.metaslider .flex-pauseplay a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+/* Controls that only show on hover also show when they have keyboard focus */
+.metaslider.has-onhover-arrows:has(:focus-visible) .flex-direction-nav li,
+.metaslider.has-onhover-arrows:has(:focus-visible) .flex-direction-nav li a:not(.flex-disabled) {
+    opacity: 1 !important;
+}
+.metaslider.has-dots-onhover-navigation:has(:focus-visible) .flexslider .flex-control-paging {
+    opacity: 1 !important;
+}

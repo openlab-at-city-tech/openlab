@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Astra 4.14.3\n"
+"Project-Id-Version: Astra 4.14.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/astra\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11T10:33:17+00:00\n"
+"POT-Creation-Date: 2026-12-02T12:03:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: astra\n"
@@ -381,7 +381,6 @@ msgstr ""
 
 #: admin/includes/class-astra-menu.php:224
 #: admin/includes/class-astra-menu.php:225
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3664
 #: admin/assets/build/dashboard-app.js:1
 msgid "Customize"
 msgstr ""
@@ -404,29 +403,29 @@ msgid "Dashboard"
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:412
-#: admin/includes/class-astra-theme-builder-free.php:100
+#: admin/includes/class-astra-theme-builder-free.php:102
 msgid "Installing"
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:413
-#: admin/includes/class-astra-theme-builder-free.php:101
+#: admin/includes/class-astra-theme-builder-free.php:103
 msgid "Installed"
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:414
-#: admin/includes/class-astra-theme-builder-free.php:102
+#: admin/includes/class-astra-theme-builder-free.php:104
 #: inc/core/class-astra-admin-settings.php:189
 msgid "Activating"
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:415
-#: admin/includes/class-astra-theme-builder-free.php:103
+#: admin/includes/class-astra-theme-builder-free.php:105
 #: admin/assets/build/dashboard-app.js:22
 msgid "Activated"
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:416
-#: admin/includes/class-astra-theme-builder-free.php:104
+#: admin/includes/class-astra-theme-builder-free.php:106
 #: inc/core/class-astra-admin-settings.php:191
 msgid "Activate"
 msgstr ""
@@ -469,7 +468,7 @@ msgstr ""
 #: admin/includes/class-astra-menu.php:479
 #: admin/includes/class-astra-menu.php:645
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:317
-#: inc/customizer/class-astra-customizer.php:1901
+#: inc/customizer/class-astra-customizer.php:1902
 #: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:335
 #: inc/customizer/configurations/buttons/class-astra-existing-button-configs.php:194
 #: inc/customizer/configurations/layout/class-astra-site-identity-configs.php:576
@@ -594,9 +593,9 @@ msgid "Nav Menu"
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:762
-#: admin/includes/class-astra-theme-builder-free.php:81
-#: admin/includes/class-astra-theme-builder-free.php:151
-#: admin/includes/class-astra-theme-builder-free.php:152
+#: admin/includes/class-astra-theme-builder-free.php:83
+#: admin/includes/class-astra-theme-builder-free.php:153
+#: admin/includes/class-astra-theme-builder-free.php:154
 #: admin/assets/build/dashboard-app.js:23
 #: admin/assets/theme-builder/build/index.js:1
 msgid "Site Builder"
@@ -4069,7 +4068,7 @@ msgid "Head Side Virus"
 msgstr ""
 
 #: assets/svg/logo-svg-icons/icons-v6-1.php:5534
-#: inc/customizer/class-astra-customizer.php:1791
+#: inc/customizer/class-astra-customizer.php:1792
 #: inc/modules/posts-structures/customizer/class-astra-posts-special-archive-structures-configs.php:64
 msgid "Heading"
 msgstr ""
@@ -10536,96 +10535,96 @@ msgstr ""
 msgid "Site title and logo updated successfully: %s"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:402
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:479
 msgid "Browse:"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:403
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:480
 msgctxt "breadcrumbs aria label"
 msgid "Breadcrumbs"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:404
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:481
 #: inc/core/common-functions.php:1153
 msgid "Home"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:405
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:482
 msgid "404 Not Found"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:406
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:483
 msgid "Archives"
 msgstr ""
 
 #. Translators: %s is the search query.
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:408
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:485
 #, php-format
 msgid "Search results for: %s"
 msgstr ""
 
 #. Translators: %s is the page number.
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:410
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:487
 #, php-format
 msgid "Page %s"
 msgstr ""
 
 #. Translators: %s is the page number.
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:412
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:489
 #, php-format
 msgid "Comment Page %s"
 msgstr ""
 
 #. Translators: Minute archive title. %s is the minute time format.
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:414
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:491
 #, php-format
 msgid "Minute %s"
 msgstr ""
 
 #. Translators: Weekly archive title. %s is the week date format.
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:416
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:493
 #, php-format
 msgid "Week %s"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:885
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:962
 msgctxt "minute and hour archives time format"
 msgid "g:i a"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:902
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:979
 msgctxt "minute archives time format"
 msgid "i"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:919
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:996
 msgctxt "hour archives time format"
 msgid "g a"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:935
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:964
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:992
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1019
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1366
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1012
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1041
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1069
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1096
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1443
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:936
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:993
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1370
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1013
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1070
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1447
 msgctxt "monthly archives date format"
 msgid "F"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:937
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1374
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1014
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1451
 msgctxt "daily archives date format"
 msgid "j"
 msgstr ""
 
-#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:965
+#: inc/addons/breadcrumbs/class-astra-breadcrumb-trail.php:1042
 msgctxt "weekly archives date format"
 msgid "W"
 msgstr ""
@@ -10633,7 +10632,7 @@ msgstr ""
 #: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-color-configs.php:49
 #: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-color-configs.php:197
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:276
-#: inc/customizer/class-astra-customizer.php:1884
+#: inc/customizer/class-astra-customizer.php:1885
 #: inc/customizer/configurations/buttons/class-astra-customizer-button-configs.php:659
 #: inc/customizer/configurations/buttons/class-astra-existing-button-configs.php:72
 #: inc/customizer/configurations/layout/class-astra-site-identity-configs.php:393
@@ -11203,28 +11202,46 @@ msgstr ""
 msgid "Breadcrumb Source"
 msgstr ""
 
-#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:385
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:387
 msgid "Separator"
 msgstr ""
 
-#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:389
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:391
 msgid "Type 1"
 msgstr ""
 
-#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:393
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:395
 msgid "Type 2"
 msgstr ""
 
-#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:397
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:399
 msgid "Type 3"
 msgstr ""
 
-#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:401
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:403
 msgid "Custom separator"
 msgstr ""
 
-#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:429
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:431
 msgid "Unicode"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:512
+#, php-format
+msgid "Separator, colors, typography and spacing are controlled here. Options such as home label and prefix can be changed with SureRank's shortcode attributes and filters. %1$sView SureRank breadcrumbs docs%2$s."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:519
+#, php-format
+msgid "SureRank breadcrumbs are not available yet. Enable them in %1$sSureRank settings%2$s to use SureRank as the Breadcrumb Source."
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag.
+#: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:534
+#, php-format
+msgid "You are using the free version of SureRank. %1$sUpgrade to SureRank Pro%2$s to use its breadcrumbs here with additional customization options."
 msgstr ""
 
 #: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-typo-configs.php:52
@@ -11649,7 +11666,7 @@ msgstr ""
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:949
 #: inc/class-astra-global-palette.php:297
 #: inc/compatibility/woocommerce/customizer/sections/class-astra-woo-store-notice-configs.php:68
-#: inc/customizer/class-astra-customizer.php:1795
+#: inc/customizer/class-astra-customizer.php:1796
 #: inc/customizer/configurations/builder/base/class-astra-button-component-configs.php:93
 #: inc/customizer/configurations/builder/header/configs/account.php:143
 #: inc/customizer/configurations/builder/header/configs/account.php:201
@@ -11719,7 +11736,7 @@ msgid "Toggle Color"
 msgstr ""
 
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:926
-#: inc/customizer/class-astra-customizer.php:1807
+#: inc/customizer/class-astra-customizer.php:1808
 #: inc/customizer/class-astra-extended-base-configuration.php:136
 #: inc/customizer/configurations/buttons/class-astra-customizer-button-configs.php:680
 #: inc/customizer/configurations/buttons/class-astra-existing-button-configs.php:98
@@ -11977,8 +11994,8 @@ msgstr ""
 #: inc/builder/type/header/account/class-astra-header-account-component.php:61
 #: inc/builder/type/header/account/class-astra-header-account-component.php:146
 #: inc/builder/type/header/mobile-menu/class-astra-mobile-menu-component.php:129
-#: inc/markup-extras.php:1349
-#: inc/markup-extras.php:1385
+#: inc/markup-extras.php:1350
+#: inc/markup-extras.php:1386
 msgid "Site Navigation"
 msgstr ""
 
@@ -12008,7 +12025,7 @@ msgid "Theme %s"
 msgstr ""
 
 #: inc/class-astra-global-palette.php:294
-#: inc/customizer/class-astra-customizer.php:1783
+#: inc/customizer/class-astra-customizer.php:1784
 msgid "Brand"
 msgstr ""
 
@@ -12018,7 +12035,7 @@ msgstr ""
 
 #: inc/class-astra-global-palette.php:296
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:348
-#: inc/customizer/class-astra-customizer.php:1905
+#: inc/customizer/class-astra-customizer.php:1906
 msgid "Headings"
 msgstr ""
 
@@ -12085,7 +12102,7 @@ msgstr ""
 #. translators: %d: custom color number.
 #: inc/class-astra-global-palette.php:478
 #: inc/customizer/class-astra-customizer-sanitizes.php:1230
-#: inc/customizer/class-astra-customizer.php:1830
+#: inc/customizer/class-astra-customizer.php:1831
 #: inc/customizer/extend-custom-controls/build/index.js:2
 #: inc/customizer/extend-custom-controls/build/index.js:4
 #, php-format,js-format
@@ -12304,8 +12321,8 @@ msgstr ""
 
 #: inc/compatibility/class-astra-starter-content.php:279
 #: inc/compatibility/class-astra-starter-content.php:283
-#: inc/customizer/class-astra-customizer.php:1799
-#: inc/customizer/class-astra-customizer.php:1872
+#: inc/customizer/class-astra-customizer.php:1800
+#: inc/customizer/class-astra-customizer.php:1873
 msgid "Primary"
 msgstr ""
 
@@ -12575,7 +12592,7 @@ msgstr ""
 
 #: inc/compatibility/edd/customizer/sections/layout/class-astra-edd-archive-layout-configs.php:113
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:361
-#: inc/customizer/class-astra-customizer.php:1868
+#: inc/customizer/class-astra-customizer.php:1869
 msgid "Buttons"
 msgstr ""
 
@@ -12964,32 +12981,32 @@ msgid "This sidebar will be used on Single Product page."
 msgstr ""
 
 #. translators: %d: number of items in the cart.
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3509
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3520
 #, php-format
 msgid "View Shopping Cart, %d item"
 msgid_plural "View Shopping Cart, %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3510
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3521
 msgid "View Shopping Cart, empty"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3580
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3591
 msgid "No products in the cart."
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3584
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3595
 msgid "Continue Shopping"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3599
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3619
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3610
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3630
 msgctxt "WooCommerce Cart: Cart Button Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3725
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3728
 msgctxt "WooCommerce Single Product: Payments - Payment Title."
 msgid "%astra%"
 msgstr ""
@@ -13407,7 +13424,7 @@ msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:687
 #: inc/core/builder/class-astra-builder-helper.php:875
-#: inc/customizer/class-astra-customizer.php:1852
+#: inc/customizer/class-astra-customizer.php:1853
 msgid "Site Title & Logo"
 msgstr ""
 
@@ -13415,7 +13432,7 @@ msgstr ""
 #: inc/core/builder/class-astra-builder-helper.php:880
 #: inc/customizer/configurations/builder/header/configs/search.php:32
 #: inc/customizer/configurations/layout/class-astra-header-layout-configs.php:147
-#: inc/markup-extras.php:876
+#: inc/markup-extras.php:877
 #: searchform.php:43
 #: searchform.php:49
 #: admin/assets/build/dashboard-app.js:23
@@ -14074,7 +14091,7 @@ msgid "More Options Available in Toolkit"
 msgstr ""
 
 #: inc/customizer/class-astra-customizer-partials.php:79
-#: inc/markup-extras.php:903
+#: inc/markup-extras.php:904
 msgctxt "Primary Menu: Custom Menu Text / HTML for Last Item in Menu"
 msgid "%astra%"
 msgstr ""
@@ -14355,100 +14372,100 @@ msgstr ""
 msgid "Get your license now"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1579
-#: inc/customizer/class-astra-customizer.php:1860
+#: inc/customizer/class-astra-customizer.php:1580
+#: inc/customizer/class-astra-customizer.php:1861
 #: inc/customizer/configurations/layout/class-astra-site-identity-configs.php:557
 msgid "Site Icon"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1669
+#: inc/customizer/class-astra-customizer.php:1670
 msgid "Style Guide"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1787
+#: inc/customizer/class-astra-customizer.php:1788
 msgid "Alt Brand"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1803
-#: inc/customizer/class-astra-customizer.php:1876
+#: inc/customizer/class-astra-customizer.php:1804
+#: inc/customizer/class-astra-customizer.php:1877
 msgid "Secondary"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1811
+#: inc/customizer/class-astra-customizer.php:1812
 msgid "Subtle BG"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1815
+#: inc/customizer/class-astra-customizer.php:1816
 msgid "Extra"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1845
+#: inc/customizer/class-astra-customizer.php:1846
 #: inc/customizer/extend-custom-controls/build/index.js:5
 msgid "Close"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1910
+#: inc/customizer/class-astra-customizer.php:1911
 msgid "Here's how the body text will look like on your website. You can customize the typography to match your brand personality. Whether you aim for a modern and sleek appearance or a more traditional and elegant feel, the right typography sets the tone for your content."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1917
+#: inc/customizer/class-astra-customizer.php:1918
 msgid "Heading 1"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1923
+#: inc/customizer/class-astra-customizer.php:1924
 msgid "Heading 2"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1929
+#: inc/customizer/class-astra-customizer.php:1930
 msgid "Heading 3"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1935
+#: inc/customizer/class-astra-customizer.php:1936
 msgid "Heading 4"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1941
+#: inc/customizer/class-astra-customizer.php:1942
 msgid "Heading 5"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1947
+#: inc/customizer/class-astra-customizer.php:1948
 msgid "Heading 6"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1953
+#: inc/customizer/class-astra-customizer.php:1954
 msgid "Explore different font families, sizes, weights, and styles to find the perfect combination that encapsulates the essence of your brand. With each adjustment, see how your message transforms, becoming a powerful reflection of your identity and vision."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1955
+#: inc/customizer/class-astra-customizer.php:1956
 msgid "Quote"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1957
+#: inc/customizer/class-astra-customizer.php:1958
 msgid "The future will belongs to those who believe in the beauty of their dreams."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1963
+#: inc/customizer/class-astra-customizer.php:1964
 msgid "Unordered List"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1965
+#: inc/customizer/class-astra-customizer.php:1966
 msgid "List Item 1"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1966
+#: inc/customizer/class-astra-customizer.php:1967
 msgid "List Item 2"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1967
+#: inc/customizer/class-astra-customizer.php:1968
 msgid "List Item 3"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:2015
+#: inc/customizer/class-astra-customizer.php:2021
 #: inc/customizer/configurations/typography/class-astra-body-typo-configs.php:72
 msgid "Default System Font"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:2017
+#: inc/customizer/class-astra-customizer.php:2023
 msgid "Other System Fonts"
 msgstr ""
 
@@ -16261,50 +16278,50 @@ msgstr ""
 msgid "Post pagination"
 msgstr ""
 
-#: inc/markup-extras.php:875
+#: inc/markup-extras.php:876
 msgid "Search button"
 msgstr ""
 
-#: inc/markup-extras.php:908
+#: inc/markup-extras.php:909
 msgid "Add Custom HTML"
 msgstr ""
 
-#: inc/markup-extras.php:1075
+#: inc/markup-extras.php:1076
 msgctxt "Footer small section 1 credit"
 msgid "%astra%"
 msgstr ""
 
-#: inc/markup-extras.php:1076
+#: inc/markup-extras.php:1077
 msgctxt "Footer small section 2 credit"
 msgid "%astra%"
 msgstr ""
 
-#: inc/markup-extras.php:1088
+#: inc/markup-extras.php:1089
 msgid "WordPress Theme"
 msgstr ""
 
-#: inc/markup-extras.php:1129
+#: inc/markup-extras.php:1130
 msgid "Assign Footer Menu"
 msgstr ""
 
-#: inc/markup-extras.php:1805
+#: inc/markup-extras.php:1806
 msgctxt "Blog / Archive: Excerpt Truncation Marker"
 msgid "%astra%"
 msgstr ""
 
-#: inc/markup-extras.php:1867
+#: inc/markup-extras.php:1868
 msgid "Add Widget"
 msgstr ""
 
-#: inc/markup-extras.php:1907
+#: inc/markup-extras.php:1908
 msgid "Click here to assign a widget for this area."
 msgstr ""
 
-#: inc/markup-extras.php:2053
+#: inc/markup-extras.php:2054
 msgid "Untitled Post"
 msgstr ""
 
-#: inc/markup-extras.php:2063
+#: inc/markup-extras.php:2064
 #, php-format
 msgid "Read: %s"
 msgstr ""

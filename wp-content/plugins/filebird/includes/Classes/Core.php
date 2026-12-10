@@ -163,6 +163,10 @@ class Core {
 			$fbv     = ( ( isset( $_GET['fbv'] ) ) ? (int) sanitize_text_field( $_GET['fbv'] ) : FolderModel::ALL_CATEGORIES );
 			$folders = FolderModel::allFolders();
 
+			foreach ( $folders as $folder ) {
+				$folder->name = Helpers::translateFolderName( $folder->name );
+			}
+
 			$all       = new \stdClass();
 			$all->id   = -1;
 			$all->name = __( 'All Folders', 'filebird' );
@@ -261,7 +265,7 @@ class Core {
 			'folder_id' => 0,
 			'name'      => __( 'Uncategorized', 'filebird' ),
 		);
-		$folder_name = esc_attr( $fbv_folder->name );
+		$folder_name = esc_attr( Helpers::translateFolderName( $fbv_folder->name ) );
 		$folder_id   = (int) $fbv_folder->folder_id;
 		$post_id     = (int) $post->ID;
 
@@ -286,9 +290,22 @@ class Core {
 	}
 
 	public function attachment_fields_to_save( $post, $attachment ) {
-		if ( isset( $attachment['fbv'] ) ) {
-			FolderModel::setFoldersForPosts( $post['ID'], $attachment['fbv'] );
+		if ( ! isset( $attachment['fbv'] ) || ! is_numeric( $attachment['fbv'] ) ) {
+			return $post;
 		}
+		$folder_id = (int) $attachment['fbv'];
+
+		// Only 0 (Uncategorized) or a real folder the user may use. Anything else, such as the
+		// old "All files" option (-1), used to remove the file from its folder; now it changes nothing.
+		if ( $folder_id < 0 || ( $folder_id > 0 && ! FolderModel::isFolderExist( $folder_id ) ) ) {
+			return $post;
+		}
+		$user_has_own_folder = get_option( 'njt_fbv_folder_per_user', '0' ) === '1';
+		if ( ! FolderModel::verifyAuthor( $folder_id, get_current_user_id(), $user_has_own_folder ) ) {
+			return $post;
+		}
+
+		FolderModel::setFoldersForPosts( $post['ID'], $folder_id );
 		return $post;
 	}
 

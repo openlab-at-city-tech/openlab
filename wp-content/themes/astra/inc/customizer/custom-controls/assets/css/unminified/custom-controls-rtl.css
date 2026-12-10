@@ -4337,6 +4337,8 @@ li#customize-control-astra-settings-header-preset-style .customizer-text {
 .customize-control-ast-number .components-input-control__backdrop {
 	border: none !important;
 	box-shadow: none !important;
+	/* WP 7.2 adds a :focus-within outline on the backdrop; the control draws its own focus border. */
+	outline: none !important;
 }
 
 .customize-control-ast-number .ast-number-single input[type="number"]::-webkit-inner-spin-button,
@@ -5185,6 +5187,8 @@ li#customize-control-astra-settings-header-preset-style .customizer-text {
 	border: none;
 	border-radius: 3px;
 	box-shadow: none;
+	/* WP 7.2 adds a :focus-within outline on the backdrop; the input draws its own focus border. */
+	outline: none !important;
 }
 
 .customize-control-ast-slider .ast-resp-slider-reset-wrap,
@@ -6026,6 +6030,24 @@ li#customize-control-astra-settings-header-preset-style .customizer-text {
 
 .astra-popover-color .astra-popover-tabs .components-tab-panel__tabs button.components-tab-panel__tabs-item.active-tab:not( .is-primary ):not( .is-tertiary ):not( .is-link ):hover {
 	color: #fff;
+}
+
+/* WP 7.2 TabPanel restyle: keep Astra's tab colors on hover/focus and drop core's grey hover/focus pill, keeping a keyboard focus ring. */
+.astra-popover-tabs .components-tab-panel__tabs button.components-tab-panel__tabs-item:not( :disabled, [aria-disabled="true"] ):is( :hover, :active, :focus-visible ) {
+	color: #555d66;
+}
+
+.astra-popover-tabs .components-tab-panel__tabs button.components-tab-panel__tabs-item.active-tab:not( :disabled, [aria-disabled="true"] ) {
+	color: #ffffff;
+	--focus-color: #ffffff;
+}
+
+.astra-popover-tabs .components-tab-panel__tabs button.components-tab-panel__tabs-item::before {
+	inset: 3px;
+}
+
+.astra-popover-tabs .components-tab-panel__tabs button.components-tab-panel__tabs-item:not( :disabled, [aria-disabled="true"] ):is( :hover, :active, :focus-visible )::before {
+	background-color: transparent;
 }
 
 .components-popover.astra-popover-color .components-popover__content {

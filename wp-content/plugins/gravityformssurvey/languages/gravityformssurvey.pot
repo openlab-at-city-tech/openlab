@@ -1,15 +1,15 @@
-# Copyright (C) 2025 Gravity Forms
+# Copyright (C) 2026 Gravity Forms
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gravity Forms Survey Add-On 4.2.2\n"
+"Project-Id-Version: Gravity Forms Survey Add-On 4.2.3\n"
 "Report-Msgid-Bugs-To: https://gravityforms.com/support\n"
 "Last-Translator: Gravity Forms <support@gravityforms.com>\n"
 "Language-Team: Gravity Forms <support@gravityforms.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-10-14T15:09:29+00:00\n"
+"POT-Creation-Date: 2026-08-13T18:14:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gravityformssurvey\n"
@@ -169,124 +169,124 @@ msgid "Survey Field Score: "
 msgstr ""
 
 #: class-gf-survey.php:739
-#: class-gf-survey.php:832
+#: class-gf-survey.php:831
 msgid "Survey Total Score"
 msgstr ""
 
-#: class-gf-survey.php:1135
-#: class-gf-survey.php:1156
+#: class-gf-survey.php:1132
+#: class-gf-survey.php:1153
 msgid "Survey Question"
 msgstr ""
 
-#: class-gf-survey.php:1135
+#: class-gf-survey.php:1132
 msgid "Enter the question you would like to ask the user."
 msgstr ""
 
-#: class-gf-survey.php:1136
-#: class-gf-survey.php:1168
+#: class-gf-survey.php:1133
+#: class-gf-survey.php:1165
 msgid "Survey Field Type"
 msgstr ""
 
-#: class-gf-survey.php:1136
+#: class-gf-survey.php:1133
 msgid "Select the type of field that will be used for the survey."
 msgstr ""
 
-#: class-gf-survey.php:1137
+#: class-gf-survey.php:1134
 msgid "Likert Columns"
 msgstr ""
 
-#: class-gf-survey.php:1137
+#: class-gf-survey.php:1134
 msgid "Edit the choices for this likert field."
 msgstr ""
 
-#: class-gf-survey.php:1138
-#: class-gf-survey.php:1218
+#: class-gf-survey.php:1135
+#: class-gf-survey.php:1213
 msgid "Enable Multiple Rows"
 msgstr ""
 
-#: class-gf-survey.php:1138
+#: class-gf-survey.php:1135
 msgid "Select to add multiple rows to the likert field."
 msgstr ""
 
-#: class-gf-survey.php:1139
+#: class-gf-survey.php:1136
 msgid "Likert Rows"
 msgstr ""
 
-#: class-gf-survey.php:1139
+#: class-gf-survey.php:1136
 msgid "Edit the texts that will appear to the left of each row of choices."
 msgstr ""
 
-#: class-gf-survey.php:1140
-#: class-gf-survey.php:1202
+#: class-gf-survey.php:1137
+#: class-gf-survey.php:1198
 msgid "Enable Scoring"
 msgstr ""
 
-#: class-gf-survey.php:1140
+#: class-gf-survey.php:1137
 msgid "Scoring allows different scores for each column. Aggregate scores are displayed in the results page and can be used in merge tags."
 msgstr ""
 
-#: class-gf-survey.php:1175
+#: class-gf-survey.php:1172
 msgid "Likert"
 msgstr ""
 
-#: class-gf-survey.php:1176
+#: class-gf-survey.php:1173
 msgid "Rank"
 msgstr ""
 
-#: class-gf-survey.php:1177
+#: class-gf-survey.php:1174
 msgid "Rating"
 msgstr ""
 
-#: class-gf-survey.php:1178
+#: class-gf-survey.php:1175
 msgid "Radio Buttons"
 msgstr ""
 
-#: class-gf-survey.php:1179
+#: class-gf-survey.php:1176
 msgid "Checkboxes"
 msgstr ""
 
-#: class-gf-survey.php:1180
+#: class-gf-survey.php:1177
 msgid "Single Line Text"
 msgstr ""
 
-#: class-gf-survey.php:1181
+#: class-gf-survey.php:1178
 msgid "Paragraph Text"
 msgstr ""
 
-#: class-gf-survey.php:1182
+#: class-gf-survey.php:1179
 msgid "Drop Down"
 msgstr ""
 
-#: class-gf-survey.php:1191
+#: class-gf-survey.php:1188
 msgid "Columns"
 msgstr ""
 
-#: class-gf-survey.php:1225
+#: class-gf-survey.php:1220
 msgid "Rows"
 msgstr ""
 
-#: class-gf-survey.php:1241
-#: class-gf-survey.php:1275
+#: class-gf-survey.php:1236
+#: class-gf-survey.php:1270
 msgid "Survey Entries"
 msgstr ""
 
-#: class-gf-survey.php:1272
+#: class-gf-survey.php:1267
 msgid "This contact has not submitted any survey entries yet."
 msgstr ""
 
-#: class-gf-survey.php:1280
+#: class-gf-survey.php:1275
 msgid "Entry ID"
 msgstr ""
 
-#: class-gf-survey.php:1283
+#: class-gf-survey.php:1278
 msgid "Date"
 msgstr ""
 
-#: class-gf-survey.php:1286
+#: class-gf-survey.php:1281
 msgid "Form"
 msgstr ""
 
-#: includes/class-gf-field-likert.php:169
+#: includes/class-gf-field-likert.php:187
 msgid "%d of %d items shown. Edit field to view all"
 msgstr ""
 

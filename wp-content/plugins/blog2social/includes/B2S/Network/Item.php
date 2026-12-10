@@ -771,7 +771,7 @@ class B2S_Network_Item {
         $options = new B2S_Options(get_current_user_id());
         $post_template = $options->_getOption("post_template");
         $assConnected = $this->isAssistiniConnected();
-        $connectedLabel = __('Connected with Assistini AI', 'blog2social');
+        $connectedLabel = __('Connected with AI Assistant', 'blog2social');
         $currentUser = wp_get_current_user();
         $userEmail = (isset($currentUser->user_email) && !empty($currentUser->user_email)) ? $currentUser->user_email : '';
         $authUrl = B2S_PLUGIN_API_ASS_ENDPOINT_AUTH . 'auth/assistini.php?b2s_token=' . B2S_PLUGIN_TOKEN . '&sprache=' . substr(B2S_LANGUAGE, 0, 2);
@@ -918,8 +918,8 @@ class B2S_Network_Item {
         }
         $html .= '</button>';
         $html .= '<button type="button" class="b2s-edit-template-mode-btn b2s-edit-template-mode-btn-ai" data-mode="ai">';
-        $html .= '<i class="fa-solid fa-wand-magic-sparkles" style="margin-right:4px;"></i>';
-        $html .= esc_html__('Assistini AI Template', 'blog2social');
+        $html .= '<svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg>';
+        $html .= esc_html__('AI Assistant Template', 'blog2social');
         $html .= '</button>';
         $html .= '</div>';
         $html .= '<span class="b2s-ass-register-btn b2s-ass-connected btn-success-assistini-connected b2s-ai-ass-connected-indicator" style="display:' . ($assConnected ? 'inline-block' : 'none') . ';">' . esc_html($connectedLabel) . '</span>';
@@ -940,13 +940,13 @@ class B2S_Network_Item {
         $html .= '<div class="b2s-edit-template-ai-content-connect-gate b2s-ai-template-connect-gate" style="display:none; margin-bottom:20px;">';
         $html .= '<div class="row">';
         $html .= '<div class="col-md-12 media-heading">';
-        $html .= '<span class="b2s-edit-template-section-headline-first">' . esc_html__('Connect Assistini AI', 'blog2social') . '</span>';
+        $html .= '<span class="b2s-edit-template-section-headline-first">' . esc_html__('Connect AI Assistant', 'blog2social') . '</span>';
         $html .= '</div>';
         $html .= '</div>';
         $html .= '<div class="row">';
         $html .= '<div class="col-md-12">';
         $html .= '<div class="alert alert-info">';
-        $html .= esc_html__('To use AI post templates, connect your account with Assistini AI. The setup follows three short steps.', 'blog2social');
+        $html .= esc_html__('To use AI post templates, connect your account with the AI Assistant. The setup follows three short steps.', 'blog2social');
         $html .= '</div>';
         $html .= '</div>';
         $html .= '</div>';
@@ -983,16 +983,16 @@ class B2S_Network_Item {
         $html .= '<label for="b2s-ai-ass-auth-email-other[global]"> ' . esc_html__('Use different email for verification', 'blog2social') . '</label>';
         $html .= '</div>';
         $html .= '<div class="text-right">';
-        $html .= '<button type="button" data-url="' . esc_url($authUrl) . '" data-auth-title="' . esc_attr__('Assistini Authorization', 'blog2social') . '" class="btn b2s-ass-btn b2s-ai-ass-auth-step1-btn">' . esc_html__('Send verification code', 'blog2social') . '</button>';
+        $html .= '<button type="button" data-url="' . esc_url($authUrl) . '" data-auth-title="' . esc_attr__('Assistini Authorization', 'blog2social') . '" class="btn b2s-ass-btn b2s-ai-ass-auth-step1-btn"><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg>' . esc_html__('Send verification code', 'blog2social') . '</button>';
         $html .= '</div>';
         $html .= '</div>';
         $html .= '</div>';
         $html .= '<div class="row b2s-ai-ass-auth-step-3-content" style="display:none;">';
         $html .= '<div class="col-md-12">';
         $html .= '<h4>' . esc_html__('Connection established', 'blog2social') . '</h4>';
-        $html .= '<p>' . esc_html__('Congrats! You can now start using Assistini AI to optimize your social media posts.', 'blog2social') . '</p>';
+        $html .= '<p>' . esc_html__('Congrats! You can now start using AI Assistant to optimize your social media posts.', 'blog2social') . '</p>';
         $html .= '<div class="text-right">';
-        $html .= '<button type="button" class="btn b2s-ass-btn b2s-ai-ass-auth-step3-btn">' . esc_html__('Start now', 'blog2social') . '</button>';
+        $html .= '<button type="button" class="btn b2s-ass-btn b2s-ai-ass-auth-step3-btn"><svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg>' . esc_html__('Start now', 'blog2social') . '</button>';
         $html .= '</div>';
         $html .= '</div>';
         $html .= '</div>';
@@ -1473,7 +1473,7 @@ class B2S_Network_Item {
                 $content .= '<input type="checkbox" class="b2s-toggle-comment"disabled="">';
                 $content .= '<span class="b2s-toggle-slider"></span></label><span class="b2s-toggle-label" style="margin-right: 3px;">'.esc_html__("First comment", "blog2social").'</span>';
                 $content .= '<span class="label label-success"><a class="btn-label-premium b2sProFeatureAddCommentModal">' . esc_html__("PRO", "blog2social") .'</a></span>';
-                $content .=  '<a class"b2s-toggle-comment-info" href="'.B2S_Tools::getSupportLink('faq_first_comment') . ' "class="btn btn-xs hidden-xs">'.esc_html__("Info", "blog2social").'</a>';
+                $content .=  '<a class="b2s-toggle-comment-info btn btn-xs hidden-xs" href="'.B2S_Tools::getSupportLink('faq_first_comment') . '">'.esc_html__("Info", "blog2social").'</a>';
                 $content .= '</div>';
             }
         }

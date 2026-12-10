@@ -2,162 +2,162 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Starter Sites & Templates by Neve 1.4.9\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/templates-patterns-collection\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-13T07:42:18+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-09T11:03:24+00:00\n"
+"Project-Id-Version: Starter Sites & Templates by Neve 1.4.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/templates-patterns-collection\n"
 "X-Domain: templates-patterns-collection\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: templates-patterns-collection.php
+#: templates-patterns-collection.php:3
 msgid "Starter Sites & Templates by Neve"
 msgstr ""
 
 #. Description of the plugin
-#: templates-patterns-collection.php
+#: templates-patterns-collection.php:4
 msgid "This plugin gives you access to 100+ templates and ready-to-use starter sites. Neve theme is used for all the designs."
 msgstr ""
 
 #. Author of the plugin
-#: templates-patterns-collection.php
+#: templates-patterns-collection.php:6
 msgid "Themeisle"
 msgstr ""
 
 #. Author URI of the plugin
-#: templates-patterns-collection.php
+#: templates-patterns-collection.php:7
 msgid "https://themeisle.com"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:75
-#: includes/Admin.php:589
+#: includes/Abilities/Starter_Sites.php:76
+#: includes/Admin.php:590
 #: assets/src/Components/Header.js:24
 #: assets/src/Components/Header.js:126
 msgid "Starter Sites"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:76
+#: includes/Abilities/Starter_Sites.php:77
 msgid "List, import and revert starter sites."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:122
+#: includes/Abilities/Starter_Sites.php:123
 msgid "List starter sites"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:123
+#: includes/Abilities/Starter_Sites.php:124
 msgid "List the available starter sites with their slug, builder, required plugins, preview and license tier. Optionally filter by search query or builder."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:179
+#: includes/Abilities/Starter_Sites.php:180
 msgid "Import a starter site"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:180
+#: includes/Abilities/Starter_Sites.php:181
 msgid "Import a starter site by slug: installs required plugins, imports content, theme settings and widgets. This replaces significant parts of the site. Set confirm=true to proceed, or dry_run=true to inspect the import plan first. Each call runs one import step: while done is false, call again with the same input plus the returned cursor."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:274
+#: includes/Abilities/Starter_Sites.php:275
 msgid "Clean up a starter site import"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:275
+#: includes/Abilities/Starter_Sites.php:276
 msgid "Revert the recorded starter site import: removes the imported content, attachments, terms and plugins, and restores the previous theme settings, menus and widgets. Only resources recorded during the import are touched."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:302
+#: includes/Abilities/Starter_Sites.php:303
 msgid "Get the starter site import status"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:303
+#: includes/Abilities/Starter_Sites.php:304
 msgid "Report the recorded state of the last starter site import: which resources were created or changed, whether a cleanup is available, and the recent importer log with its errors."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:463
+#: includes/Abilities/Starter_Sites.php:464
 msgid "A starter site slug is required."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:468
+#: includes/Abilities/Starter_Sites.php:469
 msgid "No starter site with that slug."
 msgstr ""
 
 #. translators: 1: error message, 2: upgrade URL.
-#: includes/Abilities/Starter_Sites.php:481
+#: includes/Abilities/Starter_Sites.php:482
 #, php-format
 msgid "%1$s Upgrade: %2$s"
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:482
+#: includes/Abilities/Starter_Sites.php:483
 msgid "This starter site requires an active premium license."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:532
+#: includes/Abilities/Starter_Sites.php:533
 msgid "Dry run, nothing was imported."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:538
+#: includes/Abilities/Starter_Sites.php:539
 msgid "Set confirm=true to import this starter site, or use dry_run=true to inspect the plan."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:546
+#: includes/Abilities/Starter_Sites.php:547
 msgid "The cursor is not a pending step of this import."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:563
+#: includes/Abilities/Starter_Sites.php:564
 msgid "Nothing to import."
 msgstr ""
 
 #. translators: 1: import step name, 2: error message.
-#: includes/Abilities/Starter_Sites.php:582
+#: includes/Abilities/Starter_Sites.php:583
 #, php-format
 msgid "The \"%1$s\" import step failed: %2$s"
 msgstr ""
 
 #. translators: 1: import step name, 2: finished steps, 3: total steps.
-#: includes/Abilities/Starter_Sites.php:599
+#: includes/Abilities/Starter_Sites.php:600
 #, php-format
 msgid "Finished the \"%1$s\" step (%2$d of %3$d)."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:693
+#: includes/Abilities/Starter_Sites.php:694
 msgid "Set confirm=true to revert the last import."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:698
+#: includes/Abilities/Starter_Sites.php:699
 msgid "There is no recorded starter site import to revert."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:838
+#: includes/Abilities/Starter_Sites.php:839
 msgid "Starter sites are disabled on this site."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:926
+#: includes/Abilities/Starter_Sites.php:927
 msgid "The starter site has no source URL."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:944
+#: includes/Abilities/Starter_Sites.php:945
 msgid "Could not fetch the starter site data."
 msgstr ""
 
-#: includes/Abilities/Starter_Sites.php:949
+#: includes/Abilities/Starter_Sites.php:950
 msgid "The starter site data was malformed."
 msgstr ""
 
-#: includes/Admin.php:590
+#: includes/Admin.php:591
 msgid "Onboarding"
 msgstr ""
 
-#: includes/Admin.php:600
 #: includes/Admin.php:601
+#: includes/Admin.php:602
 msgid "Starter Templates"
 msgstr ""
 
-#: includes/Admin.php:626
 #: includes/Admin.php:627
+#: includes/Admin.php:628
 #: includes/TI_Beaver.php:35
 #: includes/TI_Beaver.php:37
 #: assets/src/Components/Header.js:123
@@ -170,8 +170,8 @@ msgstr ""
 msgid "Templates Cloud"
 msgstr ""
 
-#: includes/Admin.php:652
 #: includes/Admin.php:653
+#: includes/Admin.php:654
 #: includes/Elementor.php:96
 #: includes/TI_Beaver.php:439
 #: assets/src/Components/Header.js:29
@@ -180,39 +180,39 @@ msgstr ""
 msgid "My Library"
 msgstr ""
 
-#: includes/Admin.php:660
 #: includes/Admin.php:661
+#: includes/Admin.php:662
 #: assets/src/Components/Header.js:31
 #: assets/src/Components/Header.js:135
 msgid "Settings"
 msgstr ""
 
 #. translators: %s - Theme name
-#: includes/Admin.php:843
+#: includes/Admin.php:844
 msgid "Choose from multiple unique demos, specially designed for you, that can be installed with a single click. You just need to choose your favorite, and we will take care of everything else."
 msgstr ""
 
-#: includes/Admin.php:890
+#: includes/Admin.php:891
 msgid "Support"
 msgstr ""
 
-#: includes/Admin.php:895
+#: includes/Admin.php:896
 msgid "Feature request"
 msgstr ""
 
-#: includes/Admin.php:900
+#: includes/Admin.php:901
 msgid "Leave a review"
 msgstr ""
 
-#: includes/Admin.php:905
+#: includes/Admin.php:906
 msgid "Documentation"
 msgstr ""
 
-#: includes/Admin.php:1313
+#: includes/Admin.php:1312
 msgid "Hi! We've noticed you were using a child theme of Zelle before. To make your transition easier, we can help you keep the same homepage settings you had before but in original Zelle's style, by converting it into an Elementor template."
 msgstr ""
 
-#: includes/Admin.php:1343
+#: includes/Admin.php:1342
 #: includes/TI_Beaver.php:453
 #: assets/src/Components/CloudLibrary/ListItem.js:137
 #: assets/src/Components/CloudLibrary/ListItem.js:336
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: includes/Admin.php:1344
+#: includes/Admin.php:1343
 #: includes/TI_Beaver.php:454
 #: assets/src/Components/CloudLibrary/ImportTemplatesModal.js:412
 #: assets/src/Components/CloudLibrary/ListItem.js:147
@@ -238,17 +238,17 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: includes/Admin.php:1345
+#: includes/Admin.php:1344
 msgid "Get the PRO version!"
 msgstr ""
 
-#: includes/Admin.php:1346
+#: includes/Admin.php:1345
 #: assets/src/Components/CloudLibrary/ImportTemplatesModal.js:410
 #: editor/src/components/import-modal.js:243
 msgid "Importing"
 msgstr ""
 
-#: includes/Admin.php:1347
+#: includes/Admin.php:1346
 #: includes/Elementor.php:106
 #: includes/TI_Beaver.php:428
 #: assets/src/Components/Migration.js:165
@@ -256,49 +256,49 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/Admin.php:1348
+#: includes/Admin.php:1347
 msgid "Loading"
 msgstr ""
 
-#: includes/Admin.php:1349
+#: includes/Admin.php:1348
 #: assets/src/Components/ImportModal.js:752
 #: assets/src/Components/Migration.js:198
 msgid "View Website"
 msgstr ""
 
-#: includes/Admin.php:1350
+#: includes/Admin.php:1349
 #: assets/src/Components/ImportModal.js:753
 msgid "Add your own content"
 msgstr ""
 
-#: includes/Admin.php:1351
+#: includes/Admin.php:1350
 msgid "Back to Sites Library"
 msgstr ""
 
-#: includes/Admin.php:1352
+#: includes/Admin.php:1351
 msgid "Note"
 msgstr ""
 
-#: includes/Admin.php:1353
+#: includes/Admin.php:1352
 msgid "Advanced Options"
 msgstr ""
 
-#: includes/Admin.php:1354
+#: includes/Admin.php:1353
 #: assets/src/Components/ImportModal.js:368
 #: onboarding/src/Components/CustomizeControls/ImportOptionsControl.js:183
 msgid "Plugins"
 msgstr ""
 
-#: includes/Admin.php:1355
+#: includes/Admin.php:1354
 #: assets/src/Components/Settings/Settings.js:148
 msgid "General"
 msgstr ""
 
-#: includes/Admin.php:1356
+#: includes/Admin.php:1355
 msgid "Keep current layout"
 msgstr ""
 
-#: includes/Admin.php:1357
+#: includes/Admin.php:1356
 #: includes/Elementor.php:121
 #: includes/TI_Beaver.php:466
 #: assets/src/Components/CloudLibrary/Filters.js:167
@@ -307,135 +307,135 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: includes/Admin.php:1358
+#: includes/Admin.php:1357
 #: assets/src/Components/ImportModal.js:208
 #: onboarding/src/Components/CustomizeControls/ImportOptionsControl.js:57
 msgid "Content"
 msgstr ""
 
-#: includes/Admin.php:1359
+#: includes/Admin.php:1358
 #: assets/src/Components/ImportModal.js:216
 #: onboarding/src/Components/CustomizeControls/ImportOptionsControl.js:65
 msgid "Customizer"
 msgstr ""
 
-#: includes/Admin.php:1360
+#: includes/Admin.php:1359
 #: assets/src/Components/ImportModal.js:220
 #: onboarding/src/Components/CustomizeControls/ImportOptionsControl.js:69
 msgid "Widgets"
 msgstr ""
 
-#: includes/Admin.php:1361
+#: includes/Admin.php:1360
 #: assets/src/Components/ImportModal.js:210
 #: onboarding/src/Components/CustomizeControls/ImportOptionsControl.js:59
 msgid "We recommend you backup your website content before attempting a full site import."
 msgstr ""
 
-#: includes/Admin.php:1362
+#: includes/Admin.php:1361
 msgid "Due to copyright issues, some of the demo images will not be imported and will be replaced by placeholder images."
 msgstr ""
 
-#: includes/Admin.php:1363
+#: includes/Admin.php:1362
 msgid "Some of the demo images will not be imported and will be replaced by placeholder images."
 msgstr ""
 
-#: includes/Admin.php:1364
+#: includes/Admin.php:1363
 msgid "Here is our own collection of related images you can use for your site."
 msgstr ""
 
-#: includes/Admin.php:1365
+#: includes/Admin.php:1364
 #: assets/src/Components/Migration.js:131
 msgid "Content was successfully imported. Enjoy your new site!"
 msgstr ""
 
-#: includes/Admin.php:1366
+#: includes/Admin.php:1365
 msgid "Available in the PRO version"
 msgstr ""
 
-#: includes/Admin.php:1367
+#: includes/Admin.php:1366
 msgid "Copy error code"
 msgstr ""
 
-#: includes/Admin.php:1368
+#: includes/Admin.php:1367
 msgid "Download error log"
 msgstr ""
 
-#: includes/Admin.php:1369
+#: includes/Admin.php:1368
 msgid "To import this demo you have to install the following plugins:"
 msgstr ""
 
 #. translators: 1 - 'here'.
-#: includes/Admin.php:1372
+#: includes/Admin.php:1371
 #, php-format
 msgid "It seems that Rest API is not working properly on your website. Read about how you can fix it %1$s."
 msgstr ""
 
-#: includes/Admin.php:1373
+#: includes/Admin.php:1372
 msgid "here"
 msgstr ""
 
 #. translators: 1 - 'get in touch'.
-#: includes/Admin.php:1377
+#: includes/Admin.php:1376
 #, php-format
 msgid "Hi! It seems there is a configuration issue with your server that's causing the import to fail. Please %1$s with us with the error code below, so we can help you fix this."
 msgstr ""
 
-#: includes/Admin.php:1378
-#: includes/Admin.php:1388
+#: includes/Admin.php:1377
+#: includes/Admin.php:1387
 msgid "get in touch"
 msgstr ""
 
 #. translators: 1 - 'troubleshooting guide'.
-#: includes/Admin.php:1382
+#: includes/Admin.php:1381
 #, php-format
 msgid "Hi! It seems there is a configuration issue with your server that's causing the import to fail. Take a look at our %1$s to see if any of the proposed solutions work."
 msgstr ""
 
-#: includes/Admin.php:1383
+#: includes/Admin.php:1382
 msgid "troubleshooting guide"
 msgstr ""
 
 #. translators: 1 - 'get in touch'.
-#: includes/Admin.php:1387
+#: includes/Admin.php:1386
 #, php-format
 msgid "If none of the solutions in the guide work, please %1$s with us with the error code below, so we can help you fix this."
 msgstr ""
 
 #. translators: %s - 'WP_Filesystem'.
-#: includes/Admin.php:1392
+#: includes/Admin.php:1391
 #, php-format
 msgid "It seems that %s is not available. You can contact your site administrator or hosting provider to help you enable it."
 msgstr ""
 
-#: includes/Admin.php:1435
+#: includes/Admin.php:1434
 msgid "Nonce verification failed"
 msgstr ""
 
-#: includes/Admin.php:1445
+#: includes/Admin.php:1444
 msgid "No logs found"
 msgstr ""
 
-#: includes/Admin.php:1474
+#: includes/Admin.php:1473
 msgid "find a starter site for your niche"
 msgstr ""
 
-#: includes/Admin.php:1475
+#: includes/Admin.php:1474
 msgid "compare the plugins each starter site needs"
 msgstr ""
 
-#: includes/Admin.php:1476
+#: includes/Admin.php:1475
 msgid "review your last starter site import"
 msgstr ""
 
-#: includes/Admin.php:1479
+#: includes/Admin.php:1478
 msgid "Find a Starter Sites & Templates by Neve starter site for a restaurant, built for Elementor."
 msgstr ""
 
-#: includes/Admin.php:1480
+#: includes/Admin.php:1479
 msgid "Which free starter sites suit a photography portfolio? Give me their previews."
 msgstr ""
 
-#: includes/Admin.php:1481
+#: includes/Admin.php:1480
 msgid "Find me a bakery starter site that works with the block editor and comes with a shop."
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "Unpublish"
 msgstr ""
 
-#: includes/Rest_Server.php:456
+#: includes/Rest_Server.php:459
 msgid "The Beaver template could not be imported."
 msgstr ""
 

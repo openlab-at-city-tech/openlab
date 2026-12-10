@@ -27,15 +27,12 @@ function openlab_get_hidden_plugins() {
 		'bbpress/bbpress.php',
 		'block-navigation/block-navigation.php', // #3623
 		'blog2social/blog2social.php',
-		'bookly-responsive-appointment-booking-tool/main.php',
 		'bp-avatar-on-register/bp-avatar-on-register.php', // #3483
 		'bp-avatar-on-upload/bp-avatar-on-upload.php',
 		'bp-customizable-group-categories/bp-customizable-group-categories.php',
 		'bp-event-organiser/bp-event-organiser.php',
 		'bp-reply-by-email/loader.php',
 		'breadcrumb/breadcrumb.php', // #3623
-		'bu-learning-blocks/bu-learning-blocks.php', // #3149
-		'bu-navigation/bu-navigation.php', // #3149
 		'cac-featured-content/cac-featured-content.php',
 		'cac-non-cuny-signup/loader.php',
 		'cardboard/cardboard.php',
@@ -46,7 +43,6 @@ function openlab_get_hidden_plugins() {
 		'cubepoints/cubepoints.php',
 		'dco-comment-attachment/dco-comment-attachment.php', // #3623
 		'demo-publication-checklist/plugin.php', // #3594
-		'distributor/distributor.php', // #3279
 		'dk-pdf/dk-pdf.php',
 		'download-media-library/download-media-library.php',
 		'dw-question-answer/dw-question-answer.php',
@@ -54,7 +50,6 @@ function openlab_get_hidden_plugins() {
 		'easy-custom-sidebars/easy-custom-sidebars.php', // #3502
 		'easy-google-fonts/easy-google-fonts.php', // #3623
 		'easy-table/easy-table.php',
-		'echo-knowledge-base/echo-knowledge-base.php', // #3455
 		'edge-suite/edge-suite.php',
 		'elasticpress/elasticpress.php',
 		'elasticpress-buddypress/elasticpress-buddypress.php',
@@ -67,7 +62,6 @@ function openlab_get_hidden_plugins() {
 		'ewww-image-optimizer/ewww-image-optimizer.php',
 		'featured-content-gallery/content-gallery.php',
 		'fix-simplepie-errors/_fix-simplepie-errors.php',
-		'git-it-write/git-it-write.php', // #3511
 		'google-document-embedder/gviewer.php',
 		'google-maps-embed/cets_EmbedGmaps.php',
 		'gp-media-library/gp-media-library.php',
@@ -81,7 +75,6 @@ function openlab_get_hidden_plugins() {
 		'kb-gradebook/kb-gradebook.php',
 		'link-manager/link-manager.php',
 		'mailchimp-for-wp/mailchimp-for-wp.php',
-		'media-cleaner/media-cleaner.php',
 		'openlab-exif-tools/openlab-exif-tools.php', // #3487
 		'openlab-gradebook/GradeBook.php', // #3435
 		'out-of-the-box/out-of-the-box.php',
@@ -91,12 +84,10 @@ function openlab_get_hidden_plugins() {
 		'page-tagger/page-tagger.php',
 		'pager-widget/pager-widget.php', // #3623
 		'papercite/papercite-wp-plugin.php',
-		'password-policy-manager/miniorange-password-policy-setting.php', // #3483
 		'pdf-embedder/pdf_embedder.php',
 		'pdfembedder-premium/mobile_pdf_embedder.php',
 		'post-gallery-widget/post-gallery.php',
 		'publication-checklist/plugin.php', // #3594
-		'publishpress-checklists/publishpress-checklists.php', // #3594
 		'query-monitor/query-monitor.php',
 		'quiz-maker/quiz-maker.php',
 		'rederly.php',
@@ -107,7 +98,6 @@ function openlab_get_hidden_plugins() {
 		'simple-pull-quote/simple-pull-quote.php',
 		'slideshare/slideshare.php',
 		'social/social.php',
-		'soliloquy-lite/soliloquy-lite.php', // #3573
 		'static-html-output-plugin/wp2static.php',
 		'stout-google-calendar/stout-google-calendar.php',
 		'syntaxhighlighter/syntaxhighlighter.php', // #3719
@@ -122,7 +112,6 @@ function openlab_get_hidden_plugins() {
 		'titan-framework/titan-framework.php',
 		'tablepress-responsive-tables/tablepress-responsive-tables.php', // #3483
 		'translatepress-multilingual/index.php',
-		'ufhealth-require-image-alt-tags/ufhealth-require-image-alt-tags.php',
 		'watupro/watupro.php',
 		'webwork/webwork.php',
 		'webworkqa/webwork.php',

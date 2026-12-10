@@ -290,7 +290,19 @@ eventually be removed/refactored */
     margin: 17px 0;
 }
 .metaslider .ms-switch-button label input {
-    display: none !important;
+    /* Visually hidden but still reachable by keyboard and screen readers */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+.metaslider .ms-switch-button label input:focus-visible + span {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
 }
 .metaslider .ms-switch-button label input:checked + span {
     background-color: #dd6923;
@@ -369,10 +381,11 @@ eventually be removed/refactored */
 .theme-select-module .button-link {
     text-decoration: none;
 }
-.theme-select-module .remove-theme,
-.theme-select-module .remove-theme:hover,
-.theme-select-module .remove-theme:active,
-.theme-select-module .remove-theme:focus {
+/* .wp-core-ui keeps WordPress's own link-button color from winning */
+.wp-core-ui .theme-select-module .remove-theme,
+.wp-core-ui .theme-select-module .remove-theme:hover,
+.wp-core-ui .theme-select-module .remove-theme:active,
+.wp-core-ui .theme-select-module .remove-theme:focus {
     color: #d63638;
 }
 .theme-select-module .change-theme {
@@ -540,7 +553,14 @@ eventually be removed/refactored */
 }
 
 .metaslider .right .slider-lib-row input[type=radio] {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+.metaslider .right .slider-lib-row input[type=radio]:focus-visible + label {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1 !important;
 }
 
 .metaslider .right .slider-lib-row input[type=radio] + label {
@@ -814,7 +834,7 @@ eventually be removed/refactored */
 
 .metaslider .tabs-content p {
     font-style: italic;
-    color: #999999;
+    color: #646970;
 }
 
 .metaslider ul.tabs {
@@ -846,6 +866,9 @@ eventually be removed/refactored */
   background: none;
 }
 
+.metaslider ul.tabs li a:focus-visible {
+    box-shadow: 0 0 0 2px #2271b1;
+}
 .metaslider ul.tabs li a {
     border-top-right-radius: 4px;
     border-top-left-radius: 4px;
@@ -1066,6 +1089,9 @@ eventually be removed/refactored */
 .metaslider-ui .metaslider-slides-container .toolbar-button:focus {
 	background-color: #acd7fd !important;
 	color: #444 !important;
+}
+.metaslider-ui .metaslider-slides-container .toolbar-button:focus-visible {
+	box-shadow: 0 0 0 2px #2271b1;
 }
 
 .metaslider-ui .metaslider-slides-container .toolbar-button:active {
@@ -1334,7 +1360,7 @@ input[type="radio"] {
 .ms-deleted .metaslider-ui-controls .countdown {
     display: inline-block;
     margin-left: 5px;
-    color: #ccc;
+    color: #646970;
     text-shadow: 1px 1px 1px #fff;
 }
 .ms-delete-overlay {
@@ -1373,7 +1399,7 @@ input[type="radio"] {
     margin: 0;
 }
 .metaslider-ui .trashed-header small {
-    color: #ccc;
+    color: #646970;
 }
 .metaslider-ui .trashed-header a {
     color: #666;
@@ -1451,7 +1477,7 @@ input.no_last_pass {
 	position: relative;
 }
 .ms-delete-save .ms-delete-slideshow {
-    color: #aaa;
+    color: #b32d2e;
     text-transform: uppercase;
     font-weight: 700;
     text-decoration: none;
@@ -1754,7 +1780,7 @@ input.no_last_pass {
     margin: 10px;
 }
 .metaslider [class*="tipsy-tooltip"].dashicons:not(.is-pro-setting):not(.is-free-setting) {
-	opacity: 0.5;
+	opacity: 0.75;
 	font-size: 1rem;
 	line-height: 30px;
 }
@@ -1809,6 +1835,15 @@ input.no_last_pass {
     cursor: pointer;
     font-size: 20px;
     font-weight: bold;
+    background: none;
+    border: 0;
+    padding: 0;
+    line-height: 1;
+    color: inherit;
+}
+#slideshows-list table .copy-shortcode:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
 }
 .shortcode-modal ul {
 	list-style: disc;
@@ -1858,6 +1893,9 @@ input.no_last_pass {
   height: 100%!important;
   z-index: 1; /*Used to be 99999*/
   opacity: 0;
+}
+.mobile-checkbox-wrap:focus-within {
+	box-shadow: 0 0 0 2px #2271b1;
 }
 .mobile-checkbox-wrap .dashicons {
 	font-size: 25px;
@@ -2319,7 +2357,7 @@ td .dot.available {
     font-weight: bold;
 }
 
-.media-frame-menu > .media-menu > button.media-menu-item:not(#menu-item-insert):not(#menu-item-iframe\:livid):not(#menu-item-insert-local-video):after {
+.media-frame-menu > .media-menu > button.media-menu-item:not(#menu-item-insert):not(#menu-item-iframe\:livid):not(#menu-item-insert-local-video):not(#menu-item-iframe\:ppcart):after {
     background: #feb123;
     color: #333;
     content: "Pro";
@@ -2329,6 +2367,14 @@ td .dot.available {
     background: #ddd;
     color: #333;
     content: "Free";
+}
+
+/* Kept while Pro is active too (Pro clears the other labels with !important), to promote this slide type */
+.media-frame-menu > .media-menu > button.media-menu-item#menu-item-iframe\:ppcart::after {
+    background: #d63638 !important;
+    color: #fff;
+    content: "New" !important;
+    margin-left: 5px !important;
 }
 
 .ms-slide-type-heading-desc {
@@ -2383,6 +2429,10 @@ td .dot.available {
 .metaslider .is-pro-setting:focus,
 .metaslider .is-free-setting:focus {
     box-shadow: none;
+}
+.metaslider .is-pro-setting:focus-visible,
+.metaslider .is-free-setting:focus-visible {
+    box-shadow: 0 0 0 2px #2271b1;
 }
 
 .metaslider .is-pro-setting:before,
@@ -2523,6 +2573,11 @@ td .dot.available {
 
             .quickstart-wc-label {
                 background: #873eff;
+                color: #fff;
+            }
+
+            .quickstart-ppcart-label {
+                background: #655997;
                 color: #fff;
             }
 
@@ -2774,6 +2829,10 @@ td .dot.available {
     outline: none;
 }
 
+.ms-sidebar-toggle-tab:focus-visible {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+}
+
 .ms-sidebar-toggle-tab .dashicons {
     font-size: 16px;
     width: 16px;
@@ -2857,4 +2916,97 @@ td .dot.available {
 
 .media-modal-content .media-frame-title h1 {
     margin-bottom: 0 !important;
+}
+
+/* Slide list pagination, see SlidePagination.vue */
+.ms-slide-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 16px;
+    margin: 8px 0;
+}
+.ms-slide-pagination-per-page select {
+    margin-inline-start: 4px;
+}
+.ms-slide-pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.ms-slide-pagination-links .button {
+    min-width: 30px;
+    text-align: center;
+}
+.ms-slide-pagination-current {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 4px;
+}
+.ms-slide-pagination-input {
+    width: 4.5em;
+}
+
+/* Bulk trash slides, see BulkTrash.vue */
+.ms-bulk-trash {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 8px 0;
+    padding: 6px 0.5rem;
+    background-color: #f1f1f1;
+    border: 1px solid #c3c4c7;
+}
+/* Red outline, same red as the trash Confirm button */
+.ms-bulk-trash .button.ms-bulk-trash-button:not(:disabled) {
+    border-color: #e82323;
+    color: #e82323;
+}
+.ms-bulk-trash .button.ms-bulk-trash-button:not(:disabled):hover,
+.ms-bulk-trash .button.ms-bulk-trash-button:not(:disabled):focus {
+    border-color: #c91c1c;
+    color: #c91c1c;
+}
+.ms-bulk-trash-all {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.metaslider-ui .metaslider-slides-container .slide .metaslider-ui-controls .ms-bulk-trash-select {
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.ms-deleted .ms-bulk-trash-select,
+.ms-deleting .ms-bulk-trash-select {
+    display: none;
+}
+.ms-bulk-trash-limit {
+    color: #d63638;
+}
+
+/* Loading placeholder shown in place of a caption textarea until its editor starts */
+.metaslider .ms-editor-pending {
+    position: relative;
+}
+.metaslider .ms-editor-pending textarea.wysiwyg,
+.metaslider .ms-editor-pending textarea.wysiwyg-local-video,
+.metaslider .ms-editor-pending textarea.wysiwyg-ppcart {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    height: 1px;
+    width: 1px;
+}
+.metaslider .ms-editor-pending::after {
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    height: 240px;
+    background: #f6f7f7 url(/wp-admin/images/spinner.gif) no-repeat center;
+    border: 1px solid #dcdcde;
+    border-radius: 2px;
 }

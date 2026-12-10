@@ -88,6 +88,21 @@ class TRP_Editor_Api_Regular_Strings {
 			wp_die();
 		}
 
+		/*
+		 * This endpoint is public (wp_ajax_nopriv) and echoes dictionary "original" strings verbatim.
+		 * Those originals are attacker-influenceable (e.g. seeded through a reflected search term), so
+		 * the body can contain arbitrary HTML. admin-ajax.php defaults the response to text/html, which
+		 * means a top-level cross-site POST navigation to this URL would make the browser parse the
+		 * response as an HTML document and execute any inline handler in this site's origin (stored XSS).
+		 * Declaring application/json and forbidding MIME sniffing makes the response non-renderable as a
+		 * document; the body is additionally hex-escaped by trp_safe_json_encode(). The legitimate
+		 * front-end consumer reads this over XHR with dataType:'json', so neither change affects it.
+		 */
+		if ( ! headers_sent() ) {
+			header( 'Content-Type: application/json; charset=utf-8' );
+			header( 'X-Content-Type-Options: nosniff' );
+		}
+
 		check_ajax_referer( 'get_translations', 'security' );
 
 		if ( empty( $_POST['language'] ) || ! in_array( $_POST['language'], $this->settings['translation-languages'] ) ) {
@@ -129,7 +144,7 @@ class TRP_Editor_Api_Regular_Strings {
 			if ( ! isset( $original ) ) {
 				continue;
 			}
-			$trimmed_string = trp_full_trim( trp_sanitize_string( $original, false ) );
+			$trimmed_string = trp_full_trim( $original );
 			if ( filter_var( $trimmed_string, FILTER_VALIDATE_URL ) === false ) {
 				$original_array[] = $trimmed_string;
 			} elseif ( $this->translation_render->is_external_link( $trimmed_string, $home_url ) || $this->url_converter->url_is_file( $trimmed_string ) ) {
@@ -204,7 +219,7 @@ class TRP_Editor_Api_Regular_Strings {
 		}
 		foreach( $originals as $original ){
 			if ( isset( $original ) ) {
-				$trimmed_string = trp_full_trim( trp_sanitize_string( $original, false ) );
+				$trimmed_string = trp_full_trim( $original );
 				if ( ( filter_var($trimmed_string, FILTER_VALIDATE_URL) === false) ){
 					// not url
 					$original_array[] = $trimmed_string;
@@ -336,7 +351,7 @@ class TRP_Editor_Api_Regular_Strings {
 
 						array_push($update_strings[ $language ], array(
 							'id' => (int)$string->id,
-							'original' => trp_sanitize_string( $string->original, false ),
+							'original' => $string->original,
 							'translated' => $translated,
 							'status' => (int)$string->status,
 							'block_type' => (int)$string->block_type
@@ -409,7 +424,7 @@ class TRP_Editor_Api_Regular_Strings {
 								$ajax_translated_string_list = $strings->$language;
 
 								foreach( $ajax_translated_string_list as $ajax_key => $ajax_string ) {
-									if ( trp_full_trim( trp_sanitize_string( $ajax_string->original, false ) ) == $dictionary_string->original ) {
+									if ( trp_full_trim( $ajax_string->original ) == $dictionary_string->original ) {
 										if ( $ajax_string->translated != '' ) {
 											$dictionaries[ $language ][ $dictionary_string_key ]->translated = trp_sanitize_string( $ajax_string->translated );
 											$dictionaries[ $language ][ $dictionary_string_key ]->status     = (int) $ajax_string->status;
@@ -481,8 +496,10 @@ class TRP_Editor_Api_Regular_Strings {
 				}
 				$deprecated_block_type = $this->trp_query->get_constant_block_type_deprecated();
 				$originals = array();
-				foreach( $raw_original_array as $original ){
-					$originals[] = trp_sanitize_string( $original, false );
+				foreach( (array) $raw_original_array as $original ){
+					if ( is_scalar( $original ) ) {
+						$originals[] = trim( $original );
+					}
 				}
 
 				// even inactive languages ( not in $this->settings['translation-languages'] array ) will be updated

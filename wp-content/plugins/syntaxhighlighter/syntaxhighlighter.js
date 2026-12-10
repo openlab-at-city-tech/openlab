@@ -1,6 +1,29 @@
 ( function( $ ) {
 	const shortcodes = window.syntaxHLcodes || 'sourcecode',
-		regex = new RegExp( '(?:<pre>\\s*)?(\\[(' + shortcodes + ')[^\\]]*\\][\\s\\S]*?\\[\\/\\2\\])(?:\\s*<\\/pre>)?', 'gi' );
+		// The code has to be exactly what the server treats as code, or the HTML that is decoded here is
+		// saved without being encoded again. This is WordPress's get_shortcode_regex() for a shortcode with
+		// a closing tag: case-sensitive, the name can't be followed by a letter, digit, "_" or "-", and a
+		// tag that ends in "/]" closes itself. The same regex is in syntaxhighlighter_mce-4.js.
+		regex = new RegExp( '(?:<pre>\\s*)?(\\[(' + shortcodes + ')(?![\\w-])[^\\]\\/]*(?:\\/(?!\\])[^\\]\\/]*)*\\][^\\[]*(?:\\[(?!\\/\\2\\])[^\\[]*)*\\[\\/\\2\\])(?:\\s*<\\/pre>)?', 'g' );
+
+	/**
+	 * Calls a function for each of this plugin's shortcodes in some content, and replaces the shortcode with what it returns.
+	 * An escaped shortcode, such as [[code]...[/code]], isn't code, so it's left alone, as it is on the server.
+	 *
+	 * @param {string}   content  The editor's content.
+	 * @param {Function} callback Gets the match, including any <pre> around it, and the shortcode.
+	 * @return {string} The content.
+	 */
+	function replaceCode( content, callback ) {
+		return content.replace( regex, function( match, shortcode, tag, offset, string ) {
+			const shortcodeOffset = offset + match.indexOf( shortcode );
+			if ( string.charAt( shortcodeOffset - 1 ) === '[' && string.charAt( shortcodeOffset + shortcode.length ) === ']' ) {
+				return match;
+			}
+
+			return callback( match, shortcode );
+		} );
+	}
 
 	window.syntaxHLescape = {};
 
@@ -54,7 +77,7 @@
 				return;
 			}
 
-			obj.data = obj.data.replace( regex, function( match, shortcode ) {
+			obj.data = replaceCode( obj.data, function( match, shortcode ) {
 				return '\n' + restoreTags( unescapeTags( shortcode ) ) + '\n';
 			} );
 		},
@@ -63,12 +86,23 @@
 				return;
 			}
 
-			const unfilteredCodes = obj.unfiltered.match( regex );
+			const unfilteredCodes = [];
 			let i = 0;
 
-			obj.data = obj.data.replace( regex, function() {
+			replaceCode( obj.unfiltered, function( match ) {
+				unfilteredCodes.push( match );
+				return match;
+			} );
+
+			obj.data = replaceCode( obj.data, function( match ) {
 				// Replace by the unfiltered code piece.
 				const unfilteredCode = unfilteredCodes[ i++ ];
+
+				// Formatting the content can make code appear that wasn't there before.
+				if ( unfilteredCode === undefined ) {
+					return match;
+				}
+
 				return `<pre>${ preserveTags( unfilteredCode ) }</pre>`;
 			} );
 		},

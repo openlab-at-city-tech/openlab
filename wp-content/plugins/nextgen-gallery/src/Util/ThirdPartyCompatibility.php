@@ -187,15 +187,18 @@ class ThirdPartyCompatibility {
 		$retval     = [];
 
 		foreach ( $matches as $match ) {
-			// Only process our shortcodes.
-   // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
-			if ( in_array( $match[2], $shortcodes ) ) {
+			// Only process our shortcodes. get_shortcodes() is keyed by tag name and its values
+			// are arrays, so a value lookup never matches: check the key.
+			if ( ! isset( $shortcodes[ $match[2] ] ) ) {
 				continue;
 			}
-			$params = shortcode_parse_atts( trim( $match[0], '[]' ) );
-   // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
-			if ( in_array( $params[0], $shortcodes ) ) {
-				unset( $params[0] );
+
+			// Group 3 is the attribute string, which is what do_shortcode_tag() parses. Group 0
+			// is the whole match, so it still carries the tag, any enclosed content, the closing
+			// tag and the self-closing slash, all of which would be read as attributes.
+			$params = shortcode_parse_atts( $match[3] );
+			if ( ! is_array( $params ) ) {
+				$params = [];
 			}
 
 			$displayed_gallery = $renderer->params_to_displayed_gallery( $params );
@@ -781,5 +784,27 @@ class ThirdPartyCompatibility {
 	 */
 	public function bjlazyload_filter( $content ) {
 		return trim( preg_replace( '/\\s\\s+/', ' ', $content ) );
+	}
+
+	/**
+	 * Whether this request renders a page builder's editing canvas.
+	 *
+	 * Divi only (et_fb, which Divi 5 also carries on its app_window sub-request): its builder
+	 * preloads every gallery on the site. Other builders opt in through the filter.
+	 *
+	 * @return bool
+	 */
+	public static function is_page_builder_preview() {
+		// Only an editor reaches a builder canvas. Without this an anonymous visitor could add
+		// ?et_fb=1 and have a page cache store the stripped-down response for everyone.
+		$is_preview = \is_user_logged_in() && \current_user_can( 'edit_posts' );
+
+		if ( $is_preview ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the builder's own request flag, no state change.
+			$is_preview = isset( $_GET['et_fb'] )
+				|| ( function_exists( 'et_core_is_fb_enabled' ) && (bool) \et_core_is_fb_enabled() );
+		}
+
+		return (bool) \apply_filters( 'ngg_is_page_builder_preview', $is_preview );
 	}
 }

@@ -476,7 +476,7 @@ class MetaImageSlide extends MetaSlide
         $row  = "<tr id='slide-" . esc_attr($this->slide->ID) . "' class='slide image flex responsive nivo coin" . esc_attr($orphan_class) . "' data-slide-type='" . esc_attr($this->identifier) . "' data-attachment-id='" . esc_attr($attachment_id) . "'>
                     <td class='col-1'>
                         <div class='metaslider-ui-controls ui-sortable-handle rtl:pl-0 rtl:pr-3'>
-                        <h4 class='slide-details'>" .
+                        <h4 class='slide-details' aria-level='2'>" .
                             apply_filters( 'metaslider_slide_details', '', $this->slide->ID ) . // @since 3.97
                             esc_html($slide_label) . " | ID: ".
                             esc_html($this->slide->ID) . "</h4>";
@@ -790,6 +790,8 @@ class MetaImageSlide extends MetaSlide
     /**
      * Generate flex slider markup
      *
+     * @since 3.114.1 The link only gets the generic "View Slide Details" name when the image has no alt text
+     *
      * @param  string $slide html
      * @return string slide html
      */
@@ -813,9 +815,11 @@ class MetaImageSlide extends MetaSlide
 
         $html = $this->build_image_tag($attributes);
 
+        // The image alt names the link, so only fall back to a generic name when there is none
+        $ariaLabel = '';
         if ( !empty( $slide['link-alt'] ) ) {
-            $ariaLabel = esc_attr__( $slide['link-alt'], 'ml-slider' );
-        } else {
+            $ariaLabel = esc_attr( $slide['link-alt'] );
+        } elseif ( ! isset( $slide['alt'] ) || '' === trim( (string) $slide['alt'] ) ) {
             $ariaLabel = esc_attr__( 'View Slide Details', 'ml-slider' );
         }
 

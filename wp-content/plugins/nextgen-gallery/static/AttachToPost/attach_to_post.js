@@ -280,8 +280,17 @@ jQuery(function ($) {
 		if ($(element).parent().hasClass('ui-state-active')) {
 			var iframe = $(element.hash + ' iframe');
 			if (iframe.length > 0) {
-				if (iframe[0].contentDocument.location != iframe.attr('src')) {
-					iframe[0].contentDocument.location = iframe.attr('src');
+				var frame_doc = iframe[0].contentDocument;
+
+				// A frame still on about:blank was handed its src by ngg_tabs.show_tab()
+				// during this same click and is already loading it. Resetting the location
+				// here would request the page a second time and abort the first. See #1275.
+				if (
+					frame_doc &&
+					frame_doc.location.href !== 'about:blank' &&
+					frame_doc.location != iframe.attr('src')
+				) {
+					frame_doc.location = iframe.attr('src');
 				}
 			}
 		}

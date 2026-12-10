@@ -37,6 +37,10 @@ function ZotpressMetaBox_callback() { require( dirname(__FILE__) . '/widget.meta
 // Set up Widget Metabox AJAX search
 function Zotpress_widget_metabox_AJAX_search()
 {
+	// 7.4.6: Prevent access to users who are not editors
+	if ( ! current_user_can('edit_others_posts') )
+		wp_die( esc_html('Only logged-in editors can access this page.', 'zotpress'), esc_html('Zotpress: 403 Access Denied', 'zotpress'), array( 'response' => 403 ) );
+
 	global $wpdb;
 
 	// Determine account based on passed account
@@ -159,7 +163,6 @@ function Zotpress_widget_metabox_AJAX_search()
 	unset($zp_import_url);
 	unset($zp_xml);
 
-	// $response = json_encode($zpSearch);
 	$response = wp_json_encode($zpSearch);
 	echo wp_kses_post($response);
 

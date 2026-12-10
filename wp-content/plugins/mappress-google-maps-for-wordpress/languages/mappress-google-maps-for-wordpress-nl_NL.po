@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-07 18:52+0000\n"
+"PO-Revision-Date: 2026-11-26 05:01+0000\n"
 "Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -313,7 +313,7 @@ msgstr "Tekst"
 #: build/index_mappress.js
 #: build/index_mappress_admin.js
 msgid "Icon"
-msgstr "Pictogram"
+msgstr "Icoon"
 
 #: mappress_settings.php:503
 msgid "Zoom"
@@ -518,7 +518,7 @@ msgstr "Fout bij het controleren van de licentie"
 
 #: pro/mappress_updater.php:237
 msgid "This is the free version of MapPress and would overwrite MapPress Pro, disabling mashups, filters, icons and other Pro features. Install MapPress Pro from mappresspro.com instead. To install the free version deliberately, delete MapPress Pro first."
-msgstr "Dit is de gratis versie van MapPress. Deze zou MapPress Pro overschrijven, waardoor mashups, filters, pictogrammen en andere Pro-functies worden uitgeschakeld. Installeer in plaats daarvan MapPress Pro via mappresspro.com. Wil je bewust de gratis versie installeren, verwijder dan eerst MapPress Pro."
+msgstr "Dit is de gratis versie van MapPress. Deze zou MapPress Pro overschrijven, waardoor mashups, filters, iconen en andere Pro-functies worden uitgeschakeld. Installeer in plaats daarvan MapPress Pro via mappresspro.com. Wil je bewust de gratis versie installeren, verwijder dan eerst MapPress Pro."
 
 #: pro/mappress_widget.php:71
 #: pro/mappress_widget_map.php:59
@@ -591,3 +591,52 @@ msgstr "In"
 #: templates/mashup-modal.php:28
 msgid " Tagged "
 msgstr " Tags:"
+
+#: pro/mappress_wpgm.php
+msgid "Imported from WP Go Maps: maps: %1$d, markers: %2$d, shapes: %3$d."
+msgstr "Geïmporteerd uit WP Go Maps: kaarten: %1$d, markeringen: %2$d, vormen: %3$d."
+
+#: pro/mappress_wpgm.php
+msgid "Import maps"
+msgstr "Kaarten importeren"
+
+#: pro/mappress_wpgm.php
+msgid "Import your maps from WP Go Maps"
+msgstr "Importeer je kaarten uit WP Go Maps"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found maps created with WP Go Maps: %d.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "MapPress heeft kaarten gevonden die met WP Go Maps zijn gemaakt: %d.  Importeer ze met hun markeringen en vormen in MapPress.  Je WP Go Maps-gegevens worden niet gewijzigd."
+
+#: pro/mappress_wpgm.php
+msgid "Not authorized"
+msgstr "Niet geautoriseerd"
+
+#: pro/mappress_wpgm.php
+msgid "More details"
+msgstr "Meer details"
+
+#: pro/mappress_wpgm.php
+msgid "Category"
+msgstr "Categorie"
+
+#. Description of the plugin
+#: mappress.php
+msgid "MapPress makes it easy to add Google Maps and OpenStreetMap maps to WordPress"
+msgstr "Met MapPress voeg je eenvoudig Google Maps- en OpenStreetMap-kaarten toe aan WordPress"
+
+#: mappress.php
+msgid "Map %1$d is in the trash, so it is not displayed.  Restore it from the %2$s."
+msgstr "Kaart %1$d staat in de prullenbak en wordt daarom niet getoond.  Herstel de kaart vanuit de %2$s."
+
+#: mappress.php
+msgid "map library"
+msgstr "kaartbibliotheek"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found %d map(s) created with WP Go Maps.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "MapPress heeft %d kaart(en) gevonden die met WP Go Maps zijn gemaakt.  Importeer ze met hun markeringen en vormen in MapPress.  Je WP Go Maps-gegevens worden niet gewijzigd."
+
+#: mappress.php
+msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
+msgstr "Bezoekers kunnen deze kaart niet zien omdat hij is gekoppeld aan een bericht dat niet openbaar is: %s.  Maak het bericht openbaar of ontkoppel de kaart."

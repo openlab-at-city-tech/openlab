@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: TranslatePress Multilingual 3.3.9\n"
+"Project-Id-Version: TranslatePress Multilingual 3.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/translatepress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T12:43:11+02:00\n"
+"POT-Creation-Date: 2026-12-08T10:57:04+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: translatepress-multilingual\n"
@@ -50,7 +50,7 @@ msgid "The inactive languages will still be visible and active for the admin. Fo
 msgstr ""
 
 #: add-ons-advanced/extra-languages/class-extra-languages.php:145
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:566
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:571
 msgid "unknown"
 msgstr ""
 
@@ -61,7 +61,7 @@ msgstr ""
 
 #: add-ons-advanced/extra-languages/class-extra-languages.php:157
 #: add-ons-advanced/seo-pack/class-seo-pack.php:872
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:578
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:583
 #: includes/class-error-manager.php:170
 #: includes/class-plugin-notices.php:359
 #: includes/class-plugin-notices.php:412
@@ -99,7 +99,7 @@ msgstr ""
 
 #: add-ons-advanced/seo-pack-legacy/includes/string-translation/class-string-translation-seo.php:16
 #: add-ons-advanced/seo-pack/includes/string-translation/class-string-translation-seo.php:17
-#: includes/class-translation-manager.php:327
+#: includes/class-translation-manager.php:365
 #: includes/string-translation/class-string-translation.php:374
 msgid "Slugs"
 msgstr ""
@@ -130,7 +130,7 @@ msgstr ""
 #: add-ons-advanced/seo-pack/includes/string-translation/class-string-translation-seo.php:82
 #: add-ons-advanced/seo-pack/includes/string-translation/class-string-translation-seo.php:100
 #: add-ons-advanced/seo-pack/includes/string-translation/class-string-translation-seo.php:117
-#: includes/glossary/class-glossary-queries.php:205
+#: includes/glossary/class-glossary-queries.php:212
 #: includes/string-translation/class-string-translation.php:295
 #: includes/string-translation/class-string-translation.php:325
 #: includes/string-translation/class-string-translation.php:350
@@ -255,7 +255,7 @@ msgstr ""
 
 #: add-ons-pro/automatic-language-detection/class-automatic-language-detection.php:71
 #: add-ons-pro/automatic-language-detection/partials/general-settings.php:6
-#: includes/class-translation-manager.php:170
+#: includes/class-translation-manager.php:208
 #: includes/import-export/class-import-export-writer.php:98
 #: includes/onboarding/class-addons.php:77
 #: partials/addons-settings-page.php:81
@@ -327,7 +327,7 @@ msgid "WARNING. Cannot determine your language preference based on your current 
 msgstr ""
 
 #: add-ons-pro/automatic-language-detection/includes/class-ald-settings.php:525
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:769
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:774
 #: includes/class-language-switcher-tab.php:169
 #: includes/class-language-switcher-tab.php:213
 msgid "Permission denied."
@@ -467,115 +467,115 @@ msgstr ""
 msgid " Or %1$spurchase one here%2$s"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:377
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:382
 #: includes/onboarding/class-addons.php:101
 #: partials/addons-settings-page.php:113
 msgid "Different Domain per Language"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:380
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:385
 msgid "View Docs"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:387
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:392
 msgid "Assign different domains or subdomains to each language. When visitors access these domains, TranslatePress loads the appropriate language translation directly without redirecting."
 msgstr ""
 
 #. translators: %1$s, %2$s, %3$s are example domains
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:393
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:398
 #, php-format
 msgid "Example: %1$s for English, %2$s for Spanish, %3$s for French."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:401
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:406
 msgid "Before enabling:"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:402
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:407
 msgid "Ensure your domains are registered, pointed to your server, and have SSL certificates configured."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:415
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:435
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:420
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:440
 #: includes/advanced-settings/exclude-gettext-strings.php:14
 #: includes/string-translation/class-string-translation.php:296
 #: includes/string-translation/class-string-translation.php:326
 msgid "Domain"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:416
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:421
 msgid "Map this language to a different domain or sub-domain."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:470
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:475
 msgid "https://example.com"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:477
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:482
 msgid "Prefill with current domain"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:485
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:490
 msgid "Check DNS"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:550
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:555
 msgid "Checking DNS..."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:551
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:556
 msgid "DNS is correctly configured!"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:552
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:557
 msgid "DNS check failed. Please verify your domain configuration."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:553
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:558
 msgid "This domain is already assigned to another language."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:570
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:575
 #, php-format
 msgid "<strong>Different Domain per Language add-on</strong> requires TranslatePress version %1$s or higher. You are currently using version %2$s. Please update TranslatePress to enable this feature."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:703
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:708
 msgid "Note: This option is disabled when Different Domain for Language addon is active."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:728
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:733
 msgid "Different Domain per Language: Domain is required when domain mapping is enabled. The toggle has been disabled for languages with empty domains."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:742
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:747
 msgid "Different Domain per Language: The same domain cannot be assigned to multiple languages. The toggle has been disabled for duplicate domains."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:756
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:761
 msgid "Different Domain per Language: A language domain cannot be the same as the main site URL. The toggle has been disabled for the matching domain."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:775
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:780
 msgid "Please enter a domain."
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:782
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:787
 msgid "Invalid domain format."
 msgstr ""
 
 #. translators: %s is the error message
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:796
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:801
 #, php-format
 msgid "Could not reach domain: %s"
 msgstr ""
 
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:806
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:811
 msgid "Domain is reachable!"
 msgstr ""
 
 #. translators: %d is the HTTP status code
-#: add-ons-pro/multiple-domains/class-multiple-domains.php:812
+#: add-ons-pro/multiple-domains/class-multiple-domains.php:817
 #, php-format
 msgid "Domain returned HTTP status %d."
 msgstr ""
@@ -605,7 +605,7 @@ msgstr ""
 
 #: add-ons-pro/translator-accounts/includes/class-translator-accounts.php:159
 #: includes/class-settings.php:676
-#: includes/class-translation-manager.php:548
+#: includes/class-translation-manager.php:586
 msgid "Translate Site"
 msgstr ""
 
@@ -1516,7 +1516,7 @@ msgid "These are the most recent 5 errors logged by TranslatePress:"
 msgstr ""
 
 #: includes/class-error-manager.php:196
-#: partials/import-export-page.php:221
+#: partials/import-export-page.php:227
 msgid "Yes"
 msgstr ""
 
@@ -1622,7 +1622,7 @@ msgid "General"
 msgstr ""
 
 #: includes/class-machine-translation-tab.php:286
-#: partials/glossary-settings-page.php:124
+#: partials/glossary-settings-page.php:136
 msgid "Glossary"
 msgstr ""
 
@@ -1913,7 +1913,7 @@ msgid "Addons"
 msgstr ""
 
 #: includes/class-settings.php:735
-#: includes/class-translation-manager.php:704
+#: includes/class-translation-manager.php:742
 #: includes/elementor/class-language-switcher-widget.php:93
 msgid "Settings"
 msgstr ""
@@ -2015,518 +2015,518 @@ msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-translation-manager.php:102
+#: includes/class-translation-manager.php:140
 msgid "Source"
 msgstr ""
 
-#: includes/class-translation-manager.php:103
+#: includes/class-translation-manager.php:141
 msgid "Srcset"
 msgstr ""
 
-#: includes/class-translation-manager.php:104
+#: includes/class-translation-manager.php:142
 msgid "Alt attribute"
 msgstr ""
 
-#: includes/class-translation-manager.php:105
+#: includes/class-translation-manager.php:143
 msgid "Title attribute"
 msgstr ""
 
-#: includes/class-translation-manager.php:106
+#: includes/class-translation-manager.php:144
 msgid "Anchor link"
 msgstr ""
 
-#: includes/class-translation-manager.php:107
+#: includes/class-translation-manager.php:145
 msgid "Placeholder attribute"
 msgstr ""
 
-#: includes/class-translation-manager.php:108
+#: includes/class-translation-manager.php:146
 msgid "Submit attribute"
 msgstr ""
 
-#: includes/class-translation-manager.php:109
+#: includes/class-translation-manager.php:147
 #: includes/elementor/class-language-switcher-widget.php:244
 msgid "Text"
 msgstr ""
 
-#: includes/class-translation-manager.php:110
+#: includes/class-translation-manager.php:148
 msgid "Video Poster"
 msgstr ""
 
-#: includes/class-translation-manager.php:113
+#: includes/class-translation-manager.php:151
 msgid "plural form"
 msgstr ""
 
-#: includes/class-translation-manager.php:114
+#: includes/class-translation-manager.php:152
 msgid "one"
 msgstr ""
 
-#: includes/class-translation-manager.php:115
+#: includes/class-translation-manager.php:153
 msgid "few"
 msgstr ""
 
-#: includes/class-translation-manager.php:116
+#: includes/class-translation-manager.php:154
 msgid "many"
 msgstr ""
 
-#: includes/class-translation-manager.php:117
+#: includes/class-translation-manager.php:155
 msgid "other"
 msgstr ""
 
-#: includes/class-translation-manager.php:119
+#: includes/class-translation-manager.php:157
 msgid "Saved"
 msgstr ""
 
-#: includes/class-translation-manager.php:120
+#: includes/class-translation-manager.php:158
 msgid "Save"
 msgstr ""
 
-#: includes/class-translation-manager.php:121
+#: includes/class-translation-manager.php:159
 msgid "Saving translation..."
 msgstr ""
 
-#: includes/class-translation-manager.php:122
+#: includes/class-translation-manager.php:160
 msgid "You have unsaved changes!"
 msgstr ""
 
-#: includes/class-translation-manager.php:123
+#: includes/class-translation-manager.php:161
 msgid "Discard changes"
 msgstr ""
 
-#: includes/class-translation-manager.php:124
+#: includes/class-translation-manager.php:162
 msgid "Discard All"
 msgstr ""
 
-#: includes/class-translation-manager.php:125
+#: includes/class-translation-manager.php:163
 msgid "Loading Strings..."
 msgstr ""
 
-#: includes/class-translation-manager.php:126
+#: includes/class-translation-manager.php:164
 msgid "Select string to translate..."
 msgstr ""
 
-#: includes/class-translation-manager.php:127
+#: includes/class-translation-manager.php:165
 msgid "Close Editor"
 msgstr ""
 
-#: includes/class-translation-manager.php:128
+#: includes/class-translation-manager.php:166
 msgid "From"
 msgstr ""
 
-#: includes/class-translation-manager.php:129
+#: includes/class-translation-manager.php:167
 msgid "To"
 msgstr ""
 
-#: includes/class-translation-manager.php:130
+#: includes/class-translation-manager.php:168
 msgid "Add Media"
 msgstr ""
 
-#: includes/class-translation-manager.php:131
+#: includes/class-translation-manager.php:169
 msgid "Other languages"
 msgstr ""
 
-#: includes/class-translation-manager.php:132
+#: includes/class-translation-manager.php:170
 msgid "Context"
 msgstr ""
 
-#: includes/class-translation-manager.php:133
+#: includes/class-translation-manager.php:171
 msgid "View Website As"
 msgstr ""
 
-#: includes/class-translation-manager.php:134
+#: includes/class-translation-manager.php:172
 msgid "Available in our Pro Versions"
 msgstr ""
 
-#: includes/class-translation-manager.php:137
+#: includes/class-translation-manager.php:175
 msgid "Select or Upload Media"
 msgstr ""
 
-#: includes/class-translation-manager.php:138
+#: includes/class-translation-manager.php:176
 msgid "Use this media"
 msgstr ""
 
-#: includes/class-translation-manager.php:141
+#: includes/class-translation-manager.php:179
 msgid "Translate"
 msgstr ""
 
-#: includes/class-translation-manager.php:142
+#: includes/class-translation-manager.php:180
 msgid "Translate entire block element"
 msgstr ""
 
-#: includes/class-translation-manager.php:143
+#: includes/class-translation-manager.php:181
 msgid "Split block to translate strings individually"
 msgstr ""
 
-#: includes/class-translation-manager.php:144
+#: includes/class-translation-manager.php:182
 msgid "Save changes to translation. Shortcut: CTRL(⌘) + S"
 msgstr ""
 
-#: includes/class-translation-manager.php:145
+#: includes/class-translation-manager.php:183
 msgid "Navigate to next string in dropdown list. Shortcut: CTRL(⌘) + ALT + Right Arrow"
 msgstr ""
 
-#: includes/class-translation-manager.php:146
+#: includes/class-translation-manager.php:184
 msgid "Navigate to previous string in dropdown list. Shortcut: CTRL(⌘) + ALT + Left Arrow"
 msgstr ""
 
-#: includes/class-translation-manager.php:147
+#: includes/class-translation-manager.php:185
 msgid "Discard all changes. Shortcut: CTRL(⌘) + ALT + Z"
 msgstr ""
 
-#: includes/class-translation-manager.php:148
+#: includes/class-translation-manager.php:186
 msgid "Discard changes to this text box. To discard changes to all text boxes use shortcut: CTRL(⌘) + ALT + Z"
 msgstr ""
 
-#: includes/class-translation-manager.php:149
+#: includes/class-translation-manager.php:187
 msgid "Dismiss tooltip"
 msgstr ""
 
-#: includes/class-translation-manager.php:150
-#: includes/class-translation-manager.php:199
-#: includes/class-translation-manager.php:205
-#: includes/class-translation-manager.php:210
-#: includes/class-translation-manager.php:215
+#: includes/class-translation-manager.php:188
+#: includes/class-translation-manager.php:237
+#: includes/class-translation-manager.php:243
+#: includes/class-translation-manager.php:248
+#: includes/class-translation-manager.php:253
 msgid "Quick Intro"
 msgstr ""
 
-#: includes/class-translation-manager.php:152
+#: includes/class-translation-manager.php:190
 msgid "Are you sure you want to split this phrase into smaller parts?"
 msgstr ""
 
-#: includes/class-translation-manager.php:153
+#: includes/class-translation-manager.php:191
 msgid "This string is not ready for translation yet. <br>Try again in a moment..."
 msgstr ""
 
-#: includes/class-translation-manager.php:155
+#: includes/class-translation-manager.php:193
 msgid "For this option to work, please update the Browse as other role add-on to the latest version."
 msgstr ""
 
-#: includes/class-translation-manager.php:156
+#: includes/class-translation-manager.php:194
 msgid "To translate slugs, please update the SEO Pack add-on to the latest version."
 msgstr ""
 
-#: includes/class-translation-manager.php:159
+#: includes/class-translation-manager.php:197
 #, php-format
 msgid "You can add a new language from <a href=\"%s\">Settings->TranslatePress</a>"
 msgstr ""
 
-#: includes/class-translation-manager.php:160
+#: includes/class-translation-manager.php:198
 msgid "However, you can still use TranslatePress to <strong style=\"background: #f5fb9d;\">modify gettext strings</strong> available in your page."
 msgstr ""
 
-#: includes/class-translation-manager.php:161
+#: includes/class-translation-manager.php:199
 msgid "Strings that are user-created cannot be modified, only those from themes and plugins."
 msgstr ""
 
-#: includes/class-translation-manager.php:163
+#: includes/class-translation-manager.php:201
 msgid "Extra Translation Features"
 msgstr ""
 
-#: includes/class-translation-manager.php:164
+#: includes/class-translation-manager.php:202
 msgid "Support for 130+ Extra Languages"
 msgstr ""
 
-#: includes/class-translation-manager.php:165
+#: includes/class-translation-manager.php:203
 msgid "Access to TranslatePress AI"
 msgstr ""
 
-#: includes/class-translation-manager.php:166
+#: includes/class-translation-manager.php:204
 msgid "Translate SEO Title, Description, Slug"
 msgstr ""
 
-#: includes/class-translation-manager.php:167
+#: includes/class-translation-manager.php:205
 msgid "Publish only when translation is complete"
 msgstr ""
 
-#: includes/class-translation-manager.php:168
+#: includes/class-translation-manager.php:206
 msgid "Translate by Browsing as User Role"
 msgstr ""
 
-#: includes/class-translation-manager.php:169
+#: includes/class-translation-manager.php:207
 msgid "Different Menu Items for each Language"
 msgstr ""
 
-#: includes/class-translation-manager.php:172
-#: includes/class-translation-manager.php:177
+#: includes/class-translation-manager.php:210
+#: includes/class-translation-manager.php:215
 msgid "Upgrade to PRO"
 msgstr ""
 
-#: includes/class-translation-manager.php:174
+#: includes/class-translation-manager.php:212
 msgid "Upgrade to PRO with our biggest discount of the year!"
 msgstr ""
 
-#: includes/class-translation-manager.php:175
+#: includes/class-translation-manager.php:213
 msgid "This Black Friday, get access to these features and more at a fraction of the costs:"
 msgstr ""
 
-#: includes/class-translation-manager.php:179
+#: includes/class-translation-manager.php:217
 msgid "No available suggestions"
 msgstr ""
 
-#: includes/class-translation-manager.php:180
+#: includes/class-translation-manager.php:218
 msgid "Suggestions from translation memory"
 msgstr ""
 
-#: includes/class-translation-manager.php:181
+#: includes/class-translation-manager.php:219
 msgid "Click to Copy"
 msgstr ""
 
-#: includes/class-translation-manager.php:183
+#: includes/class-translation-manager.php:221
 msgid "Human Translation"
 msgstr ""
 
-#: includes/class-translation-manager.php:184
+#: includes/class-translation-manager.php:222
 msgid "Machine Translation"
 msgstr ""
 
-#: includes/class-translation-manager.php:185
+#: includes/class-translation-manager.php:223
 msgid "Gettext File Translation"
 msgstr ""
 
-#: includes/class-translation-manager.php:187
+#: includes/class-translation-manager.php:225
 #, php-format
 msgid "Text on this page is %s% translated into all languages."
 msgstr ""
 
-#: includes/class-translation-manager.php:188
+#: includes/class-translation-manager.php:226
 #, php-format
 msgid "%1$s% of text on this page is translated into %2$s."
 msgstr ""
 
-#: includes/class-translation-manager.php:189
+#: includes/class-translation-manager.php:227
 #, php-format
 msgid "This page is %1$s% translated into %2$s."
 msgstr ""
 
-#: includes/class-translation-manager.php:191
+#: includes/class-translation-manager.php:229
 #, php-format
 msgid "The slug that you are trying to edit is present in other slug types:%s%. Editing it will replace each occurrence, regardless of the current type."
 msgstr ""
 
-#: includes/class-translation-manager.php:200
+#: includes/class-translation-manager.php:238
 #, php-format
 msgid "Hover any text on the page, click %s,<br> then modify the translation in the sidebar."
 msgstr ""
 
-#: includes/class-translation-manager.php:206
+#: includes/class-translation-manager.php:244
 msgid "Don't forget to Save Translation. Use keyboard shortcut CTRL(⌘) + S"
 msgstr ""
 
-#: includes/class-translation-manager.php:211
+#: includes/class-translation-manager.php:249
 msgid "Switch language to see the translation changes directly on the page."
 msgstr ""
 
-#: includes/class-translation-manager.php:216
+#: includes/class-translation-manager.php:254
 msgid "Search for any text in this page in the dropdown."
 msgstr ""
 
-#: includes/class-translation-manager.php:236
+#: includes/class-translation-manager.php:274
 #, php-format
 msgid "Your %s license has <span class=\"trp-license-status-emphasized\">expired</span>."
 msgstr ""
 
-#: includes/class-translation-manager.php:239
+#: includes/class-translation-manager.php:277
 msgid "<strong>This Black Friday, renew your license at a special price</strong> to continue receiving access to product downloads, automatic updates, and support."
 msgstr ""
 
-#: includes/class-translation-manager.php:240
+#: includes/class-translation-manager.php:278
 msgid "Get Deal"
 msgstr ""
 
-#: includes/class-translation-manager.php:244
+#: includes/class-translation-manager.php:282
 msgid "Please renew your license to continue receiving access to TranslatePress AI, premium addons, automatic updates and support."
 msgstr ""
 
-#: includes/class-translation-manager.php:245
+#: includes/class-translation-manager.php:283
 msgid "Renew Now"
 msgstr ""
 
-#: includes/class-translation-manager.php:254
+#: includes/class-translation-manager.php:292
 #, php-format
 msgid "Your %s license was <span class=\"trp-license-status-emphasized\">refunded</span>."
 msgstr ""
 
-#: includes/class-translation-manager.php:255
+#: includes/class-translation-manager.php:293
 msgid "Please purchase a new license to continue receiving access to TranslatePress AI, premium addons, automatic updates and support."
 msgstr ""
 
-#: includes/class-translation-manager.php:256
+#: includes/class-translation-manager.php:294
 msgid "Purchase a new license"
 msgstr ""
 
-#: includes/class-translation-manager.php:268
+#: includes/class-translation-manager.php:306
 #, php-format
 msgid "Your %s license is <span class=\"trp-license-status-emphasized\">missing or invalid</span>."
 msgstr ""
 
-#: includes/class-translation-manager.php:270
+#: includes/class-translation-manager.php:308
 #, php-format
 msgid "Please enter a valid license to get access to TranslatePress AI, premium addons, automatic updates and support. Need a license key? %1$sPurchase one now%2$s"
 msgstr ""
 
-#: includes/class-translation-manager.php:271
+#: includes/class-translation-manager.php:309
 msgid "Enter a valid license"
 msgstr ""
 
-#: includes/class-translation-manager.php:328
+#: includes/class-translation-manager.php:366
 msgid "Meta Information"
 msgstr ""
 
-#: includes/class-translation-manager.php:329
+#: includes/class-translation-manager.php:367
 msgid "String List"
 msgstr ""
 
-#: includes/class-translation-manager.php:330
+#: includes/class-translation-manager.php:368
 msgid "Gettext Strings"
 msgstr ""
 
-#: includes/class-translation-manager.php:331
+#: includes/class-translation-manager.php:369
 msgid "Images"
 msgstr ""
 
-#: includes/class-translation-manager.php:332
+#: includes/class-translation-manager.php:370
 msgid "Videos"
 msgstr ""
 
-#: includes/class-translation-manager.php:333
+#: includes/class-translation-manager.php:371
 msgid "Audios"
 msgstr ""
 
-#: includes/class-translation-manager.php:334
+#: includes/class-translation-manager.php:372
 msgid "Dynamically Added Strings"
 msgstr ""
 
-#: includes/class-translation-manager.php:371
+#: includes/class-translation-manager.php:409
 msgid "Translation Editor"
 msgstr ""
 
-#: includes/class-translation-manager.php:373
+#: includes/class-translation-manager.php:411
 msgid "Edit translations by visually selecting them on each site page"
 msgstr ""
 
-#: includes/class-translation-manager.php:377
+#: includes/class-translation-manager.php:415
 #: partials/glossary-replace-page.php:68
 msgid "String Translation"
 msgstr ""
 
-#: includes/class-translation-manager.php:379
+#: includes/class-translation-manager.php:417
 msgid "Edit url slug translations, plugins and theme translation (emails, forms etc.)"
 msgstr ""
 
-#: includes/class-translation-manager.php:455
+#: includes/class-translation-manager.php:493
 msgid "Current User"
 msgstr ""
 
-#: includes/class-translation-manager.php:456
+#: includes/class-translation-manager.php:494
 msgid "Logged Out"
 msgstr ""
 
-#: includes/class-translation-manager.php:561
-#: includes/class-translation-manager.php:773
+#: includes/class-translation-manager.php:599
+#: includes/class-translation-manager.php:811
 msgid "Translate Page"
 msgstr ""
 
-#: includes/class-translation-manager.php:642
+#: includes/class-translation-manager.php:680
 msgid "Add a New Language"
 msgstr ""
 
-#: includes/class-translation-manager.php:673
+#: includes/class-translation-manager.php:711
 msgid "Your License is Invalid"
 msgstr ""
 
 #. translators: %d is the number of AI words remaining
-#: includes/class-translation-manager.php:687
+#: includes/class-translation-manager.php:725
 #, php-format
 msgid "Get More AI Words (%d left)"
 msgstr ""
 
-#: includes/class-translation-manager.php:771
+#: includes/class-translation-manager.php:809
 msgid "Opens post in the translation editor. Post must be saved as draft or published beforehand."
 msgstr ""
 
-#: includes/class-translation-manager.php:927
+#: includes/class-translation-manager.php:965
 msgid "Security check"
 msgstr ""
 
-#: includes/class-translation-manager.php:999
+#: includes/class-translation-manager.php:1041
 msgid "<strong>Warning:</strong> Some strings have possibly incorrectly encoded characters. This may result in breaking the queries, rendering the page untranslated in live mode. Consider revising the following strings or their method of outputting."
 msgstr ""
 
-#: includes/class-translation-manager.php:1023
-#: includes/class-translation-manager.php:1048
+#: includes/class-translation-manager.php:1065
+#: includes/class-translation-manager.php:1090
 #: includes/class-upgrade.php:438
 msgid "IMPORTANT: It is strongly recommended to first backup the database!"
 msgstr ""
 
-#: includes/class-translation-manager.php:1024
-#: includes/class-translation-manager.php:1049
+#: includes/class-translation-manager.php:1066
+#: includes/class-translation-manager.php:1091
 #: includes/class-upgrade.php:439
 msgid "Are you sure you want to continue?"
 msgstr ""
 
-#: includes/class-translation-manager.php:1029
-#: includes/class-translation-manager.php:1053
+#: includes/class-translation-manager.php:1071
+#: includes/class-translation-manager.php:1095
 #: includes/class-upgrade.php:449
 #: includes/class-upgrade.php:463
 msgid "TranslatePress data update"
 msgstr ""
 
-#: includes/class-translation-manager.php:1029
-#: includes/class-translation-manager.php:1053
+#: includes/class-translation-manager.php:1071
+#: includes/class-translation-manager.php:1095
 #: includes/class-upgrade.php:463
 msgid "We need to update your translations database to the latest version."
 msgstr ""
 
-#: includes/class-translation-manager.php:1030
+#: includes/class-translation-manager.php:1072
 msgid "Updating will allow editing translations of localized text from plugins and theme. Existing translation will still work as expected."
 msgstr ""
 
-#: includes/class-translation-manager.php:1032
-#: includes/class-translation-manager.php:1056
+#: includes/class-translation-manager.php:1074
+#: includes/class-translation-manager.php:1098
 #: includes/class-upgrade.php:464
 msgid "Run the updater"
 msgstr ""
 
-#: includes/class-translation-manager.php:1054
+#: includes/class-translation-manager.php:1096
 msgid "Updating will allow editing translations of slugs. Existing translation will still work as expected."
 msgstr ""
 
-#: includes/class-translation-manager.php:1109
+#: includes/class-translation-manager.php:1151
 msgid "Please activate the SEO Addon from <br/>WordPress -> Settings -> TranslatePress -> Addons section"
 msgstr ""
 
-#: includes/class-translation-manager.php:1112
+#: includes/class-translation-manager.php:1154
 msgid "Go to Addons"
 msgstr ""
 
-#: includes/class-translation-manager.php:1128
+#: includes/class-translation-manager.php:1170
 msgid "The SEO Pack add-on allows translation of all the URL slugs:"
 msgstr ""
 
-#: includes/class-translation-manager.php:1131
+#: includes/class-translation-manager.php:1173
 msgid "Taxonomy slugs"
 msgstr ""
 
-#: includes/class-translation-manager.php:1134
+#: includes/class-translation-manager.php:1176
 msgid "Term slugs"
 msgstr ""
 
-#: includes/class-translation-manager.php:1137
+#: includes/class-translation-manager.php:1179
 msgid "Post slugs (this includes pages and custom post types)"
 msgstr ""
 
-#: includes/class-translation-manager.php:1140
+#: includes/class-translation-manager.php:1182
 msgid "Post type base slugs"
 msgstr ""
 
-#: includes/class-translation-manager.php:1143
+#: includes/class-translation-manager.php:1185
 msgid "WooCommerce slugs"
 msgstr ""
 
-#: includes/class-translation-manager.php:1148
+#: includes/class-translation-manager.php:1190
 msgid "The SEO Pack add-on is available with ALL premium versions of the plugin."
 msgstr ""
 
-#: includes/class-translation-manager.php:1151
+#: includes/class-translation-manager.php:1193
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -2827,7 +2827,7 @@ msgstr ""
 msgid "<strong>TranslatePress</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server."
 msgstr ""
 
-#: includes/compatibility-functions.php:2186
+#: includes/compatibility-functions.php:2254
 msgid "Detected long query limitation on WPEngine hosting. Some large pages may appear untranslated. You can remove limitation by adding the following to your site’s wp-config.php: define( 'WPE_GOVERNOR', false ); "
 msgstr ""
 
@@ -2984,321 +2984,330 @@ msgstr ""
 msgid "The language switcher inherits styling options from shortcode. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Open shortcode settings</a>."
 msgstr ""
 
-#: includes/functions.php:666
-#: includes/functions.php:688
+#: includes/functions.php:694
+#: includes/functions.php:716
 #: includes/mtapi/functions.php:8
 #: partials/glossary-settings-page.php:66
 msgid "TranslatePress AI"
 msgstr ""
 
-#: includes/functions.php:669
+#: includes/functions.php:697
 msgid "Your TranslatePress AI API Key is valid."
 msgstr ""
 
-#: includes/functions.php:670
+#: includes/functions.php:698
 msgid "Your TranslatePress AI API Key is invalid."
 msgstr ""
 
-#: includes/functions.php:671
+#: includes/functions.php:699
 msgid "Your TranslatePress AI API Key has expired."
 msgstr ""
 
-#: includes/functions.php:672
-#: includes/functions.php:698
+#: includes/functions.php:700
+#: includes/functions.php:726
 msgid "Activate API Key"
 msgstr ""
 
-#: includes/functions.php:673
+#: includes/functions.php:701
 msgid "Deactivate API Key"
 msgstr ""
 
-#: includes/functions.php:674
+#: includes/functions.php:702
 msgid "Add a TranslatePress AI API Key"
 msgstr ""
 
-#: includes/functions.php:675
-#: includes/functions.php:684
+#: includes/functions.php:703
+#: includes/functions.php:712
 msgid "TranslatePress AI API Key"
 msgstr ""
 
-#: includes/functions.php:676
+#: includes/functions.php:704
 #, php-format
 msgid "Manage your TranslatePress AI API Key in your %1$s."
 msgstr ""
 
-#: includes/functions.php:677
+#: includes/functions.php:705
 msgid "Don’t have a TranslatePress AI API Key?"
 msgstr ""
 
-#: includes/functions.php:678
+#: includes/functions.php:706
 msgid "Get a free TranslatePress AI API Key Today"
 msgstr ""
 
-#: includes/functions.php:681
+#: includes/functions.php:709
 msgid "Add your TranslatePress AI API Key"
 msgstr ""
 
-#: includes/functions.php:682
+#: includes/functions.php:710
 msgid "Add your TranslatePress AI API Key to unlock all premium features. Find the TranslatePress AI API Key in your"
 msgstr ""
 
-#: includes/functions.php:683
+#: includes/functions.php:711
 msgid "Your TranslatePress AI API Key is valid and active."
 msgstr ""
 
-#: includes/functions.php:685
+#: includes/functions.php:713
 msgid "Activate TranslatePress AI API Key"
 msgstr ""
 
-#: includes/functions.php:691
+#: includes/functions.php:719
 msgid "No Active API Key Detected for this website."
 msgstr ""
 
-#: includes/functions.php:692
+#: includes/functions.php:720
 msgid "In order to enable Automatic Translation using TranslatePress AI, you need an API key by creating a free account."
 msgstr ""
 
-#: includes/functions.php:693
+#: includes/functions.php:721
 msgid "Enter your API key"
 msgstr ""
 
-#: includes/functions.php:696
+#: includes/functions.php:724
 msgid "In order to enable Automatic Translation using TranslatePress AI, please enter your API key from"
 msgstr ""
 
-#: includes/functions.php:697
+#: includes/functions.php:725
 msgid "API Key"
 msgstr ""
 
-#: includes/functions.php:699
+#: includes/functions.php:727
 msgid "No Active TranslatePress AI API Key Detected for this website."
 msgstr ""
 
-#: includes/functions.php:700
+#: includes/functions.php:728
 msgid "Get Your Free TranslatePress AI API Key"
 msgstr ""
 
-#: includes/functions.php:701
+#: includes/functions.php:729
 msgid "Generate API Key"
 msgstr ""
 
-#: includes/functions.php:702
+#: includes/functions.php:730
 #, php-format
 msgid "You have a valid %s <strong>API Key</strong>."
 msgstr ""
 
-#: includes/functions.php:703
+#: includes/functions.php:731
 #, php-format
 msgid "Manage your API Key & quota on the %s"
 msgstr ""
 
-#: includes/functions.php:706
+#: includes/functions.php:734
 msgid "Get a Free AI API Key"
 msgstr ""
 
-#: includes/functions.php:709
+#: includes/functions.php:737
 msgid "This website is already activated under a free API key. Each website can only use one free API key."
 msgstr ""
 
-#: includes/functions.php:710
+#: includes/functions.php:738
 #, php-format
 msgid "This website is already activated under a free API key. Each website can only use one free API key. Please upgrade to a premium plan for more TranslatePress AI words from %1$s your account %2$s."
 msgstr ""
 
-#: includes/functions.php:713
+#: includes/functions.php:741
 msgid "Debug Data for API Key Checking"
 msgstr ""
 
-#: includes/functions.php:714
+#: includes/functions.php:742
 msgid "Debug Data for API Key Activation"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:85
+#: includes/glossary/class-glossary-queries.php:90
 msgid "TranslatePress finished replacing the existing translations in your dictionary."
 msgstr ""
 
 #. translators: %s is the default language name.
-#: includes/glossary/class-glossary-queries.php:142
-#: partials/glossary-settings-page.php:92
-#: partials/glossary-settings-page.php:130
+#: includes/glossary/class-glossary-queries.php:147
+#: partials/glossary-settings-page.php:95
+#: partials/glossary-settings-page.php:142
 #, php-format
 msgid "Term (%s)"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:143
-#: partials/glossary-settings-page.php:147
-#: partials/glossary-settings-page.php:163
+#: includes/glossary/class-glossary-queries.php:148
+#: partials/glossary-settings-page.php:159
+#: partials/glossary-settings-page.php:175
 msgid "Translations"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:148
+#: includes/glossary/class-glossary-queries.php:153
 msgid "Term added. Glossary terms only affect new automatic translations."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:149
+#: includes/glossary/class-glossary-queries.php:154
 msgid "Term updated."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:150
+#: includes/glossary/class-glossary-queries.php:155
 msgid "Term deleted."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:151
+#: includes/glossary/class-glossary-queries.php:156
 msgid "Are you sure you want to delete this term?"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:152
-#: includes/glossary/class-glossary-queries.php:199
-#: includes/glossary/class-glossary-queries.php:561
+#: includes/glossary/class-glossary-queries.php:157
+#: includes/glossary/class-glossary-queries.php:206
+#: includes/glossary/class-glossary-queries.php:611
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:153
+#: includes/glossary/class-glossary-queries.php:158
 msgid "Quick Edit"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:154
+#: includes/glossary/class-glossary-queries.php:159
 #: includes/string-translation/class-string-translation.php:196
 msgid "Edit"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:155
+#: includes/glossary/class-glossary-queries.php:160
 #: includes/string-translation/class-string-translation.php:197
 msgid "Delete"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:156
+#: includes/glossary/class-glossary-queries.php:161
 msgid "Update"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:157
+#: includes/glossary/class-glossary-queries.php:162
 #: partials/glossary-replace-page.php:146
-#: partials/import-export-page.php:326
+#: partials/import-export-page.php:332
 #: assets/js/trp-ald-popup-configurator.js:2
 #: assets/js/trp-lang-switcher-configurator.js:2
 msgid "Cancel"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:158
+#: includes/glossary/class-glossary-queries.php:163
 msgid "No glossary terms match your search."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:159
+#: includes/glossary/class-glossary-queries.php:164
 msgid "No glossary terms found."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:160
+#: includes/glossary/class-glossary-queries.php:165
 msgid "Could not load glossary terms. Please reload the page."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:161
-#: includes/glossary/class-glossary-queries.php:206
+#: includes/glossary/class-glossary-queries.php:166
+#: includes/glossary/class-glossary-queries.php:213
 #: includes/string-translation/class-string-translation.php:233
 msgid "items"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:162
-#: includes/glossary/class-glossary-queries.php:207
+#: includes/glossary/class-glossary-queries.php:167
+#: includes/glossary/class-glossary-queries.php:214
 msgid "of"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:163
-#: includes/glossary/class-glossary-queries.php:208
+#: includes/glossary/class-glossary-queries.php:168
+#: includes/glossary/class-glossary-queries.php:215
 msgid "First page"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:164
-#: includes/glossary/class-glossary-queries.php:209
+#: includes/glossary/class-glossary-queries.php:169
+#: includes/glossary/class-glossary-queries.php:216
 msgid "Previous page"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:165
-#: includes/glossary/class-glossary-queries.php:210
+#: includes/glossary/class-glossary-queries.php:170
+#: includes/glossary/class-glossary-queries.php:217
 msgid "Next page"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:166
-#: includes/glossary/class-glossary-queries.php:211
+#: includes/glossary/class-glossary-queries.php:171
+#: includes/glossary/class-glossary-queries.php:218
 msgid "Last page"
 msgstr ""
 
 #. translators: %s is the "search & replace tool" link.
-#: includes/glossary/class-glossary-queries.php:168
+#: includes/glossary/class-glossary-queries.php:173
 #, php-format
 msgid "The inserted term was found in your existing translations, use the %s to make changes there."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:169
-#: partials/glossary-settings-page.php:183
+#: includes/glossary/class-glossary-queries.php:174
+#: partials/glossary-settings-page.php:195
 msgid "search & replace tool"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:200
-#: includes/glossary/class-glossary-queries.php:592
+#: includes/glossary/class-glossary-queries.php:175
+#: partials/glossary-settings-page.php:115
+msgid "Send as placeholder"
+msgstr ""
+
+#: includes/glossary/class-glossary-queries.php:176
+msgid "Sent as placeholder"
+msgstr ""
+
+#: includes/glossary/class-glossary-queries.php:207
+#: includes/glossary/class-glossary-queries.php:642
 msgid "Please provide at least one existing translation to replace."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:201
+#: includes/glossary/class-glossary-queries.php:208
 msgid "You are about to bulk edit a potentially large amount of translations. This action cannot be undone. It is recommended to make a backup of the database before completing this action."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:202
+#: includes/glossary/class-glossary-queries.php:209
 msgid "Continue with replacing existing translations?"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:203
+#: includes/glossary/class-glossary-queries.php:210
 msgid "No entries found."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:204
+#: includes/glossary/class-glossary-queries.php:211
 msgid "Original"
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:259
+#: includes/glossary/class-glossary-queries.php:266
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:263
+#: includes/glossary/class-glossary-queries.php:270
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:286
+#: includes/glossary/class-glossary-queries.php:293
 msgid "Please enter the term in the default language."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:302
+#: includes/glossary/class-glossary-queries.php:309
 msgid "Please provide at least one translation for the term."
 msgstr ""
 
 #. translators: %s is the glossary term.
-#: includes/glossary/class-glossary-queries.php:363
-#: includes/glossary/class-glossary-queries.php:471
+#: includes/glossary/class-glossary-queries.php:406
+#: includes/glossary/class-glossary-queries.php:517
 #, php-format
 msgid "The term “%s” already exists in the glossary."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:464
+#: includes/glossary/class-glossary-queries.php:510
 msgid "The term you are trying to edit no longer exists. Please reload the page."
 msgstr ""
 
-#: includes/glossary/class-glossary-queries.php:508
+#: includes/glossary/class-glossary-queries.php:557
 msgid "The term you are trying to delete no longer exists. Please reload the page."
 msgstr ""
 
 #. translators: 1: language name, 2: number of entries.
-#: includes/glossary/class-glossary-queries.php:638
+#: includes/glossary/class-glossary-queries.php:688
 #, php-format
 msgid "%1$s: %2$d entry updated"
 msgid_plural "%1$s: %2$d entries updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/glossary/class-glossary-queries.php:645
+#: includes/glossary/class-glossary-queries.php:695
 msgid "Replacement complete."
 msgstr ""
 
 #. translators: %d is the number of entries already updated.
-#: includes/glossary/class-glossary-queries.php:672
+#: includes/glossary/class-glossary-queries.php:722
 #, php-format
 msgid "This is a large replacement. %d entries were updated now and the rest will finish automatically in the background over the next few minutes."
 msgstr ""
@@ -3332,49 +3341,87 @@ msgstr ""
 msgid "There was an error on the server processing your Google Translate key."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:25
-msgid "This .zip file isn't a TranslatePress export. On the other site, go to Settings → TranslatePress → Advanced → Import & Export and click Generate export file."
+#. translators: %s is a list of file names inside a .zip file, e.g. index.php, script.js.
+#: includes/import-export/class-import-export-archive.php:53
+#, php-format
+msgid "The .zip file contains a file that isn't allowed: %s. Remove it and try again."
+msgid_plural "The .zip file contains files that aren't allowed: %s. Remove them and try again."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s is a file name inside a .zip file, e.g. dictionary/fr_FR.jsonl.
+#: includes/import-export/class-import-export-archive.php:57
+#, php-format
+msgid "The .zip file contains %s more than once. Keep one copy and try again."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:26
-msgid "This file can't be opened as a .zip file. It may be damaged, or another kind of file renamed to .zip. Choose the .zip file made with Generate export file on the other site."
+#. translators: %s is a file name inside a .zip file, e.g. dictionary/fr_FR.jsonl.
+#: includes/import-export/class-import-export-archive.php:59
+#, php-format
+msgid "%s can't be read. It must be UTF-8 text with one JSON object per line."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:27
-msgid "This export file is damaged. Generate a new one on the other site."
+#. translators: %s is a file name inside a .zip file, e.g. settings.json.
+#: includes/import-export/class-import-export-archive.php:61
+#, php-format
+msgid "%s can't be read. It must be valid JSON."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:28
-msgid "This export file is incomplete. Generate a new one on the other site."
+#: includes/import-export/class-import-export-archive.php:62
+msgid "manifest.json can't be read. It must be valid JSON with a default_language."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:29
+#: includes/import-export/class-import-export-archive.php:63
+msgid "This isn't a TranslatePress export file."
+msgstr ""
+
+#: includes/import-export/class-import-export-archive.php:64
+msgid "This file can't be opened. It may be damaged or not a real .zip file."
+msgstr ""
+
+#: includes/import-export/class-import-export-archive.php:65
+msgid "The .zip file is damaged, possibly while it was downloaded or uploaded. Export it again, or zip the files again if you edited them."
+msgstr ""
+
+#. translators: %s is a file name inside a .zip file, e.g. dictionary/fr_FR.jsonl.
+#: includes/import-export/class-import-export-archive.php:67
+#, php-format
+msgid "%s is damaged in the .zip file, possibly while it was downloaded or uploaded. Export again, or zip the files again if you edited them."
+msgstr ""
+
+#: includes/import-export/class-import-export-archive.php:68
+msgid "A file of this import is no longer on the server, so the import can't go on. Upload the .zip file again."
+msgstr ""
+
+#: includes/import-export/class-import-export-archive.php:69
 msgid "This file is too large to import."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:30
-#: includes/import-export/sources/class-import-source-translatepress.php:205
-#: includes/import-export/sources/class-import-source-translatepress.php:208
-msgid "The file could not be uploaded. Please try again."
+#. translators: %s is a number, e.g. 2,000.
+#: includes/import-export/class-import-export-archive.php:71
+#, php-format
+msgid "The .zip file contains more than %s files. Remove the files that aren't part of the export and try again."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:31
-#: includes/import-export/class-import-export-job.php:83
-#: includes/import-export/sources/class-import-source-translatepress.php:46
-msgid "The file could not be saved on the server. Check that the uploads folder is writable."
+#: includes/import-export/class-import-export-archive.php:72
+msgid "The .zip file contains more than one export. Keep one and try again."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:32
-msgid "The file could not be unpacked on the server. The server may be out of disk space, or the uploads folder may not be writable."
+#: includes/import-export/class-import-export-archive.php:73
+msgid "The .zip file is password-protected. Zip the files again without a password."
 msgstr ""
 
-#: includes/import-export/class-import-export-archive.php:33
-#: includes/import-export/class-import-export-exporter.php:258
+#: includes/import-export/class-import-export-archive.php:74
+msgid "The uploaded file is no longer on the server. Please try again."
+msgstr ""
+
+#: includes/import-export/class-import-export-archive.php:75
+msgid "The file couldn't be unpacked. Check that the server has free space and the uploads folder is writable."
+msgstr ""
+
+#: includes/import-export/class-import-export-archive.php:76
+#: includes/import-export/class-import-export-exporter.php:259
 msgid "The export file could not be created. Check that the uploads folder is writable."
-msgstr ""
-
-#: includes/import-export/class-import-export-archive.php:34
-msgid "This file was made with a newer version of TranslatePress. Update TranslatePress on this site, then import it again."
 msgstr ""
 
 #. translators: %s is a language name.
@@ -3384,7 +3431,7 @@ msgid "Exporting page translations for %s"
 msgstr ""
 
 #: includes/import-export/class-import-export-exporter.php:82
-#: includes/import-export/sources/class-import-source-translatepress.php:315
+#: includes/import-export/sources/class-import-source-translatepress.php:340
 msgid "Finishing page translations"
 msgstr ""
 
@@ -3395,7 +3442,7 @@ msgid "Exporting theme and plugin strings for %s"
 msgstr ""
 
 #: includes/import-export/class-import-export-exporter.php:89
-#: includes/import-export/sources/class-import-source-translatepress.php:339
+#: includes/import-export/sources/class-import-source-translatepress.php:364
 msgid "Finishing theme and plugin strings"
 msgstr ""
 
@@ -3411,14 +3458,18 @@ msgstr ""
 msgid "Creating the export file"
 msgstr ""
 
-#: includes/import-export/class-import-export-exporter.php:254
+#: includes/import-export/class-import-export-exporter.php:255
 msgid "The export stopped because of a database error. Generate the export file again."
 msgstr ""
 
 #. translators: %d is a percentage.
-#: includes/import-export/class-import-export-exporter.php:543
+#: includes/import-export/class-import-export-exporter.php:545
 #, php-format
 msgid "Creating the export file: %d%%"
+msgstr ""
+
+#: includes/import-export/class-import-export-job.php:83
+msgid "The file could not be saved on the server. Check that the uploads folder is writable."
 msgstr ""
 
 #: includes/import-export/class-import-export-loader.php:40
@@ -3526,68 +3577,68 @@ msgid "The license server did not accept it."
 msgstr ""
 
 #. translators: %s is a language code.
-#: includes/import-export/class-import-export-writer.php:361
+#: includes/import-export/class-import-export-writer.php:360
 #, php-format
 msgid "Page translations for %s were not imported: it is not a valid language code."
 msgstr ""
 
 #. translators: %s is a language name.
-#: includes/import-export/class-import-export-writer.php:368
+#: includes/import-export/class-import-export-writer.php:367
 #, php-format
 msgid "Page translations for %s were not imported: the language is not set up on this site."
 msgstr ""
 
 #. translators: %s is a language code.
-#: includes/import-export/class-import-export-writer.php:530
+#: includes/import-export/class-import-export-writer.php:529
 #, php-format
 msgid "Theme and plugin strings for %s were not imported: it is not a valid language code."
 msgstr ""
 
 #. translators: %s is a language name.
-#: includes/import-export/class-import-export-writer.php:537
+#: includes/import-export/class-import-export-writer.php:536
 #, php-format
 msgid "Theme and plugin strings for %s were not imported: the language is not set up on this site."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:693
+#: includes/import-export/class-import-export-writer.php:692
 msgid "Translated slugs were not imported: they need the SEO Pack add-on, which is not active on this site."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:748
+#: includes/import-export/class-import-export-writer.php:747
 msgid "The translated slugs could not be written to the database."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:815
-#: includes/import-export/class-import-export-writer.php:862
+#: includes/import-export/class-import-export-writer.php:814
+#: includes/import-export/class-import-export-writer.php:861
 msgid "Some translation details were not imported: their database table could not be created. Check that the database user is allowed to create tables, then import the file again."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1001
+#: includes/import-export/class-import-export-writer.php:1000
 msgid "The settings were not imported: the settings in the file are damaged."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1005
+#: includes/import-export/class-import-export-writer.php:1004
 msgid "The settings were not imported: the file does not contain the main TranslatePress settings."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1013
+#: includes/import-export/class-import-export-writer.php:1012
 msgid "The settings were not imported: the file has no valid default language."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1082
+#: includes/import-export/class-import-export-writer.php:1086
 msgid "Automatic User Language Detection settings were not imported: the add-on is not active on this site."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1089
+#: includes/import-export/class-import-export-writer.php:1093
 msgid "Automatic User Language Detection settings were not imported: the settings in the file are damaged."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1105
+#: includes/import-export/class-import-export-writer.php:1109
 msgid "Translated post type and taxonomy slugs were not imported: the SEO Pack add-on is not active on this site."
 msgstr ""
 
 #. translators: 1: a number, 2: which language list, e.g. "the site languages".
-#: includes/import-export/class-import-export-writer.php:1168
+#: includes/import-export/class-import-export-writer.php:1172
 #, php-format
 msgid "Only the first %1$d language in %2$s was imported."
 msgid_plural "Only the first %1$d languages in %2$s were imported."
@@ -3595,32 +3646,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: which language list, e.g. "the site languages", 2: language codes.
-#: includes/import-export/class-import-export-writer.php:1184
+#: includes/import-export/class-import-export-writer.php:1188
 #, php-format
 msgid "A language in %1$s is not available on this site and was left out: %2$s."
 msgid_plural "Some languages in %1$s are not available on this site and were left out: %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/import-export/class-import-export-writer.php:1199
+#: includes/import-export/class-import-export-writer.php:1203
 msgid "the site languages"
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1200
+#: includes/import-export/class-import-export-writer.php:1204
 msgid "the published languages"
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1202
+#: includes/import-export/class-import-export-writer.php:1206
 msgid "the language settings"
 msgstr ""
 
 #. translators: %s is the reason the custom language codes were rejected.
-#: includes/import-export/class-import-export-writer.php:1408
+#: includes/import-export/class-import-export-writer.php:1412
 #, php-format
 msgid "The custom languages in the file were not imported: %s"
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1427
+#: includes/import-export/class-import-export-writer.php:1431
 msgid "Some advanced settings in the file are not used by this version of TranslatePress and were ignored."
 msgstr ""
 
@@ -3666,9 +3717,9 @@ msgstr ""
 
 #. translators: %s is a file size, e.g. 64 MB.
 #: includes/import-export/class-import-export.php:296
-#: includes/import-export/sources/class-import-source-translatepress.php:199
+#: includes/import-export/sources/class-import-source-translatepress.php:210
 #, php-format
-msgid "The uploaded file is larger than the maximum upload size allowed on this server (%s)."
+msgid "The file is larger than this server's upload limit (%s)."
 msgstr ""
 
 #. translators: %s is the step that was running.
@@ -3711,178 +3762,204 @@ msgid_plural "%s translations could not be imported. The notes below say why."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:71
+#: includes/import-export/sources/class-import-source-translatepress.php:46
+msgid "The file couldn't be saved. Check that the uploads folder is writable."
+msgstr ""
+
+#: includes/import-export/sources/class-import-source-translatepress.php:72
 msgid "This file was exported from a paid version of TranslatePress, and this site runs the free version. The free version:"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:73
+#: includes/import-export/sources/class-import-source-translatepress.php:74
 msgid "This file needs a paid version of TranslatePress"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:75
+#: includes/import-export/sources/class-import-source-translatepress.php:76
 msgid "supports only two languages"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:76
+#: includes/import-export/sources/class-import-source-translatepress.php:77
 msgid "has no add-ons"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:77
+#: includes/import-export/sources/class-import-source-translatepress.php:78
 msgid "can't translate URL slugs"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:79
+#: includes/import-export/sources/class-import-source-translatepress.php:80
 msgid "Install and activate the paid TranslatePress plugin from your account at translatepress.com, then upload the file again."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:87
-msgid "This file has nothing that can be imported."
+#: includes/import-export/sources/class-import-source-translatepress.php:94
+msgid "There is nothing to import in this file."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:195
+#: includes/import-export/sources/class-import-source-translatepress.php:206
+#: includes/import-export/sources/class-import-source-translatepress.php:219
 msgid "No file was uploaded."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:211
-msgid "The uploaded file is empty."
+#: includes/import-export/sources/class-import-source-translatepress.php:218
+msgid "The upload was interrupted before it finished. Please try again."
+msgstr ""
+
+#: includes/import-export/sources/class-import-source-translatepress.php:220
+msgid "The upload failed: the server has no temporary folder for uploads. Ask your host to fix this."
 msgstr ""
 
 #: includes/import-export/sources/class-import-source-translatepress.php:221
-msgid "This isn't a .zip file. Choose the .zip file made with Generate export file on the other site."
+msgid "The upload failed: the server couldn't save the file, possibly because its disk is full. Ask your host to check."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:285
-#: includes/import-export/sources/class-import-source-translatepress.php:287
+#: includes/import-export/sources/class-import-source-translatepress.php:222
+msgid "The upload failed: a PHP extension on the server stopped it. Ask your host to check."
+msgstr ""
+
+#: includes/import-export/sources/class-import-source-translatepress.php:224
+#: includes/import-export/sources/class-import-source-translatepress.php:227
+msgid "The upload failed. Please try again."
+msgstr ""
+
+#: includes/import-export/sources/class-import-source-translatepress.php:230
+msgid "The file is empty."
+msgstr ""
+
+#: includes/import-export/sources/class-import-source-translatepress.php:240
+msgid "Choose a .zip export file."
+msgstr ""
+
+#: includes/import-export/sources/class-import-source-translatepress.php:310
+#: includes/import-export/sources/class-import-source-translatepress.php:312
 msgid "Importing settings"
-msgstr ""
-
-#. translators: %s is a language name.
-#: includes/import-export/sources/class-import-source-translatepress.php:305
-#, php-format
-msgid "Importing page translations for %s"
-msgstr ""
-
-#. translators: %s is a language name.
-#: includes/import-export/sources/class-import-source-translatepress.php:308
-#, php-format
-msgid "%s: page translations"
 msgstr ""
 
 #. translators: %s is a language name.
 #: includes/import-export/sources/class-import-source-translatepress.php:330
 #, php-format
-msgid "Importing theme and plugin strings for %s"
+msgid "Importing page translations for %s"
 msgstr ""
 
 #. translators: %s is a language name.
 #: includes/import-export/sources/class-import-source-translatepress.php:333
 #, php-format
+msgid "%s: page translations"
+msgstr ""
+
+#. translators: %s is a language name.
+#: includes/import-export/sources/class-import-source-translatepress.php:355
+#, php-format
+msgid "Importing theme and plugin strings for %s"
+msgstr ""
+
+#. translators: %s is a language name.
+#: includes/import-export/sources/class-import-source-translatepress.php:358
+#, php-format
 msgid "%s: theme and plugin strings"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:348
+#: includes/import-export/sources/class-import-source-translatepress.php:373
 msgid "Translated slugs: they need the SEO Pack add-on, which isn't active on this site."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:350
+#: includes/import-export/sources/class-import-source-translatepress.php:375
 msgid "Importing translated slugs"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:350
-#: includes/import-export/sources/class-import-source-translatepress.php:381
+#: includes/import-export/sources/class-import-source-translatepress.php:375
+#: includes/import-export/sources/class-import-source-translatepress.php:406
 #: partials/import-export-page.php:172
 #: partials/import-export-summary.php:32
 msgid "Translated slugs"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:361
+#: includes/import-export/sources/class-import-source-translatepress.php:386
 msgid "Finishing up"
 msgstr ""
 
 #. translators: %s is a list of add-on names.
-#: includes/import-export/sources/class-import-source-translatepress.php:365
+#: includes/import-export/sources/class-import-source-translatepress.php:390
 #, php-format
 msgid "Add-ons that are not part of the TranslatePress version on this site, and their settings: %s."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:368
+#: includes/import-export/sources/class-import-source-translatepress.php:393
 msgid "Nothing in this file can be imported with these options."
 msgstr ""
 
 #. translators: 1: language names, 2: a language name, 3: a language name.
-#: includes/import-export/sources/class-import-source-translatepress.php:373
+#: includes/import-export/sources/class-import-source-translatepress.php:398
 #, php-format
 msgid "Page translations for %1$s: made from %2$s, but this site's default language is %3$s."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:379
+#: includes/import-export/sources/class-import-source-translatepress.php:404
 #: partials/import-export-page.php:172
 #: partials/import-export-summary.php:29
 msgid "Page translations"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:380
+#: includes/import-export/sources/class-import-source-translatepress.php:405
 #: partials/import-export-page.php:172
 #: partials/import-export-summary.php:30
 msgid "Theme and plugin strings"
 msgstr ""
 
 #. translators: 1: a kind of translation, e.g. "Page translations", 2: language names.
-#: includes/import-export/sources/class-import-source-translatepress.php:389
+#: includes/import-export/sources/class-import-source-translatepress.php:414
 #, php-format
 msgid "%1$s for %2$s: language not in the imported settings."
 msgstr ""
 
 #. translators: 1: a kind of translation, e.g. "Page translations", 2: language names.
-#: includes/import-export/sources/class-import-source-translatepress.php:391
+#: includes/import-export/sources/class-import-source-translatepress.php:416
 #, php-format
 msgid "%1$s for %2$s: language not on this site."
 msgstr ""
 
 #. translators: %s is a list of add-on names.
-#: includes/import-export/sources/class-import-source-translatepress.php:421
+#: includes/import-export/sources/class-import-source-translatepress.php:446
 #, php-format
 msgid "Add-ons activated: %s"
 msgstr ""
 
 #. translators: %s is a list of add-on names.
-#: includes/import-export/sources/class-import-source-translatepress.php:425
+#: includes/import-export/sources/class-import-source-translatepress.php:450
 #, php-format
 msgid "Add-ons deactivated: %s"
 msgstr ""
 
 #. translators: 1: a language name, 2: a language name.
-#: includes/import-export/sources/class-import-source-translatepress.php:429
+#: includes/import-export/sources/class-import-source-translatepress.php:454
 #, php-format
 msgid "Default language: %1$s → %2$s"
 msgstr ""
 
 #. translators: %s is a list of language names.
-#: includes/import-export/sources/class-import-source-translatepress.php:434
+#: includes/import-export/sources/class-import-source-translatepress.php:459
 #, php-format
 msgid "Languages added: %s"
 msgstr ""
 
 #. translators: %s is a list of language names.
-#: includes/import-export/sources/class-import-source-translatepress.php:439
+#: includes/import-export/sources/class-import-source-translatepress.php:464
 #, php-format
 msgid "Languages removed: %s"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:449
+#: includes/import-export/sources/class-import-source-translatepress.php:474
 msgid "To import them, also import the settings. Check what that changes on this site first."
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:469
+#: includes/import-export/sources/class-import-source-translatepress.php:494
 msgid "Importing the keys"
 msgstr ""
 
-#: includes/import-export/sources/class-import-source-translatepress.php:477
+#: includes/import-export/sources/class-import-source-translatepress.php:502
 msgid "This file has no settings to import."
 msgstr ""
 
 #. translators: 1: number of translations, 2: what was being imported, e.g. "French: page translations".
-#: includes/import-export/sources/class-import-source-translatepress.php:565
+#: includes/import-export/sources/class-import-source-translatepress.php:590
 #, php-format
 msgid "%2$s: %1$d translation in the file is damaged and was not imported."
 msgid_plural "%2$s: %1$d translations in the file are damaged and were not imported."
@@ -3890,13 +3967,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is what was being imported, e.g. "French: page translations".
-#: includes/import-export/sources/class-import-source-translatepress.php:570
+#: includes/import-export/sources/class-import-source-translatepress.php:595
 #, php-format
 msgid "%s: a database error stopped some translations from being saved. Import the file again; translations already saved are not duplicated."
 msgstr ""
 
 #. translators: 1: a language name, 2: a language name.
-#: includes/import-export/sources/class-import-source-translatepress.php:670
+#: includes/import-export/sources/class-import-source-translatepress.php:705
 #, php-format
 msgid "Page translations were not imported: they were made from %1$s, but the default language in the imported settings is %2$s."
 msgstr ""
@@ -4380,7 +4457,7 @@ msgstr ""
 
 #: includes/string-translation/class-string-translation.php:226
 #: partials/glossary-replace-page.php:115
-#: partials/import-export-page.php:205
+#: partials/import-export-page.php:211
 #: partials/import-export-summary.php:28
 #: partials/main-settings-language-selector.php:75
 msgid "Language"
@@ -5119,35 +5196,47 @@ msgid "Add Glossary Term"
 msgstr ""
 
 #: partials/glossary-settings-page.php:83
+msgid "Warning: a glossary term always replaces what the AI wrote for that term, exactly as you entered it. It does not adapt to the sentence (plural, case, gender). Works best for names and technical terms, less well in running text."
+msgstr ""
+
+#: partials/glossary-settings-page.php:86
 msgid "Define words or phrases that should not be translated automatically, and optionally provide replacements per language."
 msgstr ""
 
-#: partials/glossary-settings-page.php:96
+#: partials/glossary-settings-page.php:99
 msgid "The original word or phrase in the default language."
 msgstr ""
 
-#: partials/glossary-settings-page.php:111
+#: partials/glossary-settings-page.php:117
+msgid "TranslatePress AI gets a placeholder instead of the term. Useful for terms with multiple words, which the model can split."
+msgstr ""
+
+#: partials/glossary-settings-page.php:118
+msgid "Try it if a term comes out split or doubled. The sentence around it may read less naturally."
+msgstr ""
+
+#: partials/glossary-settings-page.php:123
 msgid "Add Term"
 msgstr ""
 
-#: partials/glossary-settings-page.php:134
+#: partials/glossary-settings-page.php:146
 msgid "Search glossary terms"
 msgstr ""
 
-#: partials/glossary-settings-page.php:135
+#: partials/glossary-settings-page.php:147
 msgid "Search terms"
 msgstr ""
 
-#: partials/glossary-settings-page.php:136
+#: partials/glossary-settings-page.php:148
 msgid "Search Glossary"
 msgstr ""
 
-#: partials/glossary-settings-page.php:155
+#: partials/glossary-settings-page.php:167
 msgid "Loading…"
 msgstr ""
 
 #. translators: %s is a link to the search & replace tool.
-#: partials/glossary-settings-page.php:182
+#: partials/glossary-settings-page.php:194
 #, php-format
 msgid "To edit existing translations, use the %s."
 msgstr ""
@@ -5258,189 +5347,195 @@ msgstr ""
 msgid "Exported from %1$s on %2$s, with %3$s as the default language."
 msgstr ""
 
-#: partials/import-export-page.php:201
+#. translators: %s is a folder name inside a .zip file.
+#: partials/import-export-page.php:203
+#, php-format
+msgid "Read from the folder \"%s\" inside the .zip file."
+msgstr ""
+
+#: partials/import-export-page.php:207
 msgid "Languages in the file"
 msgstr ""
 
-#: partials/import-export-page.php:206
+#: partials/import-export-page.php:212
 msgid "On this site now"
 msgstr ""
 
-#: partials/import-export-page.php:218
+#: partials/import-export-page.php:224
 msgid "(the file's default language)"
 msgstr ""
 
-#: partials/import-export-page.php:221
+#: partials/import-export-page.php:227
 msgid "No"
 msgstr ""
 
-#: partials/import-export-page.php:232
+#: partials/import-export-page.php:238
 msgid "When a translation already exists on this site"
 msgstr ""
 
-#: partials/import-export-page.php:233
+#: partials/import-export-page.php:239
 msgid "Nothing on this site is deleted either way."
 msgstr ""
 
-#: partials/import-export-page.php:237
+#: partials/import-export-page.php:243
 msgid "Keep this site's translations"
 msgstr ""
 
-#: partials/import-export-page.php:238
+#: partials/import-export-page.php:244
 msgid "Adds what is missing. Automatic translations are replaced by reviewed ones from the file."
 msgstr ""
 
-#: partials/import-export-page.php:244
+#: partials/import-export-page.php:250
 msgid "Use the file's translations"
 msgstr ""
 
-#: partials/import-export-page.php:245
+#: partials/import-export-page.php:251
 msgid "The file's version replaces this site's, even reviewed ones."
 msgstr ""
 
-#: partials/import-export-page.php:255
+#: partials/import-export-page.php:261
 msgid "Also import the settings"
 msgstr ""
 
-#: partials/import-export-page.php:256
+#: partials/import-export-page.php:262
 msgid "Replaces:"
 msgstr ""
 
-#: partials/import-export-page.php:256
+#: partials/import-export-page.php:262
 msgid "languages, language URL codes (such as /fr/), which add-ons are active, language switcher, advanced options, automatic slug translation, the automatic translation log setting, language detection, glossary, post type and taxonomy slug translations."
 msgstr ""
 
-#: partials/import-export-page.php:257
+#: partials/import-export-page.php:263
 msgid "Keeps:"
 msgstr ""
 
-#: partials/import-export-page.php:260
+#: partials/import-export-page.php:266
 msgid "Multiple Domains, and the other automatic translation settings: whether it is on, its engine, word limit, crawler blocking and usage alerts. The license key and API keys are a separate choice."
 msgstr ""
 
-#: partials/import-export-page.php:262
+#: partials/import-export-page.php:268
 msgid "The other automatic translation settings: whether it is on, its engine, word limit, crawler blocking and usage alerts. The license key and API keys are a separate choice."
 msgstr ""
 
-#: partials/import-export-page.php:270
+#: partials/import-export-page.php:276
 msgid "If you import the settings:"
 msgstr ""
 
-#: partials/import-export-page.php:288
+#: partials/import-export-page.php:294
 msgid "Import the key"
 msgid_plural "Import the keys"
 msgstr[0] ""
 msgstr[1] ""
 
-#: partials/import-export-page.php:292
+#: partials/import-export-page.php:298
 msgid "The license is activated for this site, which uses one of its activations."
 msgstr ""
 
-#: partials/import-export-page.php:295
+#: partials/import-export-page.php:301
 msgid "Automatic translation is set as on the other site: on or off, and its engine."
 msgstr ""
 
-#: partials/import-export-page.php:303
+#: partials/import-export-page.php:309
 msgid "Don't import the key"
 msgid_plural "Don't import the keys"
 msgstr[0] ""
 msgstr[1] ""
 
-#: partials/import-export-page.php:304
+#: partials/import-export-page.php:310
 msgid "This site keeps its own license, API keys and automatic translation engine."
 msgstr ""
 
-#: partials/import-export-page.php:313
+#: partials/import-export-page.php:319
 msgid "Skipped with these options"
 msgstr ""
 
-#: partials/import-export-page.php:323
+#: partials/import-export-page.php:329
 msgid "An import can't be undone. Back up your database first."
 msgstr ""
 
-#: partials/import-export-page.php:325
+#: partials/import-export-page.php:331
 msgid "An import can't be undone. Back up your database first. Start the import?"
 msgstr ""
 
-#: partials/import-export-page.php:325
+#: partials/import-export-page.php:331
 msgid "Start import"
 msgstr ""
 
-#: partials/import-export-page.php:334
+#: partials/import-export-page.php:340
 msgid "New"
 msgstr ""
 
-#: partials/import-export-page.php:335
+#: partials/import-export-page.php:341
 msgid "Upgraded to reviewed"
 msgstr ""
 
-#: partials/import-export-page.php:335
+#: partials/import-export-page.php:341
 msgid "Replaced"
 msgstr ""
 
-#: partials/import-export-page.php:336
+#: partials/import-export-page.php:342
 msgid "Already up to date"
 msgstr ""
 
-#: partials/import-export-page.php:337
+#: partials/import-export-page.php:343
 msgid "Kept (this site's version differs)"
 msgstr ""
 
-#: partials/import-export-page.php:338
+#: partials/import-export-page.php:344
 msgid "Could not be imported"
 msgstr ""
 
-#: partials/import-export-page.php:345
+#: partials/import-export-page.php:351
 msgid "Settings changed"
 msgstr ""
 
-#: partials/import-export-page.php:346
+#: partials/import-export-page.php:352
 msgid "Skipped as planned"
 msgstr ""
 
-#: partials/import-export-page.php:347
+#: partials/import-export-page.php:353
 msgid "Notes"
 msgstr ""
 
 #. translators: %s is a file name.
-#: partials/import-export-page.php:354
+#: partials/import-export-page.php:360
 #, php-format
 msgid "%s imported."
 msgstr ""
 
 #. translators: %s is a date and time.
-#: partials/import-export-page.php:362
+#: partials/import-export-page.php:368
 #, php-format
 msgid "Finished on %s, keeping this site's translations where both had one."
 msgstr ""
 
 #. translators: %s is a date and time.
-#: partials/import-export-page.php:364
+#: partials/import-export-page.php:370
 #, php-format
 msgid "Finished on %s, using the file's translations where both had one."
 msgstr ""
 
-#: partials/import-export-page.php:366
+#: partials/import-export-page.php:372
 msgid "The settings were imported too."
 msgstr ""
 
-#: partials/import-export-page.php:392
+#: partials/import-export-page.php:398
 msgid "Details"
 msgstr ""
 
-#: partials/import-export-page.php:397
+#: partials/import-export-page.php:403
 msgid "Part of the file"
 msgstr ""
 
-#: partials/import-export-page.php:419
+#: partials/import-export-page.php:425
 msgid "Import another file"
 msgstr ""
 
-#: partials/import-export-page.php:421
+#: partials/import-export-page.php:427
 msgid "Check the languages in General settings"
 msgstr ""
 
-#: partials/import-export-page.php:422
+#: partials/import-export-page.php:428
 msgid "View the site"
 msgstr ""
 

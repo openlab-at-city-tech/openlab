@@ -644,7 +644,7 @@ input[type="checkbox"], input[type="radio"] {
 
 /*Custom Network Layout*/
 
-.fb-url-image, .xing-url-image, .linkedin-url-image, .tw-url-image, .b2s-url-image, .b2s-image-border{
+.fb-url-image, .xing-url-image, .linkedin-url-image, .tw-url-image, .tumblr-url-image, .b2s-url-image, .b2s-image-border{
     margin-right: 10px;
     margin-bottom: 20px;
     border: 1px dashed #bdbfc2;
@@ -1128,20 +1128,6 @@ input[type="number"]{
 {
     text-align: center;
 }
-.cropper-open
-{
-    margin-right: auto;
-    margin-left: auto;
-}
-
-#b2s-network-editor-image-option-area{
-    margin: 15px;
-}
-
-#b2s-network-editor-error-not-save{
-    display: none;
-}
-
 .b2s-twitter-thread-container {
     margin-bottom:10px;
 }

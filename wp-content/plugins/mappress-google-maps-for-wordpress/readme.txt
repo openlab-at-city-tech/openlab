@@ -1,11 +1,11 @@
-=== MapPress – Free Map Plugin for Google Maps & OpenStreetMap ===
+=== MapPress – Free Map Plugin for Google Maps, or OpenStreetMap With No API Key ===
 Contributors: chrisvrichardson
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=4339298
 Tags: map, maps, google maps, openstreetmap, leaflet
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.97.17
+Stable tag: 2.98.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,9 @@ MapPress is the easiest way to add beautiful interactive maps to WordPress, with
 
 Create unlimited maps and markers in the free version, with no upgrade required. MapPress works the moment you activate it: no API key, no billing account, no configuration.
 
-Pick the map service that fits you: Google Maps, or free keyless Leaflet maps using OpenFreeMap (OpenStreetMap data) — no API key required. Mapbox is also supported.
+Pick the map service that fits you: Google Maps, or free keyless maps using MapLibre and OpenFreeMap (OpenStreetMap data) — no API key required. Mapbox is also supported.
+
+Looking for a Leaflet map without Google? MapPress uses MapLibre, a modern open-source map engine, and Leaflet is still available.
 
 Privacy friendly for GDPR (DSGVO): MapPress itself sets no cookies and doesn't track your visitors. The free maps use OpenStreetMap data and tiles from OpenFreeMap, which says it uses no cookies.
 
@@ -25,7 +27,6 @@ Add one location or hundreds: there is no limit on markers per map. Perfect for 
 Upgrade to [MapPress Pro](https://mappresspro.com/mappress) to build a store locator, show your posts on a map, let visitors search and filter locations by category, and use custom marker icons (with a built-in icon editor!).  See it in action on the [MapPress Home Page](https://mappresspro.com/mappress) or test it yourself with a [Free Demo Site](https://mappresspro.com/demo)!
 
 [Home Page](https://mappresspro.com/mappress)
-[What's New](https://mappresspro.com/whats-new)
 [Documentation](https://mappresspro.com/mappress-documentation)
 [FAQ](https://mappresspro.com/mappress-faq)
 [Support](https://mappresspro.com/forums)
@@ -33,7 +34,7 @@ Upgrade to [MapPress Pro](https://mappresspro.com/mappress) to build a store loc
 = Key Features =
 * Unlimited maps and markers in free version
 * No API key, no setup and no fees
-* Google Maps, Leaflet, Mapbox, and free OpenFreeMap maps (using OpenStreetMap data)
+* Google Maps, MapLibre, Mapbox, Leaflet, and free OpenFreeMap maps (using OpenStreetMap data)
 * Gutenberg editor map blocks
 * Classic editor support
 * Styled maps
@@ -47,7 +48,7 @@ Upgrade to [MapPress Pro](https://mappresspro.com/mappress) to build a store loc
 * Geocoders from Google, Nominatim, and Mapbox
 * KML map overlays
 * GPX tracks
-* Draw polygons, circles, and lines (Google Maps engine)
+* Draw polygons, circles, and lines
 * Generate maps using PHP
 * WPML compatible
 * MultiSite compatible
@@ -81,7 +82,7 @@ Updating is automatic.  Your maps are stored in the database, so they are preser
 No. The free version allows unlimited maps and markers — no cap, and no upgrade required. Pro adds more features, but it doesn't raise any limit, because there isn't one.
 
 = Do I need a Google Maps API key? =
-No. MapPress includes free Leaflet maps using OpenFreeMap, which serves OpenStreetMap data and needs no API key. A key is only required if you choose the Google Maps or Mapbox engines. You can switch engines at any time without losing your maps.
+No. MapPress includes free MapLibre maps using OpenFreeMap, which serves OpenStreetMap data and needs no API key. A key is only required if you choose the Google Maps or Mapbox engines. You can switch engines at any time without losing your maps.
 
 = How do I add a map with multiple locations? =
 Add a MapPress block to your page (or use the MapPress box in the classic editor), then add a marker for each location by searching for its address. There is no limit on markers per map. To show locations from many posts on one map, see "Can I show my posts on a map?" below.
@@ -99,22 +100,22 @@ Yes, with MapPress Pro. Add a map to each post, then use a mashup to show them a
 Yes, with MapPress Pro. Upload your own icons or design them in the built-in icon editor, and assign icons automatically by category, tag or taxonomy.
 
 = Which map engine should I choose? =
-Leaflet maps using OpenFreeMap need no API key or billing setup, or choose Google Maps (which require an API key). Your maps are stored independently of the engine, so you can switch at any time without losing data.
+MapLibre maps using OpenFreeMap need no API key or billing setup, or choose Google Maps (which require an API key). Your maps are stored independently of the engine, so you can switch at any time without losing data.
 
 = Does MapPress work with the block editor, classic editor and page builders? =
 Yes.  MapPress includes a Gutenberg map block and full classic editor support, and you can place maps anywhere using a shortcode or directly in PHP.
 
 = Is MapPress GDPR compliant? Does it set cookies or track visitors? =
-MapPress itself sets no cookies and doesn't track visitors. Its default maps load tiles from OpenFreeMap, which says it uses no cookies. Google Maps and Mapbox may track users, but with the Complianz consent plugin, MapPress blocks them until a visitor consents.
+MapPress itself sets no cookies and doesn't track visitors. Its default maps load tiles from OpenFreeMap, which says it uses no cookies. Google Maps and Mapbox may track users; a consent plugin such as Complianz or Cookie Rocks can hold those maps until a visitor consents. Maps also contact a geocoding service (Nominatim, Mapbox, LocationIQ or Google, chosen in the MapPress settings) when a visitor searches for an address or when a map is centered on an address.
 
 = Does MapPress work with caching plugins? =
-Yes.  If a map stops loading after enabling aggressive JavaScript optimization, exclude the MapPress scripts from minification or deferral.
+Yes.  If a map stops loading after enabling aggressive JavaScript optimization, exclude the MapPress scripts from minification or deferral.  If markers or clusters disappear after updating MapPress, your caching plugin is probably serving an old combined CSS file: clear its cache, including minified CSS and JavaScript.
 
 = Does MapPress support WPML and multilingual sites? =
 Yes.  MapPress is WPML compatible, including translation of map and marker content.
 
 = How do I report a security issue? =
-Please [contact us](https://mappresspro.com/contact).  Thanks to the security researchers who help keep MapPress safe, including vuxvinh and shovon.bd.
+Please [contact us](https://mappresspro.com/contact).  Thanks to the security researchers who help keep MapPress safe, including vuxvinh, shovon.bd and kta1kri.
 
 = Where can I find documentation and support? =
 [Documentation](https://mappresspro.com/mappress-documentation)
@@ -133,6 +134,57 @@ Please [contact us](https://mappresspro.com/contact).  Thanks to the security re
 9. Pro: filters for mashups and maps, by post type, category, tag or custom field
 
 == Changelog ==
+
+= 2.98.2 =
+* Added: cluster radius setting, and a clusterRadius shortcode attribute to set the radius for a single map or mashup, for example [mashup clusterRadius="40"]
+* Added: import maps, markers and shapes from WP Go Maps
+* Added: data field values can have a parent.  A filter on a parent value also shows its sub-values
+* Added: shape editing with MapLibre GL and Mapbox GL
+* Added: Mappress_Compliance::services() tells consent plugins which map and geocoding services the maps on a page contact
+* Changed: the name of a data field and the keys of its values can no longer be changed once saved
+* Changed: MapLibre GL JS updated to 5.24.1
+* Changed: mashup queries are signed and mashups work without restriction
+* Changed: cluster numbers are now white, and are no longer affected by custom CSS that recolors all map text
+* Fixed: address search failed silently when the Mapbox, Nominatim or LocationIQ geocoder rejected the request. Admins now see an alert, and the error is logged to the browser console
+* Fixed: with the Mapbox geocoder, addresses containing #, ? or / could not be found
+
+= 2.98.1 =
+* Added: MapLibre GL and Mapbox GL as new mapping engines featuring smooth vector GL maps
+* Added: drawing tools for lines, shapes, rectangles and circles with MapLibre GL and Mapbox GL
+* Added: filter 'mappress_consent_placeholder' lets consent plugins show their own placeholder in place of the map until consent is given
+* Changed: popups no longer show custom fields that have no value
+* Changed: removed the unused REST endpoint /mapp/v1/maps/{id}/display
+* Changed: Google AMP is no longer supported
+* Changed: a map attached to a draft, private or password-protected post is no longer shown to visitors when it is placed on another page. Editors see a note under the map explaining how to make it visible
+* Changed: mashup queries on custom fields now allow exact matches only. Partial matches (LIKE) and ranges (greater than, less than, BETWEEN) are no longer supported
+* Changed: user mashup queries accept only include, exclude, role, search, order and paging arguments
+* Changed: password-protected posts are hidden from mashups until the password is entered
+* Changed: maps in the trash are no longer displayed. Editors see a note in place of the map
+* Fixed: maps attached to draft, private or password-protected posts could be loaded by map ID through the map embed URL
+* Fixed: initialopeninfo="false" on a map was ignored when "Open first POI" was enabled in the settings
+* Fixed: icons set with the mappress_poi_iconid filter as a full image URL or inline SVG showed the default icon
+* Fixed: a map could fail to display when a custom field held a number
+* Fixed: after an update, markers or clusters could be invisible on sites using WP Fastest Cache or LiteSpeed Cache, because the old combined CSS was still served. MapPress now clears those caches when it updates
+* Fixed: on multisite, the MapPress maps table was not removed when a site was deleted
+
+= 2.98 = 
+* Added: new marker clusterer for both Google and Leaflet
+* Added: new spiderfier for both Google and Leaflet
+* Added: new KML/GPX parser for Google and Leaflet (Google is dropping support for KML files in May, 2027, see the MapPress FAQ for details)
+* Added: new drawing tools replacement for the now-deprecated Google drawing tools
+* Added: Leaflet can now display shapes drawn and saved with Google
+* Changed: better reporting of conflicts from compliance plugins
+* Changed: MapPress now renders local KML and GPX files itself instead of using Google's deprecated KML layer
+* Changed: administrators are now alerted if the site is still using Google's legacy Places API, with a direct link to enable the new one
+* Changed: the check for "Places API (New)" no longer consumes the site's autocomplete quota
+* Changed: the mappress_filter_{key} filter now passes the filter values as the first argument and the query as the second
+* Fixed: KML styles were only partly applied 
+* Fixed: KML files that specify no outline or no fill were drawn with one anyway
+* Fixed: on Google maps, KML and GPX files ignored their styling entirely and drew with default colors
+* Fixed: sort by distance showed miles but labelled them km on sites using metric units
+* Fixed: Complianz and AMP were not detected when network-activated on multisite
+* Fixed: with WPML, translated posts showed the original map instead of their own copy. Marker text for a newly translated post is now translated in the copy's strings in String Translation
+* Fixed: with WPML, maps inside group, column or other container blocks were not copied to the translation
 
 = 2.97.17 =
 * Added: map and mashup shortcodes accept 'units' (metric or imperial) and 'radius' (search radius, in those units), e.g. [mashup search="true" units="imperial" radius="25"]

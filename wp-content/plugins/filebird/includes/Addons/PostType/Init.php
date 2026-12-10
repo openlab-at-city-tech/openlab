@@ -6,6 +6,7 @@ use FileBird\Addons\PostType\Classes\MetaBox;
 use FileBird\Addons\PostType\Models\Main as MainModel;
 use FileBird\Model\Folder as FolderModel;
 use FileBird\Addons\PostType\Models\PostTypeSettingModel;
+use FileBird\Classes\Helpers;
 use FileBird\I18n;
 use FileBird\Utils\Singleton;
 
@@ -15,6 +16,9 @@ class Init {
     public $enabled_posttype = array( 'post', 'page' );
     private $user_id         = null;
     private $config          = null;
+    // The folder clause FileBird added to the main query, kept so the late cleanup can tell it apart from other plugins' clauses.
+    private $folder_clause   = null;
+    private $folder_taxonomy = null;
 
     const PREFIX = 'fbv_pt_tax_';
 
@@ -36,6 +40,8 @@ class Init {
         add_action( 'init', array( $this, 'register_taxonomies' ) );
         add_action( 'restrict_manage_posts', array( $this, 'restrict_manage_posts' ), 10, 2 );
         add_action( 'pre_get_posts', array( $this, 'pre_get_posts' ) );
+        add_action( 'pre_get_posts', array( $this, 'cleanup_folder_tax_query' ), 9999 );
+        add_action( 'load-edit.php', array( $this, 'scope_view_counts' ) );
 
         add_filter( 'admin_init', array( $this, 'admin_init' ) );
         add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
@@ -137,7 +143,7 @@ class Init {
         if ( 'fb_folder' === $column_name ) {
 			$folder = MainModel::getFolderOfPost( get_post_type( $post_id ), $post_id );
 			if ( ! empty( $folder ) ) {
-				echo '<a href="javascript:;" data-id="' . esc_attr( $folder->term_id ) . '">' . esc_html( $folder->name ) . '</a>';
+				echo '<a href="javascript:;" data-id="' . esc_attr( $folder->term_id ) . '">' . esc_html( Helpers::translateFolderName( $folder->name ) ) . '</a>';
 			} else {
 				echo '<a href="javascript:;" data-id="0">' . esc_html__( 'Uncategorized', 'filebird' ) . '</a>';
 			}
@@ -203,6 +209,7 @@ class Init {
 				)
             );
 
+            $categories     = array_map( array( Helpers::class, 'translateFolderName' ), $categories );
             $categories[-1] = __( 'All Folders', 'filebird' );
             $categories[0]  = __( 'Uncategorized', 'filebird' );
 
@@ -254,12 +261,16 @@ class Init {
 
         $config->setSetting( 'FOLDER_STARTUP', $current_folder );
 
+        // Other plugins (e.g. Admin Site Enhancements) may read our folder id from $_GET as a term slug; drop those clauses.
+        $this->folder_taxonomy = $taxonomy;
+        $old_tax_query         = $this->remove_folder_clauses( $query->get( 'tax_query' ), $taxonomy );
+
         if ( $current_folder == FolderModel::ALL_CATEGORIES ) {
+            $query->set( 'tax_query', $old_tax_query );
             return $query;
         }
 
-        $old_tax_query = $query->get( 'tax_query' );
-        $tax_query     = array();
+        $tax_query = array();
 
 		if ( $current_folder == FolderModel::UN_CATEGORIZED ) {
             $assigned_terms = $wpdb->get_col(
@@ -295,7 +306,229 @@ class Init {
 			);
 		}
 
+        $this->folder_clause = $tax_query[0];
         $query->set( 'tax_query', $tax_query );
+    }
+
+    // Runs after other pre_get_posts callbacks, for plugins that add folder clauses after FileBird.
+    public function cleanup_folder_tax_query( $query ) {
+        if ( is_null( $this->folder_taxonomy ) || ! $query->is_main_query() ) {
+            return;
+        }
+
+        $tax_query = $this->remove_folder_clauses( $query->get( 'tax_query' ), $this->folder_taxonomy, $this->folder_clause );
+        $query->set( 'tax_query', $tax_query );
+    }
+
+    // Recursively removes clauses on the folder taxonomy, except $keep.
+    private function remove_folder_clauses( $tax_query, $taxonomy, $keep = null ) {
+        if ( ! is_array( $tax_query ) ) {
+            return $tax_query;
+        }
+
+        foreach ( $tax_query as $key => $clause ) {
+            if ( 'relation' === $key || ! is_array( $clause ) ) {
+                continue;
+            }
+
+            if ( isset( $clause['taxonomy'] ) ) {
+                if ( $clause['taxonomy'] === $taxonomy && $clause !== $keep ) {
+                    unset( $tax_query[ $key ] );
+                }
+                continue;
+            }
+
+            $clause = $this->remove_folder_clauses( $clause, $taxonomy, $keep );
+            if ( empty( array_diff_key( $clause, array( 'relation' => '' ) ) ) ) {
+                unset( $tax_query[ $key ] );
+            } else {
+                $tax_query[ $key ] = $clause;
+            }
+        }
+
+        return $tax_query;
+    }
+
+    /**
+     * Inside a folder, core's status views (All, Published, ...) count the whole post type and
+     * link without the folder. Count the folder's posts instead and keep the folder in the links.
+     */
+    public function scope_view_counts() {
+        global $typenow;
+
+        if ( ! in_array( $typenow, $this->enabled_posttype, true ) ) {
+            return;
+        }
+
+        $post_type = $typenow;
+        $taxonomy  = $this->getTaxonomyName( $post_type );
+
+        add_filter(
+            "views_edit-{$post_type}",
+            function ( $views ) use ( $taxonomy ) {
+                return $this->keep_folder_in_views( $views, $taxonomy );
+            },
+            20
+        );
+
+        $folder = isset( $_GET[ $taxonomy ] )
+            ? intval( $_GET[ $taxonomy ] )
+            : $this->getQueryFolder( $this->load_config( $post_type, get_current_user_id() ), $taxonomy );
+
+        if ( FolderModel::ALL_CATEGORIES == $folder ) {
+            return;
+        }
+
+        $where         = $this->folder_where( $taxonomy, $folder );
+        $folder_counts = null;
+        $get_counts    = function () use ( &$folder_counts, $post_type, $where ) {
+            if ( is_null( $folder_counts ) ) {
+                $folder_counts = $this->count_folder_posts( $post_type, $where );
+            }
+            return $folder_counts;
+        };
+
+        // Core builds every status view, and hides the empty ones, from wp_count_posts().
+        add_filter(
+            'wp_count_posts',
+            function ( $counts, $type, $perm ) use ( $post_type, $get_counts ) {
+                if ( $type !== $post_type || 'readable' !== $perm ) {
+                    return $counts;
+                }
+
+                return $get_counts();
+            },
+            10,
+            3
+        );
+
+        // Mine and Sticky are counted apart from wp_count_posts().
+        add_filter(
+            "views_edit-{$post_type}",
+            function ( $views ) use ( $post_type, $where, $get_counts ) {
+                global $wpdb;
+
+                if ( isset( $views['mine'] ) ) {
+                    $exclude_states = get_post_stati( array( 'show_in_admin_all_list' => false ) );
+                    $placeholders   = implode( ',', array_fill( 0, count( $exclude_states ), '%s' ) );
+
+                    $mine = (int) $wpdb->get_var(
+                        $wpdb->prepare(
+                            "SELECT COUNT( 1 ) FROM {$wpdb->posts} p WHERE p.post_type = %s AND {$where} AND p.post_status NOT IN ( $placeholders ) AND p.post_author = %d", // phpcs:ignore WordPress.DB.PreparedSQL
+                            array_merge( array( $post_type ), $exclude_states, array( get_current_user_id() ) )
+                        )
+                    );
+
+                    $counts = $get_counts();
+                    $total  = array_sum( (array) $counts );
+                    foreach ( $exclude_states as $state ) {
+                        $total -= $counts->$state;
+                    }
+
+                    // Like core, Mine is left out when it would list the same posts as All.
+                    $views = $this->set_view_count( $views, 'mine', $mine === $total ? 0 : $mine );
+                }
+
+                $sticky_posts = array_filter( array_map( 'absint', (array) get_option( 'sticky_posts' ) ) );
+
+                if ( isset( $views['sticky'] ) && $sticky_posts ) {
+                    $sticky = (int) $wpdb->get_var(
+                        $wpdb->prepare(
+                            "SELECT COUNT( 1 ) FROM {$wpdb->posts} p WHERE p.post_type = %s AND {$where} AND p.post_status NOT IN ( 'trash', 'auto-draft' ) AND p.ID IN ( " . implode( ',', $sticky_posts ) . ' )', // phpcs:ignore WordPress.DB.PreparedSQL
+                            $post_type
+                        )
+                    );
+                    $views  = $this->set_view_count( $views, 'sticky', $sticky );
+                }
+
+                return $views;
+            }
+        );
+    }
+
+    // Same posts as the folder clause pre_get_posts adds to the list.
+    private function folder_where( $taxonomy, $folder ) {
+        global $wpdb;
+
+        if ( FolderModel::UN_CATEGORIZED == $folder ) {
+            // Not in any folder of the current folder owner (each user's own, in user mode).
+            return $wpdb->prepare(
+                "p.ID NOT IN (
+                    SELECT tr.object_id FROM {$wpdb->term_relationships} tr
+                    INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = %s
+                    INNER JOIN {$wpdb->termmeta} tm ON tm.term_id = tt.term_id AND tm.meta_key = %s AND tm.meta_value = %d
+                )",
+                $taxonomy,
+                MainModel::AUTHOR_KEY,
+                apply_filters( 'fbv_folder_created_by', 0 )
+            );
+        }
+
+        return $wpdb->prepare(
+            "p.ID IN (
+                SELECT tr.object_id FROM {$wpdb->term_relationships} tr
+                INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = %s
+                WHERE tt.term_id = %d
+            )",
+            $taxonomy,
+            $folder
+        );
+    }
+
+    private function count_folder_posts( $post_type, $where ) {
+        global $wpdb;
+
+        $query = "SELECT p.post_status, COUNT( * ) AS num_posts FROM {$wpdb->posts} p WHERE p.post_type = %s AND {$where}";
+        $args  = array( $post_type );
+
+        // As wp_count_posts( $type, 'readable' ): others' private posts only for those who can read them.
+        if ( is_user_logged_in() && ! current_user_can( get_post_type_object( $post_type )->cap->read_private_posts ) ) {
+            $query .= " AND ( p.post_status != 'private' OR p.post_author = %d )";
+            $args[] = get_current_user_id();
+        }
+
+        $results = $wpdb->get_results( $wpdb->prepare( "$query GROUP BY p.post_status", $args ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+        $counts  = array_fill_keys( get_post_stati(), 0 );
+
+        foreach ( $results as $row ) {
+            $counts[ $row['post_status'] ] = (int) $row['num_posts'];
+        }
+
+        return (object) $counts;
+    }
+
+    private function set_view_count( $views, $key, $count ) {
+        if ( ! $count ) {
+            unset( $views[ $key ] );
+            return $views;
+        }
+
+        $views[ $key ] = preg_replace( '/(<span class="count">\()[^)]*(\)<\/span>)/', '${1}' . number_format_i18n( $count ) . '${2}', $views[ $key ], 1 );
+
+        return $views;
+    }
+
+    // The links point to edit.php without the folder, which would open the startup folder instead.
+    private function keep_folder_in_views( $views, $taxonomy ) {
+        if ( ! isset( $_GET[ $taxonomy ] ) ) {
+            return $views;
+        }
+
+        $folder = intval( $_GET[ $taxonomy ] );
+
+        return array_map(
+            function ( $view ) use ( $taxonomy, $folder ) {
+                return preg_replace_callback(
+                    '/href=([\'"])(.*?)\1/',
+                    function ( $matches ) use ( $taxonomy, $folder ) {
+                        $url = add_query_arg( $taxonomy, $folder, html_entity_decode( $matches[2] ) );
+                        return 'href=' . $matches[1] . esc_url( $url ) . $matches[1];
+                    },
+                    $view
+                );
+            },
+            $views
+        );
     }
 
     public function register_post_modified_sortable( $columns ) {

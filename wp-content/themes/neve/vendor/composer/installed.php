@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'codeinwp/neve',
-        'pretty_version' => 'v4.2.19',
-        'version' => '4.2.19.0',
-        'reference' => 'ab4ff1cccebf59f3ed456972386e66352b2c786b',
+        'pretty_version' => 'v4.2.20',
+        'version' => '4.2.20.0',
+        'reference' => '745bd1edd335e31f4bbdc3f23b306cf69ede92af',
         'type' => 'wordpress-theme',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,18 +11,18 @@
     ),
     'versions' => array(
         'codeinwp/neve' => array(
-            'pretty_version' => 'v4.2.19',
-            'version' => '4.2.19.0',
-            'reference' => 'ab4ff1cccebf59f3ed456972386e66352b2c786b',
+            'pretty_version' => 'v4.2.20',
+            'version' => '4.2.20.0',
+            'reference' => '745bd1edd335e31f4bbdc3f23b306cf69ede92af',
             'type' => 'wordpress-theme',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
         'codeinwp/themeisle-sdk' => array(
-            'pretty_version' => '3.3.72',
-            'version' => '3.3.72.0',
-            'reference' => '66036fa0ef8168f7e5a3f7bf06dc88733e1d46db',
+            'pretty_version' => '3.3.73',
+            'version' => '3.3.73.0',
+            'reference' => 'f242bafc4d216bcb1957d800bf9bde679514d137',
             'type' => 'library',
             'install_path' => __DIR__ . '/../codeinwp/themeisle-sdk',
             'aliases' => array(),

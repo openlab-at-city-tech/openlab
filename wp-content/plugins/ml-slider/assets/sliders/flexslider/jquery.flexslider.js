@@ -107,6 +107,8 @@
         if (slider.vars.keyboard && ($(slider.containerSelector).length === 1 || slider.vars.multipleKeyboard)) {
           $(document).bind('keyup', function(event) {
             var keycode = event.keyCode;
+            // Arrow keys in form fields move the text cursor, not the slideshow
+            if ($(event.target).is('input, textarea, select, [contenteditable], [contenteditable] *')) { return; }
             if (!slider.animating && (keycode === 39 || keycode === 37)) {
               var target = (slider.vars.rtl?
                                 ((keycode === 37) ? slider.getTarget('next') :
@@ -628,6 +630,9 @@
             slider.setProps();
           }
           else if (vertical) { //VERTICAL:
+            // Slide width is set in px at init, so refit it and remeasure height - see https://github.com/MetaSlider/metaslider/issues/2620
+            slider.newSlides.width(slider.computedW);
+            slider.h = slider.slides.first().height();
             slider.viewport.height(slider.h);
             slider.setProps(slider.h, "setTotal");
           } else {

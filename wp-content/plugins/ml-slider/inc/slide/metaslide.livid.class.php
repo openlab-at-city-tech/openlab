@@ -214,8 +214,8 @@ class MetaLividSlide extends MetaSlide
      */
     public function set_name()
     {
-        /* translators: Livid is a video hosting service - keep the name as-is. */
-        $this->name = __('Livid Video', 'ml-slider');
+        /* translators: Livid.com is a video hosting service - keep the name as-is. */
+        $this->name = __('Livid.com Video', 'ml-slider');
     }
 
     /**
@@ -276,10 +276,10 @@ class MetaLividSlide extends MetaSlide
         ?>
         <div class="metaslider">
             <div class="livid">
-                <h2 class="ms-slide-type-heading-desc"><?php /* translators: Livid is a video hosting service - keep the name as-is. */ esc_html_e('Create slideshows with your Livid videos', 'ml-slider'); ?></h2>
+                <h2 class="ms-slide-type-heading-desc"><?php /* translators: Livid.com is a video hosting service - keep the name as-is. */ esc_html_e('Create slideshows with your Livid.com videos', 'ml-slider'); ?></h2>
                 <div class="media-embed">
                     <label class="embed-url">
-                        <span><?php /* translators: Livid is a video hosting service - keep the name as-is. */ esc_html_e('Enter the URL of a Livid video:', 'ml-slider'); ?></span>
+                        <span><?php /* translators: Livid.com is a video hosting service - keep the name as-is. */ esc_html_e('Enter the URL of a Livid.com video:', 'ml-slider'); ?></span>
                         <input type="text" placeholder="https://livid.com/watch/IoMGtM7uIDai" class="livid_url ms-super-wide">
                         <span class="spinner" style="display:none"></span>
                     </label>
@@ -316,13 +316,13 @@ class MetaLividSlide extends MetaSlide
             'ajaxurl' => admin_url('admin-ajax.php'),
             'duplicate_slide_nonce' => wp_create_nonce('metaslider_duplicate_livid_slide'),
             'update_embed_nonce' => wp_create_nonce('metaslider_update_livid_embed'),
-            /* translators: Livid is a video hosting service - keep the name as-is. */
-            'updating_embed' => esc_html__('Updating the Livid video...', 'ml-slider'),
-            /* translators: Livid is a video hosting service - keep the name as-is. */
-            'embed_updated' => esc_html__('Livid video updated.', 'ml-slider'),
+            /* translators: Livid.com is a video hosting service - keep the name as-is. */
+            'updating_embed' => esc_html__('Updating the Livid.com video...', 'ml-slider'),
+            /* translators: Livid.com is a video hosting service - keep the name as-is. */
+            'embed_updated' => esc_html__('Livid.com video updated.', 'ml-slider'),
             'error_invalid_url' => esc_html__('Please enter a valid link to a video hosted on livid.com.', 'ml-slider'),
-            /* translators: Livid is a video hosting service - keep the name as-is. */
-            'error_update_failed' => esc_html__('We could not update the Livid video. Please check the link and try again.', 'ml-slider'),
+            /* translators: Livid.com is a video hosting service - keep the name as-is. */
+            'error_update_failed' => esc_html__('We could not update the Livid.com video. Please check the link and try again.', 'ml-slider'),
             'error_duplicate_failed' => esc_html__('Duplicating the slide failed.', 'ml-slider'),
         ));
     }
@@ -365,19 +365,34 @@ class MetaLividSlide extends MetaSlide
         $slider_id = absint($_POST['slider_id']);
         metaslider_verify_slideshow_for_ajax($slider_id);
 
-        $embed_html = $this->build_embed_html($url);
-
-        if (false === $embed_html) {
-            wp_send_json_error(array(
-                'message' => __('Please enter a valid link to a video hosted on livid.com.', 'ml-slider')
-            ), 409);
-        }
-
-        $slide_id = $this->insert_slide(0, 'livid', $slider_id);
+        $slide_id = $this->create_slide_from_url($slider_id, $url);
         if (is_wp_error($slide_id)) {
             wp_send_json_error(array(
                 'message' => $slide_id->get_error_message()
             ), 409);
+        }
+
+        wp_send_json_success(array('slide_id' => $slide_id, 'html' => $this->get_admin_slide()), 200);
+    }
+
+    /**
+     * Add a livid.com video slide to a slideshow. The caller checks permissions.
+     *
+     * @since 3.115.0
+     *
+     * @param int    $slider_id Slideshow ID
+     * @param string $url       A livid.com video URL
+     * @return int|WP_Error The new slide ID
+     */
+    public function create_slide_from_url($slider_id, $url)
+    {
+        if (false === $this->build_embed_html($url)) {
+            return new WP_Error('invalid_livid_url', __('Please enter a valid link to a video hosted on livid.com.', 'ml-slider'));
+        }
+
+        $slide_id = $this->insert_slide(0, 'livid', $slider_id);
+        if (is_wp_error($slide_id)) {
+            return $slide_id;
         }
 
         $this->set_slide($slide_id);
@@ -392,7 +407,7 @@ class MetaLividSlide extends MetaSlide
 
         $this->tag_slide_to_slider();
 
-        wp_send_json_success(array('slide_id' => $slide_id, 'html' => $this->get_admin_slide()), 200);
+        return $slide_id;
     }
 
     /**
@@ -474,33 +489,51 @@ class MetaLividSlide extends MetaSlide
         $slide_id = absint($_POST['slide_id']);
         $url = esc_url_raw(wp_unslash($_POST['url']));
 
-        if (! $slide_id || 'ml-slide' !== get_post_type($slide_id)) {
-            wp_send_json_error(array('message' => __('Bad request', 'ml-slider')), 400);
-        }
+        metaslider_verify_slide_for_ajax($slide_id);
 
-        // Leave the slide's existing URL alone if the new one isn't a video
-        // link, so a typo can't blank out a working video.
-        if (false === $this->build_embed_html($url)) {
+        $thumbnail_id = $this->update_video_url($slide_id, $url);
+        if (is_wp_error($thumbnail_id)) {
             wp_send_json_error(array(
-                'message' => __('Please enter a valid link to a video hosted on livid.com.', 'ml-slider')
+                'message' => $thumbnail_id->get_error_message()
             ), 409);
         }
 
-        $this->set_slide($slide_id);
-        $this->add_or_update_or_delete_meta($slide_id, 'livid_url', $url);
-
         $response = array('slide_id' => $slide_id);
 
-        $thumbnail_id = $this->sideload_thumbnail($url);
         if ($thumbnail_id) {
-            set_post_thumbnail($slide_id, $thumbnail_id);
-
             $response['thumbnail_url_small'] = $this->get_intermediate_image_src(240, $thumbnail_id);
             $response['thumbnail_url_medium'] = $this->get_intermediate_image_src(768, $thumbnail_id);
             $response['thumbnail_url_large'] = $this->get_intermediate_image_src(1024, $thumbnail_id);
         }
 
         wp_send_json_success($response, 200);
+    }
+
+    /**
+     * Change a livid.com slide's video and refresh its thumbnail. The caller checks permissions.
+     *
+     * @since 3.115.0
+     *
+     * @param int    $slide_id Slide ID
+     * @param string $url      A livid.com video URL
+     * @return int|WP_Error The new thumbnail ID, or 0 when there is none
+     */
+    public function update_video_url($slide_id, $url)
+    {
+        // Leave the slide's existing URL alone if the new one isn't a video link, so a typo can't blank out a working video
+        if (false === $this->build_embed_html($url)) {
+            return new WP_Error('invalid_livid_url', __('Please enter a valid link to a video hosted on livid.com.', 'ml-slider'));
+        }
+
+        $this->set_slide($slide_id);
+        $this->add_or_update_or_delete_meta($slide_id, 'livid_url', $url);
+
+        $thumbnail_id = $this->sideload_thumbnail($url);
+        if ($thumbnail_id) {
+            set_post_thumbnail($slide_id, $thumbnail_id);
+        }
+
+        return (int) $thumbnail_id;
     }
 
     /**
@@ -566,8 +599,8 @@ class MetaLividSlide extends MetaSlide
             '<iframe src="%1$s" style="width:100%%;height:100%%;border:0;" frameborder="0" allow="%2$s" allowfullscreen title="%3$s"></iframe>',
             esc_url($src),
             esc_attr('autoplay; fullscreen; picture-in-picture; encrypted-media'),
-            /* translators: Livid is a video hosting service - keep the name as-is. */
-            esc_attr__('Livid video player', 'ml-slider')
+            /* translators: Livid.com is a video hosting service - keep the name as-is. */
+            esc_attr__('Livid.com video player', 'ml-slider')
         );
     }
 
@@ -686,8 +719,8 @@ class MetaLividSlide extends MetaSlide
         $attachment_id = wp_insert_attachment(
             array(
                 'post_title' => sprintf(
-                    /* translators: Livid is a video hosting service - keep the name as-is. %s: Livid video URL */
-                    __('Livid video thumbnail - %s', 'ml-slider'),
+                    /* translators: Livid.com is a video hosting service - keep the name as-is. %s: Livid video URL */
+                    __('Livid.com video thumbnail - %s', 'ml-slider'),
                     $url
                 ),
                 'post_mime_type' => 'image/jpeg',
@@ -828,8 +861,8 @@ class MetaLividSlide extends MetaSlide
             return false;
         }
 
-        /* translators: Livid is a video hosting service - keep the name as-is. */
-        $slide_label = apply_filters('metaslider_livid_slide_label', esc_html__('Livid Video Slide', 'ml-slider'), $this->slide, $this->settings);
+        /* translators: Livid.com is a video hosting service - keep the name as-is. */
+        $slide_label = apply_filters('metaslider_livid_slide_label', esc_html__('Livid.com Video Slide', 'ml-slider'), $this->slide, $this->settings);
 
         ob_start();
         echo $this->get_delete_button_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -842,7 +875,7 @@ class MetaLividSlide extends MetaSlide
         $row = "<tr id='slide-" . esc_attr($this->slide->ID) . "' class='slide livid flex responsive' data-slide-type='" . esc_attr($this->identifier) . "' data-attachment-id='" . esc_attr($this->get_attachment_id()) . "'>
                     <td class='col-1'>
                         <div class='metaslider-ui-controls ui-sortable-handle rtl:pl-0 rtl:pr-3'>
-                        <h4 class='slide-details'>" .
+                        <h4 class='slide-details' aria-level='2'>" .
                             apply_filters('metaslider_slide_details', '', $this->slide->ID) .
                             esc_html($slide_label) . " | ID: " .
                             esc_html($this->slide->ID) . "</h4>";

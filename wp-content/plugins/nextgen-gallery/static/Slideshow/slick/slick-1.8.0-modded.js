@@ -147,7 +147,11 @@
 			_.windowWidth = 0;
 			_.windowTimer = null;
 
-			dataSettings = $(element).data('slick') || {};
+			// NextGEN: options come only from NextGEN's own JavaScript. Upstream Slick also
+			// merged the element's data-slick JSON here, which let any markup on the page
+			// (for example a comment) set HTML-string options such as prevArrow, nextArrow,
+			// appendArrows, appendDots or customPaging that Slick hands to jQuery as HTML.
+			dataSettings = {};
 
 			_.options = $.extend({}, _.defaults, settings, dataSettings);
 

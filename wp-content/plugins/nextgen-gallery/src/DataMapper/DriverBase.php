@@ -2,6 +2,7 @@
 
 namespace Imagely\NGG\DataMapper;
 
+use Imagely\NGG\Display\I18N;
 use Imagely\NGG\Util\Transient;
 
 /**
@@ -801,8 +802,21 @@ abstract class DriverBase {
 			$model = $this->convert_to_model( $entity );
 		}
 
-		if ( ! is_array( $model->validation() ) ) {
-			$retval = $this->save_entity( $model );
+		/*
+		 * Translating gallery, album and image text is a display concern, but a display request
+		 * can still be the one that writes the row -- dynamic thumbnail generation loads an image
+		 * on the front end, adds a size to its meta_data and saves the whole entity back
+		 * (GH #1264). Whatever hydration translated is put back as the row stores it for the
+		 * duration of the write, then restored to the entity the caller is holding.
+		 */
+		$restored_text = I18N::restore_untranslated_entity_text( $model );
+
+		try {
+			if ( ! is_array( $model->validation() ) ) {
+				$retval = $this->save_entity( $model );
+			}
+		} finally {
+			I18N::reapply_entity_translation( $model, $restored_text );
 		}
 
 		$this->flush_query_cache();

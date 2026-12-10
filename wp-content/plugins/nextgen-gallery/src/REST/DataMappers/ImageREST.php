@@ -8,6 +8,7 @@
 namespace Imagely\NGG\REST\DataMappers;
 
 use WP_REST_Request;
+use Imagely\NGG\REST\RouteId;
 use WP_REST_Response;
 use WP_Error;
 use Imagely\NGG\DataMappers\Gallery as GalleryMapper;
@@ -418,8 +419,8 @@ class ImageREST {
 			return false;
 		}
 
-		$url_params = $request->get_url_params();
-		$image_id   = isset( $url_params['id'] ) ? (int) $url_params['id'] : 0;
+		// The id from the URL path only, and none at all when the query or body names another.
+		$image_id = RouteId::authorized_target( $request );
 		if ( $image_id <= 0 ) {
 			return false;
 		}
@@ -460,8 +461,8 @@ class ImageREST {
 			return false;
 		}
 
-		$url_params = $request->get_url_params();
-		$image_id   = isset( $url_params['id'] ) ? (int) $url_params['id'] : 0;
+		// The id from the URL path only, and none at all when the query or body names another.
+		$image_id = RouteId::authorized_target( $request );
 		if ( $image_id <= 0 ) {
 			return false;
 		}
@@ -599,7 +600,9 @@ class ImageREST {
 			$query->limit( $per_page, $offset );
 		}
 
-		$images      = $query->run_query();
+		$images = $query->run_query();
+		// prepare_image_for_response() never throws: a damaged image comes back flagged with an
+		// 'error' key instead of failing the whole listing.
 		$images_data = array_map( [ self::class, 'prepare_image_for_response' ], $images );
 
 		$response = new WP_REST_Response( $images_data );
@@ -797,7 +800,7 @@ class ImageREST {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function update_image( WP_REST_Request $request ) {
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 		$mapper   = ImageMapper::get_instance();
 		$image    = $mapper->find( $image_id );
 
@@ -863,7 +866,7 @@ class ImageREST {
 	public static function move_image( WP_REST_Request $request ) {
 		global $wpdb;
 
-		$pid        = (int) $request->get_param( 'id' );
+		$pid        = RouteId::from_url( $request );
 		$gallery_id = (int) $request->get_param( 'gallery_id' );
 
 		$mapper = ImageMapper::get_instance();
@@ -1150,7 +1153,7 @@ class ImageREST {
 	 */
 	public static function delete_image( WP_REST_Request $request ) {
 		global $wpdb;
-		$image_id = $request->get_param( 'id' );
+		$image_id = RouteId::from_url( $request );
 		$mapper   = ImageMapper::get_instance();
 		$image    = $mapper->find( $image_id );
 
@@ -1594,12 +1597,7 @@ class ImageREST {
 					$image = $image_mapper->find( $image );
 
 					$storage->store_attachment_original_as_backup( $image, $id );
-					if ( ! empty( $attachment->post_excerpt ) ) {
-						$image->alttext = $attachment->post_excerpt;
-					}
-					if ( ! empty( $attachment->post_content ) ) {
-						$image->description = $attachment->post_content;
-					}
+					$image = $storage->apply_attachment_metadata( $image, $attachment );
 
 					$image = apply_filters( 'ngg_medialibrary_imported_image', $image, $attachment );
 					$image_mapper->save( $image );
@@ -1757,12 +1755,25 @@ class ImageREST {
 					}
 					// check if thumb was generated correctly.
 					$thumb_path = $storage->get_image_abspath( $image_id, 'thumb' );
-					if ( ! file_exists( $thumb_path ) ) {
+					$full_path  = $storage->get_image_abspath( $image_id, 'full' );
+					if ( ! $thumb_path || ! file_exists( $thumb_path ) ) {
 						$retval['error'] = __( 'Thumbnail generation failed.', 'nggallery' );
 					}
-
-					// If gallery has no preview image, set this as the preview
-					self::set_gallery_preview_if_empty( $gallery_id, $image_id );
+					if ( ! empty( $retval['error'] ) && ( ! $full_path || ! file_exists( $full_path ) ) ) {
+						// Nothing usable is left - typically a WebP conversion plugin replaced the file
+						// right after the import. The upload is reported as failed, so it must not stay
+						// in the gallery as a ghost image the user then uploads a second time. A row
+						// whose full-size file is there stays (#711: a very large photo whose only
+						// failure was its thumbnail); its thumbnail can be regenerated.
+						self::discard_failed_upload( $image_id );
+						unset( $retval['image_ids'] );
+						if ( $created_gallery ) {
+							$gallery_mapper->destroy( $gallery_id );
+						}
+					} else {
+						// If gallery has no preview image, set this as the preview
+						self::set_gallery_preview_if_empty( $gallery_id, $image_id );
+					}
 				} else {
 					$retval['error'] = __( 'Image generation failed', 'nggallery' );
 				}
@@ -1779,7 +1790,9 @@ class ImageREST {
 			if ( $created_gallery ) {
 				$gallery_mapper->destroy( $gallery_id );
 			}
-		} catch ( \Exception $ex ) {
+		} catch ( \Throwable $ex ) {
+			// \Throwable, not \Exception: a PHP 8 TypeError from a damaged file's metadata otherwise
+			// escapes as a fatal with an empty body, and the uploader shows no reason.
 			// translators: %s is the error message.
 			$retval['error'] = sprintf( __( 'An unexpected error occurred: %s', 'nggallery' ), $ex->getMessage() );
 		}
@@ -1901,6 +1914,17 @@ class ImageREST {
 				'relative_path' => $rel_file_path . DIRECTORY_SEPARATOR,
 			];
 		}
+
+		// dirlist() returns entries in readdir() order, which looks random on a large import root.
+		// Sort by name the way the legacy AJAX browser did (natcasesort): natural, case-insensitive.
+		// The cast matters: an all-digit folder name comes back from dirlist() as an int array key.
+		usort(
+			$directories,
+			static function ( $a, $b ) {
+				return strnatcasecmp( (string) $a['name'], (string) $b['name'] );
+			}
+		);
+
 		$retval['directories'] = $directories;
 		return new WP_REST_Response( $retval, 200 );
 	}
@@ -2126,10 +2150,84 @@ class ImageREST {
 	/**
 	 * Prepare image data for API response.
 	 *
+	 * Building the response touches the image on disk (live EXIF read, thumbnail URL that may
+	 * regenerate a missing thumbnail). One damaged image - a row whose file was replaced by
+	 * another plugin, a tag exif_read_data() returned as an array - must not take down the
+	 * whole gallery listing, or the gallery cannot be opened to find and remove that image.
+	 * A throw here returns the image from its database row alone, with an 'error' key.
+	 *
 	 * @param Image $image The image object to prepare for response.
 	 * @return array
 	 */
 	private static function prepare_image_for_response( $image ) {
+		try {
+			return self::build_image_response( $image );
+		} catch ( \Throwable $e ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( 'NextGEN Gallery: could not prepare image #' . (int) $image->pid . ' for the REST response: ' . $e->getMessage() );
+
+			return self::build_image_fallback_response( $image );
+		}
+	}
+
+	/**
+	 * The response for an image whose full response could not be built: the database row,
+	 * plus whatever URLs still resolve, flagged with an 'error' key so the admin app can mark
+	 * the image in place instead of failing to load the gallery.
+	 *
+	 * @param Image $image The image object.
+	 * @return array
+	 */
+	private static function build_image_fallback_response( $image ) {
+		$tags = [];
+		try {
+			$terms = wp_get_object_terms( $image->pid, 'ngg_tag', [ 'fields' => 'names' ] );
+			if ( is_array( $terms ) ) {
+				$tags = $terms;
+			}
+		} catch ( \Throwable $e ) {
+			$tags = [];
+		}
+
+		$storage = \Imagely\NGG\DataStorage\Manager::get_instance();
+		$urls    = [];
+		foreach ( [ 'thumb', 'full' ] as $size ) {
+			try {
+				$urls[ $size ] = (string) $storage->get_cache_busted_image_url( $image, $size );
+			} catch ( \Throwable $e ) {
+				$urls[ $size ] = '';
+			}
+		}
+
+		return [
+			'pid'            => $image->pid,
+			'filename'       => $image->filename,
+			'description'    => $image->description,
+			'alttext'        => $image->alttext,
+			'image_slug'     => $image->image_slug,
+			'galleryid'      => $image->galleryid,
+			'meta_data'      => is_array( $image->meta_data ) ? $image->meta_data : [],
+			'post_id'        => $image->post_id,
+			'imagedate'      => $image->imagedate,
+			'exclude'        => (bool) $image->exclude,
+			'sortorder'      => (int) $image->sortorder,
+			'tags'           => $tags,
+			'updated_at'     => $image->updated_at,
+			'extras_post_id' => $image->extras_post_id,
+			'pricelist_id'   => isset( $image->pricelist_id ) ? (int) $image->pricelist_id : 0,
+			'thumb_url'      => $urls['thumb'],
+			'image_url'      => $urls['full'],
+			'error'          => __( 'This image could not be read. Its file may be missing or damaged: re-upload or delete it.', 'nggallery' ),
+		];
+	}
+
+	/**
+	 * Build the API response for one image.
+	 *
+	 * @param Image $image The image object to prepare for response.
+	 * @return array
+	 */
+	private static function build_image_response( $image ) {
 		$tags = wp_get_object_terms( $image->pid, 'ngg_tag', [ 'fields' => 'names' ] );
 
 		// Enhance meta_data with live EXIF data if missing critical fields like Orientation
@@ -2172,6 +2270,62 @@ class ImageREST {
 			'thumb_url'      => $thumb_url ?? '',
 			'image_url'      => $image_url ?? '',
 		];
+	}
+
+	/**
+	 * Remove an image this request just imported but reports as failed: its files and its row.
+	 *
+	 * The ngg_delete_picture action fires first, as for any delete, because ngg_added_new_image already
+	 * ran for the image and listeners may have attached data to it. The import already made the
+	 * image the gallery's preview when the gallery had none, so that is handed back as well.
+	 *
+	 * @param int $image_id The image ID.
+	 * @return void
+	 */
+	private static function discard_failed_upload( $image_id ) {
+		global $wpdb;
+
+		$mapper = ImageMapper::get_instance();
+		$image  = $mapper->find( $image_id );
+		if ( ! $image ) {
+			return;
+		}
+		$gallery_id = (int) $image->galleryid;
+
+		do_action( 'ngg_delete_picture', $image_id, $image );
+
+		// delete_image() refuses a file outside the gallery directory and then leaves the row:
+		// drop the row regardless, the upload already failed.
+		if ( ! \Imagely\NGG\DataStorage\Manager::get_instance()->delete_image( $image ) ) {
+			$mapper->destroy( $image );
+		}
+
+		// Same hand-over delete_image() (the REST route) does for a removed preview image.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
+		$was_preview = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT previewpic FROM {$wpdb->nggallery} WHERE gid = %d AND previewpic = %d",
+				$gallery_id,
+				$image_id
+			)
+		);
+		if ( $was_preview ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
+			$first_image_id = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT pid FROM {$wpdb->nggpictures} WHERE galleryid = %d ORDER BY sortorder ASC, pid ASC LIMIT 1",
+					$gallery_id
+				)
+			);
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update(
+				$wpdb->nggallery,
+				[ 'previewpic' => $first_image_id ? (int) $first_image_id : 0 ],
+				[ 'gid' => $gallery_id ],
+				[ '%d' ],
+				[ '%d' ]
+			);
+		}
 	}
 
 	/**

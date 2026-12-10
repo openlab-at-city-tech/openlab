@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the MapPress Google Maps and Leaflet Maps plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: MapPress Google Maps and Leaflet Maps 2.97.17\n"
+"Project-Id-Version: MapPress Google Maps and Leaflet Maps 2.98.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mappress-google-maps-for-wordpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T19:50:16+00:00\n"
+"POT-Creation-Date: 2026-12-01T04:45:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 
@@ -23,144 +23,179 @@ msgid "https://www.mappresspro.com"
 msgstr ""
 
 #. Description of the plugin
-msgid "MapPress makes it easy to add Google Maps and Leaflet Maps to WordPress"
+msgid "MapPress makes it easy to add Google Maps and OpenStreetMap maps to WordPress"
 msgstr ""
 
 #. Author of the plugin
 msgid "Chris Richardson"
 msgstr ""
 
-#: mappress.php:192
+#: mappress.php:202
 msgid "Renew your license"
 msgstr ""
 
-#: mappress.php:193
+#: mappress.php:203
 msgid "Your MapPress license has expired.  %s to get the latest updates and prevent errors."
 msgstr ""
 
-#: mappress.php:233
-#: mappress.php:939
+#: mappress.php:243
+#: mappress.php:1093
 #: build/index_mappress_admin.js:1
 msgid "Settings"
 msgstr ""
 
-#: mappress.php:234
+#: mappress.php:244
 #: build/index_mappress_admin.js:1
 msgid "Maps"
 msgstr ""
 
-#: mappress.php:237
+#: mappress.php:247
 #: build/index_mappress_admin.js:1
 msgid "Import"
 msgstr ""
 
-#: mappress.php:238
-#: build/index_mappress.js:1
+#: mappress.php:248
 #: build/index_mappress_admin.js:1
 msgid "Support"
 msgstr ""
 
-#: mappress.php:241
+#: mappress.php:251
 #: build/index_mappress_admin.js:1
 msgid "Upgrade"
 msgstr ""
 
-#: mappress.php:254
+#: mappress.php:264
 msgid "MapPress database tables are missing.  Please deactivate the plugin and activate it again to fix this."
 msgstr ""
 
-#: mappress.php:259
+#: mappress.php:269
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
 msgid "A Google Maps API key is required"
 msgstr ""
 
-#: mappress.php:259
+#: mappress.php:269
+#: mappress.php:272
 msgid "Please update your"
 msgstr ""
 
-#: mappress.php:259
+#: mappress.php:269
+#: mappress.php:272
 msgid "MapPress Settings"
 msgstr ""
 
-#: mappress.php:264
+#: mappress.php:272
+msgid "A Mapbox access token is required"
+msgstr ""
+
+#: mappress.php:277
 msgid "Upgrade Now"
 msgstr ""
 
-#: mappress.php:265
+#: mappress.php:278
 msgid "Your MapPress data must be upgraded!  Please %s.</strong>"
 msgstr ""
 
-#: mappress.php:580
+#: mappress.php:695
 msgid "MapPress requires WordPress 6.3 or later. Please update WordPress."
 msgstr ""
 
-#: mappress.php:651
+#: mappress.php:767
 msgid "Please enter your MapPress license key to enable plugin updates"
 msgstr ""
 
-#: mappress.php:808
+#: mappress.php:937
 msgid "Are you sure you want to delete?"
 msgstr ""
 
-#: mappress.php:860
+#: mappress.php:988
 msgid "Streets"
 msgstr ""
 
-#: mappress.php:861
+#: mappress.php:989
 msgid "Outdoors"
 msgstr ""
 
-#: mappress.php:862
+#: mappress.php:990
+#: build/index_mappress_admin.js:1
 msgid "Light"
 msgstr ""
 
-#: mappress.php:863
-#: mappress.php:874
+#: mappress.php:991
+#: mappress.php:1027
 msgid "Dark"
 msgstr ""
 
-#: mappress.php:864
-#: mappress.php:883
+#: mappress.php:992
+#: mappress.php:1036
 #: build/index_mappress.js:1
 #: build/index_mappress_admin.js:1
 msgid "Satellite"
 msgstr ""
 
-#: mappress.php:865
+#: mappress.php:993
 msgid "Satellite Streets"
 msgstr ""
 
-#: mappress.php:871
+#: mappress.php:1006
+msgid "Standard"
+msgstr ""
+
+#: mappress.php:1007
+msgid "Standard Muted"
+msgstr ""
+
+#: mappress.php:1008
+msgid "Standard Light"
+msgstr ""
+
+#: mappress.php:1009
+msgid "Standard Dark"
+msgstr ""
+
+#: mappress.php:1010
+msgid "Standard Satellite"
+msgstr ""
+
+#: mappress.php:1024
 msgid "Liberty"
 msgstr ""
 
-#: mappress.php:872
+#: mappress.php:1025
 msgid "Bright"
 msgstr ""
 
-#: mappress.php:873
+#: mappress.php:1026
 msgid "Positron"
 msgstr ""
 
-#: mappress.php:881
+#: mappress.php:1034
 msgid "Roadmap"
 msgstr ""
 
-#: mappress.php:882
+#: mappress.php:1035
 #: build/index_mappress.js:1
 #: build/index_mappress_admin.js:1
 msgid "Terrain"
 msgstr ""
 
-#: mappress.php:884
+#: mappress.php:1037
 msgid "Hybrid"
 msgstr ""
 
-#: mappress.php:940
-#: build/index_mappress_admin.js:1
-msgid "What's new"
+#: mappress.php:1313
+msgid "map library"
 msgstr ""
 
-#: mappress.php:1384
+#: mappress.php:1314
+msgid "Map %1$d is in the trash, so it is not displayed.  Restore it from the %2$s."
+msgstr ""
+
+#: mappress.php:1326
+msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
+msgstr ""
+
+#: mappress.php:1563
 #: build/index_mappress_admin.js:1
 msgid "Version"
 msgstr ""
@@ -170,7 +205,7 @@ msgid "Copy of %s"
 msgstr ""
 
 #: mappress_api.php:73
-#: mappress_map.php:155
+#: mappress_map.php:163
 #: build/index_mappress_admin.js:1
 msgid "Untitled"
 msgstr ""
@@ -180,7 +215,7 @@ msgid "Success!  Upgrade complete."
 msgstr ""
 
 #: mappress_db.php:156
-#: mappress_map.php:500
+#: mappress_map.php:518
 #: build/index_mappress_admin.js:1
 msgid "MapPress"
 msgstr ""
@@ -201,32 +236,32 @@ msgstr ""
 msgid "Your map data is up to date."
 msgstr ""
 
-#: mappress_map.php:152
+#: mappress_map.php:160
 msgid "+%d more"
 msgstr ""
 
-#: mappress_map.php:156
+#: mappress_map.php:164
 #: build/index_mappress_admin.js:1
 msgid "Edit map"
 msgstr ""
 
-#: mappress_map.php:160
+#: mappress_map.php:168
 msgid "Attach"
 msgstr ""
 
-#: mappress_map.php:174
+#: mappress_map.php:182
 msgid "Post not found"
 msgstr ""
 
-#: mappress_map.php:189
+#: mappress_map.php:188
 msgid "Post not available"
 msgstr ""
 
-#: mappress_map.php:362
+#: mappress_map.php:380
 msgid "Geocoding error: %s"
 msgstr ""
 
-#: mappress_map.php:368
+#: mappress_map.php:386
 msgid "Location"
 msgstr ""
 
@@ -234,70 +269,112 @@ msgstr ""
 msgid "Invalid lat/lng coordinate: %s,%s"
 msgstr ""
 
-#: mappress_settings.php:154
+#: mappress_settings.php:157
 msgid "Select at least one post type"
 msgstr ""
 
-#: mappress_settings.php:456
+#: mappress_settings.php:472
 #: build/index_mappress_admin.js:1
 msgid "Default"
 msgstr ""
 
-#: mappress_settings.php:486
+#: mappress_settings.php:502
 msgid "Address line "
 msgstr ""
 
-#: mappress_settings.php:487
-#: build/index_mappress_admin.js:1
+#: mappress_settings.php:503
 msgid "Latitude"
 msgstr ""
 
-#: mappress_settings.php:487
-#: build/index_mappress_admin.js:1
+#: mappress_settings.php:503
 msgid "Longitude"
 msgstr ""
 
-#: mappress_settings.php:487
+#: mappress_settings.php:503
 #: mappress_template.php:41
 #: build/index_mappress_admin.js:1
 msgid "Title"
 msgstr ""
 
-#: mappress_settings.php:487
+#: mappress_settings.php:503
 #: mappress_template.php:38
 #: build/index_mappress_admin.js:1
 msgid "Body"
 msgstr ""
 
-#: mappress_settings.php:487
+#: mappress_settings.php:503
 #: mappress_template.php:40
 #: mappress_template.php:50
 #: build/index_mappress_admin.js:1
 msgid "Icon"
 msgstr ""
 
-#: mappress_settings.php:487
+#: mappress_settings.php:503
 msgid "Zoom"
 msgstr ""
 
-#: mappress_settings.php:606
+#: mappress_settings.php:642
 msgid "Sure, I'll leave a review"
 msgstr ""
 
-#: mappress_settings.php:607
+#: mappress_settings.php:643
 msgid "Nope, maybe later"
 msgstr ""
 
-#: mappress_settings.php:608
+#: mappress_settings.php:644
 msgid "I need help using the plugin"
 msgstr ""
 
-#: mappress_settings.php:610
+#: mappress_settings.php:646
 msgid "A quick favor?"
 msgstr ""
 
-#: mappress_settings.php:611
+#: mappress_settings.php:647
 msgid "Hi, I hope you're enjoying MapPress.  Would you mind taking a moment to write a brief review?  It would mean a lot to me!"
+msgstr ""
+
+#: mappress_settings.php:703
+msgid "MapPress is now using %s.  You can change this at any time in the MapPress settings, under Mapping API."
+msgstr ""
+
+#: mappress_settings.php:714
+msgid "Switch to Mapbox GL"
+msgstr ""
+
+#: mappress_settings.php:715
+msgid "Switch your maps to Mapbox GL"
+msgstr ""
+
+#: mappress_settings.php:716
+msgid "MapPress can now draw your Mapbox maps with Mapbox GL, with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers, map styles and settings stay as they are, your Mapbox access token is used as before, and you can switch back at any time in the MapPress settings."
+msgstr ""
+
+#: mappress_settings.php:717
+msgid "Leaflet, and Mapbox maps drawn with Leaflet, will be retired soon."
+msgstr ""
+
+#: mappress_settings.php:717
+msgid "Mapbox counts usage for Mapbox GL by map loads instead of by map tiles, so please check the usage in your Mapbox account after switching."
+msgstr ""
+
+#: mappress_settings.php:721
+msgid "Switch to MapLibre GL"
+msgstr ""
+
+#: mappress_settings.php:722
+msgid "Switch your maps to MapLibre GL"
+msgstr ""
+
+#: mappress_settings.php:723
+msgid "MapPress now includes MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings stay as they are, no API key is needed, and you can switch back at any time in the MapPress settings."
+msgstr ""
+
+#: mappress_settings.php:724
+msgid "MapLibre GL is replacing Leaflet, which will be retired soon."
+msgstr ""
+
+#: mappress_settings.php:733
+msgid "Not authorized"
 msgstr ""
 
 #: mappress_template.php:37
@@ -394,6 +471,21 @@ msgstr ""
 
 #: build/index_mappress.js:1
 #: build/index_mappress_admin.js:1
+msgid "MapPress: the %1$s geocoder refused the request (error %2$s), so address search will not work. Check the access token or choose another geocoder in the MapPress settings."
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
+msgid "The Google Maps API was not loaded"
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
+msgid "A theme or plugin is preventing Google Maps from loading."
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
 msgid "Toggle fullscreen view"
 msgstr ""
 
@@ -404,82 +496,27 @@ msgstr ""
 
 #: build/index_mappress.js:1
 #: build/index_mappress_admin.js:1
-msgid "MapPress FAQ"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Get an API Key"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Leaflet library not loaded"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "A theme or plugin is preventing the Leaflet library from loading."
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Google Maps API not loaded"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "A theme or plugin is preventing Google Maps from loading."
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Google Maps API key required"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Map Error"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Map error: please see the developer console (F12 in most browsers) for details."
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Browser does not support geolocation"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Unable to get your location"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Add address, lat/lng or KML/GPX URL"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Search"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "List"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
-msgid "Map"
-msgstr ""
-
-#: build/index_mappress.js:1
-#: build/index_mappress_admin.js:1
 msgid "This basemap needs WebGL, which is disabled in this browser. Enable hardware acceleration (e.g. Chrome: Settings → System → \"Use hardware acceleration when available\"), then reload."
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
+msgid "A cookie-consent or script-optimization plugin is probably blocking it."
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
+msgid "The Leaflet library (leaflet.js) was not loaded"
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
+msgid "The MapLibre GL library (maplibre-gl.js) was not loaded"
+msgstr ""
+
+#: build/index_mappress.js:1
+#: build/index_mappress_admin.js:1
+msgid "The MapLibre GL Leaflet plugin (leaflet-maplibre-gl.js) was not loaded, or ran before leaflet.js"
 msgstr ""
 
 #: build/index_mappress.js:1
@@ -524,12 +561,16 @@ msgstr ""
 
 #: build/index_mappress.js:1
 #: build/index_mappress_admin.js:1
-msgid "Error reading KML file."
+msgid "Error reading KML or GPX file."
 msgstr ""
 
 #: build/index_mappress.js:1
 #: build/index_mappress_admin.js:1
-msgid "This may be a CORS error.  See the MapPress FAQ for help."
+msgid "If the file is on another domain, this may be a CORS restriction.  See the MapPress FAQ for help."
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Search"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -625,75 +666,31 @@ msgid "Open map library"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "None"
+msgid "Add a marker"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Add additional fields in the MapPress settings."
+msgid "Draw a line"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Media"
+msgid "Draw a shape"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Images"
+msgid "Draw a rectangle"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Video URL"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Video"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Address (for directions)"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Update lat/lng from address"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Visual"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "HTML"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "KML"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Description"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Data"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Detach"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Attach to post"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Delete"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Save"
+msgid "Draw a circle"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Create new icon"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Save"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -774,6 +771,14 @@ msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "WARNING: this will overwrite any existing maps with the same IDs"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Map"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Data"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -913,10 +918,6 @@ msgid "Mapping API"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Leaflet is free and requires no API key.  Google requires an API key."
-msgstr ""
-
-#: build/index_mappress_admin.js:1
 msgid "Get an Access Token"
 msgstr ""
 
@@ -969,6 +970,10 @@ msgid "Enter an access token to use the LocationIQ geocoder."
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Get an API Key"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Google API key"
 msgstr ""
 
@@ -1014,6 +1019,10 @@ msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Automatic display"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "None"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1197,11 +1206,11 @@ msgid "Distance to last search"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Include KML POIs in list"
+msgid "KML"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Directions text"
+msgid "Include KML POIs in list"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1233,6 +1242,10 @@ msgid "Select"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Delete"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Name"
 msgstr ""
 
@@ -1249,7 +1262,15 @@ msgid "Value"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Parent"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Values"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Directions text"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1309,11 +1330,19 @@ msgid "Max zoom"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Disable clustering at this zoom"
+msgid "Highest zoom level for clustering"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Auto"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Cluster radius"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Default is 80, range is 20 to 200.  A smaller radius gives more clusters with fewer markers in each."
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1325,11 +1354,11 @@ msgid "Split up POIs at the same location"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Coverage"
+msgid "Spiderfy options"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Show cluster bounds on hover"
+msgid "Line color"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1529,6 +1558,10 @@ msgid "Exclude slugs"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Only show values used on the map"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Show separately"
 msgstr ""
 
@@ -1554,6 +1587,10 @@ msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Popups"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "List"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1785,6 +1822,14 @@ msgid "Insert into post"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Detach"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Attach to post"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Copy"
 msgstr ""
 
@@ -1889,6 +1934,26 @@ msgid "Visitors filter by category or tag"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Water"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Land"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Parks"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Roads"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Buildings"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "URL returned %s"
 msgstr ""
 
@@ -1902,6 +1967,10 @@ msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Please upgrade to MapPress Pro to use custom styles"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Styler"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1934,6 +2003,66 @@ msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Style Type"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Colors are not used with Night."
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Colors are not used with Mono."
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Base"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Night"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Tone"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Muted"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Mono"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Labels"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Points of interest"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Google API Key"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "(credit card required)"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Google requires an API key to use Google Maps."
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "A $200 monthly usage credit means it's free for most sites"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Enter your API key here"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1985,11 +2114,15 @@ msgid "For more info:"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "MapPress FAQ"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Need some help?"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Support forum"
+msgid "WordPress.org support forum"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -1997,11 +2130,19 @@ msgid "Contact"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
+msgid "Please include your site info with a support request:"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
+msgid "Site Health info"
+msgstr ""
+
+#: build/index_mappress_admin.js:1
 msgid "Please Choose a Mapping API"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "MapPress supports both Leaflet and Google mapping APIs."
+msgid "MapLibre GL is free and needs no API key.  Google needs an API key."
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -2038,50 +2179,6 @@ msgstr ""
 
 #: build/index_mappress_admin.js:1
 msgid "Welcome to MapPress!"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Google API Key"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "(credit card required)"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Google requires an API key to use Google Maps."
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "A $200 monthly usage credit means it's free for most sites"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Enter your API key here"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Sign up with Mapbox"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "(optional - credit card required)"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Mapbox makes Leaflet even better, with great-looking map tiles, styled maps, and a powerful geocoder."
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "A generous monthly usage credit means it's free for most sites."
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Get Mapbox Access Token"
-msgstr ""
-
-#: build/index_mappress_admin.js:1
-msgid "Enter your access token here"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
@@ -2149,9 +2246,29 @@ msgid "Reset template to default"
 msgstr ""
 
 #: build/index_mappress_admin.js:1
-msgid "Reset"
+msgid "Editor"
 msgstr ""
 
-#: build/index_mappress_admin.js:1
-msgid "Editor"
+#: lib/maplibre/maplibre-gl.js:42
+msgid "=="
+msgstr ""
+
+#: lib/maplibre/maplibre-gl.js:42
+msgid "!="
+msgstr ""
+
+#: lib/maplibre/maplibre-gl.js:42
+msgid "<"
+msgstr ""
+
+#: lib/maplibre/maplibre-gl.js:42
+msgid ">"
+msgstr ""
+
+#: lib/maplibre/maplibre-gl.js:42
+msgid "<="
+msgstr ""
+
+#: lib/maplibre/maplibre-gl.js:42
+msgid ">="
 msgstr ""

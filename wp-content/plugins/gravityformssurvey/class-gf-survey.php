@@ -781,13 +781,12 @@ class GFSurvey extends GFAddOn {
 			$full_tag       = $match[0];
 			$options_string = isset( $match[1] ) ? $match[1] : '';
 			$options        = shortcode_parse_atts( $options_string );
-			extract(
-				shortcode_atts(
-					array(
-						'id' => 0,
-					), $options
-				)
+			$atts = shortcode_atts(
+				array(
+					'id' => 0,
+				), $options
 			);
+			$id = $atts['id'];
 			if ( 0 == $id ) {
 				continue;
 			}
@@ -1009,8 +1008,6 @@ class GFSurvey extends GFAddOn {
 			switch ( $field->inputType ) {
 				case 'radio' :
 				case 'select' :
-					return RGFormsModel::get_choice_text( $field, $value );
-
 				case 'checkbox' :
 					if ( is_array( $value ) ) {
 						foreach ( $value as &$choice ) {
@@ -1198,9 +1195,7 @@ class GFSurvey extends GFAddOn {
 							type="checkbox"
 							onclick="SetFieldProperty('gsurveyLikertEnableScoring', this.checked); jQuery('#gsurvey-likert-columns-container').toggleClass('gsurvey-likert-scoring-enabled');"
 						/>
-						<label class="inline gfield_value_label" for="gsurvey-likert-enable-scoring">
-							<?php esc_html_e( 'Enable Scoring', 'gravityformssurvey' ); ?>
-						</label> <?php gform_tooltip( 'gsurvey_likert_enable_scoring' ); ?>
+						<label class="inline gfield_value_label" for="gsurvey-likert-enable-scoring"><?php esc_html_e( 'Enable Scoring', 'gravityformssurvey' ); ?><?php gform_tooltip( 'gsurvey_likert_enable_scoring' ); ?></label>
 					</div>
 				</div>
 
@@ -1253,8 +1248,8 @@ class GFSurvey extends GFAddOn {
 				'key'   => 'gcontacts_contact_id',
 				'value' => $contact_id,
 			);
-			$form_ids                           = array();
-			$forms                              = GFFormsModel::get_forms( true );
+			$form_ids = array();
+			$forms    = GFFormsModel::get_forms( true );
 			foreach ( $forms as $form ) {
 				$form_meta     = GFFormsModel::get_form_meta( $form->id );
 				$survey_fields = GFCommon::get_fields_by_type( $form_meta, array( 'survey' ) );
@@ -1266,7 +1261,7 @@ class GFSurvey extends GFAddOn {
 			if ( empty( $form_ids ) ) {
 				return;
 			}
-			$entries                   = GFAPI::get_entries( $form_ids, $search_criteria );
+			$entries = GFAPI::get_entries( $form_ids, $search_criteria );
 
 			if ( empty( $entries ) ) :
 				esc_html_e( 'This contact has not submitted any survey entries yet.', 'gravityformssurvey' );
@@ -1292,10 +1287,10 @@ class GFSurvey extends GFAddOn {
 						foreach ( $entries as $entry ) {
 							$form_id    = $entry['form_id'];
 							$form       = GFFormsModel::get_form_meta( $form_id );
-							$form_title = rgar( $form, 'title' );
+							$form_title = esc_html( rgar( $form, 'title' ) );
 							$entry_id   = $entry['id'];
 							$entry_date = GFCommon::format_date( rgar( $entry, 'date_created' ), false );
-							$entry_url  = admin_url( "admin.php?page=gf_entries&view=entry&id={$form_id}&lid={$entry_id}" );
+							$entry_url  = esc_url( admin_url( "admin.php?page=gf_entries&view=entry&id={$form_id}&lid={$entry_id}" ) );
 
 							?>
 							<tr>

@@ -33,6 +33,7 @@ class MetaFlexSlider extends MetaSlider
         add_filter('metaslider_flex_slider_parameters', array( $this, 'manage_tabindex' ), 99, 3);
         add_filter('metaslider_flex_slider_parameters', array( $this, 'manage_aria_hidden_accessibility' ), 99, 3);
         add_filter('metaslider_flex_slider_parameters', array( $this, 'manage_aria_current' ), 99, 3);
+        add_filter('metaslider_flex_slider_parameters', array( $this, 'manage_slide_accessibility' ), 99, 3);
         add_filter('metaslider_flex_slider_parameters', array( $this, 'arrows_accessibility' ), 10, 3);
         add_filter('metaslider_flex_slider_parameters', array( $this, 'manage_progress_bar' ), 99, 3);
         add_filter('metaslider_flex_slider_parameters', array( $this, 'manage_tabbed_slider' ), 99, 3);
@@ -107,6 +108,8 @@ class MetaFlexSlider extends MetaSlider
     /**
      * Adjust the slider parameters so they're comparible with the carousel mode
      *
+     * @since 3.114.1 Copied slides for the continuous loop are hidden from screen readers
+     *
      * @param array   $options   Slider options
      * @param integer $slider_id Slider ID
      * @return array $options
@@ -130,7 +133,7 @@ class MetaFlexSlider extends MetaSlider
                     $options['start'] = isset($options['start']) ? $options['start'] : array();
                     $options['start'] = array_merge($options['start'], array("
                         var ul = $('#metaslider_" . $slider_id . " .slides');
-                        ul.find('li').clone(true).appendTo(ul);
+                        ul.find('li').clone(true).addClass('clone').attr('aria-hidden', 'true').appendTo(ul);
                     "));
                 }
                 
@@ -248,6 +251,8 @@ class MetaFlexSlider extends MetaSlider
     /**
      * Return css to ensure our slides are rendered correctly in the carousel
      *
+     * @since 3.114.1 The continuous loop pauses while keyboard focus is inside it
+     *
      * @param string  $css       Css
      * @param array   $settings  Css settings
      * @param integer $slider_id SliderID
@@ -302,6 +307,9 @@ class MetaFlexSlider extends MetaSlider
                         width: calc(var(--ms-slide-width) * " . $double . ") !important;
                     }
                     {$pause_on_hover}
+                    #metaslider_{$slider_id}.flexslider .slides:has(:focus-visible) {
+                        animation-play-state: paused;
+                    }
                 ";
             }
         }
@@ -512,6 +520,7 @@ class MetaFlexSlider extends MetaSlider
                         }";
                 }
 
+                $this->initialized_by_custom_js = true;
                 $js .= "
                 var ms_deviceType = function () {
                     let device = '';
@@ -560,6 +569,8 @@ class MetaFlexSlider extends MetaSlider
     /**
      * Add JavaScript for tabindex
      *
+     * @since 3.114.1 Carousel links in view stay reachable, and controls get their tabindex back when a hidden slideshow shows
+     *
      * @param array $options SLide options
      * @param integer $slider_id Slider ID
      * @param array $settings Slide settings
@@ -572,6 +583,10 @@ class MetaFlexSlider extends MetaSlider
         }
 
         if (isset($settings['tabIndex']) && 'true' == $settings['tabIndex']) {
+            // A continuous loop keeps moving, so its slide links are left alone
+            $is_loop = isset($settings['carouselMode'], $settings['infiniteLoop'])
+                && 'true' == $settings['carouselMode'] && 'true' == $settings['infiniteLoop'];
+
             $options['start'] = isset($options['start']) ? $options['start'] : array();
             $options['start'] = array_merge(
                 $options['start'],
@@ -579,29 +594,62 @@ class MetaFlexSlider extends MetaSlider
                     "
                     // Wait for DOM to be ready and FlexSlider to render controls
                     setTimeout(function() {
-                        var nav = $('#metaslider_" . $slider_id . " .flex-control-nav');
+                        var nav = slider.find('.flex-control-nav');
                         if (nav.length) {
                             nav.attr('role', 'tablist');
                         }
 
                         function updateSliderTabindex() {
-                            var slider_ = $('#metaslider_" . $slider_id . "');
-                            var isSliderHidden = slider_.closest('[aria-hidden=\"true\"]').length > 0 || 
-                                                slider_.is('[aria-hidden=\"true\"]') || 
-                                                !slider_.is(':visible');
+                            var isSliderHidden = slider.closest('[aria-hidden=\"true\"]').length > 0 || 
+                                                !slider.is(':visible');
                             
                             if (isSliderHidden) {
-                                slider_.find('a, button, [tabindex]').attr('tabindex', '-1');
-                            } else {
-                                slider_.find('.slides li[aria-hidden=\"true\"] a, .slides li[aria-hidden=\"true\"] button, .slides li[aria-hidden=\"true\"] [tabindex]').attr('tabindex', '-1');
-                                slider_.find('.slides li.clone a, .slides li.clone button, .slides li.clone [tabindex]').attr('tabindex', '-1');
-                                slider_.find('.flex-control-nav a:not(.flex-active)').attr('tabindex', '-1');
-                                slider_.find('.flex-control-nav a.flex-active').removeAttr('tabindex');
-                                slider_.find('.slides li:not(.flex-active-slide):not([aria-hidden=\"true\"]):not(.clone) a').attr('tabindex', '-1');
-                                slider_.find('.slides li.flex-active-slide:not([aria-hidden=\"true\"]):not(.clone) a').removeAttr('tabindex');
+                                // Remember each tabindex so it can be put back when the slideshow shows
+                                slider.find('a, button, [tabindex]').each(function() {
+                                    var el = $(this);
+                                    if (el.attr('data-ms-hidden-tabindex') === undefined) {
+                                        el.attr('data-ms-hidden-tabindex', el.attr('tabindex') || '');
+                                    }
+                                }).attr('tabindex', '-1');
+                                return;
                             }
+
+                            slider.find('[data-ms-hidden-tabindex]').each(function() {
+                                var el = $(this);
+                                var tabindex = el.attr('data-ms-hidden-tabindex');
+                                el.removeAttr('data-ms-hidden-tabindex');
+                                if (tabindex === '') {
+                                    el.removeAttr('tabindex');
+                                } else {
+                                    el.attr('tabindex', tabindex);
+                                }
+                            });
+                            slider.find('.slides li[aria-hidden=\"true\"] a, .slides li[aria-hidden=\"true\"] button, .slides li[aria-hidden=\"true\"] [tabindex]').attr('tabindex', '-1');
+                            slider.find('.slides li.clone a, .slides li.clone button, .slides li.clone [tabindex]').attr('tabindex', '-1');
+                            slider.find('.flex-control-nav a:not(.flex-active)').attr('tabindex', '-1');
+                            slider.find('.flex-control-nav a.flex-active').removeAttr('tabindex');
+
+                            if (" . ( $is_loop ? 'true' : 'false' ) . ") {
+                                return;
+                            }
+
+                            // A one-slide slideshow gets the plain element here, with no vars
+                            if ((slider.vars || {}).itemWidth > 0) {
+                                // Carousels show several slides at once, so use what is inside the visible area
+                                var area = (slider.viewport && slider.viewport.length ? slider.viewport : slider)[0].getBoundingClientRect();
+                                slider.find('.slides > li:not(.clone)').each(function() {
+                                    var box = this.getBoundingClientRect();
+                                    var inView = box.right > area.left + 1 && box.left < area.right - 1;
+                                    $(this).find('a').attr('tabindex', inView ? null : '-1');
+                                });
+                                return;
+                            }
+
+                            slider.find('.slides li:not(.flex-active-slide):not([aria-hidden=\"true\"]):not(.clone) a').attr('tabindex', '-1');
+                            slider.find('.slides li.flex-active-slide:not([aria-hidden=\"true\"]):not(.clone) a').removeAttr('tabindex');
                         }
 
+                        slider.msUpdateTabindex = updateSliderTabindex;
                         updateSliderTabindex();
 
                         if (typeof MutationObserver !== 'undefined') {
@@ -621,7 +669,7 @@ class MetaFlexSlider extends MetaSlider
                                 }
                             });
 
-                            var targetNode = $('#metaslider_" . $slider_id . "')[0];
+                            var targetNode = slider[0];
                             if (targetNode) {
                                 observer.observe(targetNode, { 
                                     attributes: true, 
@@ -648,25 +696,8 @@ class MetaFlexSlider extends MetaSlider
                 array(
                     "
                     // Update tabindex after slide change, respecting aria-hidden state
-                    var slider_ = $('#metaslider_" . $slider_id . "');
-                    var isSliderHidden = slider_.closest('[aria-hidden=\"true\"]').length > 0 || 
-                                    slider_.is('[aria-hidden=\"true\"]') || 
-                                    !slider_.is(':visible');
-
-                    if (!isSliderHidden) {
-                        // Disable focusable elements in slides with aria-hidden='true'
-                        slider_.find('.slides li[aria-hidden=\"true\"] a, .slides li[aria-hidden=\"true\"] button, .slides li[aria-hidden=\"true\"] [tabindex]').attr('tabindex', '-1');
-                        
-                        // Disable focusable elements in cloned slides
-                        slider_.find('.slides li.clone a, .slides li.clone button, .slides li.clone [tabindex]').attr('tabindex', '-1');
-                        
-                        // Normal focus management for navigation
-                        slider_.find('.flex-control-nav a.flex-active').removeAttr('tabindex');
-                        slider_.find('.flex-control-nav a:not(.flex-active)').attr('tabindex', '-1');
-                        
-                        // Only allow focus on active slide that's not aria-hidden or cloned
-                        slider_.find('.slides li:not(.flex-active-slide):not([aria-hidden=\"true\"]):not(.clone) a').attr('tabindex', '-1');
-                        slider_.find('.slides li.flex-active-slide:not([aria-hidden=\"true\"]):not(.clone) a').removeAttr('tabindex');
+                    if (typeof slider.msUpdateTabindex === 'function') {
+                        slider.msUpdateTabindex();
                     }
                     "
                 )
@@ -678,6 +709,8 @@ class MetaFlexSlider extends MetaSlider
 
     /**
      * Fix accessibility issues with aria-hidden elements containing focusable descendants
+     *
+     * @since 3.114.1 Links get their tabindex back when their slide is shown again
      *
      * @param array $options SLide options
      * @param integer $slider_id Slider ID
@@ -697,14 +730,27 @@ class MetaFlexSlider extends MetaSlider
                 "
                 // Function to disable focusable elements in aria-hidden slides
                 function disableAriaHiddenFocusableElements() {
-                    var slider_ = $('#metaslider_" . $slider_id . "');
-                    
-                    // Disable focusable elements in slides with aria-hidden='true'
-                    slider_.find('.slides li[aria-hidden=\"true\"] a, .slides li[aria-hidden=\"true\"] button, .slides li[aria-hidden=\"true\"] input, .slides li[aria-hidden=\"true\"] select, .slides li[aria-hidden=\"true\"] textarea, .slides li[aria-hidden=\"true\"] [tabindex]:not([tabindex=\"-1\"])').attr('tabindex', '-1');
-                    
-                    // Disable focusable elements in cloned slides (these should never be focusable)
-                    slider_.find('.slides li.clone a, .slides li.clone button, .slides li.clone input, .slides li.clone select, .slides li.clone textarea, .slides li.clone [tabindex]:not([tabindex=\"-1\"])').attr('tabindex', '-1');
+                    // Give back the tabindex we took away once a slide is shown again, unless the whole slideshow is hidden
+                    var sliderHidden = slider.closest('[aria-hidden=\"true\"]').length > 0 || !slider.is(':visible');
+                    !sliderHidden && slider.find('.slides li:not([aria-hidden=\"true\"]):not(.clone) [data-ms-aria-tabindex]').each(function() {
+                        var el = $(this);
+                        var tabindex = el.attr('data-ms-aria-tabindex');
+                        el.removeAttr('data-ms-aria-tabindex');
+                        if (tabindex === '') {
+                            el.removeAttr('tabindex');
+                        } else {
+                            el.attr('tabindex', tabindex);
+                        }
+                    });
+
+                    // Disable focusable elements in hidden and cloned slides
+                    slider.find('.slides li[aria-hidden=\"true\"], .slides li.clone').find('a, button, input, select, textarea, [tabindex]').not('[tabindex=\"-1\"]').each(function() {
+                        var el = $(this);
+                        el.attr('data-ms-aria-tabindex', el.attr('tabindex') || '').attr('tabindex', '-1');
+                    });
                 }
+
+                slider.msDisableHiddenFocus = disableAriaHiddenFocusableElements;
                 
                 // Initial setup
                 disableAriaHiddenFocusableElements();
@@ -734,7 +780,7 @@ class MetaFlexSlider extends MetaSlider
                         }
                     });
                     
-                    var targetNode = $('#metaslider_" . $slider_id . "')[0];
+                    var targetNode = slider[0];
                     if (targetNode) {
                         ariaObserver.observe(targetNode, { 
                             attributes: true, 
@@ -754,13 +800,9 @@ class MetaFlexSlider extends MetaSlider
             array(
                 "
                 // Re-disable focusable elements after slide transitions
-                var slider_ = $('#metaslider_" . $slider_id . "');
-                
-                // Disable focusable elements in slides with aria-hidden='true'
-                slider_.find('.slides li[aria-hidden=\"true\"] a, .slides li[aria-hidden=\"true\"] button, .slides li[aria-hidden=\"true\"] input, .slides li[aria-hidden=\"true\"] select, .slides li[aria-hidden=\"true\"] textarea, .slides li[aria-hidden=\"true\"] [tabindex]:not([tabindex=\"-1\"])').attr('tabindex', '-1');
-                
-                // Disable focusable elements in cloned slides
-                slider_.find('.slides li.clone a, .slides li.clone button, .slides li.clone input, .slides li.clone select, .slides li.clone textarea, .slides li.clone [tabindex]:not([tabindex=\"-1\"])').attr('tabindex', '-1');
+                if (typeof slider.msDisableHiddenFocus === 'function') {
+                    slider.msDisableHiddenFocus();
+                }
                 "
             )
         );
@@ -785,8 +827,8 @@ class MetaFlexSlider extends MetaSlider
                 $options['start'],
                 array(
                     "
-                    $('#metaslider_" . $slider_id . " .flex-control-nav a.flex-active').attr('aria-current', 'true');
-                    $('#metaslider_" . $slider_id . " .flex-control-nav a:not(.flex-active)').removeAttr('aria-current');
+                    slider.find('.flex-control-nav a.flex-active').attr('aria-current', 'true');
+                    slider.find('.flex-control-nav a:not(.flex-active)').removeAttr('aria-current');
                     "
                 )
             );
@@ -795,12 +837,98 @@ class MetaFlexSlider extends MetaSlider
                 $options['after'],
                 array(
                     "
-                    $('#metaslider_" . $slider_id . " .flex-control-nav a.flex-active').attr('aria-current', 'true');
-                    $('#metaslider_" . $slider_id . " .flex-control-nav a:not(.flex-active)').removeAttr('aria-current');
+                    slider.find('.flex-control-nav a.flex-active').attr('aria-current', 'true');
+                    slider.find('.flex-control-nav a:not(.flex-active)').removeAttr('aria-current');
                     "
                 )
             );
         }
+        return $options;
+    }
+
+    /**
+     * Name each slide for screen readers, and give the dots the right role and state
+     *
+     * @since 3.114.1
+     *
+     * @param array   $options   Slide options
+     * @param integer $slider_id Slider ID
+     * @param array   $settings  Slide settings
+     * @return array
+     */
+    public function manage_slide_accessibility($options, $slider_id, $settings)
+    {
+        // "Tabindex For Navigation" makes the dots a tab list, otherwise they are plain links
+        $dots_are_tabs = isset($settings['tabIndex']) && 'true' == $settings['tabIndex'];
+        $aria_live = isset($settings['ariaLive']) && 'true' == $settings['ariaLive'];
+        /* translators: 1: slide number, 2: number of slides */
+        $slide_label = __('%1$s of %2$s', 'ml-slider');
+
+        $options['start'] = isset($options['start']) ? $options['start'] : array();
+        $options['start'] = array_merge(
+            $options['start'],
+            array(
+                "
+                var ms_slides = slider.find('.slides > li:not(.clone)');
+                ms_slides.each(function(index) {
+                    var li = $(this);
+                    if (!li.attr('role')) {
+                        li.attr('role', 'group');
+                    }
+                    if (!li.attr('aria-label') && !li.attr('aria-labelledby')) {
+                        li.attr('aria-label', '" . esc_js($slide_label) . "'.replace('%1\$s', index + 1).replace('%2\$s', ms_slides.length));
+                    }
+                });
+
+                slider.msSyncDots = function() {
+                    var dots = slider.find('.flex-control-nav li > a');
+                    if (" . ($dots_are_tabs ? 'true' : 'false') . ") {
+                        dots.each(function() {
+                            $(this).attr('aria-selected', $(this).hasClass('flex-active') ? 'true' : 'false');
+                        });
+                    } else {
+                        dots.removeAttr('role').parent('li').removeAttr('role');
+                        dots.filter('.flex-active').attr('aria-current', 'true');
+                        dots.not('.flex-active').removeAttr('aria-current');
+                    }
+                    " . ($aria_live ? "slider.find('ul.slides').attr('aria-live', slider.playing ? 'off' : 'polite');" : '') . "
+                };
+                slider.msSyncDots();
+                "
+                . ($dots_are_tabs ? "
+                /* Arrow keys move between the tabs, keyup is stopped so the slideshow's own key handler does not move it twice */
+                slider.find('.flex-control-nav').on('keydown keyup', 'li > a', function(e) {
+                    var keys = {35: 'end', 36: 'home', 37: 'prev', 39: 'next'};
+                    if (!keys[e.keyCode]) {
+                        return;
+                    }
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (e.type === 'keyup') {
+                        return;
+                    }
+                    var dots = slider.find('.flex-control-nav li > a');
+                    var index = dots.index(this);
+                    var target = keys[e.keyCode] === 'home' ? 0 : keys[e.keyCode] === 'end' ? dots.length - 1 : index + (keys[e.keyCode] === 'next' ? 1 : -1);
+                    target = (target + dots.length) % dots.length;
+                    dots.eq(target).removeAttr('tabindex').trigger('focus').trigger('click');
+                });
+                " : '')
+            )
+        );
+
+        $options['after'] = isset($options['after']) ? $options['after'] : array();
+        $options['after'] = array_merge(
+            $options['after'],
+            array(
+                "
+                if (typeof slider.msSyncDots === 'function') {
+                    slider.msSyncDots();
+                }
+                "
+            )
+        );
+
         return $options;
     }
 
@@ -906,6 +1034,8 @@ class MetaFlexSlider extends MetaSlider
 
     /**
      * Change button to play icon when autoplay is disabled
+     *
+     * @since 3.114.1 The button's label follows its state after any pause, and only this slideshow's button is changed
      */
     public function manage_pausePlay_button($options, $slider_id, $settings)
     {
@@ -931,10 +1061,10 @@ class MetaFlexSlider extends MetaSlider
 
             // Autoplay is enabled
             if ($settings['autoPlay'] === 'false') {
-                $script = "$('.flex-pauseplay a').removeClass('flex-pause').addClass('flex-play');";
+                $script = "slider.find('.flex-pauseplay a').removeClass('flex-pause').addClass('flex-play');";
         
                 if ($showPlayText && !empty($settings['playText'])) {
-                    $script .= "$('.flex-pauseplay a').text('" . esc_js($settings['playText']) . "');";
+                    $script .= "slider.find('.flex-pauseplay a').text('" . esc_js($settings['playText']) . "');";
                 }
             
                 $options['start'] = array_merge($options['start'], [$script]);
@@ -942,13 +1072,13 @@ class MetaFlexSlider extends MetaSlider
 
             // aria-live management
             $ariaLive    = isset( $settings['ariaLive'] ) && $settings['ariaLive'] == 'true' ? true : false;
-            $ariaLiveOn  = $ariaLive ? "$('#metaslider_" . $slider_id . " ul.slides').attr('aria-live', 'polite');" : "";
-            $ariaLiveOff = $ariaLive ? "$('#metaslider_" . $slider_id . " ul.slides').attr('aria-live', 'off');" : "";
+            $ariaLiveOn  = $ariaLive ? "slider.find('ul.slides').attr('aria-live', 'polite');" : "";
+            $ariaLiveOff = $ariaLive ? "slider.find('ul.slides').attr('aria-live', 'off');" : "";
 
             // Add aria-label attribute
             $options['start'] = array_merge($options['start'], array(
                 "var ms_pause_play_sync = function() {
-                    var pausePlayBtn = $('#metaslider_" . $slider_id . " .flex-pauseplay a');
+                    var pausePlayBtn = slider.find('.flex-pauseplay a');
                     if (pausePlayBtn.hasClass('flex-pause')) {
                         pausePlayBtn.attr('aria-label', '" . esc_js($pauseText) . "');
                         {$ariaLiveOff}
@@ -958,12 +1088,18 @@ class MetaFlexSlider extends MetaSlider
                     }
                 };
                 ms_pause_play_sync();
-                
-                $('#metaslider_" . $slider_id . " .flex-pauseplay a').on('click', function() {
-                    setTimeout(function() {
-                        ms_pause_play_sync();
-                    }, 100);
-                });"
+
+                /* Arrows, dots and keys also pause the slideshow, so follow the button's own state */
+                var ms_pause_play_btn = slider.find('.flex-pauseplay a');
+                if (ms_pause_play_btn.length && typeof MutationObserver !== 'undefined') {
+                    new MutationObserver(ms_pause_play_sync).observe(ms_pause_play_btn[0], { attributes: true, attributeFilter: ['class'] });
+                } else {
+                    ms_pause_play_btn.on('click', function() {
+                        setTimeout(function() {
+                            ms_pause_play_sync();
+                        }, 100);
+                    });
+                }"
             ));
         }
         

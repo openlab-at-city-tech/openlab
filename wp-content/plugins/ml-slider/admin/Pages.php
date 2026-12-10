@@ -105,6 +105,7 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
      *
      * @since 3.112.0-beta.4 Localized unsplashImageQuality/pixabayImageQuality/pixabayVideoQuality (#2365)
      * @since 3.114.1 Localized request_nonce, loading and usage_error for the "View Usage" window (#2613)
+     * @since 3.115.0 Registers select2 as metaslider-select2 for slide types that need it (#2619)
      */
     public function load_javascript()
     {
@@ -115,7 +116,7 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
         wp_register_script(
             'metaslider-admin-script', 
             METASLIDER_ADMIN_URL . 'assets/dist/js/admin.js', 
-            array('jquery', 'plupload-all', 'metaslider-wp-color-picker'), 
+            array('jquery', 'plupload-all', 'metaslider-wp-color-picker', 'wp-a11y'), 
             METASLIDER_ASSETS_VERSION, 
             true
         );
@@ -161,6 +162,10 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
             'restore_language' => esc_html__("Undo", "ml-slider"),
             'restored_language' => esc_html__("Slide restored", "ml-slider"),
             'deleted_language' => esc_html__("Slide deleted", "ml-slider"),
+            'trashed_language' => esc_html__("Slide moved to trash. Press Undo to restore it.", "ml-slider"),
+            'shortcode_copied_language' => esc_html__("Shortcode copied", "ml-slider"),
+            /* translators: %d: number of demos */
+            'quickstart_results_language' => esc_html__("Demos found: %d", "ml-slider"),
             'success_language' => esc_html__("Success", "ml-slider"),
             'copied_language' => esc_html__("Item was copied to your clipboard", "ml-slider"),
             'creating_slideshow_language' => esc_html__("Creating slideshow...", "ml-slider"),
@@ -216,6 +221,10 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
             'mobile_settings' => !isset($global_settings['mobileSettings']) || (isset($global_settings['mobileSettings']) && $global_settings['mobileSettings'] === true)
         ));
         wp_enqueue_script('metaslider-admin-script');
+
+        // Registered only: slide types (here and in Pro) add it as a dependency so a single copy loads
+        wp_register_script('metaslider-select2', METASLIDER_ADMIN_ASSETS_URL . 'vendor/select2/select2.min.js', array('jquery'), '4.0.13', true);
+
         do_action('metaslider_register_admin_scripts');
 
         // Javascript translations
@@ -229,7 +238,7 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
 
         // Register components and add support for the REST API / Admin AJAX
         do_action('metaslider_register_admin_components');
-        wp_register_script('metaslider-admin-components', METASLIDER_ADMIN_URL . 'assets/dist/js/app' . metaslider_asset_suffix() . '.js', array('jquery','wp-i18n'), METASLIDER_ASSETS_VERSION, true);
+        wp_register_script('metaslider-admin-components', METASLIDER_ADMIN_URL . 'assets/dist/js/app' . metaslider_asset_suffix() . '.js', array('jquery','wp-i18n','wp-a11y'), METASLIDER_ASSETS_VERSION, true);
 
         // Check if rest is available
         $is_rest_enabled = $this->is_rest_enabled();
@@ -279,9 +288,13 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
 
     /**
      * Loads in custom styling
+     *
+     * @since 3.115.0 Registers the select2 styles as metaslider-select2 (#2619)
      */
     public function load_styles()
     {
+        wp_register_style('metaslider-select2', METASLIDER_ADMIN_ASSETS_URL . 'vendor/select2/select2.min.css', array(), '4.0.13');
+
         wp_enqueue_style('metaslider-shepherd-css', METASLIDER_ADMIN_URL . 'assets/tether-shepherd/dist/css/shepherd-theme-arrows.css', false, METASLIDER_ASSETS_VERSION);
         wp_enqueue_style('metaslider-admin-styles', METASLIDER_ADMIN_URL . 'assets/dist/css/admin.css', false, METASLIDER_ASSETS_VERSION);
 
@@ -304,12 +317,16 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
     /**
      * Method to add pages
      *
-     * @param string $title  - The title of the page
-     * @param string $slug   - The slug used for the page
-     * @param string $parent - Setting a parent will make this page a submenu item
+     * @since 3.115.0 Added $menu_title.
+     *
+     * @param string $title      - The title of the page
+     * @param string $slug       - The slug used for the page
+     * @param string $parent     - Setting a parent will make this page a submenu item
+     * @param string $menu_title - Menu label, which may hold HTML such as a badge; defaults to $title
      */
-    public function add_page($title, $slug = '', $parent = '')
+    public function add_page($title, $slug = '', $parent = '', $menu_title = '')
     {
+        $menu_title = '' === $menu_title ? $title : $menu_title;
         $slug = ('' == $slug) ? sanitize_title($title) : $slug;
         $method = 'render_' . str_replace("-", "_", $slug) . '_page';
         if (!method_exists($this, $method)) {
@@ -320,7 +337,7 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
 
         $dashboard_icon = 'data:image/svg+xml;base64,' . base64_encode(file_get_contents(dirname(__FILE__) . '/assets/metaslider-white.svg'));
 
-        $page = ('' == $parent) ? add_menu_page($title, $title, $capability, $slug, array($this, $method), $dashboard_icon) : add_submenu_page($parent, $title, $title, $capability, $slug, array($this, $method));
+        $page = ('' == $parent) ? add_menu_page($title, $menu_title, $capability, $slug, array($this, $method), $dashboard_icon) : add_submenu_page($parent, $title, $menu_title, $capability, $slug, array($this, $method));
 
         // Load assets on all pages
         add_action('load-' . $page, array($this, 'fix_conflicts'));
@@ -385,6 +402,19 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
         do_action('metaslider_admin_notices');
 
         include METASLIDER_PATH . "admin/views/pages/settings.php";
+    }
+
+    /**
+     * Render the "Import from other plugins" page.
+     *
+     * @since 3.115.0
+     */
+    public function render_metaslider_import_page()
+    {
+        do_action('metaslider_admin_notices');
+
+        include METASLIDER_PATH . "admin/views/pages/parts/toolbar.php";
+        include METASLIDER_PATH . "admin/views/pages/import.php";
     }
 
     /**

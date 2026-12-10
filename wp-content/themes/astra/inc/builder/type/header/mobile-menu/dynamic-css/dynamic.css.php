@@ -118,7 +118,7 @@ function astra_hb_mobile_menu_dynamic_css( $dynamic_css, $dynamic_css_filtered =
 		$selector . ' .main-header-menu .menu-item > .ast-menu-toggle' => array(
 			'color' => $menu_resp_color_desktop,
 		),
-		$selector . ' .menu-link:hover, ' . $selector . ' .main-header-menu > .menu-item:hover > .menu-link, ' . $selector . ' .inline-on-mobile .ast-menu-toggle:hover, ' . $selector . ' .inline-on-mobile .main-header-menu > .menu-item:hover > .ast-menu-toggle' => array(
+		$selector . ' .menu-link:hover, ' . $selector . ' .main-header-menu > .menu-item:hover > .menu-link, ' . $selector . ' .inline-on-mobile .ast-menu-toggle:hover, ' . $selector . ' .inline-on-mobile .main-header-menu > .menu-item:hover > .ast-menu-toggle, ' . $selector . ' .main-header-menu .menu-item:hover > .menu-link, ' . $selector . ' .main-header-menu .sub-menu .menu-item:hover > .menu-link' => array(
 			'color'      => $menu_resp_color_hover_desktop,
 			'background' => $menu_resp_bg_color_hover_desktop,
 		),
@@ -174,7 +174,7 @@ function astra_hb_mobile_menu_dynamic_css( $dynamic_css, $dynamic_css_filtered =
 		$selector . ' .main-header-menu .menu-item > .ast-menu-toggle' => array(
 			'color' => $menu_resp_color_tablet,
 		),
-		$selector . ' .menu-link:hover, ' . $selector . ' .main-header-menu > .menu-item:hover > .menu-link, ' . $selector . ' .inline-on-mobile .ast-menu-toggle:hover, ' . $selector . ' .inline-on-mobile .main-header-menu > .menu-item:hover > .ast-menu-toggle' => array(
+		$selector . ' .menu-link:hover, ' . $selector . ' .main-header-menu > .menu-item:hover > .menu-link, ' . $selector . ' .inline-on-mobile .ast-menu-toggle:hover, ' . $selector . ' .inline-on-mobile .main-header-menu > .menu-item:hover > .ast-menu-toggle, ' . $selector . ' .main-header-menu .menu-item:hover > .menu-link, ' . $selector . ' .main-header-menu .sub-menu .menu-item:hover > .menu-link' => array(
 			'color'      => $menu_resp_color_hover_tablet,
 			'background' => $menu_resp_bg_color_hover_tablet,
 		),
@@ -226,7 +226,7 @@ function astra_hb_mobile_menu_dynamic_css( $dynamic_css, $dynamic_css_filtered =
 		$selector . ' .main-header-menu .menu-item  > .ast-menu-toggle' => array(
 			'color' => $menu_resp_color_mobile,
 		),
-		$selector . ' .menu-link:hover, ' . $selector . ' .main-header-menu > .menu-item:hover > .menu-link, ' . $selector . ' .inline-on-mobile .ast-menu-toggle:hover, ' . $selector . ' .inline-on-mobile .main-header-menu > .menu-item:hover > .ast-menu-toggle' => array(
+		$selector . ' .menu-link:hover, ' . $selector . ' .main-header-menu > .menu-item:hover > .menu-link, ' . $selector . ' .inline-on-mobile .ast-menu-toggle:hover, ' . $selector . ' .inline-on-mobile .main-header-menu > .menu-item:hover > .ast-menu-toggle, ' . $selector . ' .main-header-menu .menu-item:hover > .menu-link, ' . $selector . ' .main-header-menu .sub-menu .menu-item:hover > .menu-link' => array(
 			'color'      => $menu_resp_color_hover_mobile,
 			'background' => $menu_resp_bg_color_hover_mobile,
 		),

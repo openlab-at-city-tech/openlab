@@ -113,6 +113,12 @@ class Product {
 	 */
 	private $version;
 	/**
+	 * Does the product opt into signed-update verification.
+	 *
+	 * @var bool $requires_signed_updates Whether update packages are verified against the release catalog.
+	 */
+	private $requires_signed_updates;
+	/**
 	 * Holds a map of loaded products objects.
 	 *
 	 * @var array Array of loaded products.
@@ -223,6 +229,7 @@ class Product {
 			'WordPress Available' => 'WordPress Available',
 			'Pro Slug'            => 'Pro Slug',
 			'Version'             => 'Version',
+			'Signed Updates'      => 'Signed Updates',
 		);
 		if ( 'plugin' === $this->type ) {
 			$file_headers['Name']       = 'Plugin Name';
@@ -241,10 +248,11 @@ class Product {
 		$this->author_url = $file_headers['AuthorURI'];
 		$this->store_url  = $file_headers['AuthorURI'];
 
-		$this->requires_license    = ( 'yes' === $file_headers['Requires License'] ) ? true : false;
-		$this->wordpress_available = ( 'yes' === $file_headers['WordPress Available'] ) ? true : false;
-		$this->pro_slug            = ! empty( $file_headers['Pro Slug'] ) ? $file_headers['Pro Slug'] : '';
-		$this->version             = $file_headers['Version'];
+		$this->requires_license        = ( 'yes' === $file_headers['Requires License'] ) ? true : false;
+		$this->wordpress_available     = ( 'yes' === $file_headers['WordPress Available'] ) ? true : false;
+		$this->requires_signed_updates = ( 'yes' === $file_headers['Signed Updates'] ) ? true : false;
+		$this->pro_slug                = ! empty( $file_headers['Pro Slug'] ) ? $file_headers['Pro Slug'] : '';
+		$this->version                 = $file_headers['Version'];
 
 	}
 
@@ -361,6 +369,15 @@ class Product {
 	 */
 	public function is_wordpress_available() {
 		return $this->wordpress_available;
+	}
+
+	/**
+	 * Either the product opts into signed-update verification or not.
+	 *
+	 * @return bool Either signed updates are required or not.
+	 */
+	public function requires_signed_updates() {
+		return $this->requires_signed_updates;
 	}
 
 	/**

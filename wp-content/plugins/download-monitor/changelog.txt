@@ -1,3 +1,6 @@
+= 5.3.11 - 23.11.2026 =
+Fixed: Security update.
+
 = 5.3.9 - 17.11.2026 =
 Added: The [download] and [download_data] shortcodes now show the translated download on translated pages (WPML).
 Fixed: Translated downloads (WPML) lost the "Members only", "Featured" and "Redirect to file" settings.

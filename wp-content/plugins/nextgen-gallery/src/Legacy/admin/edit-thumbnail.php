@@ -55,7 +55,9 @@ $thumb->resize( 450, 350 );
 $resizedPreviewInfo = $thumb->newDimensions;
 $thumb->destruct();
 
-// Generate a url to a preview image.
+// Generate a url to a preview image. The size is generated before its url is taken: a
+// /nextgen-image/ router url renders blank on servers that serve image extensions statically
+// (nextgen-gallery-pro#137).
 $storage           = \Imagely\NGG\DataStorage\Manager::get_instance();
 $thumbnail_manager = \Imagely\NGG\DynamicThumbnails\Manager::get_instance();
 $dynamic_size      = $thumbnail_manager->get_size_name(
@@ -64,7 +66,7 @@ $dynamic_size      = $thumbnail_manager->get_size_name(
 		'height' => 350,
 	]
 );
-$preview_image     = $storage->get_image_url( $id, $dynamic_size );
+$preview_image     = $storage->get_generated_image_url( $id, $dynamic_size );
 
 
 // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged

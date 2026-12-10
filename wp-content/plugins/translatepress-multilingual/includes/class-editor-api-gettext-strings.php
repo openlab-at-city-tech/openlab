@@ -94,7 +94,7 @@ class TRP_Editor_Api_Gettext_Strings {
 
 								array_push($update_strings[ $language ], array(
 									'id' => (int)$string->id,
-                                    'original' => trp_sanitize_string( $string->original, false ),
+                                    'original' => $string->original,
 									'translated' => $translated,
 									'domain' => sanitize_text_field( $string->domain ),
 									'status' => $status,
@@ -114,7 +114,6 @@ class TRP_Editor_Api_Gettext_Strings {
 				foreach( $update_strings as $language => $update_string_array ) {
                     $gettext_insert_update = $this->trp_query->get_query_component('gettext_insert_update');
                     $gettext_insert_update->update_gettext_strings( $update_string_array, $language, array('id','translated', 'status') );
-                    $this->trp_query->remove_possible_duplicates($update_string_array, $language, 'gettext');
 				}
 
                 do_action('trp_save_editor_translations_gettext_strings', $update_strings, $this->settings);

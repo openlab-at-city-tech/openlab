@@ -197,6 +197,7 @@ class TRP_Import_Export_Exporter {
             'trp_machine_translation_settings' => $this->strip_secrets( get_option( 'trp_machine_translation_settings', array() ) ),
             'trp_language_switcher_settings'   => $this->strip_secrets( get_option( 'trp_language_switcher_settings', array() ) ),
             'trp_glossary'                     => get_option( 'trp_glossary', null ),
+            'trp_glossary_placeholder_terms'   => get_option( 'trp_glossary_placeholder_terms', null ),
             'trp_ald_settings'                 => get_option( 'trp_ald_settings', null ),
             // Which add-ons are active.
             'trp_add_ons_settings'             => get_option( 'trp_add_ons_settings', null ),
@@ -481,13 +482,14 @@ class TRP_Import_Export_Exporter {
             }
             $entries[] = $step['entry'];
             if ( $step['entry'] !== TRP_Import_Export_Archive::SETTINGS && file_exists( $job->dir . $step['entry'] ) ) {
-                $rows[ $step['entry'] ] = array( 'rows' => (int) $step['rows'] );
+                // The size tells the import whether the file was edited since, and the count needs redoing.
+                $rows[ $step['entry'] ] = array( 'rows' => (int) $step['rows'], 'bytes' => (int) filesize( $job->dir . $step['entry'] ) );
             }
         }
 
         // First call: every work file is still on disk, so the manifest can list them.
         if ( $job->file === '' ) {
-            // Only format_version, default_language and files are read on import; site_url and exported_at are shown on the review.
+            // The import reads default_language, product and files; site_url and exported_at are shown on the review.
             $manifest = array(
                 'format_version'        => TRP_Import_Export_Archive::FORMAT_VERSION,
                 'plugin_version'        => TRP_PLUGIN_VERSION,

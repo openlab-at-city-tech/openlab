@@ -276,9 +276,12 @@ class MetaSlide
     /**
      * Build image HTML
      *
+     * @since 3.114.1 Links around images with no alt text get a name for screen readers
+     *
      * @param array  $attributes Anchor attributes
      * @param string $content    Anchor contents
      * @return string image HTML
+     * @since 3.115.0 Escapes href as a URL so unsafe schemes like javascript: are dropped
      */
     public function build_anchor_tag($attributes, $content)
     {
@@ -287,9 +290,20 @@ class MetaSlide
             $attributes['target'] = '_blank';
         }
 
+        // A link around an image with no alt text and no other text would have no name for screen readers
+        $has_name = ! empty($attributes['aria-label']) || ! empty($attributes['aria-labelledby']) || ! empty($attributes['title']);
+        if (! $has_name && false !== stripos($content, '<img') && ! preg_match('/\salt\s*=\s*(["\'])\s*[^"\'\s]/i', $content) && '' === trim(wp_strip_all_tags($content))) {
+            $attributes['aria-label'] = __('View Slide Details', 'ml-slider');
+        }
+
         $html = "<a";
 
         foreach ($attributes as $att => $val) {
+            // URL escaping drops unsafe schemes like javascript:; javascript:void(0) is the Coin Slider's own no-link placeholder.
+            if ('href' === $att && 'javascript:void(0)' !== $val) {
+                $val = esc_url($val);
+            }
+
             if (strlen($val)) {
                 $html .= " " . $att . '="' . esc_attr($val) . '"';
             }
@@ -377,7 +391,7 @@ class MetaSlide
 
         $tabs = apply_filters('metaslider_slide_tabs', $this->get_admin_tabs(), $this->slide, $this->slider, $this->settings);
 
-        $return = "<ul class='tabs'>";
+        $return = "<ul class='tabs' role='tablist' aria-label='" . esc_attr__('Slide settings', 'ml-slider') . "'>";
 
         foreach ($tabs as $id => $tab) {
             
@@ -404,7 +418,8 @@ class MetaSlide
                 $tab_link_class = " class='has-pro-ad'";
             }
 
-            $return .= "<li {$selected} ><a tabindex='0' href='#' data-tab_id='tab-" . esc_attr($pos) . "'{$tab_link_class}>" . esc_html($tab['title']) . "{$pro_btn}</a></li>";
+            $tab_id = 'ms-slide-' . $this->slide->ID . '-tab-' . $pos;
+            $return .= "<li {$selected} role='presentation'><a role='tab' id='" . esc_attr($tab_id) . "' aria-controls='" . esc_attr($tab_id . '-panel') . "' aria-selected='" . ($pos == 0 ? 'true' : 'false') . "' tabindex='" . ($pos == 0 ? '0' : '-1') . "' href='#' data-tab_id='tab-" . esc_attr($pos) . "'{$tab_link_class}>" . esc_html($tab['title']) . "{$pro_btn}</a></li>";
         }
 
         $return .= "</ul>";
@@ -419,7 +434,7 @@ class MetaSlide
      */
     public function get_delete_button_html()
     {
-        return "<button class='toolbar-button delete-slide alignright tipsy-tooltip-top' title='" . esc_attr__("Trash slide", "ml-slider") . "' data-slide-id='" . esc_attr($this->slide->ID) . "'><i><svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-x'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg></i></button>";
+        return "<button class='toolbar-button delete-slide alignright tipsy-tooltip-top' title='" . esc_attr__("Trash slide", "ml-slider") . "' aria-label='" . esc_attr__("Trash slide", "ml-slider") . "' data-slide-id='" . esc_attr($this->slide->ID) . "'><i aria-hidden='true'><svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-x'><line x1='18' y1='6' x2='6' y2='18'/><line x1='6' y1='6' x2='18' y2='18'/></svg></i></button>";
     }
 
     /**
@@ -429,7 +444,7 @@ class MetaSlide
      */
     public function get_undelete_button_html()
     {
-        return "<a href='#' onclick='return false;' class='trash-view-restore' data-slide-id='" . esc_attr($this->slide->ID) . "'>" . esc_html__('Restore', 'ml-slider') . "</a>";
+        return "<a href='#' role='button' onclick='return false;' class='trash-view-restore' data-slide-id='" . esc_attr($this->slide->ID) . "'>" . esc_html__('Restore', 'ml-slider') . "</a>";
     }
 
     /**
@@ -439,7 +454,7 @@ class MetaSlide
      */
     public function get_permanent_delete_button_html()
     {
-        return "<a href='#' onclick='return false;' class='trash-view-permanent' data-slide-id='" . esc_attr($this->slide->ID) . "'>" . esc_html__('Delete Permanently', 'ml-slider') . "</a>";
+        return "<a href='#' role='button' onclick='return false;' class='trash-view-permanent' data-slide-id='" . esc_attr($this->slide->ID) . "'>" . esc_html__('Delete Permanently', 'ml-slider') . "</a>";
     }
 
     /**
@@ -451,7 +466,7 @@ class MetaSlide
     {
         $attachment_id = $this->get_attachment_id();
         $slide_type = get_post_meta($this->slide->ID, 'ml-slider_type', true);
-        return "<button class='toolbar-button update-image alignright tipsy-tooltip-top' data-slide-type='" . esc_attr($slide_type) . "' data-button-text='" . esc_attr__("Update slide image", "ml-slider") . "' title='" . esc_attr__("Update slide image", "ml-slider") . "' data-slide-id='" . esc_attr($this->slide->ID) . "' data-attachment-id='" . esc_attr($attachment_id) . "'><i><svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-edit-2'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'/></svg></i></button>";
+        return "<button class='toolbar-button update-image alignright tipsy-tooltip-top' data-slide-type='" . esc_attr($slide_type) . "' data-button-text='" . esc_attr__("Update slide image", "ml-slider") . "' title='" . esc_attr__("Update slide image", "ml-slider") . "' aria-label='" . esc_attr__("Update slide image", "ml-slider") . "' data-slide-id='" . esc_attr($this->slide->ID) . "' data-attachment-id='" . esc_attr($attachment_id) . "'><i aria-hidden='true'><svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-edit-2'><polygon points='16 3 21 8 8 21 3 21 3 16 16 3'/></svg></i></button>";
     }
 
     /**
@@ -463,7 +478,7 @@ class MetaSlide
     {
         $attachment_id = $this->get_attachment_id();
         $slide_type = get_post_meta($this->slide->ID, 'ml-slider_type', true);
-        return "<button class='toolbar-button duplicate-slide duplicate-slide-" . $slide_type . " alignright tipsy-tooltip-top' data-slide-type='" . esc_attr($slide_type) . "' data-button-text='" . esc_attr__("Duplicate slide", "ml-slider") . "' title='" . esc_attr__("Duplicate slide", "ml-slider") . "' data-slide-id='" . esc_attr($this->slide->ID) . "' data-attachment-id='" . esc_attr($attachment_id) . "'><i><svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-copy'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'></rect><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'></path></svg></i></button>";
+        return "<button class='toolbar-button duplicate-slide duplicate-slide-" . $slide_type . " alignright tipsy-tooltip-top' data-slide-type='" . esc_attr($slide_type) . "' data-button-text='" . esc_attr__("Duplicate slide", "ml-slider") . "' title='" . esc_attr__("Duplicate slide", "ml-slider") . "' aria-label='" . esc_attr__("Duplicate slide", "ml-slider") . "' data-slide-id='" . esc_attr($this->slide->ID) . "' data-attachment-id='" . esc_attr($attachment_id) . "'><i aria-hidden='true'><svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-copy'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'></rect><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'></path></svg></i></button>";
     }
 
     /**
@@ -481,7 +496,8 @@ class MetaSlide
 
             $hidden = $pos != 0 ? "style='display: none;'" : "";
 
-            $return .= "<div class='h-full tab tab-{$pos}' {$hidden}>{$tab['content']}</div>";
+            $tab_id = 'ms-slide-' . $this->slide->ID . '-tab-' . $pos;
+            $return .= "<div class='h-full tab tab-{$pos}' role='tabpanel' id='" . esc_attr($tab_id . '-panel') . "' aria-labelledby='" . esc_attr($tab_id) . "' {$hidden}>{$tab['content']}</div>";
         }
 
         $return .= "</div>";
@@ -870,10 +886,11 @@ class MetaSlide
         ?>
 
         <button type="button" title="<?php
-        esc_attr_e('Hide slide', 'ml-slider'); ?>" class="hide-slide toolbar-button alignright tipsy-tooltip-top">
-            <input class="hide-slide" type="checkbox" name="attachment[<?php
+        esc_attr_e('Hide slide', 'ml-slider'); ?>" aria-label="<?php
+        esc_attr_e('Hide slide', 'ml-slider'); ?>" aria-pressed="<?php
+        echo $hide_slide ? 'true' : 'false'; ?>" class="hide-slide toolbar-button alignright tipsy-tooltip-top">
+            <input class="hide-slide" type="checkbox" tabindex="-1" aria-hidden="true" name="attachment[<?php
             echo esc_attr($this->slide->ID); ?>][hide_slide]" <?php
-            echo 'aria-label="' . esc_attr__('Hide slide', 'ml-slider') . '" ';
             echo($hide_slide ? 'checked="checked"' : ''); ?>>
             <svg class="feather feather-eye" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"

@@ -425,6 +425,31 @@ function trp_do_not_translate_pdf_output( $bool, $output ) {
     return $bool;
 }
 
+// do not translate .txt files, such as llms.txt from SEO plugins
+add_filter( 'trp_stop_translating_page', 'trp_do_not_translate_txt_files', 1, 2 );
+function trp_do_not_translate_txt_files( $bool, $output ) {
+    // direct callers pass their own content, not the page response
+    foreach ( array( 'wp_mail', 'oembed_response_data', 'rest_pre_echo_response' ) as $direct_caller ) {
+        if ( doing_filter( $direct_caller ) ) {
+            return $bool;
+        }
+    }
+
+    $path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+    if ( ! is_string( $path ) || ! preg_match( '/\.txt\/?$/i', $path ) ) {
+        return $bool;
+    }
+
+    // an HTML page on a .txt URL, such as a theme 404, is still translated; without a Content-Type header PHP sends text/html
+    foreach ( headers_list() as $header ) {
+        if ( stripos( $header, 'content-type:' ) === 0 ) {
+            return stripos( $header, 'text/html' ) === false ? true : $bool;
+        }
+    }
+
+    return $bool;
+}
+
 /**
  * Compatibility with WooCommerce order notes
  *
@@ -1807,12 +1832,18 @@ function trp_skip_link_processing_for_pdfemb_server_url( $skip, $url ){
 }
 
 /**
- * Add compatibility with blockquote tweet button in elementor
+ * Add compatibility with blockquote tweet button in elementor pro
  * if the quote has one parameter it will be automatically translated, if not then you need to use conditional language shortcodes
+ *
+ * Only runs inside the Blockquote widget's render(). That method also parses the visitor's own URL
+ * ( add_query_arg( false, false ) reads REQUEST_URI ), so a text equal to the request's text argument is left untouched.
+ * Only TranslatePress' conditional language shortcodes are executed on the tweet text.
  */
-add_filter( 'wp_parse_str', 'trp_elementor_blockquote_translate_tweet_button' );
+if( function_exists( 'elementor_pro_load_plugin' ) ) {
+    add_filter( 'wp_parse_str', 'trp_elementor_blockquote_translate_tweet_button' );
+}
 function trp_elementor_blockquote_translate_tweet_button( $array ){
-    if( array_key_exists( 'text', $array ) ){
+    if( isset( $array['text'] ) && is_string( $array['text'] ) ){
 
         if ( version_compare( PHP_VERSION, '5.4.0', '>=' ) ) {
             $callstack_functions = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15);//set a limit if it is supported to improve performance
@@ -1823,9 +1854,14 @@ function trp_elementor_blockquote_translate_tweet_button( $array ){
 
         if( !empty( $callstack_functions ) ) {
             foreach ($callstack_functions as $callstack_function) {
-                if ( $callstack_function['function'] === 'render_content' ) {
+                if ( $callstack_function['function'] === 'render' && isset( $callstack_function['class'] ) && $callstack_function['class'] === 'ElementorPro\Modules\Blockquote\Widgets\Blockquote' ) {
+                    // this is the visitor's request URL being parsed, not the tweet link
+                    if ( $array['text'] === trp_get_request_uri_query_arg( 'text' ) ) {
+                        break;
+                    }
+
                     //enable conditional language shortcode
-                    $array['text'] = do_shortcode( $array['text'] );
+                    $array['text'] = trp_do_these_shortcodes( $array['text'], array( 'trp_language', 'language-include', 'language-exclude' ) );
 
                     //try to eliminate the author from the text before we try to translate it
                     $tweet_link_text = $array['text'];
@@ -1851,6 +1887,38 @@ function trp_elementor_blockquote_translate_tweet_button( $array ){
 
     }
     return $array;
+}
+
+/**
+ * Value of a query argument in the current request, read the same way add_query_arg() and remove_query_arg()
+ * read $_SERVER['REQUEST_URI'] when they get no URL. parse_str() is used so the wp_parse_str filter does not run.
+ *
+ * @param string $key Query argument name.
+ * @return mixed|null The parsed value, or null when the request has no such argument.
+ */
+function trp_get_request_uri_query_arg( $key ){
+    if ( empty( $_SERVER['REQUEST_URI'] ) || !is_string( $_SERVER['REQUEST_URI'] ) ) {
+        return null;
+    }
+
+    $uri  = $_SERVER['REQUEST_URI']; // phpcs:ignore -- read raw (still slashed, unsanitized) on purpose, add_query_arg() reads it as is
+    $frag = strstr( $uri, '#' );
+    if ( $frag ) {
+        $uri = substr( $uri, 0, -strlen( $frag ) );
+    }
+
+    if ( strpos( $uri, '?' ) !== false ) {
+        $parts = explode( '?', $uri, 2 );
+        $query = $parts[1];
+    } elseif ( stripos( $uri, 'http://' ) === 0 || stripos( $uri, 'https://' ) === 0 || strpos( $uri, '=' ) === false ) {
+        $query = '';
+    } else {
+        $query = $uri;
+    }
+
+    parse_str( $query, $query_args );
+
+    return isset( $query_args[ $key ] ) ? $query_args[ $key ] : null;
 }
 
 /**
@@ -4269,4 +4337,386 @@ function trp_slider_revolution_get_link_for_current_language( $url ) {
     }
 
     return $new_url;
+}
+
+/**
+ * Compatibility with JetMenu.
+ *
+ * JetMenu builds the items of its Vue based menus ( the Mobile Menu, and the menus placed inside a
+ * Mega Menu template ) as data instead of markup. The URLs of the items end up in a JSON blob printed
+ * inside a <script type="application/json"> tag, or in the response of its get-menu-items REST
+ * endpoint, so TranslatePress never sees them as <a> tags and Custom Links are left in the default
+ * language. The endpoint also caches the items per menu, regardless of language, so a request can
+ * receive the URLs generated for another language.
+ *
+ * Give every item the URL it would have as an <a> tag in the current language.
+ *
+ * @param array $items                  Items of a menu, as generated by JetMenu ( nested in 'children' ).
+ * @param bool  $convert_non_custom_links Whether to also convert the URLs of posts, terms etc. Needed for
+ *                                       the cached REST response.
+ * @return array
+ */
+function trp_jet_menu_add_language_to_menu_items( $items, $convert_non_custom_links ) {
+    if ( ! is_array( $items ) ) {
+        return $items;
+    }
+
+    global $TRP_LANGUAGE;
+
+    $trp           = TRP_Translate_Press::get_trp_instance();
+    $settings      = $trp->get_component( 'settings' )->get_settings();
+    $url_converter = $trp->get_component( 'url_converter' );
+
+    foreach ( $items as $key => $item ) {
+        if ( ! is_array( $item ) ) {
+            continue;
+        }
+
+        if ( ! empty( $item['url'] ) && is_string( $item['url'] ) && ! empty( $item['itemId'] ) ) {
+            if ( get_post_meta( (int) $item['itemId'], '_menu_item_type', true ) === 'custom' ) {
+                // Same rules as for the href of a custom link found in the markup of the page.
+                $items[ $key ]['url'] = trp_slider_revolution_get_link_for_current_language( $item['url'] );
+            } elseif ( $convert_non_custom_links ) {
+                $language_from_url = $url_converter->get_lang_from_url_string( $item['url'] );
+                if ( $language_from_url === null ) {
+                    $language_from_url = $settings['default-language'];
+                }
+
+                if ( $language_from_url !== $TRP_LANGUAGE ) {
+                    $items[ $key ]['url'] = apply_filters( 'trp_force_custom_links', $url_converter->get_url_for_language( $TRP_LANGUAGE, $item['url'], '' ), $item['url'], $TRP_LANGUAGE, null );
+                }
+            }
+        }
+
+        if ( ! empty( $item['children'] ) ) {
+            $items[ $key ]['children'] = trp_jet_menu_add_language_to_menu_items( $item['children'], $convert_non_custom_links );
+        }
+    }
+
+    return $items;
+}
+
+/**
+ * Compatibility with JetMenu.
+ *
+ * Localize the menu items returned by the get-menu-items REST endpoint of JetMenu.
+ *
+ * @param WP_REST_Response|WP_Error|mixed $response
+ * @param array                           $handler
+ * @param WP_REST_Request                 $request
+ * @return WP_REST_Response|WP_Error|mixed
+ */
+add_filter( 'rest_request_after_callbacks', 'trp_jet_menu_add_language_to_rest_menu_items', 10, 3 );
+function trp_jet_menu_add_language_to_rest_menu_items( $response, $handler, $request ) {
+    if ( ! function_exists( 'jet_menu' ) || ! $response instanceof WP_REST_Response || ! $request instanceof WP_REST_Request ) {
+        return $response;
+    }
+
+    if ( ! preg_match( '#^/jet-menu-api/v\d+/get-menu-items/?$#', $request->get_route() ) ) {
+        return $response;
+    }
+
+    $data = $response->get_data();
+    if ( ! isset( $data['data']['items'] ) || ! is_array( $data['data']['items'] ) ) {
+        return $response;
+    }
+
+    $data['data']['items'] = trp_jet_menu_add_language_to_menu_items( $data['data']['items'], true );
+    $response->set_data( $data );
+
+    return $response;
+}
+
+/**
+ * Compatibility with JetMenu.
+ *
+ * Localize the menu items printed by the Mobile Menu of JetMenu as JSON inside
+ * <script id="jetMenuMobileWidgetRenderData..." type="application/json">.
+ *
+ * @param string $output Page HTML.
+ * @return string
+ */
+add_filter( 'trp_before_translate_content', 'trp_jet_menu_add_language_to_mobile_menu_json' );
+function trp_jet_menu_add_language_to_mobile_menu_json( $output ) {
+    if ( ! is_string( $output ) || ! function_exists( 'jet_menu' ) || strpos( $output, 'jetMenuMobileWidgetRenderData' ) === false ) {
+        return $output;
+    }
+
+    $new_output = preg_replace_callback( '#(<script[^>]*\bid=["\']jetMenuMobileWidgetRenderData[^"\']*["\'][^>]*>)(.*?)(</script>)#is', function ( $matches ) {
+        $data = json_decode( trim( $matches[2] ), true );
+        if ( ! is_array( $data ) || ! isset( $data['items'] ) || ! is_array( $data['items'] ) ) {
+            return $matches[0];
+        }
+
+        $data['items'] = trp_jet_menu_add_language_to_menu_items( $data['items'], false );
+        $json          = wp_json_encode( $data );
+
+        return $json === false ? $matches[0] : $matches[1] . $json . $matches[3];
+    }, $output );
+
+    return is_string( $new_output ) ? $new_output : $output;
+}
+
+/**
+ * Compatibility with Shiptastic for WooCommerce (used by WooCommerce Germanized for shipments)
+ *
+ * Shipment and return emails take their language from the order stored in $TRP_EMAIL_ORDER.
+ * Shiptastic sets it on its *_notification hooks at priority 10, which is also the priority of the
+ * email's trigger(). When the WooCommerce mailer is built before Shiptastic registers its callback
+ * (e.g. by an email builder plugin), the email is sent first and falls back to the language of the
+ * admin request. Partial shipments are affected most, since they do not change the order status.
+ * Storing the order at priority 5 removes that dependency on hook registration order.
+ */
+add_action( 'init', 'trp_shiptastic_add_email_order_hooks' );
+function trp_shiptastic_add_email_order_hooks(){
+    if ( !trp_class_exists( '\Vendidero\Shiptastic\Emails' ) || !is_callable( array( '\Vendidero\Shiptastic\Emails', 'get_email_notification_hooks' ) ) ) {
+        return;
+    }
+
+    foreach ( \Vendidero\Shiptastic\Emails::get_email_notification_hooks() as $hook ) {
+        add_action( $hook . '_notification', 'trp_shiptastic_store_email_order', 5, 1 );
+    }
+
+    // Shipment emails sent directly, e.g. from WooCommerce order fulfillments
+    add_action( 'woocommerce_shiptastic_shipment_notify_customer', 'trp_shiptastic_store_email_order', 5, 1 );
+}
+
+function trp_shiptastic_store_email_order( $shipment_id ){
+    if ( !function_exists( 'wc_stc_get_shipment' ) ) {
+        return;
+    }
+
+    $shipment = wc_stc_get_shipment( $shipment_id );
+
+    if ( $shipment && $shipment->get_order_id() ) {
+        global $TRP_EMAIL_ORDER;
+        $TRP_EMAIL_ORDER = $shipment->get_order_id();
+    }
+}
+
+/**
+ * Compatibility with Formidable Forms payments (Stripe, PayPal and Square).
+ *
+ * Formidable authenticates every request it sends to its payments connect server
+ * with the site URL taken from home_url() (FrmStrpLiteConnectHelper::build_headers_for_post()
+ * and the PayPal/Square equivalents). On a secondary language TranslatePress adds the language
+ * subdirectory to home_url(), so the site is sent as example.com/fr instead of the example.com it was
+ * connected with. The connect server rejects the request, the payment intent is never created
+ * and the payment field is not shown. The same happens on the default language when
+ * "Use a subdirectory for the default language" is enabled.
+ *
+ * Formidable already strips the WPML language from that URL, so do the same for TranslatePress
+ * by not adding the language to the home_url() call made while building those headers.
+ *
+ * @param bool   $skip Whether to skip prefixing already requested by another filter.
+ * @param string $url  Original URL passed to the home_url filter.
+ * @param string $path Path component passed to the home_url filter.
+ * @return bool
+ */
+add_filter( 'trp_skip_add_language_to_home_url', 'trp_formidable_payments_skip_language_in_connect_headers', 10, 3 );
+function trp_formidable_payments_skip_language_in_connect_headers( $skip, $url, $path ) {
+    // build_headers_for_post() calls home_url() without a path, so avoid the backtrace for every other call
+    if ( $skip || ! empty( $path ) || ! trp_class_exists( 'FrmAppHelper' ) ) {
+        return $skip;
+    }
+
+    $callstack_functions = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 15 );
+    foreach ( $callstack_functions as $callstack_function ) {
+        if ( isset( $callstack_function['function'], $callstack_function['class'] ) &&
+             $callstack_function['function'] === 'build_headers_for_post' &&
+             strpos( $callstack_function['class'], 'Frm' ) === 0 &&
+             substr( $callstack_function['class'], -strlen( 'ConnectHelper' ) ) === 'ConnectHelper' ) {
+            return true;
+        }
+    }
+
+    return $skip;
+}
+
+/**
+ * Compatibility with the WPResidence theme
+ *
+ * WPResidence caches property and agent permalinks per post, without the language in the cache key.
+ * Cards then link to whichever language built the cache first. TP keeps links that already carry a
+ * language (language switchers need them), so these are rewritten here to the current language.
+ */
+add_action( 'init', 'trp_wpresidence_start_output_buffer', 1 );
+function trp_wpresidence_start_output_buffer(){
+    if ( !apply_filters( 'trp_wpresidence_is_active', get_template() === 'wpresidence' ) ) {
+        return;
+    }
+
+    if ( ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_cron() || ( is_admin() && !TRP_Gettext_Manager::is_ajax_on_frontend() ) || trp_is_translation_editor( 'true' ) ) {
+        return;
+    }
+
+    ob_start( 'trp_wpresidence_fix_cached_links' );
+}
+
+function trp_wpresidence_fix_cached_links( $output ){
+    global $TRP_LANGUAGE;
+
+    if ( !is_string( $output ) || $output === '' || empty( $TRP_LANGUAGE ) ) {
+        return $output;
+    }
+
+    // Sitemaps and REST responses list other languages on purpose
+    if ( ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || !trp_wpresidence_is_html_or_json_response() ) {
+        return $output;
+    }
+
+    $trp           = TRP_Translate_Press::get_trp_instance();
+    $settings      = $trp->get_component( 'settings' )->get_settings();
+    $url_converter = $trp->get_component( 'url_converter' );
+
+    if ( $url_converter->is_sitemap_path( $url_converter->cur_page_url( false ) ) ) {
+        return $output;
+    }
+
+    $other_slugs = array();
+    foreach ( $settings['translation-languages'] as $language ) {
+        $slug = $url_converter->get_url_slug( $language );
+        if ( $language !== $TRP_LANGUAGE && $slug !== '' ) {
+            $other_slugs[] = preg_quote( $slug, '#' );
+        }
+    }
+
+    $bases = array();
+    foreach ( apply_filters( 'trp_wpresidence_post_types', array( 'estate_property', 'estate_agent', 'estate_agency', 'estate_developer' ) ) as $post_type ) {
+        $post_type_object = get_post_type_object( $post_type );
+        if ( $post_type_object && !empty( $post_type_object->rewrite['slug'] ) ) {
+            $bases[] = trim( $post_type_object->rewrite['slug'], '/' );
+        }
+    }
+
+    if ( empty( $bases ) ) {
+        return $output;
+    }
+
+    // Links cached in a default language without a URL slug have no language prefix at all
+    $match_unprefixed = $TRP_LANGUAGE !== $settings['default-language'] && $url_converter->get_url_slug( $settings['default-language'] ) === '';
+
+    if ( empty( $other_slugs ) && !$match_unprefixed ) {
+        return $output;
+    }
+
+    $home        = preg_replace( '#^https?://#', '', untrailingslashit( $url_converter->get_abs_home() ) );
+    $language_part = function ( $separator ) use ( $other_slugs, $match_unprefixed, $bases ) {
+        $alternatives = array();
+        if ( !empty( $other_slugs ) ) {
+            $alternatives[] = '(?:' . implode( '|', $other_slugs ) . ')' . $separator;
+        }
+        if ( $match_unprefixed ) {
+            // Multi-segment bases need the separator of the URL form between their segments too
+            $unprefixed_bases = array_map( function ( $base ) use ( $separator ) {
+                return implode( $separator, array_map( function ( $segment ) {
+                    return preg_quote( $segment, '#' );
+                }, explode( '/', $base ) ) );
+            }, $bases );
+            $alternatives[] = '(?=(?:' . implode( '|', $unprefixed_bases ) . ')' . $separator . ')';
+        }
+        return '(?:' . implode( '|', $alternatives ) . ')';
+    };
+    $current_url = wp_doing_ajax() ? '' : trp_wpresidence_normalize_url( $url_converter->get_url_for_language( $settings['default-language'], null, '' ) );
+
+    $convert = function ( $url ) use ( $url_converter, $settings, $bases, $current_url ) {
+        static $converted = array();
+
+        if ( isset( $converted[ $url ] ) ) {
+            return $converted[ $url ];
+        }
+
+        global $TRP_LANGUAGE;
+        $new_url        = $url;
+        $default_url    = $url_converter->get_url_for_language( $settings['default-language'], $url, '' );
+        $path           = trim( $url_converter->get_path_no_lang_slug_from_url( $default_url ), '/' );
+        $home_path      = trim( (string) wp_parse_url( $url_converter->get_abs_home(), PHP_URL_PATH ), '/' );
+        $path           = ( $home_path !== '' && strpos( $path, $home_path . '/' ) === 0 ) ? substr( $path, strlen( $home_path ) + 1 ) : $path;
+        $has_base       = false;
+        foreach ( $bases as $base ) {
+            if ( $path === $base || strpos( $path, $base . '/' ) === 0 ) {
+                $has_base = true;
+                break;
+            }
+        }
+
+        // The current page's own URL in another language comes from the language switcher or hreflang
+        if ( $has_base && trp_wpresidence_normalize_url( $default_url ) !== $current_url ) {
+            $new_url = $url_converter->get_url_for_language( $TRP_LANGUAGE, $url, '' );
+        }
+
+        return $converted[ $url ] = $new_url;
+    };
+
+    $result = preg_replace_callback_array( array(
+        // Plain links
+        '#https?://' . preg_quote( $home, '#' ) . '/' . $language_part( '/' ) . '[^\s"\'<>?\#&\\\\]*#' => function ( $match ) use ( $convert ) {
+            return $convert( $match[0] );
+        },
+        // JSON responses (admin-ajax), with escaped slashes
+        '#https?:\\\\/\\\\/' . str_replace( '/', '\\\\/', preg_quote( $home, '#' ) ) . '\\\\/' . $language_part( '\\\\/' ) . '(?:[^\s"\'<>?\#&\\\\]|\\\\/)*#' => function ( $match ) use ( $convert ) {
+            return str_replace( '/', '\/', $convert( str_replace( '\/', '/', $match[0] ) ) );
+        },
+        // Urlencoded links, e.g. in social share URLs
+        '#https?%3A%2F%2F' . preg_quote( rawurlencode( $home ), '#' ) . '%2F' . $language_part( '%2F' ) . '(?:[A-Za-z0-9._~-]|%2F|%[89A-F][0-9A-F])*#i' => function ( $match ) use ( $convert ) {
+            return rawurlencode( rawurldecode( $convert( rawurldecode( $match[0] ) ) ) );
+        },
+    ), $output );
+
+    // PCRE fails on backtrack or JIT stack limits in very large responses; never blank the page
+    return $result === null ? $output : $result;
+}
+
+// Percent-encoding hex case differs between stored permalinks and request URLs
+function trp_wpresidence_normalize_url( $url ){
+    return rawurlencode( rawurldecode( untrailingslashit( strtok( (string) $url, '?#' ) ) ) );
+}
+
+function trp_wpresidence_is_html_or_json_response(){
+    foreach ( headers_list() as $header ) {
+        if ( stripos( $header, 'content-type:' ) === 0 ) {
+            return stripos( $header, 'text/html' ) !== false || stripos( $header, 'json' ) !== false;
+        }
+    }
+
+    return true;
+}
+
+/**
+ * Compatibility with Travel Booking (Physcode)
+ *
+ * The plugin builds the permalink of WooCommerce products of type Tour with site_url() instead of home_url(),
+ * e.g. site_url( '/tours/' . $post->post_name ). site_url() is not language aware, so on an additional language
+ * the Tour permalink lost both the language slug and the translated slug. This showed up as a default language
+ * canonical (and og:url) on translated Tour pages.
+ *
+ * Rebuild the link through home_url() so it gets the current language like any other permalink. The slug is then
+ * translated by the SEO Pack filter on post_type_link, which runs later.
+ */
+add_filter( 'travel-booking-phys/link/single-tour', 'trp_travel_booking_tour_link_add_language', 10, 1 );
+function trp_travel_booking_tour_link_add_language( $post_link ){
+    if ( !is_string( $post_link ) || $post_link === '' ) {
+        return $post_link;
+    }
+
+    $trp           = TRP_Translate_Press::get_trp_instance();
+    $url_converter = $trp->get_component( 'url_converter' );
+    if ( !$url_converter ) {
+        return $post_link;
+    }
+
+    // Only handle the standard setup where WordPress lives in the site root (site_url equals the unfiltered home url).
+    $site_url = untrailingslashit( site_url() );
+    if ( $site_url !== untrailingslashit( $url_converter->get_abs_home() ) || strpos( $post_link, $site_url ) !== 0 ) {
+        return $post_link;
+    }
+
+    $path = substr( $post_link, strlen( $site_url ) );
+
+    // Don't touch anything that isn't a path on this site, e.g. https://example.com.other-domain/...
+    if ( $path !== '' && !in_array( $path[0], array( '/', '?', '#' ), true ) ) {
+        return $post_link;
+    }
+
+    return home_url( $path );
 }

@@ -1,0 +1,202 @@
+/* PublishPress Cart slide type (admin) */
+
+.metaslider .slide.ppcart .thumb.ppcart,
+.metaslider .ms-sidebar-slide .thumb.ppcart {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: #655997;
+    background-image: url('icon.svg');
+}
+
+.metaslider .slide.ppcart .thumb.ppcart {
+    background-size: 240px auto !important;
+}
+
+.metaslider .ms-sidebar-slide .thumb.ppcart {
+    background-size: 36px auto !important;
+}
+
+.metaslider .slide.ppcart .row:not(.schedule) label {
+    width: 125px;
+}
+
+.metaslider .slide.ppcart .ms-select-box {
+    margin-bottom: 15px;
+}
+
+.metaslider .left table tr.slide.ppcart .ms-select-box,
+.metaslider .left table tr.slide.ppcart .ms-select-box select {
+    width: 350px;
+    max-width: 100%;
+}
+
+.metaslider .left table tr.slide.ppcart .ms-select-box .select2-search.select2-search--inline {
+    line-height: 2.3em;
+}
+
+.metaslider .left table tr.slide.ppcart .ms-select-box textarea.select2-search__field,
+.metaslider .left table tr.slide.ppcart .ms-select-box input.select2-search__field {
+    height: 30px;
+    padding: 0;
+    margin: 0 5px;
+    display: inline-block;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.metaslider .left table tr.slide.ppcart .select2-container--default .select2-selection--multiple {
+    padding-bottom: 7px;
+}
+
+.metaslider .left table tr.slide.ppcart .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    margin-bottom: 0;
+    margin-right: 0;
+}
+
+.metaslider .left table tr.slide.ppcart .ms-select-box .select2-container .select2-selection--multiple .select2-selection__rendered {
+    line-height: 1.6em;
+}
+
+ul.select2-results__options > li.select2-results__option {
+    margin-bottom: 0;
+}
+
+.metaslider .ppcart-filters hr {
+    border-top: 1px solid #ccc;
+    margin: 25px 0;
+}
+
+.metaslider tr.ppcart .ms-slideshow-warning.ppcart-count-text {
+    margin: 0 0 20px;
+}
+
+.metaslider tr.ppcart .ppcart-count-text p {
+    color: #3c434a;
+    font-style: normal;
+    margin: 8px 0 !important;
+}
+
+/* Fill the media window down to the "Add to slideshow" toolbar, which is 61px tall */
+.metaslider > div.ppcart {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 61px);
+}
+
+.metaslider > div.ppcart > .media-embed {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.metaslider .ppcart .embed-form {
+    flex: 1;
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    padding: 16px;
+    margin: 0;
+    z-index: 250;
+    background: #fff;
+    font-size: 18px;
+}
+
+.metaslider .ppcart .ms-ppcart-landing {
+    gap: 40px;
+    margin: 0;
+}
+
+.metaslider .ppcart .ms-ppcart-landing .probutton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metaslider .ppcart .ms-ppcart-landing .probutton .dashicons {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.metaslider .ppcart .ms-ppcart-landing img {
+    display: block;
+    height: auto;
+}
+
+.metaslider .ppcart .ms-ppcart-features {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    text-align: left;
+}
+
+.metaslider .ppcart .ms-ppcart-features li {
+    position: relative;
+    margin: 0 0 8px;
+    padding-left: 26px;
+}
+
+.metaslider .ppcart .ms-ppcart-features li::before {
+    content: "\f147";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    color: #00a32a;
+    font: normal 20px/1 dashicons;
+}
+
+.metaslider .ppcart .embed-form select {
+    font-size: 18px;
+}
+
+.metaslider .ppcart .embed-form label {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.ms-slide-type-heading-desc {
+    padding: 16px;
+    background: #fff;
+    margin: 0;
+    border-bottom: 1px solid #ddd;
+    font-weight: normal;
+    font-size: 14px;
+}
+
+/* "Insert Product Details" popup, same as the WooCommerce slide in Pro */
+.ms-insert-tags-panel-wrapper.tox-dialog {
+    overflow: visible !important;
+}
+
+.ms-insert-tags-panel-wrapper .select2-container {
+    position: relative;
+    background: #fff;
+}
+
+.ms-insert-tags-panel-wrapper #select2-ms-ppcart-tag-select-results {
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+.ms-insert-tags-panel-wrapper #select2-ms-ppcart-tag-select-results > li {
+    margin: 0;
+    padding: 0 10px;
+    line-height: 28px;
+}
+
+.ms-insert-tags-panel-wrapper span[aria-controls="select2-ms-ppcart-tag-select-container"] {
+    border-radius: 4px !important;
+}
+
+.ms-insert-tags-panel-wrapper .select2-search__field {
+    margin: 10px 0;
+    border: 1px solid #aaa !important;
+}
+
+/* The "Add Slide" tab has no media menu on the left, so the toolbar spans the full width */
+#media-upload .media-frame-toolbar {
+    left: 0;
+}

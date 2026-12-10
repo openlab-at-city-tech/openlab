@@ -13,16 +13,19 @@ class MetaSlider_Admin_Table extends WP_List_table
 
         // Check if we filter by theme
         $nonce_valid = isset($_REQUEST['search_wpnonce']) && wp_verify_nonce(sanitize_key($_REQUEST['search_wpnonce']), 'metaslider_search_slideshows');
-        if ($nonce_valid && isset($_POST['metaslider_theme'])) {
-            $theme_param = sanitize_text_field($_POST['metaslider_theme']); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+        foreach (array('metaslider_theme', 'metaslider_type', 'metaslider_usage') as $filter_key) {
+            if (!$nonce_valid || !isset($_POST[$filter_key])) {
+                continue;
+            }
+            $filter_param = sanitize_text_field(wp_unslash($_POST[$filter_key]));
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only used as the base URL for add_query_arg()/remove_query_arg() below, which handle escaping.
             $current_uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-            if ($theme_param !== '') {
-                $_GET['metaslider_theme'] = $theme_param;
-                $_SERVER['REQUEST_URI'] = add_query_arg('metaslider_theme', $theme_param, $current_uri);
+            if ($filter_param !== '') {
+                $_GET[$filter_key] = $filter_param;
+                $_SERVER['REQUEST_URI'] = add_query_arg($filter_key, $filter_param, $current_uri);
             } else {
-                unset($_GET['metaslider_theme']);
-                $_SERVER['REQUEST_URI'] = remove_query_arg('metaslider_theme', $current_uri);
+                unset($_GET[$filter_key]);
+                $_SERVER['REQUEST_URI'] = remove_query_arg($filter_key, $current_uri);
             }
         }
         $columns = $this->get_columns();
@@ -81,6 +84,7 @@ class MetaSlider_Admin_Table extends WP_List_table
             $slideshow_slides = $this->get_slides($each_slide['ID'], $status);
             $each_slide['slideshow_thumb'] = $slideshow_slides;
             $each_slide['slideshow_type'] = $this->get_slide_types($slideshow_slides);
+            $each_slide['slideshow_type_list'] = $this->get_slide_type_names($slideshow_slides);
             $each_slide['slide_count'] = count($slideshow_slides);
         }
 
@@ -90,6 +94,22 @@ class MetaSlider_Admin_Table extends WP_List_table
                 return $theme_filter === '__none__'
                     ? $slide['slideshow_theme_folder'] === ''
                     : $slide['slideshow_theme_folder'] === $theme_filter;
+            }));
+        }
+
+        $type_filter = isset($_REQUEST['metaslider_type']) ? sanitize_text_field(wp_unslash($_REQUEST['metaslider_type'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        if ($type_filter !== '') {
+            $query_results = array_values(array_filter($query_results, function ($slide) use ($type_filter) {
+                return in_array($type_filter, $slide['slideshow_type_list'], true);
+            }));
+        }
+
+        $usage_filter = isset($_REQUEST['metaslider_usage']) ? sanitize_text_field(wp_unslash($_REQUEST['metaslider_usage'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        if (in_array($usage_filter, array('used', 'unused'), true) && 'trash' !== $status) {
+            $used_ids = self::get_used_slideshow_ids();
+            $query_results = array_values(array_filter($query_results, function ($slide) use ($usage_filter, $used_ids) {
+                $is_used = isset($used_ids[(int) $slide['ID']]);
+                return 'used' === $usage_filter ? $is_used : !$is_used;
             }));
         }
 
@@ -129,8 +149,9 @@ class MetaSlider_Admin_Table extends WP_List_table
             );
         } else {
             printf(
+                /* translators: %1$s: opening link tag, %2$s: closing link tag */
                 esc_html__(
-                    'You don\'t have any slideshows yet. Click %shere%s to create a new slideshow.',
+                    'You don\'t have any slideshows yet. Click %1$shere%2$s to create a new slideshow.',
                     'ml-slider'
                 ),
                 '<a href="' . esc_url(wp_nonce_url(admin_url("admin-post.php?action=metaslider_create_slider"), "metaslider_create_slider")) . '">','</a>'
@@ -148,9 +169,9 @@ class MetaSlider_Admin_Table extends WP_List_table
         $current = $_REQUEST['post_status'] ?? 'all';
         $base_url = remove_query_arg($parameters);
     
-        $views['all'] = $this->generate_view_link($base_url, $current, 'all', 'Published');
+        $views['all'] = $this->generate_view_link($base_url, $current, 'all', __('Published', 'ml-slider'));
         
-        if ($trash_link = $this->generate_view_link($base_url, $current, 'trash', 'Trash')) {
+        if ($trash_link = $this->generate_view_link($base_url, $current, 'trash', __('Trash', 'ml-slider'))) {
             $views['trash'] = $trash_link;
         }
     
@@ -174,7 +195,7 @@ class MetaSlider_Admin_Table extends WP_List_table
         }
         $url = ($status === 'all') ? $base_url : add_query_arg('post_status', $status, $base_url);
         $class = ($current === $status) ? ' class="current"' : '';
-        return "<a href='" . esc_url($url) . "' {$class}>" . esc_html__($label, 'ml-slider') . " ({$count})</a>";
+        return "<a href='" . esc_url($url) . "' {$class}>" . esc_html($label) . " ({$count})</a>";
     }
     
     private function slideshow_count($status = 'all')
@@ -299,22 +320,58 @@ class MetaSlider_Admin_Table extends WP_List_table
         return $slides;
     }
 
-    public function get_slide_types($slides)
+    /**
+     * Get the unique, readable slide type names used by the given slides.
+     *
+     * @since 3.115.0
+     *
+     * @param array $slides Slide posts.
+     * @return array
+     */
+    public function get_slide_type_names($slides)
     {
+        $names = array(
+            'image' => __('Image', 'ml-slider'),
+            'livid' => __('Livid.com Video', 'ml-slider'),
+            'local_video' => __('Local Video', 'ml-slider'),
+            'ppcart' => 'PublishPress Cart',
+            'external' => __('External Image', 'ml-slider'),
+            'external_video' => __('External Video', 'ml-slider'),
+            'youtube' => 'YouTube',
+            'vimeo' => 'Vimeo',
+            'tiktok' => 'TikTok',
+            'custom_html' => __('Custom HTML', 'ml-slider'),
+            'html_overlay' => __('Layer', 'ml-slider'),
+            'post_feed' => __('Post Feed', 'ml-slider'),
+            'post_images' => __('Post Images', 'ml-slider'),
+            'woocommerce' => 'WooCommerce',
+            'folder' => __('Folder', 'ml-slider'),
+            'gradient' => __('Gradient', 'ml-slider'),
+        );
+
         $slide_list = array();
         foreach ($slides as $slide) {
             $post_title = explode(' - ', $slide->post_title);
-            $add_space = str_replace('_', ' ', $post_title[1]);
-            if($add_space == 'html overlay') {
-                $slide_list[] = 'Layer';
-            } else {
-                $slide_list[] = ucwords($add_space);
-            }
+            $type = isset($post_title[1]) ? $post_title[1] : '';
+            // Unknown types (e.g. from other plugins) get a readable fallback
+            $slide_list[] = isset($names[$type]) ? $names[$type] : ucwords(str_replace('_', ' ', $type));
         }
-        $final_list = array_values(array_unique($slide_list));
+        return array_values(array_unique($slide_list));
+    }
+
+    /**
+     * Get the readable slide type names used by a slideshow.
+     *
+     * @since 3.115.0
+     *
+     * @param array $slides Slide posts.
+     * @return string Escaped names joined by <br>
+     */
+    public function get_slide_types($slides)
+    {
         $type_list = '';
-        foreach ($final_list as $list) {
-            $type_list .= $list . '<br>';
+        foreach ($this->get_slide_type_names($slides) as $name) {
+            $type_list .= esc_html($name) . '<br>';
         }
         return $type_list;
     }
@@ -366,7 +423,7 @@ class MetaSlider_Admin_Table extends WP_List_table
 
             return sprintf(
                 '%1$s %2$s',
-                '<a class="row-title">' . esc_html($item['post_title']) . '</a>',
+                '<strong class="row-title">' . esc_html($item['post_title']) . '</strong>',
                 $this->row_actions($actions)
             );
         } else {
@@ -411,7 +468,7 @@ class MetaSlider_Admin_Table extends WP_List_table
 
     public function column_ID($item)
     {
-        return ('<pre class="copy-shortcode tipsy-tooltip" original-title="' . __('Click to copy shortcode.', 'ml-slider') . '"><div class="text-orange cursor-pointer whitespace-normal inline">[metaslider id="'. esc_attr($item['ID']) .'"]</div></pre><span class="copy-message" style="display:none;"><div class="dashicons dashicons-yes"></div></span>');
+        return ('<pre class="copy-shortcode tipsy-tooltip" role="button" tabindex="0" original-title="' . esc_attr__('Click to copy shortcode.', 'ml-slider') . '"><div class="text-orange cursor-pointer whitespace-normal inline">[metaslider id="'. esc_attr($item['ID']) .'"]</div></pre><span class="copy-message" style="display:none;"><div class="dashicons dashicons-yes" aria-hidden="true"></div></span>');
     }
 
     public function column_used_on($item)
@@ -423,13 +480,13 @@ class MetaSlider_Admin_Table extends WP_List_table
         $pages = $on_click ? '' : self::get_posts_using_slideshow($slideshow_id);
         
         if ($on_click || $pages !== esc_html__('Not found.', 'ml-slider')) {
-            return '<button class="open-modal button" data-id="' . esc_attr($slideshow_id) . '">'
+            return '<button type="button" class="open-modal button" aria-haspopup="dialog" data-id="' . esc_attr($slideshow_id) . '">'
                 . esc_html__('View Usage', 'ml-slider') . '</button>
                 <div class="modal-overlay" id="overlay-' . esc_attr($slideshow_id) . '" style="display: none;"></div>
-                <div class="shortcode-modal bg-white shadow" id="modal-' . esc_attr($slideshow_id) . '" style="display: none;">
+                <div class="shortcode-modal bg-white shadow" id="modal-' . esc_attr($slideshow_id) . '" role="dialog" aria-modal="true" aria-labelledby="' . esc_attr('modal-title-' . $slideshow_id) . '" style="display: none;">
                     <div class="modal-content">
-                        <span class="close-modal" data-id="' . esc_attr($slideshow_id) . '">&times;</span>
-                        <h3 class="text-lg font-medium m-0 leading-6 text-gray-darkest">'
+                        <button type="button" class="close-modal" data-id="' . esc_attr($slideshow_id) . '" aria-label="' . esc_attr__('Close', 'ml-slider') . '"><span aria-hidden="true">&times;</span></button>
+                        <h3 id="' . esc_attr('modal-title-' . $slideshow_id) . '" class="text-lg font-medium m-0 leading-6 text-gray-darkest">'
                             . esc_html__('Content Using This Slideshow', 'ml-slider') . '</h3>
                             <div class="usage-results">' . $pages . '</div>
                     </div>
@@ -440,6 +497,39 @@ class MetaSlider_Admin_Table extends WP_List_table
     }
     
     
+    /**
+     * Get the IDs of all slideshows used in posts, theme settings or options, in one pass.
+     *
+     * @since 3.115.0
+     *
+     * @return array Slideshow IDs as keys
+     */
+    public static function get_used_slideshow_ids()
+    {
+        global $wpdb;
+        $like = '%' . $wpdb->esc_like('[metaslider') . '%';
+        $texts = $wpdb->get_col(
+            $wpdb->prepare("SELECT post_content FROM {$wpdb->posts} WHERE post_status = %s AND post_content LIKE %s", 'publish', $like)
+        );
+        $texts = array_merge($texts, $wpdb->get_col(
+            $wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_value LIKE %s", $like)
+        ));
+        $theme_mods = get_option('theme_mods_' . get_option('stylesheet'), []);
+        if (is_array($theme_mods)) {
+            $texts = array_merge($texts, array_filter($theme_mods, 'is_string'));
+        }
+
+        $ids = array();
+        foreach ($texts as $text) {
+            if (preg_match_all('/\[metaslider[^]]*id=["\']?(\d+)/', $text, $matches)) {
+                foreach ($matches[1] as $id) {
+                    $ids[(int) $id] = true;
+                }
+            }
+        }
+        return $ids;
+    }
+
     /**
      * @since 3.114.1 Public and static, so the "View Usage" AJAX request can use it (#2613)
      */
@@ -510,9 +600,10 @@ class MetaSlider_Admin_Table extends WP_List_table
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- output through esc_attr() below.
             echo '<input type="hidden" name="page" value="' . esc_attr($_REQUEST['page'] ?? 'metaslider') . '">';
             $this->render_filters();
+            $this->render_clear_filters();
             if (isset($_REQUEST['post_status']) && $_REQUEST['post_status'] == "trash") {
                 if ( ! empty($this->table_data('', 'trash'))) {
-                    submit_button( __( 'Empty Trash' ), 'apply', 'delete_all', false );
+                    submit_button( __( 'Empty Trash', 'ml-slider' ), 'apply', 'delete_all', false );
                 }
             }
         }
@@ -531,8 +622,12 @@ class MetaSlider_Admin_Table extends WP_List_table
         $slideshows = $this->get_slideshow_query($status);
 
         $themes = [];
+        $types = [];
         $has_no_theme = false;
         foreach ($slideshows as $slideshow) {
+            foreach ($this->get_slide_type_names($this->get_slides($slideshow['ID'], $status)) as $type_name) {
+                $types[$type_name] = $type_name;
+            }
             $theme = get_post_meta($slideshow['ID'], 'metaslider_slideshow_theme', true);
             if ($theme && isset($theme['folder'], $theme['title'])) {
                 $themes[$theme['folder']] = $theme['title'];
@@ -541,9 +636,10 @@ class MetaSlider_Admin_Table extends WP_List_table
             }
         }
 
-        if (empty($themes) && !$has_no_theme) return;
+        if (empty($themes) && !$has_no_theme && empty($types)) return;
 
         asort($themes);
+        asort($types);
 
         $current = isset($_REQUEST['metaslider_theme']) ? sanitize_text_field($_REQUEST['metaslider_theme']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 
@@ -566,8 +662,65 @@ class MetaSlider_Admin_Table extends WP_List_table
             );
         }
         echo '</select> ';
+
+        $current_type = isset($_REQUEST['metaslider_type']) ? sanitize_text_field(wp_unslash($_REQUEST['metaslider_type'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        echo '<select name="metaslider_type" id="metaslider-type-filter">';
+        echo '<option value="">' . esc_html__('All Slide Types', 'ml-slider') . '</option>';
+        foreach ($types as $type_name) {
+            printf(
+                '<option value="%s"%s>%s</option>',
+                esc_attr($type_name),
+                selected($current_type, $type_name, false),
+                esc_html($type_name)
+            );
+        }
+        echo '</select> ';
+
+        if ('trash' !== $status) {
+            $current_usage = isset($_REQUEST['metaslider_usage']) ? sanitize_text_field(wp_unslash($_REQUEST['metaslider_usage'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            echo '<select name="metaslider_usage" id="metaslider-usage-filter">';
+            echo '<option value="">' . esc_html__('All Usage', 'ml-slider') . '</option>';
+            printf('<option value="used"%s>%s</option>', selected($current_usage, 'used', false), esc_html__('In Use', 'ml-slider'));
+            printf('<option value="unused"%s>%s</option>', selected($current_usage, 'unused', false), esc_html__('Not In Use', 'ml-slider'));
+            echo '</select> ';
+        }
         submit_button(__('Filter', 'ml-slider'), 'button', 'filter_action', false);
         echo '</div>';
+    }
+
+    /**
+     * Renders a "Clear filters" button while a filter or search is active.
+     *
+     * @since 3.115.0
+     *
+     * @return void
+     */
+    private function render_clear_filters()
+    {
+        $search = isset($_REQUEST['s']) ? sanitize_text_field(wp_unslash($_REQUEST['s'])) : '';
+        $has_filter = false;
+        foreach (array('metaslider_theme', 'metaslider_type', 'metaslider_usage') as $filter_key) {
+            if (isset($_REQUEST[$filter_key]) && sanitize_text_field(wp_unslash($_REQUEST[$filter_key])) !== '') {
+                $has_filter = true;
+            }
+        }
+
+        if ($search === '' && !$has_filter) {
+            return;
+        }
+
+        $args = array('page' => sanitize_text_field(wp_unslash($_REQUEST['page'] ?? 'metaslider')));
+        foreach (array('post_status', 'orderby', 'order') as $key) {
+            if (!empty($_GET[$key])) {
+                $args[$key] = sanitize_text_field(wp_unslash($_GET[$key]));
+            }
+        }
+
+        printf(
+            '<div class="alignleft actions"><a href="%s" class="button" id="metaslider-clear-filters">%s</a></div>',
+            esc_url(add_query_arg($args, admin_url('admin.php'))),
+            esc_html__('Clear filters', 'ml-slider')
+        );
     }
 
     public function check_num_rows()

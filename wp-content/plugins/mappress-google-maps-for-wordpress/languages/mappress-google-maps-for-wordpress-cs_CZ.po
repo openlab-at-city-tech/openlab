@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-07 19:16+0000\n"
+"PO-Revision-Date: 2026-11-26 05:01+0000\n"
 "Language: cs_CZ\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -591,3 +591,52 @@ msgstr "V"
 #: templates/mashup-modal.php:28
 msgid " Tagged "
 msgstr " Štítky:"
+
+#: pro/mappress_wpgm.php
+msgid "Imported from WP Go Maps: maps: %1$d, markers: %2$d, shapes: %3$d."
+msgstr "Importováno z WP Go Maps: mapy: %1$d, značky: %2$d, tvary: %3$d."
+
+#: pro/mappress_wpgm.php
+msgid "Import maps"
+msgstr "Importovat mapy"
+
+#: pro/mappress_wpgm.php
+msgid "Import your maps from WP Go Maps"
+msgstr "Importujte své mapy z WP Go Maps"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found maps created with WP Go Maps: %d.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "MapPress našel mapy vytvořené ve WP Go Maps: %d.  Importujte je do MapPress včetně značek a tvarů.  Vaše data ve WP Go Maps se nezmění."
+
+#: pro/mappress_wpgm.php
+msgid "Not authorized"
+msgstr "Nemáte oprávnění"
+
+#: pro/mappress_wpgm.php
+msgid "More details"
+msgstr "Více podrobností"
+
+#: pro/mappress_wpgm.php
+msgid "Category"
+msgstr "Kategorie"
+
+#. Description of the plugin
+#: mappress.php
+msgid "MapPress makes it easy to add Google Maps and OpenStreetMap maps to WordPress"
+msgstr "MapPress usnadňuje přidávání map Google Maps a OpenStreetMap do WordPressu"
+
+#: mappress.php
+msgid "Map %1$d is in the trash, so it is not displayed.  Restore it from the %2$s."
+msgstr "Mapa %1$d je v koši, a proto se nezobrazuje.  Obnovit ji můžete zde: %2$s."
+
+#: mappress.php
+msgid "map library"
+msgstr "knihovna map"
+
+#: pro/mappress_wpgm.php
+msgid "MapPress found %d map(s) created with WP Go Maps.  Import them, with their markers and shapes, into MapPress.  Your WP Go Maps data is not changed."
+msgstr "MapPress našel mapy vytvořené ve WP Go Maps (počet: %d).  Importujte je do MapPress včetně značek a tvarů.  Vaše data ve WP Go Maps se nezmění."
+
+#: mappress.php
+msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
+msgstr "Návštěvníci tuto mapu nevidí, protože je připojena k příspěvku, který není veřejný: %s.  Zveřejněte příspěvek, nebo od něj mapu odpojte."

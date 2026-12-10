@@ -38,6 +38,11 @@ class B2S_Settings_Share{
             $promotionThirdParty = isset($this->currentShareSettings[$this->networkAuthId]['promotion_option_branded']) && $this->currentShareSettings[$this->networkAuthId]['promotion_option_branded'] === true? $this->currentShareSettings[$this->networkAuthId]['promotion_option_branded'] : false;
             $shareAsDraft = $shareAsDraft = (isset($this->currentShareSettings[$this->networkAuthId]['share_as_draft']) || $preview)? (isset($this->currentShareSettings[$this->networkAuthId]['share_as_draft'])? $this->currentShareSettings[$this->networkAuthId]['share_as_draft']: false ) : true;
             $toggleOn = ($promotionOwnBrand || $promotionThirdParty)? true : false;
+            $promotionOptionsStyle = $toggleOn ? '' : ' style="display:none;"';
+            $promotionalNoteStyle = ($promotionOwnBrand && !$promotionThirdParty) ? '' : ' style="display:none;"';
+            $paidPartnershipNoteStyle = $promotionThirdParty ? '' : ' style="display:none;"';
+            $musicConfirmationStyle = $promotionThirdParty ? ' style="display:none;"' : '';
+            $musicBrandConfirmationStyle = $promotionThirdParty ? '' : ' style="display:none;"';
             
             $prepostDetails = json_decode(B2S_Tools::getPrePostDetails($this->networkAuthId), true);
             $this->prepostDetails = $prepostDetails;
@@ -112,8 +117,8 @@ class B2S_Settings_Share{
             $content .= '<label>'.esc_html__("Disclose video/photo content",  "blog2social").'</label>';
             $content .= '<div class="b2s-tiktok-promotion b2s-tiktok-menu">';
             $content .= '<div>
-                        <div class="toggle tiktok-promotional-toggle btn btn-xs btn-primary off" data-toggle="toggle" style="width: 90px; height: 22px; float:left;"  name="b2s[' . esc_attr($this->networkAuthId) . '][b2s-tiktok-disclose-toggle]"  data-network-auth-id="' . esc_attr($this->networkAuthId) . '">
-                        <input data-size="mini" data-toggle="toggle" data-width="90" data-height="22" data-onstyle="primary" data-on="ON" data-off="OFF" checked=""  name="b2s[' . esc_attr($this->networkAuthId) . '][b2s-tiktok-disclose-input]" class="" data-area-type="manuell" value="1" type="checkbox">
+                        <div class="toggle tiktok-promotional-toggle btn btn-xs btn-primary ' . ($toggleOn ? '' : 'off') . '" data-toggle="toggle" style="width: 90px; height: 22px; float:left;"  name="b2s[' . esc_attr($this->networkAuthId) . '][b2s-tiktok-disclose-toggle]"  data-network-auth-id="' . esc_attr($this->networkAuthId) . '">
+                        <input data-size="mini" data-toggle="toggle" data-width="90" data-height="22" data-onstyle="primary" data-on="ON" data-off="OFF" ' . ($toggleOn ? 'checked=""' : '') . '  name="b2s[' . esc_attr($this->networkAuthId) . '][b2s-tiktok-disclose-input]" class="" data-area-type="manuell" value="1" type="checkbox">
                         <div class="toggle-group">
                         <label class="btn btn-primary btn-xs toggle-on" style="line-height: 14px;">ON</label>
                         <label class="btn btn-default btn-xs active toggle-off" style="line-height: 14px;">OFF</label>
@@ -129,14 +134,14 @@ class B2S_Settings_Share{
             $content .= '</div>';
             $content .= '</div>';
 
-            $content .= '<div class="clearfix"></div><div class="alert alert-info b2s-tiktok-promotional-note"   id="b2s[' . esc_attr($this->networkAuthId) . '][b2sPromotional]" style="display:none;">' . esc_html__("Your photo/video will be labeled as 'Promotional content'.", "blog2social") .'</div>';
-            $content.= '<div class="clearfix"></div><div class="alert alert-info b2s-tiktok-paid-partnership-note"  id="b2s[' . esc_attr($this->networkAuthId) . '][b2sPaidPartnership]" style="display:none;">' . esc_html__("Your photo/video will be labeled as 'Paid partnership'.", "blog2social") .'</div>';
+            $content .= '<div class="clearfix"></div><div class="alert alert-info b2s-tiktok-promotional-note"   id="b2s[' . esc_attr($this->networkAuthId) . '][b2sPromotional]"' . $promotionalNoteStyle . '>' . esc_html__("Your photo/video will be labeled as 'Promotional content'.", "blog2social") .'</div>';
+            $content.= '<div class="clearfix"></div><div class="alert alert-info b2s-tiktok-paid-partnership-note"  id="b2s[' . esc_attr($this->networkAuthId) . '][b2sPaidPartnership]"' . $paidPartnershipNoteStyle . '>' . esc_html__("Your photo/video will be labeled as 'Paid partnership'.", "blog2social") .'</div>';
 
             $content .= '<div class="b2s-tiktok-branded-private-notice" style="display:none;" data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
             $content .= '<label> ' . esc_html__("Branded content can't be self-only", 'blog2social') . '</label>';
             $content .= '</div>';
 
-            $content .= '<div class="b2s-tiktok-promotion-options b2s-tiktok-menu b2s-margin-bottom-10" style="display:none;" data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
+            $content .= '<div class="b2s-tiktok-promotion-options b2s-tiktok-menu b2s-margin-bottom-10"' . $promotionOptionsStyle . ' data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
             $content .= '<div>';
 
             $content .= '<div class="b2s-margin-bottom-10">';
@@ -156,12 +161,12 @@ class B2S_Settings_Share{
 
             $content .= '<div class="b2s-tiktok-menu">';
         
-            $content  .= '<div class="tiktok-music-confirmation"  data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
+            $content  .= '<div class="tiktok-music-confirmation"' . $musicConfirmationStyle . ' data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
             // translators: %s is a link
             $content  .= sprintf(__('By posting, you agree to <a href="%s" target="_blank">TikTok\'s Music Usage Confirmation.</a>', "blog2social"), esc_url(B2S_Tools::getSupportLink('tiktok_music_confirmation')));
             $content  .= '</div>';
             
-            $content  .= '<div class="tiktok-music-brand-confirmation" style="display:none;" data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
+            $content  .= '<div class="tiktok-music-brand-confirmation"' . $musicBrandConfirmationStyle . ' data-network-auth-id="' . esc_attr($this->networkAuthId) . '">';
             // translators: %1$s, %2$s is a link
             $content .= sprintf(__('By posting, you agree to <a href="%1$s" target="_blank">Tiktok\'s Branded Content Policy</a> and <a href="%2$s" target="_blank">Music Usage Confirmation.</a>', "blog2social"), esc_url(B2S_Tools::getSupportLink('tiktok_branded_confirmation')),esc_url(B2S_Tools::getSupportLink('tiktok_music_confirmation')));
             $content .= '</div>';     

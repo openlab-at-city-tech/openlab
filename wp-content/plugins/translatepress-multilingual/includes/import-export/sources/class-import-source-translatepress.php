@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
 
     const UPLOAD_NAME = 'import.zip';
-    // Without a row count in the manifest, only files up to this size are counted line by line.
+    // Files without a usable row count in the manifest are counted line by line up to this size.
     const MAX_COUNT_LINES_SIZE = 20971520;
 
     protected $archive;
@@ -43,14 +43,15 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
 
         $destination = $job->dir . self::UPLOAD_NAME;
         if ( ! move_uploaded_file( $upload['tmp_name'], $destination ) ) {
-            return new WP_Error( 'trp_ie_upload_move', __( 'The file could not be saved on the server. Check that the uploads folder is writable.', 'translatepress-multilingual' ) );
+            return new WP_Error( 'trp_ie_upload_move', __( 'The file couldn\'t be saved. Check that the uploads folder is writable.', 'translatepress-multilingual' ) );
         }
         @chmod( $destination, 0644 );//phpcs:ignore
 
-        $entries = $this->archive->validate_zip( $destination );
-        if ( is_wp_error( $entries ) ) {
-            return $entries;
+        $zip = $this->archive->validate_zip( $destination );
+        if ( is_wp_error( $zip ) ) {
+            return $zip;
         }
+        $entries   = $zip['entries'];
         $extracted = $this->archive->extract( $destination, $job->dir, $entries );
         if ( is_wp_error( $extracted ) ) {
             return $extracted;
@@ -81,16 +82,25 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
             );
         }
 
-        $archive_files     = $this->get_archive_files( $job, $manifest );
+        $archive_files     = $this->get_archive_files( $job, $manifest, $entries );
+        foreach ( array_keys( $archive_files ) as $entry ) {
+            $checked = $this->archive->check_data_file( $job->dir . $entry, $entry );
+            if ( is_wp_error( $checked ) ) {
+                return $checked;
+            }
+        }
         $settings_included = file_exists( $job->dir . TRP_Import_Export_Archive::SETTINGS );
         if ( empty( $archive_files ) && ! $settings_included ) {
-            return new WP_Error( 'trp_ie_nothing', __( 'This file has nothing that can be imported.', 'translatepress-multilingual' ) );
+            return new WP_Error( 'trp_ie_nothing', __( 'There is nothing to import in this file.', 'translatepress-multilingual' ) );
         }
 
         $site            = $this->get_settings();
         $site_languages  = (array) $site['translation-languages'];
         $default         = $manifest['default_language'];
         $bundle          = $settings_included ? $this->read_settings_bundle( $job ) : array();
+        if ( is_wp_error( $bundle ) ) {
+            return $bundle;
+        }
         $bundle_settings = ( is_array( $bundle ) && isset( $bundle['trp_settings'] ) && is_array( $bundle['trp_settings'] ) ) ? $bundle['trp_settings'] : array();
         $max_length      = TRP_Import_Export_Writer::MAX_LANGUAGE_CODE_LENGTH;
 
@@ -161,6 +171,7 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
             'default_language_name' => $names[ $default ],
             'languages'             => $languages,
             'settings_included'     => $settings_included,
+            'folder'                => TRP_Import_Export_Archive::display_name( $zip['folder'] ),
             // key => label, for the keys the file holds.
             'keys'                  => TRP_Import_Export_Writer::get_key_labels( ( is_array( $bundle ) && isset( $bundle['keys'] ) ) ? $bundle['keys'] : array() ),
             'variants'              => array( 'without' => $this->plan( $archive, false ) ),
@@ -196,19 +207,27 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
         }
         $file = $files['import_file'];
         /* translators: %s is a file size, e.g. 64 MB. */
-        $too_large = sprintf( __( 'The uploaded file is larger than the maximum upload size allowed on this server (%s).', 'translatepress-multilingual' ), size_format( wp_max_upload_size() ) );
+        $too_large = sprintf( __( 'The file is larger than this server\'s upload limit (%s).', 'translatepress-multilingual' ), size_format( wp_max_upload_size() ) );
 
         if ( ! isset( $file['error'] ) || (int) $file['error'] !== UPLOAD_ERR_OK ) {
-            if ( isset( $file['error'] ) && in_array( (int) $file['error'], array( UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ), true ) ) {
+            $code = isset( $file['error'] ) ? (int) $file['error'] : -1;
+            if ( in_array( $code, array( UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ), true ) ) {
                 return new WP_Error( 'trp_ie_upload_size', $too_large );
             }
-            return new WP_Error( 'trp_ie_upload_error', __( 'The file could not be uploaded. Please try again.', 'translatepress-multilingual' ) );
+            $reasons = array(
+                UPLOAD_ERR_PARTIAL    => __( 'The upload was interrupted before it finished. Please try again.', 'translatepress-multilingual' ),
+                UPLOAD_ERR_NO_FILE    => __( 'No file was uploaded.', 'translatepress-multilingual' ),
+                UPLOAD_ERR_NO_TMP_DIR => __( 'The upload failed: the server has no temporary folder for uploads. Ask your host to fix this.', 'translatepress-multilingual' ),
+                UPLOAD_ERR_CANT_WRITE => __( 'The upload failed: the server couldn\'t save the file, possibly because its disk is full. Ask your host to check.', 'translatepress-multilingual' ),
+                UPLOAD_ERR_EXTENSION  => __( 'The upload failed: a PHP extension on the server stopped it. Ask your host to check.', 'translatepress-multilingual' ),
+            );
+            return new WP_Error( 'trp_ie_upload_error', isset( $reasons[ $code ] ) ? $reasons[ $code ] : __( 'The upload failed. Please try again.', 'translatepress-multilingual' ) );
         }
         if ( empty( $file['tmp_name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
-            return new WP_Error( 'trp_ie_upload_error', __( 'The file could not be uploaded. Please try again.', 'translatepress-multilingual' ) );
+            return new WP_Error( 'trp_ie_upload_error', __( 'The upload failed. Please try again.', 'translatepress-multilingual' ) );
         }
         if ( (int) $file['size'] <= 0 ) {
-            return new WP_Error( 'trp_ie_upload_empty', __( 'The uploaded file is empty.', 'translatepress-multilingual' ) );
+            return new WP_Error( 'trp_ie_upload_empty', __( 'The file is empty.', 'translatepress-multilingual' ) );
         }
         if ( (int) $file['size'] > wp_max_upload_size() ) {
             return new WP_Error( 'trp_ie_upload_size', $too_large );
@@ -218,26 +237,32 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
         $checked  = wp_check_filetype_and_ext( $file['tmp_name'], $name, array( 'zip' => 'application/zip' ) );
         $zip_mime = array( 'application/zip', 'application/octet-stream', 'application/x-zip-compressed', 'multipart/x-zip' );
         if ( strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ) !== 'zip' || empty( $checked['type'] ) || ! in_array( $checked['type'], $zip_mime, true ) ) {
-            return new WP_Error( 'trp_ie_upload_type', __( 'This isn\'t a .zip file. Choose the .zip file made with Generate export file on the other site.', 'translatepress-multilingual' ) );
+            return new WP_Error( 'trp_ie_upload_type', __( 'Choose a .zip export file.', 'translatepress-multilingual' ) );
         }
 
         return $file;
     }
 
-    // entry => rows, for the manifest's entries that are on disk.
-    protected function get_archive_files( $job, $manifest ) {
+    // entry => rows, for the data files on disk; a file added to the zip by hand counts too, though the manifest doesn't list it.
+    protected function get_archive_files( $job, $manifest, $entries ) {
         $files = array();
-        foreach ( $manifest['files'] as $entry => $info ) {
-            if ( ! is_string( $entry ) || ! TRP_Import_Export_Archive::is_allowed_entry_name( $entry ) || ! file_exists( $job->dir . $entry ) ) {
+        foreach ( $entries as $entry ) {
+            if ( substr( $entry, -6 ) !== '.jsonl' || ! file_exists( $job->dir . $entry ) ) {
                 continue;
             }
-            if ( is_array( $info ) && isset( $info['rows'] ) ) {
+            $info = ( isset( $manifest['files'][ $entry ] ) && is_array( $manifest['files'][ $entry ] ) ) ? $manifest['files'][ $entry ] : array();
+            $size = (int) @filesize( $job->dir . $entry );//phpcs:ignore
+            // The manifest's count holds while the file keeps its exported size (older exports have no size); an edited file is counted again.
+            if ( isset( $info['rows'] ) && ( ! isset( $info['bytes'] ) || (int) $info['bytes'] === $size ) ) {
                 $files[ $entry ] = (int) $info['rows'];
-                continue;
+            } elseif ( $size <= self::MAX_COUNT_LINES_SIZE ) {
+                $files[ $entry ] = ( $size > 0 ) ? TRP_Import_Export_Archive::count_lines( $job->dir . $entry ) : 0;
+            } else {
+                $files[ $entry ] = isset( $info['rows'] ) ? (int) $info['rows'] : 0;
             }
-            $size            = (int) @filesize( $job->dir . $entry );//phpcs:ignore
-            $files[ $entry ] = ( $size > 0 && $size <= self::MAX_COUNT_LINES_SIZE ) ? TRP_Import_Export_Archive::count_lines( $job->dir . $entry ) : 0;
         }
+        // Languages are imported in name order, so the progress reads the same however the zip was packed.
+        ksort( $files, SORT_STRING );
         return $files;
     }
 
@@ -247,7 +272,7 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
         if ( ! isset( $archive_files['slugs.jsonl'] ) || (int) @filesize( $path ) > self::MAX_COUNT_LINES_SIZE ) {//phpcs:ignore
             return array();
         }
-        $handle = @fopen( $path, 'r' );//phpcs:ignore
+        $handle = TRP_Import_Export_Archive::open_data_file( $path );
         if ( ! $handle ) {
             return array();
         }
@@ -580,6 +605,15 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
         return array( 'done' => $read['eof'], 'warnings' => $warnings );
     }
 
+    // A translation filled in by hand on a line without "s" is taken as human reviewed.
+    protected function get_row_status( $row ) {
+        $translated = isset( $row['t'] ) && is_string( $row['t'] ) && $row['t'] !== '';
+        if ( isset( $row['s'] ) ) {
+            return $row['s'];
+        }
+        return $translated ? 2 : 0;
+    }
+
     // The archive's short JSONL keys to the writer's row format.
     protected function map_rows( $rows, $key ) {
         $mapped = array();
@@ -588,18 +622,19 @@ class TRP_Import_Source_TranslatePress implements TRP_Import_Source_Interface {
                 $mapped[] = array(
                     'original'   => isset( $row['o'] ) ? $row['o'] : null,
                     'translated' => isset( $row['t'] ) ? $row['t'] : null,
-                    'status'     => isset( $row['s'] ) ? $row['s'] : 0,
+                    'status'     => $this->get_row_status( $row ),
                     'block_type' => isset( $row['b'] ) ? $row['b'] : 0,
                 );
             } elseif ( strpos( $key, 'gettext:' ) === 0 ) {
                 $mapped[] = array(
-                    'original'        => isset( $row['o'] ) ? $row['o'] : null,
+                    // Without its text domain a gettext string matches nothing on the site, so the line is skipped.
+                    'original'        => ( isset( $row['o'], $row['d'] ) ) ? $row['o'] : null,
                     'translated'      => isset( $row['t'] ) ? $row['t'] : null,
                     'domain'          => isset( $row['d'] ) ? $row['d'] : '',
                     'context'         => isset( $row['c'] ) ? $row['c'] : null,
                     'plural_form'     => isset( $row['p'] ) ? $row['p'] : 0,
                     'original_plural' => isset( $row['op'] ) ? $row['op'] : '',
-                    'status'          => isset( $row['s'] ) ? $row['s'] : 0,
+                    'status'          => $this->get_row_status( $row ),
                 );
             } elseif ( $key === 'original_meta' ) {
                 $mapped[] = array(

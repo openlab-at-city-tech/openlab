@@ -273,10 +273,9 @@ class TRP_Import_Export_Writer {
         return ( $translated !== null && $translated !== '' && (int) $status !== TRP_Query::NOT_TRANSLATED );
     }
 
-    // As TRP_Editor_Api_Regular_Strings::save_translations_of_strings() does, after create_translation_block() for blocks.
-    // The original is the key a row is found by, so when sanitizing would only trim it, it stays exactly as stored.
+    // The original is the key a row is found by, so it is stored exactly as exported.
     protected function sanitize_original( $original ) {
-        return $this->keep_whitespace( $original, trp_sanitize_string( $original, false ) );
+        return $original;
     }
 
     // Same for a translation, so a site's own export imports back without changing a row.
@@ -290,7 +289,7 @@ class TRP_Import_Export_Writer {
 
     protected function sanitize_dictionary_row( $original, $translated, $block_type ) {
         if ( $block_type !== 0 ) {
-            $original   = trp_full_trim( trp_sanitize_string( $original, false ) );
+            $original   = trp_full_trim( $original );
             $translated = trp_sanitize_string( $translated );
         } else {
             $original = $this->sanitize_original( $original );
@@ -1054,7 +1053,12 @@ class TRP_Import_Export_Writer {
         }
 
         if ( isset( $bundle['trp_glossary'] ) && is_array( $bundle['trp_glossary'] ) ) {
-            update_option( 'trp_glossary', $this->sanitize_glossary( $bundle['trp_glossary'] ), false );
+            $glossary = $this->sanitize_glossary( $bundle['trp_glossary'] );
+            update_option( 'trp_glossary', $glossary, false );
+            if ( array_key_exists( 'trp_glossary_placeholder_terms', $bundle ) ) {
+                $placeholder_terms = is_array( $bundle['trp_glossary_placeholder_terms'] ) ? array_map( 'sanitize_text_field', array_filter( $bundle['trp_glossary_placeholder_terms'], 'is_string' ) ) : array();
+                update_option( 'trp_glossary_placeholder_terms', array_values( array_intersect( $placeholder_terms, array_map( 'strval', array_keys( $glossary ) ) ) ), false );
+            }
         }
 
         // MT and ALD settings go through update_option(), so their sanitize callbacks also run.

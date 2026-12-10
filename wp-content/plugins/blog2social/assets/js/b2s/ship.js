@@ -226,10 +226,12 @@ jQuery.sceditor.command.set(
 jQuery.sceditor.command.set(
         "custom-image", {
             exec: function () {
-                var me = this;
+                var $imageModal = jQuery('#b2s-network-select-image');
+                var imageModalNonceError = false;
+                var networkAuthId = jQuery(this.getContentAreaContainer()).parents('.b2s-post-item-details').find('.b2s-post-item-details-network-display-name').attr('data-network-auth-id');
+                var networkId = jQuery('.b2s-post-item-details-post-format[data-network-auth-id="' + networkAuthId + '"]').attr('data-network-id') || '';
                 if (typeof (b2s_is_calendar) != "undefined" && b2s_is_calendar)
                 {
-                    jQuery('.b2s-network-select-image-content').html("");
                     jQuery.ajax({
                         url: ajaxurl,
                         type: "POST",
@@ -244,22 +246,39 @@ jQuery.sceditor.command.set(
                         success: function (data) {
                             if (data.error == 'nonce') {
                                 jQuery('.b2s-nonce-check-fail').show();
+                                imageModalNonceError = true;
                             } else {
-                                jQuery(".b2s-network-select-image-content").html(data);
+                                $imageModal = window.B2SImageSelectModal.openModal(data, {
+                                    authId: networkAuthId,
+                                    networkId: networkId,
+                                    networkCount: '-1',
+                                    mode: 'html'
+                                });
                             }
                         }
                     });
+                    if ($imageModal.length === 0) {
+                        if (!imageModalNonceError) {
+                            jQuery('.b2s-server-connection-fail').show();
+                        }
+                        return;
+                    }
+                    imageSize();
+                    return;
+                } else {
+                    if ($imageModal.length === 0) {
+                        jQuery('.b2s-server-connection-fail').show();
+                        return;
+                    }
+                    $imageModal.find('.b2s-image-change-this-network').attr('data-network-auth-id', networkAuthId).attr('data-network-id', networkId).attr('data-network-count', '-1').show();
+                    $imageModal.find('.b2s-image-change-meta-network').hide();
+                    $imageModal.find('.b2s-upload-image').attr('data-network-auth-id', networkAuthId).attr('data-network-count', '-1');
+                    var content = "<img class='b2s-post-item-network-image-selected-account' height='22px' src='" + jQuery('.b2s-post-item-network-image[data-network-auth-id="' + networkAuthId + '"]').attr('src') + "' /> " + jQuery('.b2s-post-item-details-network-display-name[data-network-auth-id="' + networkAuthId + '"]').html();
+                    $imageModal.find('.b2s-selected-network-for-image-info').html(content);
+                    $imageModal.modal('show');
+                    jQuery('#b2sInsertImageType').val("1");
+                    imageSize();
                 }
-                var networkAuthId = jQuery(this.getContentAreaContainer()).parents('.b2s-post-item-details').find('.b2s-post-item-details-network-display-name').attr('data-network-auth-id');
-                jQuery('.b2s-image-change-this-network').attr('data-network-auth-id', networkAuthId);
-                jQuery('.b2s-image-change-this-network').show();
-                jQuery('.b2s-upload-image').attr('data-network-auth-id', networkAuthId);
-                var content = "<img class='b2s-post-item-network-image-selected-account' height='22px' src='" + jQuery('.b2s-post-item-network-image[data-network-auth-id="' + networkAuthId + '"]').attr('src') + "' /> " + jQuery('.b2s-post-item-details-network-display-name[data-network-auth-id="' + networkAuthId + '"]').html();
-                jQuery('.b2s-selected-network-for-image-info').html(content);
-                jQuery('#b2s-network-select-image').modal('show');
-                jQuery('.b2s-image-change-meta-network').hide();
-                jQuery('#b2sInsertImageType').val("1");
-                imageSize();
 
             },
             txtExec: function () {
@@ -2444,15 +2463,18 @@ jQuery(document).on('click', '.b2s-post-item-details-preview-url-reload', functi
     }
 });
 jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
+    var isShipImageSelector = jQuery('#b2s-image-select-network-id').length > 0;
+    jQuery(document).off('click.b2sImageMetaApply', '.b2s-image-change-meta-network');
     jQuery('.b2s-upload-image-invalid-extension').hide();
     jQuery('.b2s-image-change-meta-network').hide();
     jQuery('.b2s-image-add-this-network').hide();
+    jQuery('.b2s-image-change-all-network').show();
     jQuery('.b2s-image-change-this-network').show();
     var metaType = jQuery(this).attr('data-meta-type');
     var authId = jQuery(this).attr('data-network-auth-id');
     var countId = jQuery(this).attr('data-network-count');
     var postFormat = jQuery('.b2s-post-item-details-post-format[data-network-auth-id=' + authId + ']').val();
-    var networkId = jQuery('.b2s-network-select-btn[data-network-auth-id=' + authId + ']').attr("data-network-id");
+    var networkId = jQuery('.b2s-network-select-btn[data-network-auth-id=' + authId + ']').attr("data-network-id") || jQuery(this).attr('data-network-id');
     var isMetaChecked = false;
     var ogMetaNetworks = jQuery('#ogMetaNetworks').val().split(";");
     if (typeof networkId != 'undefined' && jQuery.inArray(networkId.toString(), ogMetaNetworks) != -1 && jQuery('#isOgMetaChecked').val() == "1") {
@@ -2495,19 +2517,11 @@ jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
                 }
             });
 
-            jQuery('.b2s-change-meta-image-networks').html('');
-            jQuery.each(activeMetaNetworks, function (key, value) {
-                jQuery('.b2s-change-meta-image-networks').append('<div style="display: inline-block;"><img class="b2s-meta-image-network-icon" src="' + jQuery('#b2sPortalImagePath').val() + value + '_flat.png' + '"> ' + jQuery('.b2s-network-select-btn[data-network-auth-id="' + key + '"]').attr('data-network-display-name').toUpperCase() + '</div>');
-            });
-            jQuery.each(inactiveMetaNetworks, function (key, value) {
-                jQuery('.b2s-change-meta-image-networks').append('<div style="display: inline-block;"><img class="b2s-meta-image-network-icon b2s-btn-disabled" src="' + jQuery('#b2sPortalImagePath').val() + value + '_flat.png' + '"> ' + jQuery('.b2s-network-select-btn[data-network-auth-id="' + key + '"]').attr('data-network-display-name').toUpperCase() + '</div>');
-            });
             jQuery('.b2s-change-meta-image-info').show();
-
             jQuery('.b2s-image-change-meta-network').show();
             jQuery('.b2s-image-change-this-network').hide();
 
-            jQuery(document).on('click', '.b2s-image-change-meta-network', function () {
+            jQuery(document).on('click.b2sImageMetaApply', '.b2s-image-change-meta-network', function () {
                 currentOGImage = jQuery('input[name=image_url]:checked').val();
                 changedOGImage = true;
                 
@@ -2583,11 +2597,21 @@ jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
         jQuery('.b2s-image-change-this-network').attr('data-meta-type', "");
         jQuery('.b2s-change-meta-image-info').hide();
     }
+    if (isShipImageSelector && window.B2SImageSelectModal && window.B2SImageSelectModal.setImageEditorContext) {
+        window.B2SImageSelectModal.setImageEditorContext(jQuery('#b2s-network-select-image'), {
+            authId: authId,
+            networkId: networkId,
+            networkCount: countId,
+            mode: 'single'
+        });
+    }
     //set selected image 
-    var selImageVal = jQuery('.b2s-post-item-details-url-image[data-network-count="' + countId + '"][data-network-auth-id="' + authId + '"]').attr('src');
-    jQuery('#b2s-network-select-image').modal('show');
-    jQuery('.checkNetworkImage[data-src="' + selImageVal + '"]').attr('checked', 'checked');
-    imageSize();
+    if (isShipImageSelector) {
+        var selImageVal = jQuery('.b2s-post-item-details-url-image[data-network-count="' + countId + '"][data-network-auth-id="' + authId + '"]').attr('src');
+        jQuery('#b2s-network-select-image').modal('show');
+        jQuery('.checkNetworkImage[data-src="' + selImageVal + '"]').attr('checked', 'checked');
+        imageSize();
+    }
     return false;
 });
 jQuery(document).on('click', '.b2s-image-remove-btn', function () {
@@ -2957,7 +2981,14 @@ jQuery(document).on('click', '.b2s-image-change-all-network', function () {
 });
 jQuery(document).on('click', '.b2s-upload-image', function () {
     var networkAuthId = jQuery(this).attr('data-network-auth-id');
+    var $imageSelectRoot = jQuery(this).closest('.b2s-image-select--normal');
+    if ($imageSelectRoot.length === 0) {
+        $imageSelectRoot = jQuery('.b2s-image-select--normal').first();
+    }
     if (typeof wp !== 'undefined' && wp.media && wp.media.editor) {
+        if (window.B2SImageSelectModal && window.B2SImageSelectModal.suspendParentModal) {
+            window.B2SImageSelectModal.suspendParentModal();
+        }
         jQuery('#b2s-network-select-image').modal('hide');
         wpMedia = wp.media({
             title: jQuery('#b2s_wp_media_headline').val(),
@@ -2984,30 +3015,42 @@ jQuery(document).on('click', '.b2s-upload-image', function () {
                 jQuery('.b2s-choose-image-no-image-extra-btn').hide();
                 return false;
             }
-            var count = parseInt(jQuery('.b2s-choose-image-count').val());
+            var count = parseInt($imageSelectRoot.find('.b2s-choose-image-count').val(), 10);
             count = count + 1;
-            jQuery('.b2s-choose-image-count').val(count);
+            $imageSelectRoot.find('.b2s-choose-image-count').val(count);
+            var editImageLabel = $imageSelectRoot.attr('data-image-editor-label') || 'Edit image';
+            editImageLabel = jQuery('<div>').text(editImageLabel).html();
+            var editorDisabled = $imageSelectRoot.attr('data-image-editor-disabled') === '1';
             var content = '<div class="b2s-image-item">' +
                     '<div class="b2s-image-item-thumb">' +
                     '<label for="b2s-image-count-' + count + '">' +
                     '<img class="img-thumbnail networkImage" alt="' + attachment.alt + '" src="' + attachment.url + '">' +
                     '</label>' +
                     '</div>' +
+                    '<button type="button" class="b2s-image-select-cropper" aria-label="' + editImageLabel + '" title="' + editImageLabel + '"' + (editorDisabled ? ' disabled="disabled"' : '') + '><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>' + (editorDisabled ? '<span class="label label-success">PRO</span>' : '') + '</button>' +
                     '<div class="b2s-image-item-caption text-center">' +
                     '<div class="b2s-image-item-caption-resolution clearfix small"></div>' +
                     '<input type="radio" value="' + attachment.url + '" data-src="' + attachment.url + '" class="checkNetworkImage" name="image_url" id="b2s-image-count-' + count + '">' +
                     '</div>' +
                     '</div>';
-            jQuery('.b2s-image-choose-area').html(jQuery('.b2s-image-choose-area').html() + content);
+            var $newImage = jQuery(content);
+            $imageSelectRoot.find('.b2s-image-choose-area').append($newImage);
 //            jQuery('.b2s-image-change-btn-area').show();
-            jQuery('.b2s-choose-image-no-image-info-text').hide();
-            jQuery('.b2s-choose-image-no-image-extra-btn').hide();
-            jQuery('.b2s-upload-image-invalid-extension').hide();
-            jQuery('input[name=image_url]:last').prop("checked", true);
+            $imageSelectRoot.find('.b2s-choose-image-no-image-info-text').hide();
+            $imageSelectRoot.find('.b2s-choose-image-no-image-extra-btn').hide();
+            $imageSelectRoot.find('.b2s-upload-image-invalid-extension').hide();
+            $imageSelectRoot.find('.checkNetworkImage').prop('checked', false);
+            $newImage.find('.checkNetworkImage')
+                .data('attachment-id', attachment.id || 0)
+                .prop('checked', true)
+                .trigger('change');
             jQuery('#b2s-network-select-image').modal('show');
             imageSize();
         });
         wpMedia.on('close', function () {
+            if (window.B2SImageSelectModal && window.B2SImageSelectModal.resumeParentModal) {
+                window.B2SImageSelectModal.resumeParentModal();
+            }
             jQuery('#b2s-network-select-image').modal('show');
         });
     } else {
@@ -3039,11 +3082,14 @@ jQuery(document).on('change', '.checkNetworkImage', function () {
         jQuery('.b2s-gif-support-info').hide();
     }
 });
-jQuery('#b2s-network-select-image').on('shown.bs.modal', function () {
+jQuery(document).on('shown.bs.modal', '#b2s-network-select-image', function () {
     jQuery('.checkNetworkImage').trigger('change');
 });
 jQuery(document).on('click', '.b2s-upload-image-free-version', function () {
     jQuery('.b2s-upload-image-free-version-info').show();
+});
+jQuery(document).on('click', '.b2s-image-ai-free-version', function () {
+    jQuery(this).closest('.b2s-image-select--normal').find('.b2s-image-ai-free-version-info').show();
 });
 
 jQuery("#b2sNetworkSent").keypress(function (e) {
@@ -3803,14 +3849,18 @@ function submitArea() {
 
 function imageSize() {
     jQuery('.networkImage').each(function () {
-        var width = this.naturalWidth;
-        var height = this.naturalHeight;
-        jQuery(this).parents('.b2s-image-item').find('.b2s-image-item-caption-resolution').html(width + 'x' + height);
-        if (width == 0)
-        {
-            setTimeout(function () {
-                imageSize();
-            }, 50);
+        var image = this;
+        var $resolution = jQuery(image).parents('.b2s-image-item').find('.b2s-image-item-caption-resolution');
+        var updateImageSize = function () {
+            $resolution.html(image.naturalWidth + 'x' + image.naturalHeight);
+        };
+
+        jQuery(image)
+            .off('load.b2sImageSize error.b2sImageSize')
+            .on('load.b2sImageSize error.b2sImageSize', updateImageSize);
+
+        if (image.complete) {
+            updateImageSize();
         }
     });
 }
@@ -5395,12 +5445,6 @@ jQuery(document).on('click', '.b2s-add-multi-image', function () {
     return false;
 });
 
-jQuery(document).on('hidden.bs.modal', '#b2s-network-select-image', function () {
-    jQuery('.b2s-multi-image-info-text').hide();
-    jQuery('.b2s-default-image-info-text').show();
-    return false;
-});
-
 jQuery(document).on('click', '.b2s-image-add-this-network', function () {
     var currentImage = jQuery('input[name=image_url]:checked').val();
     var imageCount = jQuery(this).attr('data-image-count');
@@ -5909,151 +5953,6 @@ jQuery(document).on('click', '.b2s-multi-image-zoom-btn', function () {
 });
 
 
-//CROPPER
-//Global Cropper Variables
-var cropper = null;
-var scaleX = 1;
-var scaleY = 1;
-
-
-String.prototype.filename = function (extension) {
-    var s = this.replace(/\\/g, '/');
-    s = s.substring(s.lastIndexOf('/') + 1);
-    return extension ? s.replace(/[?#].+$/, '') : s.split('.')[0];
-}
-
-
-//Function needed to directly display cropped image back 
-function blobToDataURL(blob, callback) {
-    var a = new FileReader();
-    a.onload = function (e) {
-        callback(e.target.result);
-    }
-    a.readAsDataURL(blob);
-}
-
-//Start the cropper on top of an image
-jQuery(document).on("click", ".cropper-open", function (e) {
-    jQuery('#b2s-network-editor-error-not-save').hide();
-    var networkCount = jQuery(this).attr('data-network-count');
-    var networkAuthId = jQuery(this).attr('data-network-auth-id');
-    var networkId = jQuery(this).attr('data-network-id');
-
-    if (typeof networkCount == 'undefined' || typeof networkAuthId == 'undefined' || typeof networkId == 'undefined') {
-        jQuery('#b2s-network-editor-image-modal').modal('hide');
-        return true;
-    }
-
-    jQuery('#b2s-network-editor-image-network-auth-id').val(networkAuthId);
-    jQuery('#b2s-network-editor-image-network-count').val(networkCount);
-    jQuery('#b2s-network-editor-image-network-id').val(networkId);
-    jQuery('#b2s-network-editor-image-network-account').html(jQuery('.b2s-post-item-details-network-display-name[data-network-auth-id="' + networkAuthId + '"]').html());
-    jQuery('#b2s-network-editor-image-modal').modal('show');
-
-    var imageToCrop = jQuery('.b2s-post-item-details-url-image[data-network-id="' + networkId + '"][data-network-auth-id="' + networkAuthId + '"][data-network-count="' + networkCount + '"]')[0];
-
-
-    var width = imageToCrop.naturalWidth;
-    var height = imageToCrop.naturalHeight;
-    var minsize = 250;
-    jQuery("#b2s-network-editor-image-src").attr("src", imageToCrop.src);
-    jQuery("#b2s-network-editor-image-name").val(imageToCrop.src.filename());
-    const image = document.getElementById("b2s-network-editor-image-src");
-
-    var imgratio = width / height;
-    var minCropBoxvalue;
-    if (imgratio > 6 / 4) {
-        var ratio = width / minsize;
-        minCropBoxvalue = 600 / ratio;
-    } else {
-        var ratio = height / minsize;
-        minCropBoxvalue = 400 / ratio;
-    }
-    cropper = new Cropper(image, {
-        //aspectRatio: 16 / 9,
-        zoomable: false,
-        minCropBoxWidth: minCropBoxvalue,
-        minCropBoxHeight: minCropBoxvalue,
-        crop(event) {
-        },
-    });
-    return false;
-});
-
-//Execute Options defined in Optionsmenu
-jQuery(document).on("click", ".b2s-network-editor-image-option", function (e) {
-    var idofcaller = e.target.id;
-    //Leftrotation
-    if (idofcaller == "b2s-rot-left") {
-        cropper.rotate(-5);
-    }
-    //Rightrotation
-    if (idofcaller == "b2s-rot-right") {
-        cropper.rotate(5);
-    }
-    //XMirror
-    if (idofcaller == "b2s-x-mirror") {
-        if (scaleX == 1) {
-            scaleX = -1;
-        } else {
-            scaleX = 1;
-        }
-        cropper.scaleX(scaleX);
-    }
-    //Ymirror
-    if (idofcaller == "b2s-y-mirror") {
-        if (scaleY == 1) {
-            scaleY = -1;
-        } else {
-            scaleY = 1;
-        }
-        cropper.scaleY(scaleY);
-    }
-    return false;
-});
-
-jQuery(document).on("click", ".b2s-network-editor-image-modal-close", function (e) {
-    jQuery('#b2s-network-editor-image-modal').modal('hide');
-});
-
-jQuery(document).on("click", "#b2s-network-editor-image-btn-save", function (e) {
-    jQuery('#b2s-network-cut-image').modal('hide');
-    var networkAuthId = jQuery('#b2s-network-editor-image-network-auth-id').val();
-    var networkCount = jQuery('#b2s-network-editor-image-network-count').val();
-    var networkId = jQuery('#b2s-network-editor-image-network-id').val();
-    var filename = jQuery('#b2s-network-editor-image-name').val();
-
-    cropper.getCroppedCanvas('image/png').toBlob((blob) => {
-        blobToDataURL(blob, function (dataurl) {
-            jQuery('.b2s-post-item-details-url-image[data-network-id="' + networkId + '"][data-network-auth-id="' + networkAuthId + '"][data-network-count="' + networkCount + '"]').attr("src", dataurl);
-            cropper.destroy();
-        });
-        jQuery.ajax({
-            url: jQuery('#b2s-network-editor-image-rest-endpoint').val() + 'wp/v2/media',
-            method: 'POST',
-            beforeSend: function (xhr) {
-                xhr.setRequestHeader('X-WP-Nonce', jQuery('#b2s-network-editor-image-rest-nonce').val());
-                xhr.setRequestHeader('Content-Disposition', 'attachment;filename=' + filename + '_edit.png');
-            },
-            data: blob,
-            cache: false,
-            contentType: false,
-            processData: false
-        }).done(function (response) {
-            if (typeof (response.source_url) !== "undefined" && response.source_url != "") {
-                var path = response.source_url;
-                jQuery('.b2s-post-item-details-url-image[data-network-id="' + networkId + '"][data-network-auth-id="' + networkAuthId + '"][data-network-count="' + networkCount + '"]').attr("src", path);
-                jQuery('.b2s-image-url-hidden-field[data-network-id="' + networkId + '"][data-network-auth-id="' + networkAuthId + '"][data-network-count="' + networkCount + '"]').val(path);
-                jQuery('#b2s-network-editor-image-modal').modal('hide');
-            } else {
-                jQuery('#b2s-network-editor-error-not-save').show();
-            }
-
-        });
-    });
-    return false;
-});
-
 jQuery(document).on('click', '.deleteDraftBtn', function () {
     jQuery('#b2s-delete-confirm-draft-id').val(jQuery(this).attr('data-b2s-draft-id'));
     jQuery('.b2s-delete-draft-modal').modal('show');
@@ -6264,29 +6163,6 @@ function initAssSidebar() {
         jQuery('#sidebar_ship_ass_words_total').text(jQuery('#b2s-ship-ass-words-total').val());
     }
 }
-
-jQuery(document).on('click', '#b2s-sidebar-ship-ass-logout-btn', function () {
-    jQuery.ajax({
-        url: ajaxurl,
-        type: "POST",
-        cache: false,
-        async: true,
-        data: {
-            'action': 'b2s_ass_logout',
-            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
-        },
-        success: function (data) {
-            var data = JSON.parse(data);
-            if (data.error == 'nonce') {
-                jQuery('.b2s-nonce-check-fail').show();
-            } else {
-                if (data.result == true) {
-                    window.location.reload();
-                }
-            }
-        }
-    });
-});
 
 function assGenerateText(networkAuthId, networkName, schedCount = false) {
 
@@ -8495,3 +8371,342 @@ function enableCommentByStory(networkAuthId, networkCount) {
         }
     }
 }
+
+//Image select modal (ship view, viewMode "normal"): the visible apply button only delegates to the existing legacy buttons
+function b2sImageSelectRoot() {
+    return jQuery('.b2s-image-select--normal');
+}
+
+function b2sImageSelectIsShown($btn) {
+    return $btn.length > 0 && $btn.get(0).style.display !== 'none';
+}
+
+//Order of the legacy buttons the openers toggle: this post, link post (OG/Card), image gallery
+function b2sImageSelectGetThisTarget($root) {
+    var selectors = ['.b2s-image-change-this-network', '.b2s-image-change-meta-network', '.b2s-image-add-this-network'];
+    for (var i = 0; i < selectors.length; i++) {
+        var $btn = $root.find('.b2s-image-apply-legacy ' + selectors[i]).first();
+        if (b2sImageSelectIsShown($btn)) {
+            return $btn;
+        }
+    }
+    return jQuery();
+}
+
+function b2sImageSelectGetAllTarget($root) {
+    var $btn = $root.find('.b2s-image-apply-legacy .b2s-image-change-all-network').first();
+    return b2sImageSelectIsShown($btn) ? $btn : jQuery();
+}
+
+function b2sImageSelectGetTarget($root) {
+    if ($root.find('.b2s-image-apply-target-input:checked').val() === 'all') {
+        return b2sImageSelectGetAllTarget($root);
+    }
+    return b2sImageSelectGetThisTarget($root);
+}
+
+function b2sImageSelectRevealGeneratedImageTarget($root) {
+    var context = b2sImageAiState.context || b2sImageAiCurrentContext();
+    var selector = '.b2s-image-change-this-network';
+    if (context.mode === 'gallery') {
+        selector = '.b2s-image-add-this-network';
+    } else if (context.post && context.post.metaType !== '' && context.post.postFormat !== '1') {
+        selector = '.b2s-image-change-meta-network';
+    }
+    $root.find('.b2s-image-apply-legacy ' + selector).first().show();
+}
+
+function b2sImageSelectUpdateApplyBtn($root) {
+    var $target = b2sImageSelectGetTarget($root);
+    $root.find('.b2s-image-apply-btn').prop('disabled', $target.length === 0 || $target.prop('disabled') === true);
+}
+
+function b2sImageSelectMarkSelected($root) {
+    $root.find('.b2s-image-item').removeClass('b2s-image-item-selected');
+    $root.find('.checkNetworkImage:checked').closest('.b2s-image-item').addClass('b2s-image-item-selected');
+}
+
+function b2sImageSelectSync(resetTarget) {
+    var $root = b2sImageSelectRoot();
+    if ($root.length === 0) {
+        return;
+    }
+    var $thisTarget = b2sImageSelectGetThisTarget($root);
+    var hasThis = $thisTarget.length > 0;
+    var hasAll = b2sImageSelectGetAllTarget($root).length > 0;
+    var isMeta = $thisTarget.hasClass('b2s-image-change-meta-network');
+
+    $root.find('.b2s-image-apply-label-this').toggle(!isMeta);
+    $root.find('.b2s-image-apply-label-meta').toggle(isMeta);
+    $root.find('.b2s-image-apply-option[data-apply-target="this"]').toggle(hasThis);
+    $root.find('.b2s-image-apply-option[data-apply-target="all"]').toggle(hasAll);
+    $root.find('.b2s-image-apply-target').toggle(hasThis && hasAll);
+
+    var target = $root.find('.b2s-image-apply-target-input:checked').val();
+    if (resetTarget) {
+        target = 'this';
+    }
+    if (target === 'this' && !hasThis) {
+        target = 'all';
+    } else if (target === 'all' && !hasAll) {
+        target = 'this';
+    }
+    $root.find('.b2s-image-apply-target-input[value="' + target + '"]').prop('checked', true);
+
+    var metaInfo = $root.find('.b2s-change-meta-image-info').get(0);
+    jQuery('.b2s-image-select-info-btn').toggleClass('b2s-image-select-info-btn--notice', typeof metaInfo !== 'undefined' && metaInfo.style.display !== 'none');
+
+    b2sImageSelectMarkSelected($root);
+    b2sImageSelectUpdateApplyBtn($root);
+}
+
+//bound after the legacy opener handlers, so the legacy buttons are already prepared
+jQuery(document).on('click', '.b2s-select-image-modal-open, .b2s-add-multi-image', function () {
+    b2sImageSelectSync(true);
+});
+
+jQuery(document).on('shown.bs.modal', '#b2s-network-select-image', function () {
+    b2sImageSelectSync(false);
+    b2sImageSelectStoreShipContext();
+});
+
+jQuery(document).on('change', '.b2s-image-select--normal .b2s-image-apply-target-input', function () {
+    b2sImageSelectUpdateApplyBtn(b2sImageSelectRoot());
+});
+
+//runs after the existing .checkNetworkImage handler (GIF check may disable the legacy buttons)
+jQuery(document).on('change', '.b2s-image-select--normal .checkNetworkImage', function () {
+    var $root = b2sImageSelectRoot();
+    b2sImageSelectMarkSelected($root);
+    b2sImageSelectUpdateApplyBtn($root);
+});
+
+jQuery(document).on('click', '.b2s-image-select--normal .b2s-image-apply-btn', function () {
+    var $target = b2sImageSelectGetTarget(b2sImageSelectRoot());
+    if ($target.length > 0 && $target.prop('disabled') !== true) {
+        $target.trigger('click');
+    }
+    return false;
+});
+
+//Ship-specific adapters provide network context and synchronize the legacy Apply targets.
+jQuery(document).on('b2s:image-select:prepare-ai-view', function () {
+    b2sImageAiPrepareOptions();
+});
+
+jQuery(document).on('b2s:image-select:image-generated', function (event, $root) {
+    imageSize();
+    b2sImageSelectRevealGeneratedImageTarget($root);
+    b2sImageSelectSync(false);
+});
+
+//Ship-specific AI options: filter image sizes for the active network.
+var b2sImageAiSizeData = null;
+var b2sImageAiState = {context: null};
+
+function b2sImageAiData() {
+    if (b2sImageAiSizeData === null) {
+        b2sImageAiSizeData = {};
+        try {
+            b2sImageAiSizeData = JSON.parse(jQuery('#b2s-image-ai-size-data').val() || '{}') || {};
+        } catch (e) {
+            b2sImageAiSizeData = {};
+        }
+    }
+    return b2sImageAiSizeData;
+}
+
+function b2sImageAiText(key, first, second) {
+    var texts = b2sImageAiData().text || {};
+    return String(texts[key] || '').replace('%1$d', first).replace('%2$d', second).replace('%d', first).replace('%s', first);
+}
+
+//true if the element and its parents up to the post item are not hidden by the existing show/hide logic
+function b2sImageAiIsRendered(el) {
+    while (el && el.nodeType === 1) {
+        if (el.style && el.style.display === 'none') {
+            return false;
+        }
+        if (jQuery(el).hasClass('b2s-post-item')) {
+            return true;
+        }
+        el = el.parentNode;
+    }
+    return true;
+}
+
+function b2sImageAiPostContext(authId, count) {
+    var $opener = jQuery('.b2s-select-image-modal-open[data-network-auth-id="' + authId + '"][data-network-count="' + count + '"]').filter(function () {
+        return b2sImageAiIsRendered(this);
+    }).first();
+    var $story = jQuery('.b2s-post-item-option-share-as-story[data-network-auth-id="' + authId + '"][data-network-count="' + count + '"]').first();
+    var $reel = jQuery('.b2s-post-item-share-as-reel[data-network-auth-id="' + authId + '"][data-network-count="' + count + '"]').first();
+    var postFormat = jQuery('.b2s-post-item-details-post-format[data-network-auth-id="' + authId + '"]').val();
+    var $selectBtn = jQuery('.b2s-network-select-btn[data-network-auth-id="' + authId + '"]').first();
+    var networkId = jQuery('.b2s-post-item[data-network-auth-id="' + authId + '"]').first().attr('data-network-id') || $selectBtn.attr('data-network-id');
+    return {
+        authId: String(authId),
+        count: String(count),
+        networkId: parseInt(networkId, 10),
+        postFormat: (typeof postFormat === 'undefined' || postFormat === null) ? '' : String(postFormat),
+        metaType: $opener.attr('data-meta-type') || '',
+        story: $story.length > 0 && $story.prop('checked') === true && b2sImageAiIsRendered($story.get(0)),
+        reel: $reel.length > 0 && $reel.prop('checked') === true && b2sImageAiIsRendered($reel.get(0)),
+        hasImage: $opener.length > 0
+    };
+}
+
+//current context of the image modal: normal post, image gallery or HTML editor
+function b2sImageAiCurrentContext() {
+    var $root = b2sImageSelectRoot();
+    var $target = b2sImageSelectGetThisTarget($root);
+    var mode = 'single';
+    if ($target.hasClass('b2s-image-add-this-network')) {
+        mode = 'gallery';
+    } else if (jQuery('#b2sInsertImageType').val() == '1') {
+        mode = 'html';
+    }
+    //the openers write the current post to the this-network button (also for link posts, where the meta button is the target)
+    var $source = (mode === 'gallery') ? $target : $root.find('.b2s-image-apply-legacy .b2s-image-change-this-network').first();
+    var authId = $source.attr('data-network-auth-id') || '';
+    var count = (mode === 'html') ? '-1' : ($source.attr('data-network-count') || '-1');
+    return {mode: mode, post: (authId !== '') ? b2sImageAiPostContext(authId, count) : null};
+}
+
+function b2sImageSelectStoreShipContext() {
+    var $networkId = jQuery('#b2s-image-select-network-id');
+    if ($networkId.length === 0) {
+        return;
+    }
+
+    var $root = b2sImageSelectRoot();
+    var $target = b2sImageSelectGetThisTarget($root);
+    var mode = $target.hasClass('b2s-image-add-this-network') ? 'gallery' : 'single';
+    if (jQuery('#b2sInsertImageType').val() == '1') {
+        mode = 'html';
+    }
+    var $source = (mode === 'gallery') ? $target : $root.find('.b2s-image-apply-legacy .b2s-image-change-this-network').first();
+    var authId = $source.attr('data-network-auth-id') || '';
+    var count = (mode === 'html') ? '-1' : ($source.attr('data-network-count') || '-1');
+    var $postFormat = jQuery('.b2s-post-item-details-post-format[data-network-auth-id="' + authId + '"]');
+    var networkId = authId !== '' ? ($postFormat.attr('data-network-id') || $source.attr('data-network-id') || '') : '';
+    var postFormat = authId !== '' ? ($postFormat.val() || '') : '';
+    var selector = '[data-network-auth-id="' + authId + '"][data-network-count="' + count + '"]';
+    var isStory = authId !== '' && jQuery('.b2s-post-item-option-share-as-story' + selector).prop('checked') === true;
+    var isReel = authId !== '' && jQuery('.b2s-post-item-share-as-reel' + selector).prop('checked') === true;
+
+    $networkId.val(networkId);
+    jQuery('#b2s-image-select-post-format').val(postFormat);
+    jQuery('#b2s-image-select-is-story').val(isStory ? '1' : '0');
+    jQuery('#b2s-image-select-is-reel').val(isReel ? '1' : '0');
+}
+
+//image credits (own image quota, never words_open/words_total): shown only with real values in #b2s-ship-ass-image-credits-open/-total
+function b2sImageAiRenderCredits() {
+    var $credits = b2sImageSelectRoot().find('.b2s-image-ai-credits');
+    var open = parseInt(jQuery('#b2s-ship-ass-image-credits-open').val(), 10);
+    var total = parseInt(jQuery('#b2s-ship-ass-image-credits-total').val(), 10);
+    if (isNaN(open) || isNaN(total) || total <= 0) {
+        $credits.hide();
+        $credits.find('.b2s-image-ai-credits-text').empty();
+        $credits.find('.b2s-image-ai-credits-bar').css('width', '0%');
+        return;
+    }
+    open = Math.max(open, 0);
+    var percent = Math.round(Math.min(open, total) / total * 100);
+    $credits.find('.b2s-image-ai-credits-bar').css('width', percent + '%');
+    //translated template "%1$d remaining of %2$d" with the remaining number in bold
+    var parts = b2sImageAiText('creditsRemaining', '%1$d', total).split('%1$d');
+    var $text = $credits.find('.b2s-image-ai-credits-text').empty();
+    $text.append(document.createTextNode(parts[0] || ''), jQuery('<strong></strong>').text(open), document.createTextNode(parts.slice(1).join('%1$d')));
+    $credits.show();
+}
+
+function b2sImageAiPrepareOptions() {
+    var $root = b2sImageSelectRoot();
+    if ($root.find('.b2s-image-ai-view').length === 0) {
+        return;
+    }
+    b2sImageAiState.context = b2sImageAiCurrentContext();
+    b2sImageAiRenderCredits();
+    b2sImageAiFilterSizeOptions(b2sImageAiState.context.post);
+}
+
+function b2sImageAiFilterSizeOptions(post) {
+    var $select = b2sImageSelectRoot().find('.b2s-image-ai-size-select');
+    if ($select.length === 0) {
+        return;
+    }
+
+    var $allOptions = $select.data('b2s-all-size-options');
+    if (!$allOptions) {
+        $allOptions = $select.find('option').clone();
+        $select.data('b2s-all-size-options', $allOptions);
+    }
+
+    var sizeMatrix = b2sImageAiData().sizeMatrix || {};
+    var networkSizes = post ? sizeMatrix[String(post.networkId)] : null;
+    var offeredValues = [];
+    $select.empty();
+    if (networkSizes) {
+        jQuery.each(networkSizes, function (formatKey, sizeValue) {
+            sizeValue = String(sizeValue);
+            var $option = $allOptions.filter(function () {
+                return this.value === sizeValue && sizeValue !== 'auto';
+            }).first();
+            if ($option.length > 0 && offeredValues.indexOf(sizeValue) === -1) {
+                offeredValues.push(sizeValue);
+                $select.append($option.clone());
+            }
+        });
+    }
+
+    if (offeredValues.length > 0) {
+        $select.append($allOptions.filter('[value="auto"]').clone());
+    } else {
+        $select.append($allOptions.clone());
+    }
+    
+    var preferredKey = post && (post.story || post.reel) ? 'story' : (post && (post.postFormat === '0' || post.postFormat === '3') ? 'link' : '');
+    var defaultValue = preferredKey && networkSizes ? networkSizes[preferredKey] : '';
+    if (offeredValues.indexOf(String(defaultValue)) === -1) {
+        defaultValue = offeredValues.length > 0 ? offeredValues[0] : $select.find('option').not('[value="auto"]').first().val();
+    }
+    $select.val(defaultValue || 'auto');
+    var recommendedValue = offeredValues.indexOf(String(defaultValue)) !== -1 ? String(defaultValue) : '';
+    $select.data('b2s-recommended-size-value', recommendedValue);
+    b2sImageAiUpdateRecommendedSizeLabel($select);
+}
+
+function b2sImageAiUpdateRecommendedSizeLabel($select) {
+    var selectedValue = String($select.val() || '');
+    var recommendedValue = String($select.data('b2s-recommended-size-value') || '');
+    $select.find('option').each(function () {
+        var $option = jQuery(this);
+        var label = $option.data('b2s-size-label');
+        if (typeof label === 'undefined') {
+            label = $option.text();
+            $option.data('b2s-size-label', label);
+        } else {
+            $option.text(label);
+        }
+        if (selectedValue !== '' && selectedValue === recommendedValue && this.value === recommendedValue) {
+            $option.text(label + ' (' + b2sImageAiText('recommended') + ')');
+        }
+    });
+}
+
+jQuery(document).on('change', '.b2s-image-ai-size-select', function () {
+    b2sImageAiUpdateRecommendedSizeLabel(jQuery(this));
+});
+
+//request values for later: style_id, plus style_custom only for "custom"
+function b2sImageAiStyleSelection() {
+    var $root = b2sImageSelectRoot();
+    var selection = {style_id: $root.find('.b2s-image-ai-style-select').val() || 'auto'};
+    if (selection.style_id === 'custom') {
+        selection.style_custom = String($root.find('.b2s-image-ai-style-custom-text').val() || '').trim();
+    }
+    return selection;
+}
+

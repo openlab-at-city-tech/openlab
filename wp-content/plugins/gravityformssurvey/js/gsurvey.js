@@ -43,6 +43,10 @@ function gsurveySetUpLikertFields(){
 
  /*--------- Rank  ---------*/
 function gsurveyRankUpdateRank(ulElement){
+    if (ulElement.id.indexOf('{ID}') !== -1) {
+        return; // This is the repeater template, so skip it.
+    }
+
     var IDs = [];
     jQuery(ulElement).find('li').each(function(){ IDs.push(this.id); });
     gsurveyRankings[ulElement.id] = IDs;
@@ -102,6 +106,11 @@ function init_fields() {
     gsurveySetUpRankSortable();
     gsurveySetUpLikertFields();
 }
+
+// Initialize fields after adding a new repeater item.
+jQuery(document).on( 'gform/repeater/post_item_add', function ( e, repeaterEl, newItemEl, newIndex ) {
+    init_fields();
+} );
 
 // In frontend we need to initialize the fields every time after gform_post_render for ajax forms.
 jQuery(document).on( 'gform_post_render', function() {

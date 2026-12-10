@@ -39,6 +39,42 @@ class Astra_Icons {
 	}
 
 	/**
+	 * Mark inline SVG markup as decorative for assistive technology.
+	 *
+	 * Adds `aria-hidden="true"` and `focusable="false"` to every `<svg>` tag
+	 * that does not already declare `aria-hidden`, so decorative icons are
+	 * skipped by screen readers and not reported as images missing alt text.
+	 *
+	 * @since 4.14.4
+	 *
+	 * @param string $svg Markup that may contain one or more `<svg>` tags.
+	 * @return string Markup with decorative attributes applied.
+	 */
+	public static function mark_decorative( $svg ) {
+		if ( false === stripos( $svg, '<svg' ) ) {
+			return $svg;
+		}
+
+		// Attributes may contain quoted ">" characters; a trailing "/" keeps self-closing tags intact.
+		$marked = preg_replace_callback(
+			'/<svg\b((?:[^>"\']|"[^"]*"|\'[^\']*\')*?)\s*(\/?)>/i',
+			static function ( $matches ) {
+				$attrs = $matches[1];
+				if ( preg_match( '/[\s]aria-hidden\s*=/i', $attrs ) ) {
+					return $matches[0];
+				}
+				if ( ! preg_match( '/[\s]focusable\s*=/i', $attrs ) ) {
+					$attrs .= ' focusable="false"';
+				}
+				return '<svg aria-hidden="true"' . $attrs . $matches[2] . '>';
+			},
+			$svg
+		);
+
+		return null === $marked ? $svg : $marked;
+	}
+
+	/**
 	 * Returns an array of allowed SVG arguments.
 	 *
 	 * @return array An array of allowed SVG arguments.
@@ -57,6 +93,7 @@ class Astra_Icons {
 				'xml:space'         => array(),
 				'class'             => array(),
 				'aria-hidden'       => array(),
+				'focusable'         => array(),
 				'aria-labelledby'   => array(),
 				'role'              => array(),
 				'xmlns'             => array(),
@@ -215,7 +252,7 @@ class Astra_Icons {
 			}
 		}
 
-		$output = apply_filters( 'astra_svg_icon_element', $output, $icon );
+		$output = self::mark_decorative( apply_filters( 'astra_svg_icon_element', $output, $icon ) );
 
 		$classes = array(
 			'ast-icon',

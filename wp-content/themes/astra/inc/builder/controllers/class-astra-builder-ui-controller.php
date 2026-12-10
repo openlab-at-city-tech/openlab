@@ -45,7 +45,7 @@ if ( ! class_exists( 'Astra_Builder_UI_Controller' ) ) {
 				$icon .= '-logo';
 			}
 
-			$output .= isset( self::$ast_svgs[ $icon ] ) ? self::$ast_svgs[ $icon ] : '';
+			$output .= isset( self::$ast_svgs[ $icon ] ) ? Astra_Icons::mark_decorative( self::$ast_svgs[ $icon ] ) : '';
 			$output .= '</span>';
 
 			return $output;
@@ -119,7 +119,7 @@ if ( ! class_exists( 'Astra_Builder_UI_Controller' ) ) {
 						// Handle custom SVG or icon library
 						if ( isset( $item['icon_type'] ) && 'custom' === $item['icon_type'] && ! empty( $item['custom_svg'] ) ) {
 							// Use custom SVG
-							echo '<span aria-hidden="true" class="ahfb-svg-iconset ast-inline-flex svg-baseline">' . wp_kses( $item['custom_svg'], Astra_Icons::allowed_svg_args() ) . '</span>';
+							echo '<span aria-hidden="true" class="ahfb-svg-iconset ast-inline-flex svg-baseline">' . wp_kses( Astra_Icons::mark_decorative( $item['custom_svg'] ), Astra_Icons::allowed_svg_args() ) . '</span>';
 						} else {
 							// Use icon library
 							echo self::fetch_svg_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
