@@ -33,7 +33,6 @@ function openlab_get_hidden_plugins() {
 		'bp-event-organiser/bp-event-organiser.php',
 		'bp-reply-by-email/loader.php',
 		'breadcrumb/breadcrumb.php', // #3623
-		'bu-learning-blocks/bu-learning-blocks.php', // #3149
 		'bu-navigation/bu-navigation.php', // #3149
 		'cac-featured-content/cac-featured-content.php',
 		'cac-non-cuny-signup/loader.php',
