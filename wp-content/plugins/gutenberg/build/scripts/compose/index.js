@@ -11,12 +11,12 @@
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -1097,14 +1097,17 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			if (currentOptions.current?.__unstableOnClose) currentOptions.current.__unstableOnClose("focus-outside", event);
 			else if (currentOptions.current?.onClose) currentOptions.current.onClose();
 		});
-		const onKeyDown = (0, _wordpress_element.useCallback)((event) => {
-			currentOptions.current?.onKeyDown?.(event);
+		const closeOnEscape = (0, _wordpress_element.useMemo)(() => (0, _wordpress_keycodes.withIgnoreIMEEvents)((event) => {
 			if (event.key === "Escape" && !event.defaultPrevented && currentOptions.current?.onClose) {
 				event.preventDefault();
 				event.stopPropagation();
 				currentOptions.current.onClose();
 			}
-		}, []);
+		}), []);
+		const onKeyDown = (0, _wordpress_element.useCallback)((event) => {
+			currentOptions.current?.onKeyDown?.(event);
+			closeOnEscape(event);
+		}, [closeOnEscape]);
 		return [useMergeRefs([
 			constrainTabbing ? constrainedTabbingRef : null,
 			options.focusOnMount !== false ? focusReturnRef : null,
@@ -1406,6 +1409,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/mousetrap@1.6.5-wXrhfo95WfPhGlz0ygmxKA/node_modules/mousetrap/mousetrap.js
 	var require_mousetrap = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		var define;
 		/**
 		* Copyright 2012-2017 Craig Campbell
 		*
@@ -2100,8 +2104,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}));
 
 // node_modules/.store/mousetrap@1.6.5-wXrhfo95WfPhGlz0ygmxKA/node_modules/mousetrap/plugins/global-bind/mousetrap-global-bind.js
-var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
-/**
+	var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
+	/**
 	* adds a bindGlobal method to Mousetrap that allows you to
 	* bind specific keyboard shortcuts that will still work
 	* inside a text input field
@@ -2715,6 +2719,7 @@ var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
 			const element = dropZoneElement ?? elem;
 			let isDragging = false;
 			const { ownerDocument } = element;
+			const dragEndDocuments = /* @__PURE__ */ new Set([ownerDocument, ownerDocument.defaultView?.frameElement?.ownerDocument]);
 			/**
 			* Checks if an element is in the drop zone.
 			*
@@ -2734,8 +2739,11 @@ var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
 			function maybeDragStart(event) {
 				if (isDragging) return;
 				isDragging = true;
-				ownerDocument.addEventListener("dragend", maybeDragEnd);
-				ownerDocument.addEventListener("mousemove", maybeDragEnd);
+				for (const dragDocument of dragEndDocuments) {
+					dragDocument?.addEventListener("dragend", maybeDragEnd);
+					dragDocument?.addEventListener("drop", maybeDragEnd);
+					dragDocument?.addEventListener("mousemove", maybeDragEnd);
+				}
 				if (_onDragStart) onDragStartEvent(event);
 			}
 			function onDragEnter(event) {
@@ -2761,9 +2769,15 @@ var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
 			function maybeDragEnd(event) {
 				if (!isDragging) return;
 				isDragging = false;
-				ownerDocument.removeEventListener("dragend", maybeDragEnd);
-				ownerDocument.removeEventListener("mousemove", maybeDragEnd);
+				removeDragEndListeners();
 				if (_onDragEnd) onDragEndEvent(event);
+			}
+			function removeDragEndListeners() {
+				for (const dragDocument of dragEndDocuments) {
+					dragDocument?.removeEventListener("dragend", maybeDragEnd);
+					dragDocument?.removeEventListener("drop", maybeDragEnd);
+					dragDocument?.removeEventListener("mousemove", maybeDragEnd);
+				}
 			}
 			element.setAttribute("data-is-drop-zone", "true");
 			element.addEventListener("drop", onDrop);
@@ -2778,8 +2792,7 @@ var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
 				element.removeEventListener("dragenter", onDragEnter);
 				element.removeEventListener("dragover", onDragOver);
 				element.removeEventListener("dragleave", onDragLeave);
-				ownerDocument.removeEventListener("dragend", maybeDragEnd);
-				ownerDocument.removeEventListener("mousemove", maybeDragEnd);
+				removeDragEndListeners();
 				ownerDocument.removeEventListener("dragenter", maybeDragStart);
 				ownerDocument.removeEventListener("dragover", maybeDragStart, true);
 			};
@@ -2824,6 +2837,7 @@ var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
 	* @return Array with the fixed window list and setter
 	*/
 	function useFixedWindowList(elementRef, itemHeight, totalItems, options) {
+		(0, _wordpress_deprecated.default)("wp.compose.__experimentalUseFixedWindowList", { since: "7.3" });
 		const { windowOverscan, useWindowing = true, initWindowSize = DEFAULT_INIT_WINDOW_SIZE, expandedState } = options ?? {};
 		const [fixedListWindow, setFixedListWindow] = (0, _wordpress_element.useState)({
 			visibleItems: initWindowSize,
@@ -2880,15 +2894,31 @@ var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
 		]);
 		(0, _wordpress_element.useLayoutEffect)(() => {
 			if (!useWindowing) return;
-			const scrollContainer = (0, _wordpress_dom.getScrollContainer)(elementRef.current);
-			if (!scrollContainer) return;
-			const { defaultView } = scrollContainer.ownerDocument;
+			const element = elementRef.current;
+			const initialContainer = (0, _wordpress_dom.getScrollContainer)(element);
+			if (!initialContainer) return;
+			let scrollContainer = initialContainer;
+			const { defaultView, documentElement } = scrollContainer.ownerDocument;
 			const onMeasure = () => measureWindow();
 			const onKeyDown = (event) => handleKeyDown(event, scrollContainer);
 			scrollContainer.addEventListener("scroll", onMeasure);
 			defaultView?.addEventListener("resize", onMeasure);
 			defaultView?.addEventListener("keydown", onKeyDown);
+			let observer;
+			if (initialContainer === documentElement) {
+				observer = new ResizeObserver(() => {
+					const nextContainer = (0, _wordpress_dom.getScrollContainer)(element);
+					if (nextContainer && nextContainer !== scrollContainer) {
+						scrollContainer.removeEventListener("scroll", onMeasure);
+						scrollContainer = nextContainer;
+						scrollContainer.addEventListener("scroll", onMeasure);
+						onMeasure();
+					}
+				});
+				for (let node = element; node; node = node.parentElement) observer.observe(node);
+			}
 			return () => {
+				observer?.disconnect();
 				scrollContainer.removeEventListener("scroll", onMeasure);
 				defaultView?.removeEventListener("resize", onMeasure);
 				defaultView?.removeEventListener("keydown", onKeyDown);

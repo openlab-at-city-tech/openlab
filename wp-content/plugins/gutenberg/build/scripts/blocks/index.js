@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -115,7 +115,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return pascalCase(input, __assign({ transform: camelCaseTransform }, options));
 	}
 
-// node_modules/.store/colord@2.10.0-Qx66Amv6c9C3nDPQDizV6Q/node_modules/colord/index.mjs
+// node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/index.mjs
 	for (var r$1 = {
 		grad: .9,
 		turn: 360,
@@ -124,146 +124,153 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return "string" == typeof r ? r.length > 0 : "number" == typeof r;
 	}, n = function(r, t, n) {
 		return void 0 === t && (t = 0), void 0 === n && (n = Math.pow(10, t)), Math.round(n * r) / n + 0;
+	}, e$1 = function(r) {
+		var t = Math.round(100 * r) / 100;
+		return Math.round(255 * t) === 255 * r ? t : Math.round(1e3 * r) / 1e3;
 	}, u = function(r, t, n) {
 		return void 0 === t && (t = 0), void 0 === n && (n = 1), r > n ? n : r > t ? r : t;
-	}, e$1 = function(r) {
+	}, o$1 = function(r) {
 		return (r = isFinite(r) ? r % 360 : 0) < 0 ? r + 360 : r;
-	}, o$1 = function(r, t) {
+	}, a = function(r, t) {
 		return void 0 === t && (t = 0), n(r, t) % 360;
-	}, a = function(r) {
+	}, i = function(r) {
 		return {
 			r: u(r.r, 0, 255),
 			g: u(r.g, 0, 255),
 			b: u(r.b, 0, 255),
 			a: u(r.a)
 		};
-	}, i = function(r) {
+	}, s = function(r) {
 		return {
 			r: n(r.r),
 			g: n(r.g),
 			b: n(r.b),
-			a: n(r.a, 3)
+			a: e$1(r.a)
 		};
-	}, s = /^#([0-9a-f]{3,8})$/i, d$1 = function(r, t) {
+	}, d$1 = /^#([0-9a-f]{3,8})$/i, h = function(r, t) {
 		var n = r.charCodeAt(t);
 		return (15 & n) + 9 * (n >> 6);
-	}, h = function(r, t) {
-		return d$1(r, t) << 4 | d$1(r, t + 1);
-	}, b$1 = [], f$1 = 0; f$1 < 256; f$1++) b$1.push((f$1 < 16 ? "0" : "") + f$1.toString(16));
-	var g = function(r) {
+	}, f$1 = function(r, t) {
+		return h(r, t) << 4 | h(r, t + 1);
+	}, b$1 = [], l = 0; l < 256; l++) b$1.push((l < 16 ? "0" : "") + l.toString(16));
+	var v$1 = function(r) {
 		return b$1[u(r, 0, 255)];
 	};
 	var c = function(r) {
-		var t = r.r, n = r.g, u = r.b, e = r.a, o = Math.max(t, n, u), a = o - Math.min(t, n, u), i = a ? o === t ? (n - u) / a : o === n ? 2 + (u - t) / a : 4 + (t - n) / a : 0;
+		var t = r.r, n = r.g, e = r.b, u = r.a, o = Math.max(t, n, e), a = o - Math.min(t, n, e), i = a ? o === t ? (n - e) / a : o === n ? 2 + (e - t) / a : 4 + (t - n) / a : 0;
 		return {
 			h: 60 * (i < 0 ? i + 6 : i),
 			s: o ? a / o * 100 : 0,
 			v: o / 255 * 100,
-			a: e
+			a: u
 		};
 	};
-	var v$1 = function(r) {
-		var t = r.h, n = r.s, u = r.v, e = r.a;
-		t = t / 360 * 6, n /= 100, u /= 100;
-		var o = Math.floor(t), a = u * (1 - n), i = u * (1 - (t - o) * n), s = u * (1 - (1 - t + o) * n), d = o % 6;
+	var g = function(r) {
+		var t = r.h, n = r.s, e = r.v, u = r.a;
+		t = t / 360 * 6, n /= 100, e /= 100;
+		var o = Math.floor(t), a = e * (1 - n), i = e * (1 - (t - o) * n), s = e * (1 - (1 - t + o) * n), d = o % 6, h = function(r) {
+			return Math.round(255e9 * r) / 1e9 + 0;
+		};
 		return {
-			r: 255 * [
-				u,
+			r: h([
+				e,
 				i,
 				a,
 				a,
 				s,
-				u
-			][d],
-			g: 255 * [
+				e
+			][d]),
+			g: h([
 				s,
-				u,
-				u,
+				e,
+				e,
 				i,
 				a,
 				a
-			][d],
-			b: 255 * [
+			][d]),
+			b: h([
 				a,
 				a,
 				s,
-				u,
-				u,
+				e,
+				e,
 				i
-			][d],
-			a: e
-		};
-	};
-	var l = function(r) {
-		return {
-			h: e$1(r.h),
-			s: u(r.s, 0, 100),
-			l: u(r.l, 0, 100),
-			a: u(r.a)
+			][d]),
+			a: u
 		};
 	};
 	var p = function(r) {
 		return {
 			h: o$1(r.h),
-			s: n(r.s),
-			l: n(r.l),
-			a: n(r.a, 3)
+			s: u(r.s, 0, 100),
+			l: u(r.l, 0, 100),
+			a: u(r.a)
 		};
 	};
 	var m$1 = function(r) {
-		return v$1((n = (t = r).s, {
-			h: t.h,
-			s: (n *= ((u = t.l) < 50 ? u : 100 - u) / 100) > 0 ? 2 * n / (u + n) * 100 : 0,
-			v: u + n,
-			a: t.a
-		}));
-		var t, n, u;
+		return {
+			h: a(r.h),
+			s: n(r.s),
+			l: n(r.l),
+			a: e$1(r.a)
+		};
 	};
 	var y$1 = function(r) {
+		return g((n = (t = r).s, {
+			h: t.h,
+			s: (n *= ((e = t.l) < 50 ? e : 100 - e) / 100) > 0 ? 2 * n / (e + n) * 100 : 0,
+			v: e + n,
+			a: t.a
+		}));
+		var t, n, e;
+	};
+	var N$1 = function(r) {
 		return {
 			h: (t = c(r)).h,
-			s: (e = (200 - (n = t.s)) * (u = t.v) / 100) > 0 && e < 200 ? n * u / 100 / (e <= 100 ? e : 200 - e) * 100 : 0,
-			l: e / 2,
+			s: (u = (200 - (n = t.s)) * (e = t.v) / 100) > 0 && u < 200 ? n * e / 100 / (u <= 100 ? u : 200 - u) * 100 : 0,
+			l: u / 2,
 			a: t.a
 		};
-		var t, n, u, e;
+		var t, n, e, u;
 	};
-	var N$1 = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-	var x$1 = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s+([+-]?(?:\d*\.\d+|\d+))%\s+([+-]?(?:\d*\.\d+|\d+))%\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-	var M$1 = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-	var H$1 = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-	var $$1 = {
+	var M$1 = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+	var x$1 = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+	var H$1 = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+	var $$1 = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+	var w = {
 		string: [
 			[function(r) {
-				if (!s.test(r)) return null;
+				if (!d$1.test(r)) return null;
 				var t = r.length;
 				return t <= 5 ? {
-					r: 17 * d$1(r, 1),
-					g: 17 * d$1(r, 2),
-					b: 17 * d$1(r, 3),
-					a: 5 === t ? n(17 * d$1(r, 4) / 255, 2) : 1
+					r: 17 * h(r, 1),
+					g: 17 * h(r, 2),
+					b: 17 * h(r, 3),
+					a: 5 === t ? 17 * h(r, 4) / 255 : 1
 				} : 7 === t || 9 === t ? {
-					r: h(r, 1),
-					g: h(r, 3),
-					b: h(r, 5),
-					a: 9 === t ? n(h(r, 7) / 255, 2) : 1
+					r: f$1(r, 1),
+					g: f$1(r, 3),
+					b: f$1(r, 5),
+					a: 9 === t ? f$1(r, 7) / 255 : 1
 				} : null;
 			}, "hex"],
 			[function(r) {
-				var t = M$1.exec(r) || H$1.exec(r);
-				return t ? t[2] !== t[4] || t[4] !== t[6] ? null : a({
-					r: Number(t[1]) / (t[2] ? 100 / 255 : 1),
-					g: Number(t[3]) / (t[4] ? 100 / 255 : 1),
-					b: Number(t[5]) / (t[6] ? 100 / 255 : 1),
-					a: void 0 === t[7] ? 1 : Number(t[7]) / (t[8] ? 100 : 1)
+				var t = H$1.exec(r);
+				if (t && (t[2] !== t[4] || t[4] !== t[6])) return null;
+				var n = t || $$1.exec(r);
+				return n ? i({
+					r: Number(n[1]) / (n[2] ? 100 / 255 : 1),
+					g: Number(n[3]) / (n[4] ? 100 / 255 : 1),
+					b: Number(n[5]) / (n[6] ? 100 / 255 : 1),
+					a: void 0 === n[7] ? 1 : Number(n[7]) / (n[8] ? 100 : 1)
 				}) : null;
 			}, "rgb"],
 			[function(t) {
-				var n = N$1.exec(t) || x$1.exec(t);
+				var n = M$1.exec(t) || x$1.exec(t);
 				if (!n) return null;
-				var u, e;
-				return m$1(l({
-					h: (u = n[1], e = n[2], void 0 === e && (e = "deg"), Number(u) * (r$1[e] || 1)),
+				var e, u;
+				return y$1(p({
+					h: (e = n[1], u = n[2], void 0 === u && (u = "deg"), Number(e) * (r$1[u.toLowerCase()] || 1)),
 					s: Number(n[3]),
 					l: Number(n[4]),
 					a: void 0 === n[5] ? 1 : Number(n[5]) / (n[6] ? 100 : 1)
@@ -272,37 +279,37 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		],
 		object: [
 			[function(r) {
-				var n = r.r, u = r.g, e = r.b, o = r.a, i = void 0 === o ? 1 : o;
-				return t$1(n) && t$1(u) && t$1(e) ? a({
+				var n = r.r, e = r.g, u = r.b, o = r.a, a = void 0 === o ? 1 : o;
+				return t$1(n) && t$1(e) && t$1(u) ? i({
 					r: Number(n),
-					g: Number(u),
-					b: Number(e),
-					a: Number(i)
+					g: Number(e),
+					b: Number(u),
+					a: Number(a)
 				}) : null;
 			}, "rgb"],
 			[function(r) {
-				var n = r.h, u = r.s, e = r.l, o = r.a, a = void 0 === o ? 1 : o;
-				if (!t$1(n) || !t$1(u) || !t$1(e)) return null;
-				return m$1(l({
+				var n = r.h, e = r.s, u = r.l, o = r.a, a = void 0 === o ? 1 : o;
+				if (!t$1(n) || !t$1(e) || !t$1(u)) return null;
+				return y$1(p({
 					h: Number(n),
-					s: Number(u),
-					l: Number(e),
+					s: Number(e),
+					l: Number(u),
 					a: Number(a)
 				}));
 			}, "hsl"],
 			[function(r) {
-				var n = r.h, o = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
-				if (!t$1(n) || !t$1(o) || !t$1(a)) return null;
-				return v$1(function(r) {
+				var n = r.h, e = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
+				if (!t$1(n) || !t$1(e) || !t$1(a)) return null;
+				return g(function(r) {
 					return {
-						h: e$1(r.h),
+						h: o$1(r.h),
 						s: u(r.s, 0, 100),
 						v: u(r.v, 0, 100),
 						a: u(r.a)
 					};
 				}({
 					h: Number(n),
-					s: Number(o),
+					s: Number(e),
 					v: Number(a),
 					a: Number(s)
 				}));
@@ -311,38 +318,38 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 	var j = function(r, t) {
 		for (var n = 0; n < t.length; n++) {
-			var u = t[n][0](r);
-			if (u) return [u, t[n][1]];
+			var e = t[n][0](r);
+			if (e) return [e, t[n][1]];
 		}
 		return [null, void 0];
 	};
-	var w = function(r) {
-		return "string" == typeof r ? j(r.trim(), $$1.string) : "object" == typeof r && null !== r ? j(r, $$1.object) : [null, void 0];
+	var S$1 = function(r) {
+		return "string" == typeof r ? j(r.trim(), w.string) : "object" == typeof r && null !== r ? j(r, w.object) : [null, void 0];
 	};
-	var k = function(r, t) {
-		var n = y$1(r);
+	var C$1 = function(r, t, n) {
+		var e = N$1(r);
 		return {
-			h: n.h,
-			s: u(n.s + 100 * t, 0, 100),
-			l: n.l,
-			a: n.a
+			h: e.h,
+			s: u(e.s + t * (n ? e.s : 100), 0, 100),
+			l: e.l,
+			a: e.a
 		};
 	};
 	var E$1 = function(r) {
 		return (299 * r.r + 587 * r.g + 114 * r.b) / 1e3 / 255;
 	};
-	var R$1 = function(r, t) {
-		var n = y$1(r);
+	var L$1 = function(r, t, n) {
+		var e = N$1(r);
 		return {
-			h: n.h,
-			s: n.s,
-			l: u(n.l + 100 * t, 0, 100),
-			a: n.a
+			h: e.h,
+			s: e.s,
+			l: u(e.l + t * (n ? e.l : 100), 0, 100),
+			a: e.a
 		};
 	};
-	var q = function() {
+	var R$1 = function() {
 		function r(r) {
-			this.parsed = w(r)[0], this.rgba = this.parsed || {
+			this.parsed = S$1(r)[0], this.rgba = this.parsed || {
 				r: 0,
 				g: 0,
 				b: 0,
@@ -358,77 +365,77 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}, r.prototype.isLight = function() {
 			return E$1(this.rgba) >= .5;
 		}, r.prototype.toHex = function() {
-			return r = i(this.rgba), t = r.r, u = r.g, e = r.b, a = (o = r.a) < 1 ? g(n(255 * o)) : "", "#" + g(t) + g(u) + g(e) + a;
-			var r, t, u, e, o, a;
+			return r = s(this.rgba), t = r.r, e = r.g, u = r.b, a = (o = r.a) < 1 ? v$1(n(255 * o)) : "", "#" + v$1(t) + v$1(e) + v$1(u) + a;
+			var r, t, e, u, o, a;
 		}, r.prototype.toRgb = function() {
-			return i(this.rgba);
+			return s(this.rgba);
 		}, r.prototype.toRgbString = function() {
-			return r = i(this.rgba), t = r.r, n = r.g, u = r.b, (e = r.a) < 1 ? "rgba(" + t + ", " + n + ", " + u + ", " + e + ")" : "rgb(" + t + ", " + n + ", " + u + ")";
-			var r, t, n, u, e;
+			return r = s(this.rgba), t = r.r, n = r.g, e = r.b, (u = r.a) < 1 ? "rgba(" + t + ", " + n + ", " + e + ", " + u + ")" : "rgb(" + t + ", " + n + ", " + e + ")";
+			var r, t, n, e, u;
 		}, r.prototype.toHsl = function() {
-			return p(y$1(this.rgba));
+			return m$1(N$1(this.rgba));
 		}, r.prototype.toHslString = function() {
-			return r = p(y$1(this.rgba)), t = r.h, n = r.s, u = r.l, (e = r.a) < 1 ? "hsla(" + t + ", " + n + "%, " + u + "%, " + e + ")" : "hsl(" + t + ", " + n + "%, " + u + "%)";
-			var r, t, n, u, e;
+			return r = m$1(N$1(this.rgba)), t = r.h, n = r.s, e = r.l, (u = r.a) < 1 ? "hsla(" + t + ", " + n + "%, " + e + "%, " + u + ")" : "hsl(" + t + ", " + n + "%, " + e + "%)";
+			var r, t, n, e, u;
 		}, r.prototype.toHsv = function() {
 			return r = c(this.rgba), {
-				h: o$1(r.h),
+				h: a(r.h),
 				s: n(r.s),
 				v: n(r.v),
-				a: n(r.a, 3)
+				a: e$1(r.a)
 			};
 			var r;
 		}, r.prototype.invert = function() {
-			return A$1({
+			return q({
 				r: 255 - (r = this.rgba).r,
 				g: 255 - r.g,
 				b: 255 - r.b,
 				a: r.a
 			});
 			var r;
-		}, r.prototype.saturate = function(r) {
-			return void 0 === r && (r = .1), A$1(k(this.rgba, r));
-		}, r.prototype.desaturate = function(r) {
-			return void 0 === r && (r = .1), A$1(k(this.rgba, -r));
+		}, r.prototype.saturate = function(r, t) {
+			return void 0 === r && (r = .1), q(C$1(this.rgba, r, null == t ? void 0 : t.relative));
+		}, r.prototype.desaturate = function(r, t) {
+			return void 0 === r && (r = .1), q(C$1(this.rgba, -r, null == t ? void 0 : t.relative));
 		}, r.prototype.grayscale = function() {
-			return A$1(k(this.rgba, -1));
-		}, r.prototype.lighten = function(r) {
-			return void 0 === r && (r = .1), A$1(R$1(this.rgba, r));
-		}, r.prototype.darken = function(r) {
-			return void 0 === r && (r = .1), A$1(R$1(this.rgba, -r));
+			return q(C$1(this.rgba, -1));
+		}, r.prototype.lighten = function(r, t) {
+			return void 0 === r && (r = .1), q(L$1(this.rgba, r, null == t ? void 0 : t.relative));
+		}, r.prototype.darken = function(r, t) {
+			return void 0 === r && (r = .1), q(L$1(this.rgba, -r, null == t ? void 0 : t.relative));
 		}, r.prototype.rotate = function(r) {
-			return void 0 === r && (r = 15), this.hue(y$1(this.rgba).h + r);
+			return void 0 === r && (r = 15), this.hue(N$1(this.rgba).h + r);
 		}, r.prototype.alpha = function(r) {
-			return "number" == typeof r ? A$1({
+			return "number" == typeof r ? q({
 				r: (t = this.rgba).r,
 				g: t.g,
 				b: t.b,
 				a: r
-			}) : n(this.rgba.a, 3);
+			}) : e$1(this.rgba.a);
 			var t;
 		}, r.prototype.hue = function(r) {
-			var t = y$1(this.rgba);
-			return "number" == typeof r ? A$1({
+			var t = N$1(this.rgba);
+			return "number" == typeof r ? q({
 				h: r,
 				s: t.s,
 				l: t.l,
 				a: t.a
-			}) : o$1(t.h);
+			}) : a(t.h);
 		}, r.prototype.isEqual = function(r) {
-			return this.toHex() === A$1(r).toHex();
+			return this.toHex() === q(r).toHex();
 		}, r;
 	}();
-	var A$1 = function(r) {
-		return r instanceof q ? r : new q(r);
+	var q = function(r) {
+		return r instanceof R$1 ? r : new R$1(r);
 	};
-	var C$1 = [];
+	var A$1 = [];
 	var D$1 = function(r) {
 		r.forEach(function(r) {
-			C$1.indexOf(r) < 0 && (r(q, $$1), C$1.push(r));
+			A$1.indexOf(r) < 0 && (r(R$1, w), A$1.push(r));
 		});
 	};
 
-// node_modules/.store/colord@2.10.0-Qx66Amv6c9C3nDPQDizV6Q/node_modules/colord/plugins/names.mjs
+// node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/plugins/names.mjs
 	var e = function(e, f) {
 		var a = {
 			white: "#ffffff",
@@ -588,21 +595,21 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			if (n) return n;
 			if (null == f ? void 0 : f.closest) {
 				var o = this.toRgb(), t = 1 / 0, b = "black";
-				if (!l.length) for (var c in a) l[c] = new e(a[c]).toRgb();
-				for (var g in a) {
-					var u = (d = o, i = l[g], Math.pow(d.r - i.r, 2) + Math.pow(d.g - i.g, 2) + Math.pow(d.b - i.b, 2));
-					u < t && (t = u, b = g);
+				if (!l.length) for (var g in a) l[g] = new e(a[g]).toRgb();
+				for (var c in a) {
+					var s = (d = o, i = l[c], Math.pow(d.r - i.r, 2) + Math.pow(d.g - i.g, 2) + Math.pow(d.b - i.b, 2));
+					s < t && (t = s, b = c);
 				}
 				return b;
 			}
 		};
 		f.string.push([function(f) {
 			var r = f.toLowerCase(), d = "transparent" === r ? "#0000" : a[r];
-			return d ? new e(d).toRgb() : null;
+			return "string" == typeof d ? new e(d).toRgb() : null;
 		}, "name"]);
 	};
 
-// node_modules/.store/colord@2.10.0-Qx66Amv6c9C3nDPQDizV6Q/node_modules/colord/plugins/a11y.mjs
+// node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/plugins/a11y.mjs
 	var o = function(o) {
 		var t = o / 255;
 		return t < .04045 ? t / 12.92 : Math.pow((t + .055) / 1.055, 2.4);
@@ -956,6 +963,21 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				paddingBottom: "bottom",
 				paddingLeft: "left"
 			},
+			useEngine: true
+		},
+		rotate: {
+			value: ["transform", "rotate"],
+			support: ["transform", "rotate"],
+			useEngine: true
+		},
+		translate: {
+			value: ["transform", "translate"],
+			support: ["transform", "translate"],
+			useEngine: true
+		},
+		scale: {
+			value: ["transform", "scale"],
+			support: ["transform", "scale"],
 			useEngine: true
 		},
 		textAlign: {
@@ -1739,7 +1761,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (isValidIcon(resolvedIcon)) return { src: resolvedIcon };
 		const iconDescriptor = resolvedIcon;
 		if ("background" in iconDescriptor) {
-			const colordBgColor = A$1(iconDescriptor.background);
+			const colordBgColor = q(iconDescriptor.background);
 			const getColorContrast = (iconColor) => colordBgColor.contrast(iconColor);
 			const maxContrast = Math.max(...ICON_COLORS.map(getColorContrast));
 			return {
@@ -1798,14 +1820,45 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const hasPosition = position !== void 0;
 		const hasLabel = label && label !== title;
 		if (hasPosition && direction === "vertical") {
-			if (hasLabel) return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%1$s Block. Row %2$d. %3$s"), title, position, label);
-			return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%1$s Block. Row %2$d"), title, position);
+			if (hasLabel) return (0, _wordpress_i18n.sprintf)(
+				/** translators: accessibility text. 1: The block title. 2: The block row number. 3: The block label.. */
+				(0, _wordpress_i18n.__)("%1$s Block. Row %2$d. %3$s"),
+				title,
+				position,
+				label
+			);
+			return (0, _wordpress_i18n.sprintf)(
+				/** translators: accessibility text. 1: The block title. 2: The block row number. */
+				(0, _wordpress_i18n.__)("%1$s Block. Row %2$d"),
+				title,
+				position
+			);
 		} else if (hasPosition && direction === "horizontal") {
-			if (hasLabel) return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%1$s Block. Column %2$d. %3$s"), title, position, label);
-			return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%1$s Block. Column %2$d"), title, position);
+			if (hasLabel) return (0, _wordpress_i18n.sprintf)(
+				/** translators: accessibility text. 1: The block title. 2: The block column number. 3: The block label.. */
+				(0, _wordpress_i18n.__)("%1$s Block. Column %2$d. %3$s"),
+				title,
+				position,
+				label
+			);
+			return (0, _wordpress_i18n.sprintf)(
+				/** translators: accessibility text. 1: The block title. 2: The block column number. */
+				(0, _wordpress_i18n.__)("%1$s Block. Column %2$d"),
+				title,
+				position
+			);
 		}
-		if (hasLabel) return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%1$s Block. %2$s"), title, label);
-		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s Block"), title);
+		if (hasLabel) return (0, _wordpress_i18n.sprintf)(
+			/** translators: accessibility text. 1: The block title. 2: The block label. */
+			(0, _wordpress_i18n.__)("%1$s Block. %2$s"),
+			title,
+			label
+		);
+		return (0, _wordpress_i18n.sprintf)(
+			/** translators: accessibility text. %s: The block title. */
+			(0, _wordpress_i18n.__)("%s Block"),
+			title
+		);
 	}
 	function getDefault(attributeSchema) {
 		if (attributeSchema.default !== void 0) return attributeSchema.default;
@@ -2722,9 +2775,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}));
 
 // packages/blocks/build-module/store/utils.mjs
-var import_remove_accents = /* @__PURE__ */ __toESM(require_remove_accents(), 1);
-var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
-/**
+	var import_remove_accents = /* @__PURE__ */ __toESM(require_remove_accents(), 1);
+	var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
+	/**
 	* Helper util to return a value from a certain path of the object.
 	* Path is specified as either:
 	* - a string of properties, separated by dots, for example: "x.y".
@@ -4392,355 +4445,6 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 	unlock(store).registerPrivateSelectors(private_selectors_exports);
 	unlock(store).registerPrivateActions(private_actions_exports);
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/stringify.js
-	const byteToHex = [];
-	for (let i = 0; i < 256; ++i) byteToHex.push((i + 256).toString(16).slice(1));
-	function unsafeStringify(arr, offset = 0) {
-		return (byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + "-" + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + "-" + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + "-" + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + "-" + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]]).toLowerCase();
-	}
-
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/rng.js
-	const rnds8 = /* @__PURE__ */ new Uint8Array(16);
-	function rng() {
-		return crypto.getRandomValues(rnds8);
-	}
-
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/v4.js
-	function v4(options, buf, offset) {
-		if (!buf && !options && crypto.randomUUID) return crypto.randomUUID();
-		return _v4(options, buf, offset);
-	}
-	function _v4(options, buf, offset) {
-		options = options || {};
-		const rnds = options.random ?? options.rng?.() ?? rng();
-		if (rnds.length < 16) throw new Error("Random bytes length must be >= 16");
-		rnds[6] = rnds[6] & 15 | 64;
-		rnds[8] = rnds[8] & 63 | 128;
-		if (buf) {
-			offset = offset || 0;
-			if (offset < 0 || offset + 16 > buf.length) throw new RangeError(`UUID byte range ${offset}:${offset + 15} is out of buffer bounds`);
-			for (let i = 0; i < 16; ++i) buf[offset + i] = rnds[i];
-			return buf;
-		}
-		return unsafeStringify(rnds);
-	}
-
-// packages/blocks/build-module/api/factory.mjs
-/**
-	* Returns whether a transform is a transform from or to another block type.
-	*
-	* @param transform The transform object to test.
-	*
-	* @return Whether the transform is of type `block`.
-	*/
-	const isBlockTypeTransform = (transform) => transform?.type === "block";
-	const getBlockTypeWithTransformMetadata = (blockType, transform) => transform.variationName ? {
-		...blockType,
-		variationName: transform.variationName
-	} : blockType;
-	/**
-	* Returns a block object given its type and attributes.
-	*
-	* @param name         Block name.
-	* @param attributes   Block attributes.
-	* @param innerBlocks  Nested blocks.
-	* @param innerContent Static HTML fragments interleaved with inner blocks,
-	*                     where `null` entries mark inner block positions. Only
-	*                     applies to the Custom HTML block.
-	*
-	* @return Block object.
-	*/
-	function createBlock(name, attributes = {}, innerBlocks = [], innerContent) {
-		if (!isBlockRegistered(name)) return createBlock("core/missing", {
-			originalName: name,
-			originalContent: "",
-			originalUndelimitedContent: ""
-		});
-		const sanitizedAttributes = sanitizeBlockAttributes(name, attributes);
-		const block = {
-			clientId: v4(),
-			name,
-			isValid: true,
-			attributes: sanitizedAttributes,
-			innerBlocks
-		};
-		if (innerContent) {
-			if (name === "core/html") block.innerContent = innerContent;
-			else (0, _wordpress_warning.default)(`The innerContent argument passed to createBlock for the "${name}" block was ignored. Only the Custom HTML block stores static inner content.`);
-		}
-		return block;
-	}
-	/**
-	* Given an array of InnerBlocks templates or Block Objects,
-	* returns an array of created Blocks from them.
-	* It handles the case of having InnerBlocks as Blocks by
-	* converting them to the proper format to continue recursively.
-	*
-	* @param innerBlocksOrTemplate Nested blocks or InnerBlocks templates.
-	*
-	* @return Array of Block objects.
-	*/
-	function createBlocksFromInnerBlocksTemplate(innerBlocksOrTemplate = []) {
-		return innerBlocksOrTemplate.map((innerBlock) => {
-			const [name, attributes, innerBlocks = [], innerContent] = Array.isArray(innerBlock) ? innerBlock : [
-				innerBlock.name,
-				innerBlock.attributes,
-				innerBlock.innerBlocks,
-				innerBlock.innerContent
-			];
-			return createBlock(name, attributes, createBlocksFromInnerBlocksTemplate(innerBlocks), innerContent);
-		});
-	}
-	/**
-	* Given a block object, returns a copy of the block object while sanitizing its attributes,
-	* optionally merging new attributes and/or replacing its inner blocks.
-	*
-	* @param block           Block instance.
-	* @param mergeAttributes Block attributes.
-	* @param newInnerBlocks  Nested blocks.
-	*
-	* @return A cloned block.
-	*/
-	function cloneSanitizedBlock(block, mergeAttributes = {}, newInnerBlocks) {
-		const { name } = block;
-		if (!isBlockRegistered(name)) return createBlock("core/missing", {
-			originalName: name,
-			originalContent: "",
-			originalUndelimitedContent: ""
-		});
-		const clientId = v4();
-		const sanitizedAttributes = sanitizeBlockAttributes(name, {
-			...block.attributes,
-			...mergeAttributes
-		});
-		return {
-			...block,
-			clientId,
-			attributes: sanitizedAttributes,
-			innerBlocks: newInnerBlocks || block.innerBlocks.map((innerBlock) => cloneSanitizedBlock(innerBlock))
-		};
-	}
-	function __experimentalCloneSanitizedBlock(block, mergeAttributes = {}, newInnerBlocks) {
-		(0, _wordpress_deprecated.default)("__experimentalCloneSanitizedBlock", {
-			since: "7.1",
-			alternative: "cloneSanitizedBlock"
-		});
-		return cloneSanitizedBlock(block, mergeAttributes, newInnerBlocks);
-	}
-	/**
-	* Given a block object, returns a copy of the block object,
-	* optionally merging new attributes and/or replacing its inner blocks.
-	*
-	* @param block           Block instance.
-	* @param mergeAttributes Block attributes.
-	* @param newInnerBlocks  Nested blocks.
-	*
-	* @return A cloned block.
-	*/
-	function cloneBlock(block, mergeAttributes = {}, newInnerBlocks) {
-		const clientId = v4();
-		return {
-			...block,
-			clientId,
-			attributes: {
-				...block.attributes,
-				...mergeAttributes
-			},
-			innerBlocks: newInnerBlocks || block.innerBlocks.map((innerBlock) => cloneBlock(innerBlock))
-		};
-	}
-	/**
-	* Returns a boolean indicating whether a transform is possible based on
-	* various bits of context.
-	*
-	* @param transform The transform object to validate.
-	* @param direction Is this a 'from' or 'to' transform.
-	* @param blocks    The blocks to transform from.
-	*
-	* @return Is the transform possible?
-	*/
-	const isPossibleTransformForSource = (transform, direction, blocks) => {
-		if (!blocks.length) return false;
-		const isMultiBlock = blocks.length > 1;
-		const firstBlockName = blocks[0].name;
-		if (!(isWildcardBlockTransform(transform) || !isMultiBlock || transform.isMultiBlock)) return false;
-		if (!isWildcardBlockTransform(transform) && !blocks.every((block) => block.name === firstBlockName)) return false;
-		const sourceBlock = blocks[0];
-		if (!(direction !== "from" || transform.blocks.indexOf(sourceBlock.name) !== -1 || isWildcardBlockTransform(transform))) return false;
-		if (!isMultiBlock && direction === "from" && isContainerGroupBlock(sourceBlock.name) && isContainerGroupBlock(transform.blockName)) return false;
-		if (!maybeCheckTransformIsMatch(transform, blocks)) return false;
-		return true;
-	};
-	/**
-	* Returns block types that the 'blocks' can be transformed into, based on
-	* 'from' transforms on other blocks.
-	*
-	* @param blocks The blocks to transform from.
-	*
-	* @return Block types that the blocks can be transformed into.
-	*/
-	const getBlockTypesForPossibleFromTransforms = (blocks) => {
-		if (!blocks.length) return [];
-		return getBlockTypes().flatMap((blockType) => {
-			return getBlockTransforms("from", blockType.name).filter(isBlockTypeTransform).filter((transform) => isPossibleTransformForSource(transform, "from", blocks)).map((transform) => getBlockTypeWithTransformMetadata(blockType, transform));
-		});
-	};
-	/**
-	* Returns block types that the 'blocks' can be transformed into, based on
-	* the source block's own 'to' transforms.
-	*
-	* @param blocks The blocks to transform from.
-	*
-	* @return Block types that the source can be transformed into.
-	*/
-	const getBlockTypesForPossibleToTransforms = (blocks) => {
-		if (!blocks.length) return [];
-		const sourceBlock = blocks[0];
-		const blockType = getBlockType(sourceBlock.name);
-		return (blockType ? getBlockTransforms("to", blockType.name) : []).filter(isBlockTypeTransform).filter((transform) => isPossibleTransformForSource(transform, "to", blocks)).flatMap((transformation) => {
-			return (transformation.blocks ?? []).map((name) => {
-				const transformedBlockType = getBlockType(name);
-				return transformedBlockType ? getBlockTypeWithTransformMetadata(transformedBlockType, transformation) : void 0;
-			});
-		}).filter((bt) => !!bt);
-	};
-	/**
-	* Determines whether transform is a "block" type
-	* and if so whether it is a "wildcard" transform
-	* ie: targets "any" block type
-	*
-	* @param t the Block transform object
-	*
-	* @return whether transform is a wildcard transform
-	*/
-	const isWildcardBlockTransform = (t) => isBlockTypeTransform(t) && Array.isArray(t.blocks) && t.blocks.includes("*");
-	/**
-	* Determines whether the given Block is the core Block which
-	* acts as a container Block for other Blocks as part of the
-	* Grouping mechanics
-	*
-	* @param name the name of the Block to test against
-	*
-	* @return whether or not the Block is the container Block type
-	*/
-	const isContainerGroupBlock = (name) => name === getGroupingBlockName();
-	/**
-	* Returns an array of block types that the set of blocks received as argument
-	* can be transformed into.
-	*
-	* @param blocks Blocks array.
-	*
-	* @return Block types that the blocks argument can be transformed to.
-	*/
-	function getPossibleBlockTransformations(blocks) {
-		if (!blocks.length) return [];
-		const blockTypesForFromTransforms = getBlockTypesForPossibleFromTransforms(blocks);
-		const blockTypesForToTransforms = getBlockTypesForPossibleToTransforms(blocks);
-		const blockTypesByNameAndVariation = /* @__PURE__ */ new Map();
-		for (const blockType of [...blockTypesForFromTransforms, ...blockTypesForToTransforms]) {
-			const key = blockType.variationName ? `${blockType.name}/${blockType.variationName}` : blockType.name;
-			if (!blockTypesByNameAndVariation.has(key)) blockTypesByNameAndVariation.set(key, blockType);
-		}
-		return [...blockTypesByNameAndVariation.values()];
-	}
-	/**
-	* Given an array of transforms, returns the highest-priority transform where
-	* the predicate function returns a truthy value. A higher-priority transform
-	* is one with a lower priority value (i.e. first in priority order). Returns
-	* null if the transforms set is empty or the predicate function returns a
-	* falsey value for all entries.
-	*
-	* @param transforms Transforms to search.
-	* @param predicate  Function returning true on matching transform.
-	*
-	* @return Highest-priority transform candidate.
-	*/
-	function findTransform(transforms, predicate) {
-		const priority = (t) => t.priority ?? 10;
-		const candidates = transforms.filter((t) => predicate(t)).toSorted((t1, t2) => priority(t1) - priority(t2));
-		return candidates.length > 0 ? candidates[0] : null;
-	}
-	/**
-	* Returns normal block transforms for a given transform direction, optionally
-	* for a specific block by name, or an empty array if there are no transforms.
-	* If no block name is provided, returns transforms for all blocks. A normal
-	* transform object includes `blockName` as a property.
-	*
-	* @param direction       Transform direction ("to", "from").
-	* @param blockTypeOrName Block type or name.
-	*
-	* @return Block transforms for direction.
-	*/
-	function getBlockTransforms(direction, blockTypeOrName) {
-		if (blockTypeOrName === void 0) return getBlockTypes().map(({ name }) => getBlockTransforms(direction, name)).flat();
-		const blockType = normalizeBlockType(blockTypeOrName);
-		const directionTransforms = blockType?.transforms?.[direction];
-		if (!blockType || !Array.isArray(directionTransforms)) return [];
-		return directionTransforms.map((transform) => ({
-			...transform,
-			blockName: blockType.name
-		}));
-	}
-	/**
-	* Checks that a given transforms isMatch method passes for given source blocks.
-	*
-	* @param transform A transform object.
-	* @param blocks    Blocks array.
-	*
-	* @return True if given blocks are a match for the transform.
-	*/
-	function maybeCheckTransformIsMatch(transform, blocks) {
-		if (typeof transform.isMatch !== "function") return true;
-		const sourceBlock = blocks[0];
-		const attributes = transform.isMultiBlock ? blocks.map((block) => block.attributes) : sourceBlock.attributes;
-		const block = transform.isMultiBlock ? blocks : sourceBlock;
-		return transform.isMatch(attributes, block);
-	}
-	/**
-	* Switch one or more blocks into one or more blocks of the new block type.
-	*
-	* @param blocks        Blocks array or block object.
-	* @param name          Block name.
-	* @param variationName Optional target block variation name.
-	*
-	* @return Array of blocks or null.
-	*/
-	function switchToBlockType(blocks, name, variationName) {
-		const blocksArray = Array.isArray(blocks) ? blocks : [blocks];
-		const isMultiBlock = blocksArray.length > 1;
-		const firstBlock = blocksArray[0];
-		const sourceName = firstBlock.name;
-		const transformationsFrom = getBlockTransforms("from", name).filter(isBlockTypeTransform);
-		const transformationsTo = getBlockTransforms("to", sourceName).filter(isBlockTypeTransform);
-		const isMatchingVariation = (t) => variationName ? t.variationName === variationName : !t.variationName;
-		const transformation = findTransform(transformationsTo, (t) => isMatchingVariation(t) && (isWildcardBlockTransform(t) || t.blocks.indexOf(name) !== -1) && (!isMultiBlock || !!t.isMultiBlock) && maybeCheckTransformIsMatch(t, blocksArray)) || findTransform(transformationsFrom, (t) => isMatchingVariation(t) && (isWildcardBlockTransform(t) || t.blocks.indexOf(sourceName) !== -1) && (!isMultiBlock || !!t.isMultiBlock) && maybeCheckTransformIsMatch(t, blocksArray));
-		if (!transformation) return null;
-		let transformationResults;
-		if (transformation.isMultiBlock) {
-			if ("__experimentalConvert" in transformation) transformationResults = transformation.__experimentalConvert(blocksArray);
-			else transformationResults = transformation.transform(blocksArray.map((currentBlock) => currentBlock.attributes), blocksArray.map((currentBlock) => currentBlock.innerBlocks));
-		} else if ("__experimentalConvert" in transformation) transformationResults = transformation.__experimentalConvert(firstBlock);
-		else transformationResults = transformation.transform(firstBlock.attributes, firstBlock.innerBlocks);
-		if (transformationResults === null || typeof transformationResults !== "object") return null;
-		transformationResults = Array.isArray(transformationResults) ? transformationResults : [transformationResults];
-		if (transformationResults.some((result) => !getBlockType(result.name))) return null;
-		if (!transformationResults.some((result) => result.name === name)) return null;
-		return transformationResults.map((result, index, results) => {
-			/**
-			* Filters an individual transform result from block transformation.
-			* All of the original blocks are passed, since transformations are
-			* many-to-many, not one-to-one.
-			*
-			* @param transformedBlock The transformed block.
-			* @param blocks           Original blocks transformed.
-			* @param index            Index of the transformed block on the array of results.
-			* @param results          An array all the blocks that resulted from the transformation.
-			*/
-			return (0, _wordpress_hooks.applyFilters)("blocks.switchToBlockType.transformedBlock", result, blocks, index, results);
-		});
-	}
-	const getBlockFromExample = (name, example) => createBlock(name, example.attributes, (example.innerBlocks ?? []).map((innerBlock) => getBlockFromExample(innerBlock.name, innerBlock)), example.innerContent);
-
 // packages/blocks/build-module/api/parser/serialize-raw-block.mjs
 /**
 	* Serializes a block node into the native HTML-comment-powered block format.
@@ -6077,6 +5781,355 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 		}, blockType);
 		return isValid;
 	}
+
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/stringify.js
+	const byteToHex = [];
+	for (let i = 0; i < 256; ++i) byteToHex.push((i + 256).toString(16).slice(1));
+	function unsafeStringify(arr, offset = 0) {
+		return (byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + "-" + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + "-" + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + "-" + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + "-" + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]]).toLowerCase();
+	}
+
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/rng.js
+	const rnds8 = /* @__PURE__ */ new Uint8Array(16);
+	function rng() {
+		return crypto.getRandomValues(rnds8);
+	}
+
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/v4.js
+	function v4(options, buf, offset) {
+		if (!buf && !options && crypto.randomUUID) return crypto.randomUUID();
+		return _v4(options, buf, offset);
+	}
+	function _v4(options, buf, offset) {
+		options = options || {};
+		const rnds = options.random ?? options.rng?.() ?? rng();
+		if (rnds.length < 16) throw new Error("Random bytes length must be >= 16");
+		rnds[6] = rnds[6] & 15 | 64;
+		rnds[8] = rnds[8] & 63 | 128;
+		if (buf) {
+			offset = offset || 0;
+			if (offset < 0 || offset + 16 > buf.length) throw new RangeError(`UUID byte range ${offset}:${offset + 15} is out of buffer bounds`);
+			for (let i = 0; i < 16; ++i) buf[offset + i] = rnds[i];
+			return buf;
+		}
+		return unsafeStringify(rnds);
+	}
+
+// packages/blocks/build-module/api/factory.mjs
+/**
+	* Returns whether a transform is a transform from or to another block type.
+	*
+	* @param transform The transform object to test.
+	*
+	* @return Whether the transform is of type `block`.
+	*/
+	const isBlockTypeTransform = (transform) => transform?.type === "block";
+	const getBlockTypeWithTransformMetadata = (blockType, transform) => transform.variationName ? {
+		...blockType,
+		variationName: transform.variationName
+	} : blockType;
+	/**
+	* Returns a block object given its type and attributes.
+	*
+	* @param name         Block name.
+	* @param attributes   Block attributes.
+	* @param innerBlocks  Nested blocks.
+	* @param innerContent Static HTML fragments interleaved with inner blocks,
+	*                     where `null` entries mark inner block positions. Only
+	*                     applies to the Custom HTML block.
+	*
+	* @return Block object.
+	*/
+	function createBlock(name, attributes = {}, innerBlocks = [], innerContent) {
+		if (!isBlockRegistered(name)) return createBlock("core/missing", {
+			originalName: name,
+			originalContent: "",
+			originalUndelimitedContent: ""
+		});
+		const sanitizedAttributes = sanitizeBlockAttributes(name, attributes);
+		const block = {
+			clientId: v4(),
+			name,
+			isValid: true,
+			attributes: sanitizedAttributes,
+			innerBlocks
+		};
+		if (innerContent) {
+			if (name === "core/html") block.innerContent = innerContent;
+			else (0, _wordpress_warning.default)(`The innerContent argument passed to createBlock for the "${name}" block was ignored. Only the Custom HTML block stores static inner content.`);
+		}
+		return block;
+	}
+	/**
+	* Given an array of InnerBlocks templates or Block Objects,
+	* returns an array of created Blocks from them.
+	* It handles the case of having InnerBlocks as Blocks by
+	* converting them to the proper format to continue recursively.
+	*
+	* @param innerBlocksOrTemplate Nested blocks or InnerBlocks templates.
+	*
+	* @return Array of Block objects.
+	*/
+	function createBlocksFromInnerBlocksTemplate(innerBlocksOrTemplate = []) {
+		return innerBlocksOrTemplate.map((innerBlock) => {
+			const [name, attributes, innerBlocks = [], innerContent] = Array.isArray(innerBlock) ? innerBlock : [
+				innerBlock.name,
+				innerBlock.attributes,
+				innerBlock.innerBlocks,
+				innerBlock.innerContent
+			];
+			return createBlock(name, attributes, createBlocksFromInnerBlocksTemplate(innerBlocks), innerContent);
+		});
+	}
+	/**
+	* Given a block object, returns a copy of the block object while sanitizing its attributes,
+	* optionally merging new attributes and/or replacing its inner blocks.
+	*
+	* @param block           Block instance.
+	* @param mergeAttributes Block attributes.
+	* @param newInnerBlocks  Nested blocks.
+	*
+	* @return A cloned block.
+	*/
+	function cloneSanitizedBlock(block, mergeAttributes = {}, newInnerBlocks) {
+		const { name } = block;
+		if (!isBlockRegistered(name)) return createBlock("core/missing", {
+			originalName: name,
+			originalContent: "",
+			originalUndelimitedContent: ""
+		});
+		const clientId = v4();
+		const sanitizedAttributes = sanitizeBlockAttributes(name, {
+			...block.attributes,
+			...mergeAttributes
+		});
+		return {
+			...block,
+			clientId,
+			attributes: sanitizedAttributes,
+			innerBlocks: newInnerBlocks || block.innerBlocks.map((innerBlock) => cloneSanitizedBlock(innerBlock))
+		};
+	}
+	function __experimentalCloneSanitizedBlock(block, mergeAttributes = {}, newInnerBlocks) {
+		(0, _wordpress_deprecated.default)("__experimentalCloneSanitizedBlock", {
+			since: "7.1",
+			alternative: "cloneSanitizedBlock"
+		});
+		return cloneSanitizedBlock(block, mergeAttributes, newInnerBlocks);
+	}
+	/**
+	* Given a block object, returns a copy of the block object,
+	* optionally merging new attributes and/or replacing its inner blocks.
+	*
+	* @param block           Block instance.
+	* @param mergeAttributes Block attributes.
+	* @param newInnerBlocks  Nested blocks.
+	*
+	* @return A cloned block.
+	*/
+	function cloneBlock(block, mergeAttributes = {}, newInnerBlocks) {
+		const clientId = v4();
+		return {
+			...block,
+			clientId,
+			attributes: {
+				...block.attributes,
+				...mergeAttributes
+			},
+			innerBlocks: newInnerBlocks || block.innerBlocks.map((innerBlock) => cloneBlock(innerBlock))
+		};
+	}
+	/**
+	* Returns a boolean indicating whether a transform is possible based on
+	* various bits of context.
+	*
+	* @param transform The transform object to validate.
+	* @param direction Is this a 'from' or 'to' transform.
+	* @param blocks    The blocks to transform from.
+	*
+	* @return Is the transform possible?
+	*/
+	const isPossibleTransformForSource = (transform, direction, blocks) => {
+		if (!blocks.length) return false;
+		const isMultiBlock = blocks.length > 1;
+		const firstBlockName = blocks[0].name;
+		if (!(isWildcardBlockTransform(transform) || !isMultiBlock || transform.isMultiBlock)) return false;
+		if (!isWildcardBlockTransform(transform) && !blocks.every((block) => block.name === firstBlockName)) return false;
+		const sourceBlock = blocks[0];
+		if (!(direction !== "from" || transform.blocks.indexOf(sourceBlock.name) !== -1 || isWildcardBlockTransform(transform))) return false;
+		if (!isMultiBlock && direction === "from" && isContainerGroupBlock(sourceBlock.name) && isContainerGroupBlock(transform.blockName)) return false;
+		if (!maybeCheckTransformIsMatch(transform, blocks)) return false;
+		return true;
+	};
+	/**
+	* Returns block types that the 'blocks' can be transformed into, based on
+	* 'from' transforms on other blocks.
+	*
+	* @param blocks The blocks to transform from.
+	*
+	* @return Block types that the blocks can be transformed into.
+	*/
+	const getBlockTypesForPossibleFromTransforms = (blocks) => {
+		if (!blocks.length) return [];
+		return getBlockTypes().flatMap((blockType) => {
+			return getBlockTransforms("from", blockType.name).filter(isBlockTypeTransform).filter((transform) => isPossibleTransformForSource(transform, "from", blocks)).map((transform) => getBlockTypeWithTransformMetadata(blockType, transform));
+		});
+	};
+	/**
+	* Returns block types that the 'blocks' can be transformed into, based on
+	* the source block's own 'to' transforms.
+	*
+	* @param blocks The blocks to transform from.
+	*
+	* @return Block types that the source can be transformed into.
+	*/
+	const getBlockTypesForPossibleToTransforms = (blocks) => {
+		if (!blocks.length) return [];
+		const sourceBlock = blocks[0];
+		const blockType = getBlockType(sourceBlock.name);
+		return (blockType ? getBlockTransforms("to", blockType.name) : []).filter(isBlockTypeTransform).filter((transform) => isPossibleTransformForSource(transform, "to", blocks)).flatMap((transformation) => {
+			return (transformation.blocks ?? []).map((name) => {
+				const transformedBlockType = getBlockType(name);
+				return transformedBlockType ? getBlockTypeWithTransformMetadata(transformedBlockType, transformation) : void 0;
+			});
+		}).filter((bt) => !!bt);
+	};
+	/**
+	* Determines whether transform is a "block" type
+	* and if so whether it is a "wildcard" transform
+	* ie: targets "any" block type
+	*
+	* @param t the Block transform object
+	*
+	* @return whether transform is a wildcard transform
+	*/
+	const isWildcardBlockTransform = (t) => isBlockTypeTransform(t) && Array.isArray(t.blocks) && t.blocks.includes("*");
+	/**
+	* Determines whether the given Block is the core Block which
+	* acts as a container Block for other Blocks as part of the
+	* Grouping mechanics
+	*
+	* @param name the name of the Block to test against
+	*
+	* @return whether or not the Block is the container Block type
+	*/
+	const isContainerGroupBlock = (name) => name === getGroupingBlockName();
+	/**
+	* Returns an array of block types that the set of blocks received as argument
+	* can be transformed into.
+	*
+	* @param blocks Blocks array.
+	*
+	* @return Block types that the blocks argument can be transformed to.
+	*/
+	function getPossibleBlockTransformations(blocks) {
+		if (!blocks.length) return [];
+		const blockTypesForFromTransforms = getBlockTypesForPossibleFromTransforms(blocks);
+		const blockTypesForToTransforms = getBlockTypesForPossibleToTransforms(blocks);
+		const blockTypesByNameAndVariation = /* @__PURE__ */ new Map();
+		for (const blockType of [...blockTypesForFromTransforms, ...blockTypesForToTransforms]) {
+			const key = blockType.variationName ? `${blockType.name}/${blockType.variationName}` : blockType.name;
+			if (!blockTypesByNameAndVariation.has(key)) blockTypesByNameAndVariation.set(key, blockType);
+		}
+		return [...blockTypesByNameAndVariation.values()];
+	}
+	/**
+	* Given an array of transforms, returns the highest-priority transform where
+	* the predicate function returns a truthy value. A higher-priority transform
+	* is one with a lower priority value (i.e. first in priority order). Returns
+	* null if the transforms set is empty or the predicate function returns a
+	* falsey value for all entries.
+	*
+	* @param transforms Transforms to search.
+	* @param predicate  Function returning true on matching transform.
+	*
+	* @return Highest-priority transform candidate.
+	*/
+	function findTransform(transforms, predicate) {
+		const priority = (t) => t.priority ?? 10;
+		const candidates = transforms.filter((t) => predicate(t)).toSorted((t1, t2) => priority(t1) - priority(t2));
+		return candidates.length > 0 ? candidates[0] : null;
+	}
+	/**
+	* Returns normal block transforms for a given transform direction, optionally
+	* for a specific block by name, or an empty array if there are no transforms.
+	* If no block name is provided, returns transforms for all blocks. A normal
+	* transform object includes `blockName` as a property.
+	*
+	* @param direction       Transform direction ("to", "from").
+	* @param blockTypeOrName Block type or name.
+	*
+	* @return Block transforms for direction.
+	*/
+	function getBlockTransforms(direction, blockTypeOrName) {
+		if (blockTypeOrName === void 0) return getBlockTypes().map(({ name }) => getBlockTransforms(direction, name)).flat();
+		const blockType = normalizeBlockType(blockTypeOrName);
+		const directionTransforms = blockType?.transforms?.[direction];
+		if (!blockType || !Array.isArray(directionTransforms)) return [];
+		return directionTransforms.map((transform) => ({
+			...transform,
+			blockName: blockType.name
+		}));
+	}
+	/**
+	* Checks that a given transforms isMatch method passes for given source blocks.
+	*
+	* @param transform A transform object.
+	* @param blocks    Blocks array.
+	*
+	* @return True if given blocks are a match for the transform.
+	*/
+	function maybeCheckTransformIsMatch(transform, blocks) {
+		if (typeof transform.isMatch !== "function") return true;
+		const sourceBlock = blocks[0];
+		const attributes = transform.isMultiBlock ? blocks.map((block) => block.attributes) : sourceBlock.attributes;
+		const block = transform.isMultiBlock ? blocks : sourceBlock;
+		return transform.isMatch(attributes, block);
+	}
+	/**
+	* Switch one or more blocks into one or more blocks of the new block type.
+	*
+	* @param blocks        Blocks array or block object.
+	* @param name          Block name.
+	* @param variationName Optional target block variation name.
+	*
+	* @return Array of blocks or null.
+	*/
+	function switchToBlockType(blocks, name, variationName) {
+		const blocksArray = Array.isArray(blocks) ? blocks : [blocks];
+		const isMultiBlock = blocksArray.length > 1;
+		const firstBlock = blocksArray[0];
+		const sourceName = firstBlock.name;
+		const transformationsFrom = getBlockTransforms("from", name).filter(isBlockTypeTransform);
+		const transformationsTo = getBlockTransforms("to", sourceName).filter(isBlockTypeTransform);
+		const isMatchingVariation = (t) => variationName ? t.variationName === variationName : !t.variationName;
+		const transformation = findTransform(transformationsTo, (t) => isMatchingVariation(t) && (isWildcardBlockTransform(t) || t.blocks.indexOf(name) !== -1) && (!isMultiBlock || !!t.isMultiBlock) && maybeCheckTransformIsMatch(t, blocksArray)) || findTransform(transformationsFrom, (t) => isMatchingVariation(t) && (isWildcardBlockTransform(t) || t.blocks.indexOf(sourceName) !== -1) && (!isMultiBlock || !!t.isMultiBlock) && maybeCheckTransformIsMatch(t, blocksArray));
+		if (!transformation) return null;
+		let transformationResults;
+		if (transformation.isMultiBlock) {
+			if ("__experimentalConvert" in transformation) transformationResults = transformation.__experimentalConvert(blocksArray);
+			else transformationResults = transformation.transform(blocksArray.map((currentBlock) => currentBlock.attributes), blocksArray.map((currentBlock) => currentBlock.innerBlocks));
+		} else if ("__experimentalConvert" in transformation) transformationResults = transformation.__experimentalConvert(firstBlock);
+		else transformationResults = transformation.transform(firstBlock.attributes, firstBlock.innerBlocks);
+		if (transformationResults === null || typeof transformationResults !== "object") return null;
+		transformationResults = Array.isArray(transformationResults) ? transformationResults : [transformationResults];
+		if (transformationResults.some((result) => !getBlockType(result.name))) return null;
+		if (!transformationResults.some((result) => result.name === name)) return null;
+		return transformationResults.map((result, index, results) => {
+			/**
+			* Filters an individual transform result from block transformation.
+			* All of the original blocks are passed, since transformations are
+			* many-to-many, not one-to-one.
+			*
+			* @param transformedBlock The transformed block.
+			* @param blocks           Original blocks transformed.
+			* @param index            Index of the transformed block on the array of results.
+			* @param results          An array all the blocks that resulted from the transformation.
+			*/
+			return (0, _wordpress_hooks.applyFilters)("blocks.switchToBlockType.transformedBlock", result, blocks, index, results);
+		});
+	}
+	const getBlockFromExample = (name, example) => createBlock(name, example.attributes, (example.innerBlocks ?? []).map((innerBlock) => getBlockFromExample(innerBlock.name, innerBlock)), example.innerContent);
 
 // packages/blocks/build-module/api/parser/convert-legacy-block.mjs
 /**
@@ -7779,6 +7832,31 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 		if (!isList(receivingNode)) receivingNode = receivingNode.appendChild(doc.createElement(listType));
 		receivingNode.appendChild(listItem);
 		element.parentNode.removeChild(element);
+	}
+
+// packages/blocks/build-module/api/raw-handling/ms-comment-remover.mjs
+/**
+	* Removes Microsoft Word comments from pasted content.
+	*
+	* Word marks each comment in the text (e.g. `[AB1]`) and lists the comments
+	* after the copied content. Both are removed. The text the comment was made on
+	* is kept.
+	*
+	* @param node The node to check.
+	*/
+	function msCommentRemover(node) {
+		if (node.nodeType !== node.ELEMENT_NODE) return;
+		const element = node;
+		const style = element.getAttribute("style") ?? "";
+		if (/mso-element:\s*comment/i.test(style)) {
+			(0, _wordpress_dom.remove)(element);
+			return;
+		}
+		if (element.classList.contains("MsoCommentReference") || element.classList.contains("msocomanchor")) {
+			(0, _wordpress_dom.remove)(element);
+			return;
+		}
+		if (element.nodeName === "A" && !element.hasAttribute("href") && /mso-comment-(reference|parent)/i.test(style)) (0, _wordpress_dom.unwrap)(element);
 	}
 
 // packages/blocks/build-module/api/raw-handling/image-corrector.mjs
@@ -9788,6 +9866,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 			headRemover,
 			googleDocsUIdRemover,
 			msListIgnore,
+			msCommentRemover,
 			phrasingContentReducer,
 			commentRemover
 		]);
@@ -9849,6 +9928,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 			if (typeof piece !== "string") return piece;
 			const filters = [
 				googleDocsUIdRemover,
+				msCommentRemover,
 				msListConverter,
 				headRemover,
 				listReducer,

@@ -494,6 +494,73 @@
 // packages/style-engine/build-module/styles/spacing/index.mjs
 	var spacing_default = [margin, padding];
 
+// packages/style-engine/build-module/styles/transform/index.mjs
+	const VALID_ANGLE_PATTERN = /^(?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)|0)$/i;
+	const VALID_LENGTH_PERCENTAGE_PATTERN = /^(?:[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:%|px|cm|mm|q|in|pt|pc|r?em|r?ex|r?ch|r?cap|r?ic|r?lh|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))|0)$/i;
+	const VALID_SCALE_PATTERN = /^(?:\d+(?:\.\d+)?|\.\d+)%?$/;
+	/**
+	* Returns a scale value as a CSS string. Mirror of
+	* `WP_Style_Engine::get_scale_css_declarations()` in PHP.
+	*
+	* @param value A raw scale value, such as `1.2` or `'120%'`.
+	*
+	* @return The scale as a CSS string, or `undefined` if it is not a single
+	* non-negative number or percentage.
+	*/
+	function getScaleCSSValue(value) {
+		const scale = typeof value === "number" && Number.isFinite(value) ? String(value) : value;
+		return typeof scale === "string" && VALID_SCALE_PATTERN.test(scale) ? scale : void 0;
+	}
+	var transform_default = [
+		{
+			name: "rotate",
+			generate: (style, options) => {
+				const value = style?.transform?.rotate;
+				if (typeof value !== "string" || !VALID_ANGLE_PATTERN.test(value)) return [];
+				return [{
+					selector: options.selector,
+					key: "rotate",
+					value
+				}];
+			}
+		},
+		{
+			name: "translate",
+			generate: (style, options) => {
+				const value = style?.transform?.translate;
+				if (!value || typeof value !== "object" || (value.x ?? null) === null && (value.y ?? null) === null) return [];
+				const rules = [];
+				for (const axis of ["x", "y"]) {
+					const axisValue = value[axis];
+					if (axisValue === void 0 || axisValue === null) continue;
+					if (typeof axisValue !== "string" || !VALID_LENGTH_PERCENTAGE_PATTERN.test(axisValue)) return [];
+					rules.push({
+						selector: options.selector,
+						key: `--wp--style--translate-${axis}`,
+						value: axisValue
+					});
+				}
+				return [...rules, {
+					selector: options.selector,
+					key: "translate",
+					value: "var(--wp--style--translate-x, 0) var(--wp--style--translate-y, 0)"
+				}];
+			}
+		},
+		{
+			name: "scale",
+			generate: (style, options) => {
+				const value = getScaleCSSValue(style?.transform?.scale);
+				if (value === void 0) return [];
+				return [{
+					selector: options.selector,
+					key: "scale",
+					value
+				}];
+			}
+		}
+	];
+
 // packages/style-engine/build-module/styles/typography/index.mjs
 	var typography_default = [
 		{
@@ -585,7 +652,8 @@
 		...spacing_default,
 		...typography_default,
 		...shadow_default,
-		...background_default
+		...background_default,
+		...transform_default
 	];
 
 // packages/style-engine/build-module/index.mjs

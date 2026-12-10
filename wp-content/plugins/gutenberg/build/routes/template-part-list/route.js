@@ -144,8 +144,7 @@ function getApplicablePersistedView(persistedView, defaultLayouts) {
 */
 function resolveBaseView(layers, effectiveType) {
 	const { defaultView, defaultLayouts, activeViewOverrides } = layers;
-	const layoutDefaults = defaultLayouts?.[effectiveType];
-	return applyLockedFilters([layoutDefaults, activeViewOverrides].reduce((lower, upper) => mergeLayer(lower, withoutQueryParams(upper)), withoutQueryParams(defaultView)), activeViewOverrides);
+	return applyLockedFilters([defaultLayouts?.[effectiveType], activeViewOverrides].reduce((lower, upper) => mergeLayer(lower, withoutQueryParams(upper)), withoutQueryParams(defaultView)), activeViewOverrides);
 }
 /**
 * Resolves a view out of its layers. Later layers override earlier ones:

@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_compose, _wordpress_undo_manager, _wordpress_api_fetch, _wordpress_hooks, _wordpress_warning, _wordpress_blocks, _wordpress_i18n, _wordpress_block_editor, _wordpress_private_apis, _wordpress_rich_text, _wordpress_url, _wordpress_deprecated, _wordpress_notices, _wordpress_html_entities, _wordpress_element, react_jsx_runtime, _wordpress_primitives, _wordpress_components) {
+(function(exports, _wordpress_data, _wordpress_compose, _wordpress_undo_manager, _wordpress_api_fetch, _wordpress_blocks, _wordpress_i18n, _wordpress_block_editor, _wordpress_private_apis, _wordpress_rich_text, _wordpress_url, _wordpress_deprecated, _wordpress_warning, _wordpress_notices, _wordpress_html_entities, _wordpress_element, react_jsx_runtime, _wordpress_hooks, _wordpress_primitives, _wordpress_components) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -42,8 +42,8 @@
 	}) : target, mod));
 
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
-_wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+_wordpress_warning = __toESM(_wordpress_warning, 1);
 
 // node_modules/.store/fast-deep-equal@3.1.3-Dk0kpzcWCOUHE1bkOO2LLA/node_modules/fast-deep-equal/es6/index.js
 	var require_es6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -749,7 +749,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	/**
 	* @type {number}
 	*/
-	const BITS31 = 2147483647;
+	const BITS31 = 0x7fffffff;
 
 // node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/number.js
 /**
@@ -1167,7 +1167,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				writeVarString(encoder, data);
 				break;
 			case "number":
-				if (isInteger(data) && abs(data) <= 2147483647) {
+				if (isInteger(data) && abs(data) <= 0x7fffffff) {
 					write(encoder, 125);
 					writeVarInt(encoder, data);
 				} else if (isFloat32(data)) {
@@ -12360,10 +12360,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	const CRDT_STATE_MAP_SAVED_BY_KEY = "savedBy";
 	/**
-	* Y.Map key representing the version of the CRDT document schema.
-	*/
-	const CRDT_STATE_MAP_VERSION_KEY = "version";
-	/**
 	* Origin string for CRDT document changes originating from the local editor.
 	*/
 	const LOCAL_EDITOR_ORIGIN = "gutenberg";
@@ -12423,6 +12419,42 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function passThru(fn) {
 		return ((...args) => fn(...args));
+	}
+
+// packages/sync/build-module/deferred-updates.mjs
+/**
+	* Create a queue for local updates that are kept off the typing hot path
+	* (#79964).
+	*
+	* The queue is shared by all documents, because the order of updates to
+	* different documents decides the order of their undo levels. The items are
+	* held in a list, and not closed over in their timeouts, so that a read of a
+	* document (a snapshot, persistence, undo) can flush them first.
+	*
+	* @param apply Applies one item.
+	*/
+	function createDeferredUpdateQueue(apply) {
+		const queue = [];
+		let isFlushing = false;
+		function flush() {
+			if (isFlushing) return;
+			isFlushing = true;
+			try {
+				while (queue.length > 0) {
+					const item = queue.shift();
+					if (item) apply(item);
+				}
+			} finally {
+				isFlushing = false;
+			}
+		}
+		return {
+			defer(item) {
+				queue.push(item);
+				setTimeout(flush, 0);
+			},
+			flush
+		};
 	}
 
 // node_modules/.store/y-protocols@1.0.7-LCrc4ked9I2BIv1vBZfNXw/node_modules/y-protocols/sync.js
@@ -12552,7 +12584,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const DISCONNECT_DIALOG_RETRY_MS = 3e4;
 	const MANUAL_RETRY_INTERVAL_MS = 15e3;
 	const MAX_UPDATE_SIZE_IN_BYTES = Math.floor(262144) * 3;
-	const MAX_SYNC_REQUEST_BODY_SIZE_IN_BYTES = 15728640;
+	const MAX_SYNC_REQUEST_BODY_SIZE_IN_BYTES = 0xf00000;
 	const MIN_SYNC_REQUEST_BODY_SIZE_LIMIT_IN_BYTES = 2097152;
 	const DEFAULT_POLLING_INTERVAL_IN_MS = 4e3;
 	const DEFAULT_POLLING_INTERVAL_WITH_COLLABORATORS_IN_MS = 1e3;
@@ -13168,7 +13200,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		start();
 	}
-	function registerRoom({ room, doc, awareness, log, onStatusChange }) {
+	function registerRoom({ room, doc, awareness, flushLocalUpdates, log, onStatusChange }) {
 		if (roomStates.has(room)) return;
 		const updateQueue = createUpdateQueue([createSyncStep1Update(doc)]);
 		/**
@@ -13238,7 +13270,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			log,
 			onStatusChange,
 			processAwarenessUpdate: (state) => processAwarenessUpdate(state, awareness),
-			processDocUpdate: (update) => processDocUpdate(update, doc),
+			processDocUpdate: (update) => {
+				flushLocalUpdates?.();
+				return processDocUpdate(update, doc);
+			},
 			room,
 			unregister,
 			updateQueue
@@ -13333,6 +13368,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				room: this.options.room,
 				doc: this.options.ydoc,
 				awareness: this.awareness,
+				flushLocalUpdates: this.options.flushLocalUpdates,
 				log: this.log,
 				onStatusChange: this.emitStatus
 			});
@@ -13390,9 +13426,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* Create a provider creator function for the HttpPollingProvider
 	*/
 	function createHttpPollingProvider() {
-		return async ({ awareness, objectType, objectId, ydoc }) => {
+		return async ({ awareness, flushLocalUpdates, objectType, objectId, ydoc }) => {
 			const provider = new HttpPollingProvider({
 				awareness,
+				flushLocalUpdates,
 				room: objectId ? `${objectType}:${objectId}` : objectType,
 				ydoc
 			});
@@ -13400,7 +13437,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				destroy: () => provider.destroy(),
 				on: (event, callback) => {
 					provider.on(event, callback);
-				}
+				},
+				supportsDeferredUpdates: true
 			};
 		};
 	}
@@ -13550,14 +13588,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return new Doc({ meta: metaMap });
 	}
 	/**
-	* Initializes a Y.Doc instance with the necessary CRDT state for our use case.
-	*
-	* @param {Y.Doc} ydoc Y.Doc instance to initialize.
-	*/
-	function initializeYjsDoc(ydoc) {
-		ydoc.getMap(CRDT_STATE_MAP_KEY).set(CRDT_STATE_MAP_VERSION_KEY, 1);
-	}
-	/**
 	* Record that the entity was saved by a user-facing entity save in the CRDT
 	* document metadata. Background CRDT snapshots should not update this marker.
 	*
@@ -13615,6 +13645,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const debugWrap = debug ? logPerformanceTiming : passThru;
 		const collectionStates = /* @__PURE__ */ new Map();
 		const entityStates = /* @__PURE__ */ new Map();
+		const deferredUpdates = createDeferredUpdateQueue(({ objectType, objectId, changes, origin, options }) => updateCRDTDoc(objectType, objectId, changes, origin, options));
 		/**
 		* The undo history of the loaded entities. Each entity has its own undo
 		* manager, in which Yjs tracks the changes to its document, so core-data
@@ -13626,11 +13657,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		*/
 		const undoManager = {
 			undo(objectType, objectId) {
-				flushPendingCRDTDocUpdates();
+				deferredUpdates.flush();
 				return entityStates.get(getEntityId(objectType, objectId))?.undoManager.undo() ?? false;
 			},
 			redo(objectType, objectId) {
-				flushPendingCRDTDocUpdates();
+				deferredUpdates.flush();
 				return entityStates.get(getEntityId(objectType, objectId))?.undoManager.redo() ?? false;
 			},
 			hasUndo() {
@@ -13640,11 +13671,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return [...entityStates.values()].some((entityState) => entityState.undoManager.hasRedo());
 			},
 			stopCapturing() {
-				flushPendingCRDTDocUpdates();
+				deferredUpdates.flush();
 				entityStates.forEach((entityState) => entityState.undoManager.stopCapturing());
 			},
 			clearRedo() {
-				flushPendingCRDTDocUpdates();
+				deferredUpdates.flush();
 				entityStates.forEach((entityState) => entityState.undoManager.clearRedo());
 			}
 		};
@@ -13751,6 +13782,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			let providerResults;
 			const entityState = {
 				awareness,
+				canDeferUpdates: false,
 				handlers,
 				objectId,
 				objectType,
@@ -13767,6 +13799,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					objectId,
 					ydoc,
 					awareness,
+					flushLocalUpdates: deferredUpdates.flush,
 					Y: yjs_exports
 				});
 				provider.on("status", handlers.onStatusChange);
@@ -13777,7 +13810,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				providerResults.forEach((result) => result.destroy());
 				return;
 			}
-			initializeYjsDoc(ydoc);
+			entityState.canDeferUpdates = providerResults.every((result) => true === result.supportsDeferredUpdates);
 			internal.applyPersistedCrdtDoc(objectType, objectId, record);
 			recordMap.observeDeep(onRecordUpdate);
 			stateMap.observe(onStateMapUpdate);
@@ -13850,6 +13883,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					objectType,
 					objectId: null,
 					ydoc,
+					flushLocalUpdates: deferredUpdates.flush,
 					Y: yjs_exports
 				});
 				provider.on("status", handlers.onStatusChange);
@@ -13862,7 +13896,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}
 			stateMap.observe(onStateMapUpdate);
 			hasObserversAttached = true;
-			initializeYjsDoc(ydoc);
 		}
 		/**
 		* Whether an entity was loaded for syncing and has not been unloaded.
@@ -13982,31 +14015,22 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				markEntityAsSaved(collectionState.ydoc);
 			}, origin);
 		}
-		const pendingCRDTDocUpdates = [];
-		let isFlushingCRDTDocUpdates = false;
-		function flushPendingCRDTDocUpdates() {
-			if (isFlushingCRDTDocUpdates) return;
-			isFlushingCRDTDocUpdates = true;
-			try {
-				while (pendingCRDTDocUpdates.length > 0) {
-					const args = pendingCRDTDocUpdates.shift();
-					if (args) updateCRDTDoc(...args);
-				}
-			} finally {
-				isFlushingCRDTDocUpdates = false;
-			}
-		}
-		function deferUpdateCRDTDoc(...args) {
-			pendingCRDTDocUpdates.push(args);
-			setTimeout(flushPendingCRDTDocUpdates, 0);
-		}
 		function updateOrDefer(objectType, objectId, changes, origin, options = {}) {
-			if ((getAwareness(objectType, objectId)?.getStates().size ?? 0) > 1) {
-				flushPendingCRDTDocUpdates();
+			const entityState = entityStates.get(getEntityId(objectType, objectId));
+			const hasRemotePeers = (entityState?.awareness?.getStates().size ?? 0) > 1;
+			const canDefer = entityState?.canDeferUpdates ?? true;
+			if (hasRemotePeers || !canDefer) {
+				deferredUpdates.flush();
 				updateCRDTDoc(objectType, objectId, changes, origin, options);
 				return;
 			}
-			deferUpdateCRDTDoc(objectType, objectId, changes, origin, options);
+			deferredUpdates.defer({
+				objectType,
+				objectId,
+				changes,
+				origin,
+				options
+			});
 		}
 		/**
 		* Encode the current state of an entity's CRDT document as a snapshot.
@@ -14027,7 +14051,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				log("getEntitySnapshot", "no entity state", entityId);
 				return;
 			}
-			flushPendingCRDTDocUpdates();
+			deferredUpdates.flush();
 			return encodeDocSnapshot(entityState.ydoc);
 		}
 		/**
@@ -14046,7 +14070,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			const entityId = getEntityId(objectType, objectId);
 			const entityState = entityStates.get(entityId);
 			if (!entityState) return false;
-			flushPendingCRDTDocUpdates();
+			deferredUpdates.flush();
 			return docContainsSnapshot(entityState.ydoc, encodedSnapshot);
 		}
 		/**
@@ -14080,7 +14104,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			const entityId = getEntityId(objectType, objectId);
 			const entityState = entityStates.get(entityId);
 			if (!entityState?.ydoc) return null;
-			flushPendingCRDTDocUpdates();
+			deferredUpdates.flush();
 			return serializeCrdtDoc(entityState.ydoc);
 		}
 		const internal = {
@@ -14131,7 +14155,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			let editLength = 1;
 			let maxEditLength = newLen + oldLen;
 			if (options.maxEditLength != null) maxEditLength = Math.min(maxEditLength, options.maxEditLength);
-			const maxExecutionTime = (_a = options.timeout) !== null && _a !== void 0 ? _a : Infinity;
+			const maxExecutionTime = (_a = options.timeout) !== null && _a !== void 0 ? _a : 1e400;
 			const abortAfterTimestamp = Date.now() + maxExecutionTime;
 			const bestPath = [{
 				oldPos: -1,
@@ -14139,7 +14163,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}];
 			let newPos = this.extractCommon(bestPath[0], newTokens, oldTokens, 0, options);
 			if (bestPath[0].oldPos + 1 >= oldLen && newPos + 1 >= newLen) return done(this.buildValues(bestPath[0].lastComponent, newTokens, oldTokens));
-			let minDiagonalToConsider = -Infinity, maxDiagonalToConsider = Infinity;
+			let minDiagonalToConsider = -1e400, maxDiagonalToConsider = 1e400;
 			const execEditLength = () => {
 				for (let diagonalPath = Math.max(minDiagonalToConsider, -editLength); diagonalPath <= Math.min(maxDiagonalToConsider, editLength); diagonalPath += 2) {
 					let basePath;
@@ -14703,10 +14727,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			this.offset = 0;
 		}
 		hasNext() {
-			return this.peekLength() < Infinity;
+			return this.peekLength() < 1e400;
 		}
 		next(length) {
-			if (!length) length = Infinity;
+			if (!length) length = 1e400;
 			const nextOp = this.ops[this.index];
 			if (nextOp) {
 				const offset = this.offset;
@@ -14725,14 +14749,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				else retOp.insert = nextOp.insert;
 				return retOp;
 			}
-			return { retain: Infinity };
+			return { retain: 1e400 };
 		}
 		peek() {
 			return this.ops[this.index];
 		}
 		peekLength() {
 			if (this.ops[this.index]) return Op_default.length(this.ops[this.index]) - this.offset;
-			return Infinity;
+			return 1e400;
 		}
 		peekType() {
 			const op = this.ops[this.index];
@@ -14949,7 +14973,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return length + Op_default.length(elem);
 			}, 0);
 		}
-		slice(start = 0, end = Infinity) {
+		slice(start = 0, end = 1e400) {
 			const ops = [];
 			const iter = new Iterator$1(this.ops);
 			let index = 0;
@@ -15583,10 +15607,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				"isConnected",
 				"isMe"
 			].includes(field)) return value1 === value2;
-			if (field in this.equalityFieldChecks) {
-				const fn = this.equalityFieldChecks[field];
-				return fn(value1, value2);
-			}
+			if (field in this.equalityFieldChecks) return (0, this.equalityFieldChecks[field])(value1, value2);
 			throw new Error(`No equality check implemented for awareness state field "${field.toString()}".`);
 		}
 		/**
@@ -15895,6 +15916,15 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function isYMap(value) {
 		return value instanceof YMap;
+	}
+	/**
+	* Type guard that narrows `unknown` to `Record< string, unknown >`.
+	*
+	* @param value Value to check.
+	* @return True if `value` is a non-null, non-array object.
+	*/
+	function isRecord(value) {
+		return !!value && typeof value === "object" && !Array.isArray(value);
 	}
 	/**
 	* Brand a number as an offset into a RichText’s text content.
@@ -16490,20 +16520,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return a.clientId === b.clientId && a.attributeKey === b.attributeKey && a.offset === b.offset;
 	}
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/stringify.js
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/stringify.js
 	const byteToHex = [];
 	for (let i = 0; i < 256; ++i) byteToHex.push((i + 256).toString(16).slice(1));
 	function unsafeStringify(arr, offset = 0) {
 		return (byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + "-" + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + "-" + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + "-" + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + "-" + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]]).toLowerCase();
 	}
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/rng.js
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/rng.js
 	const rnds8 = /* @__PURE__ */ new Uint8Array(16);
 	function rng() {
 		return crypto.getRandomValues(rnds8);
 	}
 
-// node_modules/.store/uuid@14.0.2-ALlTd6-Rf9bZs703d7TIjQ/node_modules/uuid/dist/v4.js
+// node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/v4.js
 	function v4(options, buf, offset) {
 		if (!buf && !options && crypto.randomUUID) return crypto.randomUUID();
 		return _v4(options, buf, offset);
@@ -16547,6 +16577,271 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	const getCachedRichTextData = createRichTextDataCache(RICH_TEXT_CACHE_MAX_SIZE);
 
+// packages/core-data/build-module/utils/crdt-unique-lists.mjs
+	const ITEM_KEY_SEPARATOR = "#";
+	const ORDER_KEY_SUFFIX = "@order";
+	/**
+	* Find the lists of unique items in the attribute definitions of a block
+	* type.
+	*
+	* During real-time collaboration, a block attribute is stored in the shared
+	* document as one value by default. When two collaborators write it at the
+	* same time, one write replaces the other.
+	*
+	* A list that declares `uniqueItems` is stored differently. Each item gets its
+	* own key next to the block's attributes, e.g. `metadata.noteId#12`. Two
+	* collaborators who add different items write different keys, so the shared
+	* document keeps both without running any code. Removing an item deletes only
+	* its key. The block editor still sees a single list.
+	*
+	* @example
+	* ```js
+	* findUniqueLists( {
+	*     content: { type: 'rich-text' },
+	*     tags: { type: 'array', uniqueItems: true },
+	*     metadata: {
+	*         type: 'object',
+	*         properties: {
+	*             noteId: { type: 'array', uniqueItems: true },
+	*         },
+	*     },
+	* } );
+	* // => [
+	* //     {
+	* //         path: [ 'tags' ],
+	* //         itemKeyPrefix: 'tags#',
+	* //         orderKey: 'tags@order',
+	* //     },
+	* //     {
+	* //         path: [ 'metadata', 'noteId' ],
+	* //         itemKeyPrefix: 'metadata.noteId#',
+	* //         orderKey: 'metadata.noteId@order',
+	* //     },
+	* // ]
+	* ```
+	*
+	* @param schemas    Attribute definitions, by name.
+	* @param parentPath Property names that lead to the definitions.
+	* @return The lists of unique items.
+	*/
+	function findUniqueLists(schemas, parentPath = []) {
+		const lists = [];
+		for (const [name, schema] of Object.entries(schemas)) {
+			if (!schema || schema.query) continue;
+			const path = [...parentPath, name];
+			if (schema.type === "array" && schema.uniqueItems === true) lists.push({
+				path,
+				itemKeyPrefix: path.join(".") + ITEM_KEY_SEPARATOR,
+				orderKey: path.join(".") + ORDER_KEY_SUFFIX
+			});
+			else if (schema.type === "object" && schema.properties) lists.push(...findUniqueLists(schema.properties, path));
+		}
+		return lists;
+	}
+	/**
+	* Get the ID of a list item. Two items with the same ID are the same item.
+	*
+	* @param item List item.
+	* @return The ID, or undefined when the item is not a string or number.
+	*/
+	function getItemId(item) {
+		if (typeof item === "string" || typeof item === "number") return String(item);
+	}
+	/**
+	* Index the items of a list by their ID. Items without an ID are skipped, and
+	* so are items whose ID was already seen.
+	*
+	* @param value Value that may be a list of items.
+	* @return The items by ID, in the order of the list.
+	*/
+	function getItemsById(value) {
+		const items = /* @__PURE__ */ new Map();
+		if (!Array.isArray(value)) return items;
+		for (const item of value) {
+			const id = getItemId(item);
+			if (id !== void 0 && !items.has(id)) items.set(id, item);
+		}
+		return items;
+	}
+	const idCollator = new Intl.Collator("en", { numeric: true });
+	/**
+	* Sort item IDs into the order that items have when no order is stored.
+	*
+	* @param ids Item IDs.
+	* @return A sorted copy.
+	*/
+	function sortIds(ids) {
+		return [...ids].sort((a, b) => {
+			const result = idCollator.compare(a, b);
+			if (result !== 0) return result;
+			if (a < b) return -1;
+			if (a > b) return 1;
+			return 0;
+		});
+	}
+	/**
+	* Return a copy of an object with a value set at a path. Missing parents are
+	* created. A property that already exists keeps its place among the others.
+	*
+	* @param object Object to copy.
+	* @param path   Property names to follow.
+	* @param value  Value to set at the path.
+	* @return The updated copy.
+	*/
+	function setValueAtPath(object, path, value) {
+		const [key, ...rest] = path;
+		let child = value;
+		if (rest.length > 0) {
+			let parent = {};
+			const current = object[key];
+			if (isRecord(current)) parent = current;
+			child = setValueAtPath(parent, rest, value);
+		}
+		return {
+			...object,
+			[key]: child
+		};
+	}
+	/**
+	* Return a copy of an object with the list at a path taken out, and with it
+	* any parent left empty.
+	*
+	* Inside an attribute, the order of the properties is the order they are
+	* saved in. So a property that other properties follow is not removed. It
+	* stays as an empty value, and `setValueAtPath` later fills it in the same
+	* place. A block's attributes themselves are saved in the order of the block
+	* type, so there the property is always removed.
+	*
+	* @param object            Object to copy.
+	* @param path              Property names that lead to the list.
+	* @param isInsideAttribute Whether the object is inside an attribute.
+	* @return The updated copy.
+	*/
+	function removeListAtPath(object, path, isInsideAttribute = false) {
+		const [key, ...rest] = path;
+		const copy = { ...object };
+		let emptyValue = [];
+		if (rest.length > 0) {
+			const current = copy[key];
+			if (!isRecord(current)) return copy;
+			const child = removeListAtPath(current, rest, true);
+			if (Object.keys(child).length > 0) {
+				copy[key] = child;
+				return copy;
+			}
+			emptyValue = child;
+		}
+		const keys = Object.keys(copy);
+		if (isInsideAttribute && keys[keys.length - 1] !== key) copy[key] = emptyValue;
+		else delete copy[key];
+		return copy;
+	}
+	/**
+	* Convert block attributes from the shape the block editor holds to the shape
+	* stored in the shared document. Each item of a list of unique items moves out
+	* of its attribute and becomes its own key.
+	*
+	* The order of the items is stored under one more key, but only when it
+	* differs from the sorted order. Collaborators who change the order at the
+	* same time write that one key, so one order wins. The items themselves are
+	* never lost.
+	*
+	* A list is left alone when it is empty, when an item is not a string or
+	* number, or when two items are the same.
+	*
+	* A list that other properties follow leaves an empty list behind, which
+	* keeps its place. See `removeListAtPath`.
+	*
+	* @example
+	* ```js
+	* // `metadata.noteId` is a list of unique numbers.
+	* expandUniqueLists(
+	*     { metadata: { name: 'Intro', noteId: [ 3, 7 ] } },
+	*     lists
+	* );
+	* // => {
+	* //     metadata: { name: 'Intro' },
+	* //     'metadata.noteId#3': 3,
+	* //     'metadata.noteId#7': 7,
+	* // }
+	*
+	* // `tags` is a list of unique strings. The order is stored, because it
+	* // is not the sorted order.
+	* expandUniqueLists( { tags: [ 'talk', 'keynote' ] }, lists );
+	* // => {
+	* //     'tags#talk': 'talk',
+	* //     'tags#keynote': 'keynote',
+	* //     'tags@order': [ 'talk', 'keynote' ],
+	* // }
+	*
+	* // `name` follows the list, so an empty list keeps its place.
+	* expandUniqueLists(
+	*     { metadata: { noteId: [ 3 ], name: 'Intro' } },
+	*     lists
+	* );
+	* // => {
+	* //     metadata: { noteId: [], name: 'Intro' },
+	* //     'metadata.noteId#3': 3,
+	* // }
+	* ```
+	*
+	* @param attributes Block attributes from the block editor.
+	* @param lists      Lists of unique items of the block type.
+	* @return Block attributes to store in the shared document.
+	*/
+	function expandUniqueLists(attributes, lists) {
+		let result = attributes;
+		for (const { path, itemKeyPrefix, orderKey } of lists) {
+			const value = getNestedValue(result, path);
+			if (!Array.isArray(value) || value.length === 0) continue;
+			const items = getItemsById(value);
+			if (items.size !== value.length) continue;
+			result = removeListAtPath(result, path);
+			for (const [id, item] of items) result[itemKeyPrefix + id] = item;
+			const ids = [...items.keys()];
+			const sortedIds = sortIds(ids);
+			if (ids.some((id, index) => id !== sortedIds[index])) result[orderKey] = ids;
+		}
+		return result;
+	}
+	/**
+	* Convert block attributes from the shape stored in the shared document to the
+	* shape the block editor holds. This is the inverse of `expandUniqueLists`.
+	*
+	* Items follow the stored order. Items that the stored order does not mention
+	* come last, sorted by ID. That happens when a collaborator adds an item while
+	* another one changes the order.
+	*
+	* The list goes back to the place it had in its parent. When that place was
+	* not kept, the list becomes the last property.
+	*
+	* @param attributes Block attributes from the shared document.
+	* @param lists      Lists of unique items of the block type.
+	* @return Block attributes for the block editor.
+	*/
+	function collapseUniqueLists(attributes, lists) {
+		let result = attributes;
+		for (const { path, itemKeyPrefix, orderKey } of lists) {
+			const keys = Object.keys(result).filter((key) => key.startsWith(itemKeyPrefix));
+			const order = result[orderKey];
+			if (keys.length === 0 && order === void 0) continue;
+			result = { ...result };
+			delete result[orderKey];
+			if (keys.length === 0) continue;
+			const items = getItemsById(getNestedValue(result, path));
+			for (const key of keys) {
+				const item = result[key];
+				if (getItemId(item) !== void 0) items.set(key.slice(itemKeyPrefix.length), item);
+				delete result[key];
+			}
+			let storedOrder = [];
+			if (Array.isArray(order)) storedOrder = order.map(String).filter((id) => items.has(id));
+			const ids = /* @__PURE__ */ new Set([...storedOrder, ...sortIds([...items.keys()])]);
+			result = setValueAtPath(result, path, [...ids].map((id) => items.get(id)));
+		}
+		return result;
+	}
+
 // packages/core-data/build-module/utils/crdt-blocks.mjs
 	const serializableBlocksCache = /* @__PURE__ */ new WeakMap();
 	/**
@@ -16576,12 +16871,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}
 			newAttributes[key] = serializeAttributeValue(value);
 		}
-		return newAttributes;
+		return expandUniqueLists(newAttributes, getBlockUniqueLists(blockName));
 	}
 	/**
 	* Recursively removes properties which cannot be serialized from a list of block objects.
 	*
-	* @param blocks Eemove unserializable properties from each block object in this set.
+	* @param blocks Remove unserializable properties from each block object in this set.
 	* @return Copies of the provided blocks without the unserializable properties.
 	*/
 	function makeBlocksSerializable(blocks) {
@@ -16626,7 +16921,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function deserializeBlockAttributes(blocks) {
 		return blocks.map((block) => {
-			const { name, innerBlocks, attributes, ...rest } = block;
+			const { name, innerBlocks, ...rest } = block;
+			const attributes = collapseUniqueLists(block.attributes, getBlockUniqueLists(name));
 			const newAttributes = { ...attributes };
 			for (const [key, value] of Object.entries(attributes)) {
 				const schema = getBlockAttributeSchema(name, key);
@@ -16737,15 +17033,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return value;
 	}
 	/**
-	* Type guard that narrows `unknown` to `Record< string, unknown >`.
-	*
-	* @param value Value to check.
-	* @return True if `value` is a non-null, non-array object.
-	*/
-	function isRecord(value) {
-		return !!value && typeof value === "object" && !Array.isArray(value);
-	}
-	/**
 	* Create a Y.Map from a plain object, using a query schema to decide which
 	* properties should become nested Y.js types (Y.Text, Y.Array, Y.Map).
 	*
@@ -16756,8 +17043,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function createYMapFromQuery(query, obj) {
 		if (!isRecord(obj)) return new YMap();
 		const entries = Object.entries(obj).map(([key, val]) => {
-			const subSchema = query[key];
-			return [key, createYValueFromSchema(subSchema, val)];
+			return [key, createYValueFromSchema(query[key], val)];
 		});
 		return new YMap(entries);
 	}
@@ -16996,6 +17282,34 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	let cachedBlockAttributeSchemas;
 	/**
+	* Get the cached attribute definitions of a block type. The definitions of
+	* all block types are read once, the first time this is called.
+	*
+	* @param blockName The name of the block, e.g. 'core/paragraph'.
+	* @return The cached definitions. Undefined when the block type is not registered.
+	*/
+	function getCachedBlockAttributeSchema(blockName) {
+		if (!cachedBlockAttributeSchemas) {
+			const schemas = /* @__PURE__ */ new Map();
+			for (const blockType of (0, _wordpress_blocks.getBlockTypes)()) {
+				const attributes = blockType.attributes ?? {};
+				schemas.set(blockType.name, {
+					attributes: new Map(Object.entries(attributes).map(([name, definition]) => {
+						const { role, type, query } = definition;
+						return [name, {
+							role,
+							type,
+							query
+						}];
+					})),
+					uniqueLists: findUniqueLists(attributes)
+				});
+			}
+			cachedBlockAttributeSchemas = schemas;
+		}
+		return cachedBlockAttributeSchemas.get(blockName);
+	}
+	/**
 	* Get the attribute type definition for a block attribute.
 	*
 	* @param blockName     The name of the block, e.g. 'core/paragraph'.
@@ -17003,18 +17317,16 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return The type definition of the attribute.
 	*/
 	function getBlockAttributeSchema(blockName, attributeName) {
-		if (!cachedBlockAttributeSchemas) {
-			cachedBlockAttributeSchemas = /* @__PURE__ */ new Map();
-			for (const blockType of (0, _wordpress_blocks.getBlockTypes)()) cachedBlockAttributeSchemas.set(blockType.name, new Map(Object.entries(blockType.attributes ?? {}).map(([name, definition]) => {
-				const { role, type, query } = definition;
-				return [name, {
-					role,
-					type,
-					query
-				}];
-			})));
-		}
-		return cachedBlockAttributeSchemas.get(blockName)?.get(attributeName);
+		return getCachedBlockAttributeSchema(blockName)?.attributes.get(attributeName);
+	}
+	/**
+	* Get the lists of unique items that a block type declares in its attributes.
+	*
+	* @param blockName The name of the block, e.g. 'core/paragraph'.
+	* @return The lists of unique items. Empty when the block type has none.
+	*/
+	function getBlockUniqueLists(blockName) {
+		return getCachedBlockAttributeSchema(blockName)?.uniqueLists ?? [];
 	}
 	/**
 	* Check if an attribute value is the expected type.
@@ -17120,18 +17432,25 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			return history.slice(0);
 		};
 		/**
+		* Convert a selection to positions in the document as it is now. The
+		* positions stay correct when the text around them changes later.
+		* @param newSelection
+		*/
+		const resolveSelection = (newSelection) => {
+			if (!newSelection?.selectionStart?.clientId || !newSelection?.selectionEnd?.clientId) return null;
+			const { selectionStart, selectionEnd } = newSelection;
+			return {
+				start: convertWPBlockSelectionToSelection(selectionStart, ydoc),
+				end: convertWPBlockSelectionToSelection(selectionEnd, ydoc)
+			};
+		};
+		/**
 		* Update the selection history with a new selection.
 		* @param newSelection
 		*/
 		const updateSelection = (newSelection) => {
-			if (!newSelection?.selectionStart?.clientId || !newSelection?.selectionEnd?.clientId) return;
-			const { selectionStart, selectionEnd } = newSelection;
-			const start = convertWPBlockSelectionToSelection(selectionStart, ydoc);
-			const end = convertWPBlockSelectionToSelection(selectionEnd, ydoc);
-			addToHistory({
-				start,
-				end
-			});
+			const selection = resolveSelection(newSelection);
+			if (selection) addToHistory(selection);
 		};
 		/**
 		* Add a selection to the history, maintaining only the last `historySize` unique selections.
@@ -17149,7 +17468,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			if (history.length > historySize + 1) history = history.slice(0, historySize + 1);
 		};
 		return {
+			addSelection: addToHistory,
 			getSelectionHistory,
+			resolveSelection,
 			updateSelection
 		};
 	}
@@ -17198,8 +17519,29 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function getSelectionHistory(ydoc) {
 		return getBlockSelectionHistory(ydoc).getSelectionHistory();
 	}
-	function updateSelectionHistory(ydoc, wpSelection) {
-		return getBlockSelectionHistory(ydoc).updateSelection(wpSelection);
+	/**
+	* Record a selection after the current transaction captures undo metadata.
+	*
+	* Convert offsets before remote changes can shift the text. Store the
+	* positions after undo metadata saves the previous selection, but before
+	* remote changes trigger reconciliation.
+	*
+	* @param ydoc        The document whose selection changed.
+	* @param wpSelection The selection after the local edit.
+	*/
+	function scheduleSelectionHistory(ydoc, wpSelection) {
+		const history = getBlockSelectionHistory(ydoc);
+		const selection = history.resolveSelection(wpSelection);
+		if (!selection) return;
+		ydoc.transact((transaction) => {
+			const recordSelection = (completed) => {
+				if (completed === transaction) {
+					ydoc.off("afterTransactionCleanup", recordSelection);
+					history.addSelection(selection);
+				}
+			};
+			ydoc.on("afterTransactionCleanup", recordSelection);
+		});
 	}
 	/**
 	* Convert a YSelection to a WPBlockSelection.
@@ -17400,12 +17742,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				}
 			}
 		});
-		if (changes.selection) {
-			const selection = changes.selection;
-			setTimeout(() => {
-				updateSelectionHistory(ydoc, selection);
-			}, 0);
-		}
+		if (changes.selection) scheduleSelectionHistory(ydoc, changes.selection);
 	}
 	/**
 	* Derive blocks from a raw content string and merge them into the post's
@@ -17465,7 +17802,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			switch (key) {
 				case "blocks":
 					if (ydoc.meta?.get("fromPersistence") && editedRecord.content) {
-						const blocksJson = ymap.get("blocks")?.toJSON() ?? [];
+						const blocksJson = deserializeBlockAttributes(ymap.get("blocks")?.toJSON() ?? []);
 						if (shouldReparseBlocks(blocksJson)) return true;
 						return (0, _wordpress_blocks.__unstableSerializeAndClean)(blocksJson).trim() !== getRawValue(editedRecord.content);
 					}
@@ -17797,6 +18134,16 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			loadEntities: loadSiteEntity
 		}
 	];
+	/**
+	* Returns the loader that provides the entity config for the given kind and
+	* name. A loader without a name provides every config of its kind.
+	*
+	* @param kind Entity kind.
+	* @param name Entity name.
+	*
+	* @return The loader, if there is one.
+	*/
+	const findEntityConfigLoader = (kind, name) => additionalEntityConfigLoaders.find((loader) => loader.kind === kind && (!loader.name || loader.name === name));
 	/**
 	* Apply extra edits before persisting a post type.
 	*
@@ -18148,17 +18495,21 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const objectType = `${kind}/${name}`;
 		const objectId = toObjectId(recordId);
 		if (persistedRecord) manager.update(objectType, objectId, edits, LOCAL_UNDO_IGNORED_ORIGIN);
+		const syncEdits = {};
 		if (isAutosave) {
 			const snapshot = manager.getEntitySnapshot(objectType, objectId);
-			return snapshot ? { [CRDT_AUTOSAVE_SNAPSHOT_KEY]: snapshot } : void 0;
+			if (snapshot) syncEdits[CRDT_AUTOSAVE_SNAPSHOT_KEY] = snapshot;
 		}
-		if ("postType" !== kind || !persistedRecord) return;
-		const serializedDoc = await manager.createPersistedCRDTDoc(objectType, toObjectId(persistedRecord.id));
-		if (!serializedDoc) return;
-		return { meta: {
-			...edits.meta,
-			[POST_META_KEY_FOR_CRDT_DOC_PERSISTENCE]: serializedDoc
-		} };
+		const writesParentPost = !isAutosave || "auto-draft" === persistedRecord?.status;
+		if ("postType" === kind && persistedRecord && writesParentPost) {
+			const serializedDoc = await manager.createPersistedCRDTDoc(objectType, objectId);
+			if (serializedDoc) syncEdits.meta = {
+				...edits.meta,
+				[POST_META_KEY_FOR_CRDT_DOC_PERSISTENCE]: serializedDoc
+			};
+		}
+		if (0 === Object.keys(syncEdits).length) return;
+		return syncEdits;
 	}
 	function createRecordHandlers(data, kind, name, recordId, syncConfig, handlers) {
 		return {
@@ -19718,7 +20069,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		getEntitiesByKind: () => getEntitiesByKind,
 		getEntitiesConfig: () => getEntitiesConfig$1,
 		getEntity: () => getEntity,
-		getEntityConfig: () => getEntityConfig,
+		getEntityConfig: () => getEntityConfig$1,
 		getEntityRecord: () => getEntityRecord$1,
 		getEntityRecordEdits: () => getEntityRecordEdits,
 		getEntityRecordNonTransientEdits: () => getEntityRecordNonTransientEdits,
@@ -19848,7 +20199,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			since: "6.0",
 			alternative: "wp.data.select( 'core' ).getEntityConfig()"
 		});
-		return getEntityConfig(state, kind, name);
+		return getEntityConfig$1(state, kind, name);
 	}
 	/**
 	* Returns the entity config given its kind and name.
@@ -19859,7 +20210,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @return Entity config
 	*/
-	function getEntityConfig(state, kind, name) {
+	function getEntityConfig$1(state, kind, name) {
 		logEntityDeprecation(kind, name, "getEntityConfig");
 		return state.entities.config?.find((config) => config.kind === kind && config.name === name);
 	}
@@ -19962,7 +20313,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const getRawEntityRecord$1 = (0, _wordpress_data.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getRawEntityRecord");
 		const record = getEntityRecord$1(state, kind, name, recordId);
-		const config = getEntityConfig(state, kind, name);
+		const config = getEntityConfig$1(state, kind, name);
 		if (!record || !config?.rawAttributes?.length) return record;
 		return Object.fromEntries(Object.keys(record).map((key) => {
 			if (config.rawAttributes.includes(key)) {
@@ -20009,7 +20360,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		logEntityDeprecation(kind, name, "getEntityRecords");
 		const queriedState = state.entities.records?.[kind]?.[name]?.queriedData;
 		if (!queriedState) return null;
-		return getQueriedItems(queriedState, query, { supportsPagination: !!getEntityConfig(state, kind, name)?.supportsPagination });
+		return getQueriedItems(queriedState, query, { supportsPagination: !!getEntityConfig$1(state, kind, name)?.supportsPagination });
 	});
 	/**
 	* Returns the Entity's total available records for a given query (ignoring pagination).
@@ -20043,7 +20394,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		logEntityDeprecation(kind, name, "getEntityRecordsTotalPages");
 		const queriedState = state.entities.records?.[kind]?.[name]?.queriedData;
 		if (!queriedState) return null;
-		if (!getEntityConfig(state, kind, name)?.supportsPagination || query?.per_page === -1) return 1;
+		if (!getEntityConfig$1(state, kind, name)?.supportsPagination || query?.per_page === -1) return 1;
 		const totalItems = getQueriedTotalItems(queriedState, query);
 		if (!totalItems) return totalItems;
 		if (!query?.per_page) return getQueriedTotalPages(queriedState, query);
@@ -20063,7 +20414,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			Object.keys(records[kind]).forEach((name) => {
 				const primaryKeys = Object.keys(records[kind][name].edits).filter((primaryKey) => getEntityRecord$1(state, kind, name, primaryKey) && hasEditsForEntityRecord(state, kind, name, primaryKey));
 				if (primaryKeys.length) {
-					const entityConfig = getEntityConfig(state, kind, name);
+					const entityConfig = getEntityConfig$1(state, kind, name);
 					primaryKeys.forEach((primaryKey) => {
 						const entityRecord = getEditedEntityRecord$1(state, kind, name, primaryKey);
 						dirtyRecords.push({
@@ -20092,7 +20443,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			Object.keys(records[kind]).forEach((name) => {
 				const primaryKeys = Object.keys(records[kind][name].saving).filter((primaryKey) => isSavingEntityRecord(state, kind, name, primaryKey));
 				if (primaryKeys.length) {
-					const entityConfig = getEntityConfig(state, kind, name);
+					const entityConfig = getEntityConfig$1(state, kind, name);
 					primaryKeys.forEach((primaryKey) => {
 						const entityRecord = getEditedEntityRecord$1(state, kind, name, primaryKey);
 						recordsBeingSaved.push({
@@ -20137,7 +20488,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	const getEntityRecordNonTransientEdits = (0, _wordpress_data.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getEntityRecordNonTransientEdits");
-		const { transientEdits } = getEntityConfig(state, kind, name) || {};
+		const { transientEdits } = getEntityConfig$1(state, kind, name) || {};
 		const edits = getEntityRecordEdits(state, kind, name, recordId) || {};
 		if (!transientEdits) return edits;
 		return Object.keys(edits).reduce((acc, key) => {
@@ -21189,7 +21540,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	const deleteEntityRecord = (kind, name, recordId, query, { __unstableFetch = _wordpress_api_fetch.default, throwOnError = false } = {}) => async ({ dispatch, resolveSelect }) => {
 		logEntityDeprecation(kind, name, "deleteEntityRecord");
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.kind === kind && config.name === name);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		let error;
 		let deletedRecord = false;
 		if (!entityConfig) return;
@@ -21372,7 +21723,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	const saveEntityRecord = (kind, name, record, { isAutosave = false, __unstableFetch = _wordpress_api_fetch.default, throwOnError = false } = {}) => async ({ select, resolveSelect, dispatch }) => {
 		logEntityDeprecation(kind, name, "saveEntityRecord");
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.kind === kind && config.name === name);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
 		const entityIdKey = entityConfig.key ?? "id";
 		const recordId = record[entityIdKey];
@@ -21549,7 +21900,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const saveEditedEntityRecord = (kind, name, recordId, options) => async ({ select, dispatch, resolveSelect }) => {
 		logEntityDeprecation(kind, name, "saveEditedEntityRecord");
 		if (!select.hasEditsForEntityRecord(kind, name, recordId)) return;
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.kind === kind && config.name === name);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
 		const entityIdKey = entityConfig.key || "id";
 		const edits = select.getEntityRecordNonTransientEdits(kind, name, recordId);
@@ -21574,7 +21925,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const edits = select.getEntityRecordNonTransientEdits(kind, name, recordId);
 		const editsToSave = {};
 		for (const item of itemsToSave) setNestedValue(editsToSave, item, getNestedValue(edits, item));
-		const entityIdKey = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.kind === kind && config.name === name)?.key || "id";
+		const entityIdKey = (await resolveSelect.getEntityConfig(kind, name))?.key || "id";
 		if (recordId) editsToSave[entityIdKey] = recordId;
 		return await dispatch.saveEntityRecord(kind, name, editsToSave, options);
 	};
@@ -21696,7 +22047,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		logEntityDeprecation(kind, name, "receiveRevisions");
 		dispatch({
 			type: "RECEIVE_ITEM_REVISIONS",
-			key: (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.kind === kind && config.name === name)?.revisionKey ?? "id",
+			key: (await resolveSelect.getEntityConfig(kind, name))?.revisionKey ?? "id",
 			items: records,
 			recordKey,
 			meta,
@@ -21752,7 +22103,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (!recordId) return;
 		const kind = "postType";
 		const name = "attachment";
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.kind === kind && config.name === name);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
 		const lock = await dispatch.__unstableAcquireStoreLock(STORE_NAME, [
 			"entities",
@@ -22437,6 +22788,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		getEmbedPreview: () => getEmbedPreview,
 		getEntitiesConfig: () => getEntitiesConfig,
 		getEntityActionsConfig: () => getEntityActionsConfig,
+		getEntityConfig: () => getEntityConfig,
 		getEntityRecord: () => getEntityRecord,
 		getEntityRecords: () => getEntityRecords,
 		getEntityRecordsTotalItems: () => getEntityRecordsTotalItems,
@@ -22480,7 +22832,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*              fields, fields must always include the ID.
 	*/
 	const getEntityRecord = (kind, name, key = "", query) => async ({ select, dispatch, registry, resolveSelect }) => {
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.name === name && config.kind === kind);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
 		if (!isSafeEntityKey(key)) return;
 		const lock = await dispatch.__unstableAcquireStoreLock(STORE_NAME, [
@@ -22581,7 +22933,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*              must always include the ID.
 	*/
 	const getEntityRecords = (kind, name, query = {}) => async ({ dispatch, registry, resolveSelect }) => {
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.name === name && config.kind === kind);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
 		const lock = await dispatch.__unstableAcquireStoreLock(STORE_NAME, [
 			"entities",
@@ -22741,7 +23093,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (typeof resource === "object") {
 			if (!resource.kind || !resource.name) throw new Error("The entity resource object is not valid.");
 			if (!isSafeEntityKey(resource.id)) return;
-			const entityConfig = (await resolveSelect.getEntitiesConfig(resource.kind)).find((config) => config.name === resource.name && config.kind === resource.kind);
+			const entityConfig = await resolveSelect.getEntityConfig(resource.kind, resource.name);
 			if (!entityConfig) return;
 			resourcePath = entityConfig.baseURL + (resource.id ? "/" + resource.id : "");
 		} else {
@@ -22889,7 +23241,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	};
 	const getDefaultTemplateId = (query) => async ({ dispatch, registry, resolveSelect }) => {
 		const template = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/templates/lookup", query) });
-		await resolveSelect.getEntitiesConfig("postType");
+		await resolveSelect.getEntityConfig("postType", "wp_template");
 		const id = template?.id;
 		registry.batch(() => {
 			dispatch.receiveDefaultTemplateId(query, id || "");
@@ -22915,7 +23267,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*                  fields, fields must always include the ID.
 	*/
 	const getRevisions = (kind, name, recordKey, query = {}) => async ({ dispatch, resolveSelect }) => {
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.name === name && config.kind === kind);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig || !isSafeEntityKey(recordKey)) return;
 		const rawQuery = { ...query };
 		const lock = await dispatch.__unstableAcquireStoreLock(STORE_NAME, [
@@ -22983,7 +23335,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*                    fields, fields must always include the ID.
 	*/
 	const getRevision = (kind, name, recordKey, revisionKey, query) => async ({ select, dispatch, resolveSelect }) => {
-		const entityConfig = (await resolveSelect.getEntitiesConfig(kind)).find((config) => config.name === name && config.kind === kind);
+		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig || !isSafeEntityKey(recordKey) || !isSafeEntityKey(revisionKey)) return;
 		if (query !== void 0 && query._fields) query = {
 			...query,
@@ -23030,19 +23382,49 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		if (options) dispatch.receiveRegisteredPostMeta(postType, options?.schema?.properties?.meta?.properties);
 	};
+	getRegisteredPostMeta.shouldInvalidate = (action, postType) => {
+		if (action.type !== "INVALIDATE_RESOLUTION") return false;
+		const args = action.args ?? [];
+		return action.selectorName === "getPostType" && args[0] === postType || action.selectorName === "getEntityRecord" && args[0] === "root" && args[1] === "postType" && args[2] === postType;
+	};
 	/**
-	* Requests entity configs for the given kind from the REST API.
+	* Requests the entity config for the given kind and name from the REST API,
+	* if a loader provides it.
 	*
 	* @param kind Entity kind.
+	* @param name Entity name.
 	*/
-	const getEntitiesConfig = (kind) => async ({ dispatch }) => {
-		const loader = additionalEntityConfigLoaders.find((l) => l.kind === kind);
+	const getEntityConfig = (kind, name) => async ({ dispatch }) => {
+		const loader = findEntityConfigLoader(kind, name);
 		if (!loader) return;
 		try {
 			const configs = await loader.loadEntities();
 			if (!configs.length) return;
 			dispatch.addEntities(configs);
 		} catch {}
+	};
+	/**
+	* Resolves each loader once. A loader without a name loads every config of
+	* its kind, so all names of that kind share one resolution, keyed by an
+	* empty name.
+	*
+	* @param kind Entity kind.
+	* @param name Entity name.
+	*
+	* @return The resolution args.
+	*/
+	getEntityConfig.getResolutionArgs = (kind, name) => {
+		const loader = findEntityConfigLoader(kind, name);
+		return [kind, loader && !loader.name ? "" : name];
+	};
+	getEntityConfig.isFulfilled = (state, kind, name) => state.entities.config.some((config) => config.kind === kind && config.name === name);
+	/**
+	* Requests the entity configs for the given kind from the REST API.
+	*
+	* @param kind Entity kind.
+	*/
+	const getEntitiesConfig = (kind) => async ({ resolveSelect }) => {
+		await Promise.all(additionalEntityConfigLoaders.filter((loader) => loader.kind === kind).map((loader) => resolveSelect.getEntityConfig(kind, loader.name ?? "")));
 	};
 	/**
 	* Requests editor settings from the REST API.
@@ -23382,7 +23764,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 // packages/core-data/build-module/hooks/utils.mjs
 /**
 	* Normalizes a resolution status from the store into the resolution info
-	* shared by the entity record hooks and `useQuerySelect`.
+	* shared by the core-data hooks.
 	*
 	* @param resolutionStatus Status returned by the `getResolutionState` selector.
 	* @return Resolution info object.
@@ -23665,180 +24047,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		};
 	}
 
-// node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
-/**
-	* Memize options object.
-	*
-	* @typedef MemizeOptions
-	*
-	* @property {number} [maxSize] Maximum size of the cache.
-	*/
-	/**
-	* Internal cache entry.
-	*
-	* @typedef MemizeCacheNode
-	*
-	* @property {?MemizeCacheNode|undefined} [prev] Previous node.
-	* @property {?MemizeCacheNode|undefined} [next] Next node.
-	* @property {Array<*>}                   args   Function arguments for cache
-	*                                               entry.
-	* @property {*}                          val    Function result.
-	*/
-	/**
-	* Properties of the enhanced function for controlling cache.
-	*
-	* @typedef MemizeMemoizedFunction
-	*
-	* @property {()=>void} clear Clear the cache.
-	*/
-	/**
-	* Accepts a function to be memoized, and returns a new memoized function, with
-	* optional options.
-	*
-	* @template {(...args: any[]) => any} F
-	*
-	* @param {F}             fn        Function to memoize.
-	* @param {MemizeOptions} [options] Options object.
-	*
-	* @return {((...args: Parameters<F>) => ReturnType<F>) & MemizeMemoizedFunction} Memoized function.
-	*/
-	function memize(fn, options) {
-		var size = 0;
-		/** @type {?MemizeCacheNode|undefined} */
-		var head;
-		/** @type {?MemizeCacheNode|undefined} */
-		var tail;
-		options = options || {};
-		function memoized() {
-			var node = head, len = arguments.length, args, i;
-			searchCache: while (node) {
-				if (node.args.length !== arguments.length) {
-					node = node.next;
-					continue;
-				}
-				for (i = 0; i < len; i++) if (node.args[i] !== arguments[i]) {
-					node = node.next;
-					continue searchCache;
-				}
-				if (node !== head) {
-					if (node === tail) tail = node.prev;
-					/** @type {MemizeCacheNode} */ node.prev.next = node.next;
-					if (node.next) node.next.prev = node.prev;
-					node.next = head;
-					node.prev = null;
-					/** @type {MemizeCacheNode} */ head.prev = node;
-					head = node;
-				}
-				return node.val;
-			}
-			args = new Array(len);
-			for (i = 0; i < len; i++) args[i] = arguments[i];
-			node = {
-				args,
-				val: fn.apply(null, args)
-			};
-			if (head) {
-				head.prev = node;
-				node.next = head;
-			} else tail = node;
-			if (size === options.maxSize) {
-				tail = tail.prev;
-				/** @type {MemizeCacheNode} */ tail.next = null;
-			} else size++;
-			head = node;
-			return node.val;
-		}
-		memoized.clear = function() {
-			head = null;
-			tail = null;
-			size = 0;
-		};
-		return memoized;
-	}
-
-// packages/core-data/build-module/hooks/use-query-select.mjs
-	const META_SELECTORS = [
-		"getIsResolving",
-		"hasStartedResolution",
-		"hasFinishedResolution",
-		"isResolving",
-		"getCachedResolvers"
-	];
-	/**
-	* Like useSelect, but the selectors return objects containing
-	* both the original data AND the resolution info.
-	*
-	* @since 6.1.0 Introduced in WordPress core.
-	* @private
-	*
-	* @param {Function} mapQuerySelect see useSelect
-	* @param {Array}    deps           see useSelect
-	*
-	* @example
-	* ```js
-	* import { useQuerySelect } from '@wordpress/data';
-	* import { store as coreDataStore } from '@wordpress/core-data';
-	*
-	* function PageTitleDisplay( { id } ) {
-	*   const { data: page, isResolving } = useQuerySelect( ( query ) => {
-	*     return query( coreDataStore ).getEntityRecord( 'postType', 'page', id )
-	*   }, [ id ] );
-	*
-	*   if ( isResolving ) {
-	*     return 'Loading...';
-	*   }
-	*
-	*   return page.title;
-	* }
-	*
-	* // Rendered in the application:
-	* // <PageTitleDisplay id={ 10 } />
-	* ```
-	*
-	* In the above example, when `PageTitleDisplay` is rendered into an
-	* application, the page and the resolution details will be retrieved from
-	* the store state using the `mapSelect` callback on `useQuerySelect`.
-	*
-	* If the id prop changes then any page in the state for that id is
-	* retrieved. If the id prop doesn't change and other props are passed in
-	* that do change, the title will not change because the dependency is just
-	* the id.
-	* @see useSelect
-	*
-	* @return {QuerySelectResponse} Queried data.
-	*/
-	function useQuerySelect(mapQuerySelect, deps) {
-		return (0, _wordpress_data.useSelect)((select, registry) => {
-			const resolve = (store) => enrichSelectors(select(store));
-			return mapQuerySelect(resolve, registry);
-		}, deps);
-	}
-	/**
-	* Transform simple selectors into ones that return an object with the
-	* original return value AND the resolution info.
-	*
-	* @param {Object} selectors Selectors to enrich
-	* @return {EnrichedSelectors} Enriched selectors
-	*/
-	const enrichSelectors = memize(((selectors) => {
-		const resolvers = {};
-		for (const selectorName in selectors) {
-			if (META_SELECTORS.includes(selectorName)) continue;
-			Object.defineProperty(resolvers, selectorName, { get: () => (...args) => {
-				const data = selectors[selectorName](...args);
-				const resolutionStatus = selectors.getResolutionState(selectorName, args)?.status;
-				return {
-					data,
-					...getResolutionStatus(resolutionStatus)
-				};
-			} });
-		}
-		return resolvers;
-	}));
-
 // packages/core-data/build-module/hooks/use-resource-permissions.mjs
 /**
 	* Resolves resource permissions.
+	*
+	* Note: New code should call the `canUser` selector with `useSelect` instead,
+	* checking only the actions it needs.
 	*
 	* @since 6.1.0 Introduced in WordPress core.
 	*
@@ -23852,11 +24066,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* import { useResourcePermissions } from '@wordpress/core-data';
 	*
 	* function PagesList() {
-	*   const { canCreate, isResolving } = useResourcePermissions( { kind: 'postType', name: 'page' } );
-	*
-	*   if ( isResolving ) {
-	*     return 'Loading ...';
-	*   }
+	*   const { canCreate } = useResourcePermissions( { kind: 'postType', name: 'page' } );
 	*
 	*   return (
 	*     <div>
@@ -23875,16 +24085,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* import { useResourcePermissions } from '@wordpress/core-data';
 	*
 	* function Page({ pageId }) {
-	*   const {
-	*     canCreate,
-	*     canUpdate,
-	*     canDelete,
-	*     isResolving
-	*   } = useResourcePermissions( { kind: 'postType', name: 'page', id: pageId } );
-	*
-	*   if ( isResolving ) {
-	*     return 'Loading ...';
-	*   }
+	*   const { canCreate, canUpdate, canDelete } = useResourcePermissions( {
+	*     kind: 'postType',
+	*     name: 'page',
+	*     id: pageId,
+	*   } );
 	*
 	*   return (
 	*     <div>
@@ -23901,26 +24106,30 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* ```
 	*
 	* In the above example, when `PagesList` is rendered into an
-	* application, the appropriate permissions and the resolution details will be retrieved from
+	* application, the appropriate permissions will be retrieved from
 	* the store state using `canUser()`, or resolved if missing.
 	*
-	* @return Resource permissions and resolution details.
+	* @return Resource permissions.
 	* @template IdType
 	*/
 	function useResourcePermissions(resource, id) {
 		const isEntity = typeof resource === "object";
 		const resourceAsString = isEntity ? JSON.stringify(resource) : resource;
 		if (isEntity && typeof id !== "undefined") (0, _wordpress_warning.default)(`When 'resource' is an entity object, passing 'id' as a separate argument isn't supported.`);
-		return useQuerySelect((resolve) => {
+		return (0, _wordpress_data.useSelect)((select) => {
 			const hasId = isEntity ? !!resource.id : !!id;
-			const { canUser } = resolve(store);
+			const { canUser, getResolutionState } = select(store);
+			const check = (...args) => ({
+				data: canUser(...args),
+				...getResolutionStatus(getResolutionState("canUser", args)?.status)
+			});
 			const collectionResource = isEntity ? {
 				kind: resource.kind,
 				name: resource.name
 			} : resource;
-			const create = canUser("create", collectionResource);
+			const create = check("create", collectionResource);
 			if (!hasId) {
-				const read = canUser("read", collectionResource);
+				const read = check("read", collectionResource);
 				const isResolving = create.isResolving || read.isResolving;
 				const hasResolved = create.hasResolved && read.hasResolved;
 				let status = Status.Idle;
@@ -23934,9 +24143,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					canRead: read.hasResolved && read.data
 				};
 			}
-			const read = canUser("read", resource, id);
-			const update = canUser("update", resource, id);
-			const _delete = canUser("delete", resource, id);
+			const recordId = id;
+			const read = check("read", resource, recordId);
+			const update = check("update", resource, recordId);
+			const _delete = check("delete", resource, recordId);
 			const isResolving = read.isResolving || create.isResolving || update.isResolving || _delete.isResolving;
 			const hasResolved = read.hasResolved && create.hasResolved && update.hasResolved && _delete.hasResolved;
 			let status = Status.Idle;
@@ -24006,6 +24216,17 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/core-data/build-module/footnotes/index.mjs
 	let oldFootnotes = {};
+	/**
+	* Checks whether an item of the parsed footnotes meta can be used as a
+	* footnote.
+	*
+	* @param value An item of the parsed footnotes meta.
+	* @return Whether the item has a non-empty string `id`.
+	*/
+	function isFootnote(value) {
+		const id = value?.id;
+		return typeof id === "string" && id !== "";
+	}
 	function updateFootnotesFromMeta(blocks, meta) {
 		const output = { blocks };
 		if (!meta) return output;
@@ -24016,8 +24237,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			parsed = JSON.parse(meta.footnotes || "[]");
 		} catch {}
 		let footnotes = [];
-		if (Array.isArray(parsed)) footnotes = parsed;
-		else (0, _wordpress_warning.default)("Footnotes post meta is not a JSON array; ignoring it.");
+		if (Array.isArray(parsed)) {
+			footnotes = parsed.filter(isFootnote);
+			if (footnotes.length !== parsed.length) (0, _wordpress_warning.default)("Footnotes post meta has items that are not footnotes; ignoring them.");
+		} else (0, _wordpress_warning.default)("Footnotes post meta is not a JSON array; ignoring it.");
 		if (footnotes.map((fn) => fn.id).join("") === newOrder.join("")) return output;
 		const newFootnotes = newOrder.map((fnId) => footnotes.find((fn) => fn.id === fnId) || oldFootnotes[fnId] || {
 			id: fnId,
@@ -24578,6 +24801,97 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return n;
 	}
 
+// node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
+/**
+	* Memize options object.
+	*
+	* @typedef MemizeOptions
+	*
+	* @property {number} [maxSize] Maximum size of the cache.
+	*/
+	/**
+	* Internal cache entry.
+	*
+	* @typedef MemizeCacheNode
+	*
+	* @property {?MemizeCacheNode|undefined} [prev] Previous node.
+	* @property {?MemizeCacheNode|undefined} [next] Next node.
+	* @property {Array<*>}                   args   Function arguments for cache
+	*                                               entry.
+	* @property {*}                          val    Function result.
+	*/
+	/**
+	* Properties of the enhanced function for controlling cache.
+	*
+	* @typedef MemizeMemoizedFunction
+	*
+	* @property {()=>void} clear Clear the cache.
+	*/
+	/**
+	* Accepts a function to be memoized, and returns a new memoized function, with
+	* optional options.
+	*
+	* @template {(...args: any[]) => any} F
+	*
+	* @param {F}             fn        Function to memoize.
+	* @param {MemizeOptions} [options] Options object.
+	*
+	* @return {((...args: Parameters<F>) => ReturnType<F>) & MemizeMemoizedFunction} Memoized function.
+	*/
+	function memize(fn, options) {
+		var size = 0;
+		/** @type {?MemizeCacheNode|undefined} */
+		var head;
+		/** @type {?MemizeCacheNode|undefined} */
+		var tail;
+		options = options || {};
+		function memoized() {
+			var node = head, len = arguments.length, args, i;
+			searchCache: while (node) {
+				if (node.args.length !== arguments.length) {
+					node = node.next;
+					continue;
+				}
+				for (i = 0; i < len; i++) if (node.args[i] !== arguments[i]) {
+					node = node.next;
+					continue searchCache;
+				}
+				if (node !== head) {
+					if (node === tail) tail = node.prev;
+					/** @type {MemizeCacheNode} */ node.prev.next = node.next;
+					if (node.next) node.next.prev = node.prev;
+					node.next = head;
+					node.prev = null;
+					/** @type {MemizeCacheNode} */ head.prev = node;
+					head = node;
+				}
+				return node.val;
+			}
+			args = new Array(len);
+			for (i = 0; i < len; i++) args[i] = arguments[i];
+			node = {
+				args,
+				val: fn.apply(null, args)
+			};
+			if (head) {
+				head.prev = node;
+				node.next = head;
+			} else tail = node;
+			if (size === options.maxSize) {
+				tail = tail.prev;
+				/** @type {MemizeCacheNode} */ tail.next = null;
+			} else size++;
+			head = node;
+			return node.val;
+		}
+		memoized.clear = function() {
+			head = null;
+			tail = null;
+			size = 0;
+		};
+		return memoized;
+	}
+
 // packages/global-styles-engine/build-module/utils/get-global-styles-changes.mjs
 	const globalStylesChangesCache = /* @__PURE__ */ new Map();
 	const EMPTY_ARRAY = [];
@@ -24604,7 +24918,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		"styles.shadow": (0, _wordpress_i18n.__)("Shadow"),
 		"styles.outline": (0, _wordpress_i18n.__)("Outline"),
 		"styles.filter": (0, _wordpress_i18n.__)("Filter"),
-		"styles.dimensions": (0, _wordpress_i18n.__)("Dimensions")
+		"styles.dimensions": (0, _wordpress_i18n.__)("Dimensions"),
+		"styles.transform": (0, _wordpress_i18n._x)("Transform", "Visual transform styles such as rotate, move and scale")
 	};
 	const getBlockNames = memize(() => (0, _wordpress_blocks.getBlockTypes)().reduce((accumulator, { name, title }) => {
 		accumulator[name] = title;
@@ -24651,7 +24966,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		"shadow",
 		"outline",
 		"filter",
-		"dimensions"
+		"dimensions",
+		"transform"
 	];
 	/**
 	* Picks the style properties that are compared for changes.
@@ -24720,13 +25036,36 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return acc;
 			}, {})).map(([key, changeValues]) => {
 				const changeValuesLength = changeValues.length;
-				const joinedChangesValue = changeValues.join((0, _wordpress_i18n.__)(", "));
+				const joinedChangesValue = changeValues.join(
+					/** translators: Used between list items, there is a space after the comma. */
+					(0, _wordpress_i18n.__)(", ")
+				);
 				switch (key) {
-					case "blocks": return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n._n)("%s block.", "%s blocks.", changeValuesLength), joinedChangesValue);
-					case "elements": return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n._n)("%s element.", "%s elements.", changeValuesLength), joinedChangesValue);
-					case "settings": return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s settings."), joinedChangesValue);
-					case "styles": return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s styles."), joinedChangesValue);
-					default: return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s."), joinedChangesValue);
+					case "blocks": return (0, _wordpress_i18n.sprintf)(
+						/** translators: %s: a list of block names separated by a comma. */
+						(0, _wordpress_i18n._n)("%s block.", "%s blocks.", changeValuesLength),
+						joinedChangesValue
+					);
+					case "elements": return (0, _wordpress_i18n.sprintf)(
+						/** translators: %s: a list of element names separated by a comma. */
+						(0, _wordpress_i18n._n)("%s element.", "%s elements.", changeValuesLength),
+						joinedChangesValue
+					);
+					case "settings": return (0, _wordpress_i18n.sprintf)(
+						/** translators: %s: a list of theme.json setting labels separated by a comma. */
+						(0, _wordpress_i18n.__)("%s settings."),
+						joinedChangesValue
+					);
+					case "styles": return (0, _wordpress_i18n.sprintf)(
+						/** translators: %s: a list of theme.json top-level styles labels separated by a comma. */
+						(0, _wordpress_i18n.__)("%s styles."),
+						joinedChangesValue
+					);
+					default: return (0, _wordpress_i18n.sprintf)(
+						/** translators: %s: a list of global styles changes separated by a comma. */
+						(0, _wordpress_i18n.__)("%s."),
+						joinedChangesValue
+					);
 				}
 			});
 		}
@@ -24987,7 +25326,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 						id: renderDialog ? dialogDescriptionId : void 0,
 						children: [additionalPrompt, /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
 							className: "entities-saved-states__text-prompt--changes-count",
-							children: isDirty ? (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n._n)("There is <strong>%d site change</strong> waiting to be saved.", "There are <strong>%d site changes</strong> waiting to be saved.", dirtyEntityRecords.length), dirtyEntityRecords.length), { strong: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("strong", {}) }) : selectItemsToSaveDescription
+							children: isDirty ? (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
+								/** translators: %d: number of site changes waiting to be saved. */
+								(0, _wordpress_i18n._n)("There is <strong>%d site change</strong> waiting to be saved.", "There are <strong>%d site changes</strong> waiting to be saved.", dirtyEntityRecords.length),
+								dirtyEntityRecords.length
+							), { strong: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("strong", {}) }) : selectItemsToSaveDescription
 						})]
 					})]
 				}),
@@ -25008,6 +25351,37 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 	}
 
+// packages/core-data/build-module/components/unsaved-changes-warning/index.mjs
+/**
+	* Warns the user if there are unsaved changes before leaving the editor.
+	* Compatible with Post Editor and Site Editor.
+	*
+	* @return The component.
+	*/
+	function UnsavedChangesWarning() {
+		const { __experimentalGetDirtyEntityRecords } = (0, _wordpress_data.useSelect)(STORE_NAME);
+		(0, _wordpress_element.useEffect)(() => {
+			/**
+			* Warns the user if there are unsaved changes before leaving the editor.
+			*
+			* @param event `beforeunload` event.
+			*
+			* @return Warning prompt message, if unsaved changes exist.
+			*/
+			const warnIfUnsavedChanges = (event) => {
+				if (__experimentalGetDirtyEntityRecords().length > 0) {
+					event.returnValue = (0, _wordpress_i18n.__)("You have unsaved changes. If you proceed, they will be lost.");
+					return event.returnValue;
+				}
+			};
+			window.addEventListener("beforeunload", warnIfUnsavedChanges);
+			return () => {
+				window.removeEventListener("beforeunload", warnIfUnsavedChanges);
+			};
+		}, [__experimentalGetDirtyEntityRecords]);
+		return null;
+	}
+
 // packages/core-data/build-module/private-apis.mjs
 	const lockedApis = {
 		PrivateEntityProvider,
@@ -25016,6 +25390,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		getTemplateInfo,
 		getTemplatePartIcon,
 		useEntitiesSavedStatesIsDirty: useIsDirty,
+		UnsavedChangesWarning,
 		useEntityRecordsWithPermissions,
 		RECEIVE_INTERMEDIATE_RESULTS,
 		CRDT_AUTOSAVE_SNAPSHOT_KEY,
@@ -25147,5 +25522,5 @@ exports.useResourcePermissions = useResourcePermissions;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).coreData = exports;
 return exports;
-})({}, window.wp.data, window.wp.compose, window.wp.undoManager, window.wp.apiFetch, window.wp.hooks, window.wp.warning, window.wp.blocks, window.wp.i18n, window.wp.blockEditor, window.wp.privateApis, window.wp.richText, window.wp.url, window.wp.deprecated, window.wp.notices, window.wp.htmlEntities, window.wp.element, window.ReactJSXRuntime, window.wp.primitives, window.wp.components);
+})({}, window.wp.data, window.wp.compose, window.wp.undoManager, window.wp.apiFetch, window.wp.blocks, window.wp.i18n, window.wp.blockEditor, window.wp.privateApis, window.wp.richText, window.wp.url, window.wp.deprecated, window.wp.warning, window.wp.notices, window.wp.htmlEntities, window.wp.element, window.ReactJSXRuntime, window.wp.hooks, window.wp.primitives, window.wp.components);
 //# sourceMappingURL=index.js.map

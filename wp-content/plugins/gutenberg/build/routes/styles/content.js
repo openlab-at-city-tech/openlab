@@ -1,6 +1,6 @@
 import { useNavigate, useSearch } from "@wordpress/route";
-import { speak } from "@wordpress/a11y";
 import { useEditorAssets, useEditorSettings } from "@wordpress/lazy-editor";
+import { speak } from "@wordpress/a11y";
 
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -12,12 +12,12 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -643,7 +643,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -905,11 +905,6 @@ function clsx() {
 // \0wp-global:@wordpress/element
 var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
-}));
-
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.primitives;
 }));
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useForcedRerendering.mjs
@@ -3650,8 +3645,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -5387,8 +5381,7 @@ function getOffsetParent(element, polyfill) {
 }
 const getElementRects = async function(data) {
 	const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-	const getDimensionsFn = this.getDimensions;
-	const floatingDimensions = await getDimensionsFn(data.floating);
+	const floatingDimensions = await (0, this.getDimensions)(data.floating);
 	return {
 		reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 		floating: {
@@ -6942,6 +6935,11 @@ var require_compose = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.compose;
 }));
 
+// \0wp-global:@wordpress/primitives
+var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.primitives;
+}));
+
 // packages/icons/build-module/icon/index.mjs
 var import_element = require_element();
 /**
@@ -6974,7 +6972,7 @@ var backup_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitiv
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M7.59201 17.7565C8.8135 18.6933 10.3417 19.25 12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99593 4.75 12L4.75 14M14.75 14.75L12.25 12.25L12.25 8M2 12L4.75 14L7.5 12" })
+	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5.18723 9.52035C6.39058 6.21416 9.79402 4.24918 13.25895 4.86014C16.72388 5.4711 19.25 8.48162 19.25 12C19.25 15.51838 16.72388 18.5289 13.25895 19.13986C9.79402 19.75082 6.39058 17.78584 5.18723 14.47965M4.5 6V9.5H8M14.5 14.5L12 12V7.75" })
 });
 
 // packages/icons/build-module/library/button.mjs
@@ -7257,18 +7255,18 @@ var style_module_default$8 = {
 	"body-md": "_330441fcf3fa3e88__body-md",
 	"body-sm": "cf8040c939c453ff__body-sm"
 };
-registerStyle$9("0a1cfe0066", ".db1aa0d975c98907__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._560ae5870016ca79__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}._7c14c78aca908e56__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}.b752c6b223b319c4__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._56028dfe751232df__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._48f5e2ad729cc233__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.fba8c89ccbfb853b__a,.fba8c89ccbfb853b__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._2933712904448f13__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.c48c21f7371f7cea__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._2348cae4464115af__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+registerStyle$9("b92a7a208a", ".b09f93ca9db3975d__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._3b1f4d7ae484fd26__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}.fb17c95f73a15f65__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._9accb800c6690ecb__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._34eaa4d831dd080e__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._582c55aabf0291c9__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.ff54babdded157be__a,.ff54babdded157be__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.a975f2dfdaa36915__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.b653a0298d3bb01d__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span.af98d421cd1131bd__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
 var global_css_defense_module_default$1 = {
-	"button": "db1aa0d975c98907__button",
-	"input": "_560ae5870016ca79__input",
-	"textarea": "_7c14c78aca908e56__textarea",
-	"div": "b752c6b223b319c4__div",
-	"p": "_56028dfe751232df__p",
-	"heading": "_48f5e2ad729cc233__heading",
-	"a": "fba8c89ccbfb853b__a",
-	"ol": "_2933712904448f13__ol",
-	"li": "c48c21f7371f7cea__li",
-	"span": "_2348cae4464115af__span"
+	"button": "b09f93ca9db3975d__button",
+	"input": "_3b1f4d7ae484fd26__input",
+	"textarea": "fb17c95f73a15f65__textarea",
+	"div": "_9accb800c6690ecb__div",
+	"p": "_34eaa4d831dd080e__p",
+	"heading": "_582c55aabf0291c9__heading",
+	"a": "ff54babdded157be__a",
+	"ol": "a975f2dfdaa36915__ol",
+	"li": "b653a0298d3bb01d__li",
+	"span": "af98d421cd1131bd__span"
 };
 /**
 * A text component for rendering content with predefined typographic variants.
@@ -7604,10 +7602,10 @@ function registerStyle$7(hash, css) {
 }
 registerStyle$7("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 var resets_module_default$2 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-registerStyle$7("e5b1850198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._6889cbaa814dd733__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._5345eeb049827f3a__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){._5345eeb049827f3a__popup{border:1px solid CanvasText}}}}");
+registerStyle$7("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
 var style_module_default$7 = {
-	"positioner": "_6889cbaa814dd733__positioner",
-	"popup": "_5345eeb049827f3a__popup"
+	"positioner": "_51de50fc81438bba__positioner",
+	"popup": "feb6cb21aecbfd94__popup"
 };
 /**
 * Used to apply custom positioning to `Tooltip`'s floating content.
@@ -7749,10 +7747,10 @@ function registerStyle$6(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$6(targetDocument, hash, css);
 }
-registerStyle$6("e5b1850198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._6889cbaa814dd733__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._5345eeb049827f3a__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){._5345eeb049827f3a__popup{border:1px solid CanvasText}}}}");
+registerStyle$6("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
 var style_module_default$6 = {
-	"positioner": "_6889cbaa814dd733__positioner",
-	"popup": "_5345eeb049827f3a__popup"
+	"positioner": "_51de50fc81438bba__positioner",
+	"popup": "feb6cb21aecbfd94__popup"
 };
 const POPUP_COLOR = { background: "#1e1e1e" };
 const Popup = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
@@ -7917,18 +7915,18 @@ var style_module_default$5 = {
 	"is-unstyled": "_46c7919834b1ac73__is-unstyled",
 	"link-icon": "ce7e7311b7483d3f__link-icon"
 };
-registerStyle$5("0a1cfe0066", ".db1aa0d975c98907__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._560ae5870016ca79__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}._7c14c78aca908e56__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}.b752c6b223b319c4__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._56028dfe751232df__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._48f5e2ad729cc233__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.fba8c89ccbfb853b__a,.fba8c89ccbfb853b__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._2933712904448f13__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.c48c21f7371f7cea__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._2348cae4464115af__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+registerStyle$5("b92a7a208a", ".b09f93ca9db3975d__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._3b1f4d7ae484fd26__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}.fb17c95f73a15f65__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._9accb800c6690ecb__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._34eaa4d831dd080e__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._582c55aabf0291c9__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.ff54babdded157be__a,.ff54babdded157be__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.a975f2dfdaa36915__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.b653a0298d3bb01d__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span.af98d421cd1131bd__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
 var global_css_defense_module_default = {
-	"button": "db1aa0d975c98907__button",
-	"input": "_560ae5870016ca79__input",
-	"textarea": "_7c14c78aca908e56__textarea",
-	"div": "b752c6b223b319c4__div",
-	"p": "_56028dfe751232df__p",
-	"heading": "_48f5e2ad729cc233__heading",
-	"a": "fba8c89ccbfb853b__a",
-	"ol": "_2933712904448f13__ol",
-	"li": "c48c21f7371f7cea__li",
-	"span": "_2348cae4464115af__span"
+	"button": "b09f93ca9db3975d__button",
+	"input": "_3b1f4d7ae484fd26__input",
+	"textarea": "fb17c95f73a15f65__textarea",
+	"div": "_9accb800c6690ecb__div",
+	"p": "_34eaa4d831dd080e__p",
+	"heading": "_582c55aabf0291c9__heading",
+	"a": "ff54babdded157be__a",
+	"ol": "a975f2dfdaa36915__ol",
+	"li": "b653a0298d3bb01d__li",
+	"span": "af98d421cd1131bd__span"
 };
 /**
 * A styled anchor element with support for semantic color tones and an
@@ -7952,7 +7950,9 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: style_module_default$5["link-icon"],
 				role: "img",
-				"aria-label": (0, import_i18n.__)("(opens in a new tab)")
+				"aria-label": 
+				/** translators: accessibility text appended to link text */
+				(0, import_i18n.__)("(opens in a new tab)")
 			})] })
 		})
 	});
@@ -8778,7 +8778,11 @@ function getPreviewedStylesheet() {
 * @param themeName The previewed theme's decoded name, when known.
 */
 function getPreviewTitle(themeName) {
-	return themeName ? (0, import_i18n.sprintf)((0, import_i18n.__)("Previewing %s"), themeName) : (0, import_i18n.__)("Theme Preview");
+	return themeName ? (0, import_i18n.sprintf)(
+		/** translators: %s: Theme name. */
+		(0, import_i18n.__)("Previewing %s"),
+		themeName
+	) : (0, import_i18n.__)("Theme Preview");
 }
 
 // routes/styles/activate-panel.tsx
@@ -8828,7 +8832,12 @@ function ActivatePanel({ themeName, onClose }) {
 		successNoticeContent = (0, import_i18n.__)("Theme activated.");
 	}
 	const currentTheme = useActualCurrentTheme();
-	const additionalPrompt = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: (0, import_i18n.sprintf)((0, import_i18n.__)("Saving your changes will change your active theme from %1$s to %2$s."), currentTheme?.name?.rendered ?? "...", themeName ?? "...") });
+	const additionalPrompt = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: (0, import_i18n.sprintf)(
+		/** translators: 1: The name of active theme, 2: The name of theme to be activated. */
+		(0, import_i18n.__)("Saving your changes will change your active theme from %1$s to %2$s."),
+		currentTheme?.name?.rendered ?? "...",
+		themeName ?? "..."
+	) });
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EntitiesSavedStatesExtensible, {
 		...isDirtyProps,
 		additionalPrompt,
@@ -9068,6 +9077,9 @@ const VALID_SETTINGS = [
 	"spacing.margin",
 	"spacing.padding",
 	"spacing.units",
+	"transform.rotate",
+	"transform.translate",
+	"transform.scale",
 	"typography.fluid",
 	"typography.customFontSize",
 	"typography.defaultFontSizes",
@@ -9630,8 +9642,7 @@ function getValueFromPresetVariable(features, blockName, variable, [presetType, 
 	const presetObject = findInPresetsBy(features.settings, blockName, metadata.path, "slug", slug);
 	if (presetObject) {
 		const { valueKey } = metadata;
-		const result = presetObject[valueKey];
-		return getValueFromVariable(features, blockName, result);
+		return getValueFromVariable(features, blockName, presetObject[valueKey]);
 	}
 	return variable;
 }
@@ -9878,7 +9889,7 @@ function mergeGlobalStyles(base, user) {
 	});
 }
 
-// node_modules/.store/colord@2.10.0-Qx66Amv6c9C3nDPQDizV6Q/node_modules/colord/index.mjs
+// node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/index.mjs
 for (var r = {
 	grad: .9,
 	turn: 360,
@@ -9887,146 +9898,153 @@ for (var r = {
 	return "string" == typeof r ? r.length > 0 : "number" == typeof r;
 }, n = function(r, t, n) {
 	return void 0 === t && (t = 0), void 0 === n && (n = Math.pow(10, t)), Math.round(n * r) / n + 0;
+}, e = function(r) {
+	var t = Math.round(100 * r) / 100;
+	return Math.round(255 * t) === 255 * r ? t : Math.round(1e3 * r) / 1e3;
 }, u = function(r, t, n) {
 	return void 0 === t && (t = 0), void 0 === n && (n = 1), r > n ? n : r > t ? r : t;
-}, e = function(r) {
+}, o = function(r) {
 	return (r = isFinite(r) ? r % 360 : 0) < 0 ? r + 360 : r;
-}, o = function(r, t) {
+}, a = function(r, t) {
 	return void 0 === t && (t = 0), n(r, t) % 360;
-}, a = function(r) {
+}, i = function(r) {
 	return {
 		r: u(r.r, 0, 255),
 		g: u(r.g, 0, 255),
 		b: u(r.b, 0, 255),
 		a: u(r.a)
 	};
-}, i = function(r) {
+}, s = function(r) {
 	return {
 		r: n(r.r),
 		g: n(r.g),
 		b: n(r.b),
-		a: n(r.a, 3)
+		a: e(r.a)
 	};
-}, s = /^#([0-9a-f]{3,8})$/i, d = function(r, t) {
+}, d = /^#([0-9a-f]{3,8})$/i, h = function(r, t) {
 	var n = r.charCodeAt(t);
 	return (15 & n) + 9 * (n >> 6);
-}, h = function(r, t) {
-	return d(r, t) << 4 | d(r, t + 1);
-}, b = [], f = 0; f < 256; f++) b.push((f < 16 ? "0" : "") + f.toString(16));
-var g = function(r) {
+}, f = function(r, t) {
+	return h(r, t) << 4 | h(r, t + 1);
+}, b = [], l = 0; l < 256; l++) b.push((l < 16 ? "0" : "") + l.toString(16));
+var v = function(r) {
 	return b[u(r, 0, 255)];
 };
 var c = function(r) {
-	var t = r.r, n = r.g, u = r.b, e = r.a, o = Math.max(t, n, u), a = o - Math.min(t, n, u), i = a ? o === t ? (n - u) / a : o === n ? 2 + (u - t) / a : 4 + (t - n) / a : 0;
+	var t = r.r, n = r.g, e = r.b, u = r.a, o = Math.max(t, n, e), a = o - Math.min(t, n, e), i = a ? o === t ? (n - e) / a : o === n ? 2 + (e - t) / a : 4 + (t - n) / a : 0;
 	return {
 		h: 60 * (i < 0 ? i + 6 : i),
 		s: o ? a / o * 100 : 0,
 		v: o / 255 * 100,
-		a: e
+		a: u
 	};
 };
-var v = function(r) {
-	var t = r.h, n = r.s, u = r.v, e = r.a;
-	t = t / 360 * 6, n /= 100, u /= 100;
-	var o = Math.floor(t), a = u * (1 - n), i = u * (1 - (t - o) * n), s = u * (1 - (1 - t + o) * n), d = o % 6;
+var g = function(r) {
+	var t = r.h, n = r.s, e = r.v, u = r.a;
+	t = t / 360 * 6, n /= 100, e /= 100;
+	var o = Math.floor(t), a = e * (1 - n), i = e * (1 - (t - o) * n), s = e * (1 - (1 - t + o) * n), d = o % 6, h = function(r) {
+		return Math.round(255e9 * r) / 1e9 + 0;
+	};
 	return {
-		r: 255 * [
-			u,
+		r: h([
+			e,
 			i,
 			a,
 			a,
 			s,
-			u
-		][d],
-		g: 255 * [
+			e
+		][d]),
+		g: h([
 			s,
-			u,
-			u,
+			e,
+			e,
 			i,
 			a,
 			a
-		][d],
-		b: 255 * [
+		][d]),
+		b: h([
 			a,
 			a,
 			s,
-			u,
-			u,
+			e,
+			e,
 			i
-		][d],
-		a: e
-	};
-};
-var l = function(r) {
-	return {
-		h: e(r.h),
-		s: u(r.s, 0, 100),
-		l: u(r.l, 0, 100),
-		a: u(r.a)
+		][d]),
+		a: u
 	};
 };
 var p$1 = function(r) {
 	return {
 		h: o(r.h),
-		s: n(r.s),
-		l: n(r.l),
-		a: n(r.a, 3)
+		s: u(r.s, 0, 100),
+		l: u(r.l, 0, 100),
+		a: u(r.a)
 	};
 };
 var m = function(r) {
-	return v((n = (t = r).s, {
-		h: t.h,
-		s: (n *= ((u = t.l) < 50 ? u : 100 - u) / 100) > 0 ? 2 * n / (u + n) * 100 : 0,
-		v: u + n,
-		a: t.a
-	}));
-	var t, n, u;
+	return {
+		h: a(r.h),
+		s: n(r.s),
+		l: n(r.l),
+		a: e(r.a)
+	};
 };
 var y = function(r) {
+	return g((n = (t = r).s, {
+		h: t.h,
+		s: (n *= ((e = t.l) < 50 ? e : 100 - e) / 100) > 0 ? 2 * n / (e + n) * 100 : 0,
+		v: e + n,
+		a: t.a
+	}));
+	var t, n, e;
+};
+var N = function(r) {
 	return {
 		h: (t = c(r)).h,
-		s: (e = (200 - (n = t.s)) * (u = t.v) / 100) > 0 && e < 200 ? n * u / 100 / (e <= 100 ? e : 200 - e) * 100 : 0,
-		l: e / 2,
+		s: (u = (200 - (n = t.s)) * (e = t.v) / 100) > 0 && u < 200 ? n * e / 100 / (u <= 100 ? u : 200 - u) * 100 : 0,
+		l: u / 2,
 		a: t.a
 	};
-	var t, n, u, e;
+	var t, n, e, u;
 };
-var N = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*,\s*([+-]?(?:\d*\.\d+|\d+))%\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var x = /^hsla?\(\s*([+-]?(?:\d*\.\d+|\d+))(deg|rad|grad|turn)?\s+([+-]?(?:\d*\.\d+|\d+))%\s+([+-]?(?:\d*\.\d+|\d+))%\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var M = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:,\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var H = /^rgba?\(\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s+([+-]?(?:\d*\.\d+|\d+))(%)?\s*(?:\/\s*([+-]?(?:\d*\.\d+|\d+))(%)?\s*)?\)$/i;
-var $ = {
+var M = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var x = /^hsla?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)%?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var H = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:,\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var $ = /^rgba?\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*(?:\/\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(%)?\s*)?\)$/i;
+var w = {
 	string: [
 		[function(r) {
-			if (!s.test(r)) return null;
+			if (!d.test(r)) return null;
 			var t = r.length;
 			return t <= 5 ? {
-				r: 17 * d(r, 1),
-				g: 17 * d(r, 2),
-				b: 17 * d(r, 3),
-				a: 5 === t ? n(17 * d(r, 4) / 255, 2) : 1
+				r: 17 * h(r, 1),
+				g: 17 * h(r, 2),
+				b: 17 * h(r, 3),
+				a: 5 === t ? 17 * h(r, 4) / 255 : 1
 			} : 7 === t || 9 === t ? {
-				r: h(r, 1),
-				g: h(r, 3),
-				b: h(r, 5),
-				a: 9 === t ? n(h(r, 7) / 255, 2) : 1
+				r: f(r, 1),
+				g: f(r, 3),
+				b: f(r, 5),
+				a: 9 === t ? f(r, 7) / 255 : 1
 			} : null;
 		}, "hex"],
 		[function(r) {
-			var t = M.exec(r) || H.exec(r);
-			return t ? t[2] !== t[4] || t[4] !== t[6] ? null : a({
-				r: Number(t[1]) / (t[2] ? 100 / 255 : 1),
-				g: Number(t[3]) / (t[4] ? 100 / 255 : 1),
-				b: Number(t[5]) / (t[6] ? 100 / 255 : 1),
-				a: void 0 === t[7] ? 1 : Number(t[7]) / (t[8] ? 100 : 1)
+			var t = H.exec(r);
+			if (t && (t[2] !== t[4] || t[4] !== t[6])) return null;
+			var n = t || $.exec(r);
+			return n ? i({
+				r: Number(n[1]) / (n[2] ? 100 / 255 : 1),
+				g: Number(n[3]) / (n[4] ? 100 / 255 : 1),
+				b: Number(n[5]) / (n[6] ? 100 / 255 : 1),
+				a: void 0 === n[7] ? 1 : Number(n[7]) / (n[8] ? 100 : 1)
 			}) : null;
 		}, "rgb"],
 		[function(t) {
-			var n = N.exec(t) || x.exec(t);
+			var n = M.exec(t) || x.exec(t);
 			if (!n) return null;
-			var u, e;
-			return m(l({
-				h: (u = n[1], e = n[2], void 0 === e && (e = "deg"), Number(u) * (r[e] || 1)),
+			var e, u;
+			return y(p$1({
+				h: (e = n[1], u = n[2], void 0 === u && (u = "deg"), Number(e) * (r[u.toLowerCase()] || 1)),
 				s: Number(n[3]),
 				l: Number(n[4]),
 				a: void 0 === n[5] ? 1 : Number(n[5]) / (n[6] ? 100 : 1)
@@ -10035,37 +10053,37 @@ var $ = {
 	],
 	object: [
 		[function(r) {
-			var n = r.r, u = r.g, e = r.b, o = r.a, i = void 0 === o ? 1 : o;
-			return t(n) && t(u) && t(e) ? a({
+			var n = r.r, e = r.g, u = r.b, o = r.a, a = void 0 === o ? 1 : o;
+			return t(n) && t(e) && t(u) ? i({
 				r: Number(n),
-				g: Number(u),
-				b: Number(e),
-				a: Number(i)
+				g: Number(e),
+				b: Number(u),
+				a: Number(a)
 			}) : null;
 		}, "rgb"],
 		[function(r) {
-			var n = r.h, u = r.s, e = r.l, o = r.a, a = void 0 === o ? 1 : o;
-			if (!t(n) || !t(u) || !t(e)) return null;
-			return m(l({
+			var n = r.h, e = r.s, u = r.l, o = r.a, a = void 0 === o ? 1 : o;
+			if (!t(n) || !t(e) || !t(u)) return null;
+			return y(p$1({
 				h: Number(n),
-				s: Number(u),
-				l: Number(e),
+				s: Number(e),
+				l: Number(u),
 				a: Number(a)
 			}));
 		}, "hsl"],
 		[function(r) {
-			var n = r.h, o = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
-			if (!t(n) || !t(o) || !t(a)) return null;
-			return v(function(r) {
+			var n = r.h, e = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
+			if (!t(n) || !t(e) || !t(a)) return null;
+			return g(function(r) {
 				return {
-					h: e(r.h),
+					h: o(r.h),
 					s: u(r.s, 0, 100),
 					v: u(r.v, 0, 100),
 					a: u(r.a)
 				};
 			}({
 				h: Number(n),
-				s: Number(o),
+				s: Number(e),
 				v: Number(a),
 				a: Number(s)
 			}));
@@ -10074,38 +10092,38 @@ var $ = {
 };
 var j = function(r, t) {
 	for (var n = 0; n < t.length; n++) {
-		var u = t[n][0](r);
-		if (u) return [u, t[n][1]];
+		var e = t[n][0](r);
+		if (e) return [e, t[n][1]];
 	}
 	return [null, void 0];
 };
-var w = function(r) {
-	return "string" == typeof r ? j(r.trim(), $.string) : "object" == typeof r && null !== r ? j(r, $.object) : [null, void 0];
+var S = function(r) {
+	return "string" == typeof r ? j(r.trim(), w.string) : "object" == typeof r && null !== r ? j(r, w.object) : [null, void 0];
 };
-var k = function(r, t) {
-	var n = y(r);
+var C = function(r, t, n) {
+	var e = N(r);
 	return {
-		h: n.h,
-		s: u(n.s + 100 * t, 0, 100),
-		l: n.l,
-		a: n.a
+		h: e.h,
+		s: u(e.s + t * (n ? e.s : 100), 0, 100),
+		l: e.l,
+		a: e.a
 	};
 };
 var E = function(r) {
 	return (299 * r.r + 587 * r.g + 114 * r.b) / 1e3 / 255;
 };
-var R = function(r, t) {
-	var n = y(r);
+var L = function(r, t, n) {
+	var e = N(r);
 	return {
-		h: n.h,
-		s: n.s,
-		l: u(n.l + 100 * t, 0, 100),
-		a: n.a
+		h: e.h,
+		s: e.s,
+		l: u(e.l + t * (n ? e.l : 100), 0, 100),
+		a: e.a
 	};
 };
-var q = function() {
+var R = function() {
 	function r(r) {
-		this.parsed = w(r)[0], this.rgba = this.parsed || {
+		this.parsed = S(r)[0], this.rgba = this.parsed || {
 			r: 0,
 			g: 0,
 			b: 0,
@@ -10121,68 +10139,68 @@ var q = function() {
 	}, r.prototype.isLight = function() {
 		return E(this.rgba) >= .5;
 	}, r.prototype.toHex = function() {
-		return r = i(this.rgba), t = r.r, u = r.g, e = r.b, a = (o = r.a) < 1 ? g(n(255 * o)) : "", "#" + g(t) + g(u) + g(e) + a;
-		var r, t, u, e, o, a;
+		return r = s(this.rgba), t = r.r, e = r.g, u = r.b, a = (o = r.a) < 1 ? v(n(255 * o)) : "", "#" + v(t) + v(e) + v(u) + a;
+		var r, t, e, u, o, a;
 	}, r.prototype.toRgb = function() {
-		return i(this.rgba);
+		return s(this.rgba);
 	}, r.prototype.toRgbString = function() {
-		return r = i(this.rgba), t = r.r, n = r.g, u = r.b, (e = r.a) < 1 ? "rgba(" + t + ", " + n + ", " + u + ", " + e + ")" : "rgb(" + t + ", " + n + ", " + u + ")";
-		var r, t, n, u, e;
+		return r = s(this.rgba), t = r.r, n = r.g, e = r.b, (u = r.a) < 1 ? "rgba(" + t + ", " + n + ", " + e + ", " + u + ")" : "rgb(" + t + ", " + n + ", " + e + ")";
+		var r, t, n, e, u;
 	}, r.prototype.toHsl = function() {
-		return p$1(y(this.rgba));
+		return m(N(this.rgba));
 	}, r.prototype.toHslString = function() {
-		return r = p$1(y(this.rgba)), t = r.h, n = r.s, u = r.l, (e = r.a) < 1 ? "hsla(" + t + ", " + n + "%, " + u + "%, " + e + ")" : "hsl(" + t + ", " + n + "%, " + u + "%)";
-		var r, t, n, u, e;
+		return r = m(N(this.rgba)), t = r.h, n = r.s, e = r.l, (u = r.a) < 1 ? "hsla(" + t + ", " + n + "%, " + e + "%, " + u + ")" : "hsl(" + t + ", " + n + "%, " + e + "%)";
+		var r, t, n, e, u;
 	}, r.prototype.toHsv = function() {
 		return r = c(this.rgba), {
-			h: o(r.h),
+			h: a(r.h),
 			s: n(r.s),
 			v: n(r.v),
-			a: n(r.a, 3)
+			a: e(r.a)
 		};
 		var r;
 	}, r.prototype.invert = function() {
-		return A({
+		return q({
 			r: 255 - (r = this.rgba).r,
 			g: 255 - r.g,
 			b: 255 - r.b,
 			a: r.a
 		});
 		var r;
-	}, r.prototype.saturate = function(r) {
-		return void 0 === r && (r = .1), A(k(this.rgba, r));
-	}, r.prototype.desaturate = function(r) {
-		return void 0 === r && (r = .1), A(k(this.rgba, -r));
+	}, r.prototype.saturate = function(r, t) {
+		return void 0 === r && (r = .1), q(C(this.rgba, r, null == t ? void 0 : t.relative));
+	}, r.prototype.desaturate = function(r, t) {
+		return void 0 === r && (r = .1), q(C(this.rgba, -r, null == t ? void 0 : t.relative));
 	}, r.prototype.grayscale = function() {
-		return A(k(this.rgba, -1));
-	}, r.prototype.lighten = function(r) {
-		return void 0 === r && (r = .1), A(R(this.rgba, r));
-	}, r.prototype.darken = function(r) {
-		return void 0 === r && (r = .1), A(R(this.rgba, -r));
+		return q(C(this.rgba, -1));
+	}, r.prototype.lighten = function(r, t) {
+		return void 0 === r && (r = .1), q(L(this.rgba, r, null == t ? void 0 : t.relative));
+	}, r.prototype.darken = function(r, t) {
+		return void 0 === r && (r = .1), q(L(this.rgba, -r, null == t ? void 0 : t.relative));
 	}, r.prototype.rotate = function(r) {
-		return void 0 === r && (r = 15), this.hue(y(this.rgba).h + r);
+		return void 0 === r && (r = 15), this.hue(N(this.rgba).h + r);
 	}, r.prototype.alpha = function(r) {
-		return "number" == typeof r ? A({
+		return "number" == typeof r ? q({
 			r: (t = this.rgba).r,
 			g: t.g,
 			b: t.b,
 			a: r
-		}) : n(this.rgba.a, 3);
+		}) : e(this.rgba.a);
 		var t;
 	}, r.prototype.hue = function(r) {
-		var t = y(this.rgba);
-		return "number" == typeof r ? A({
+		var t = N(this.rgba);
+		return "number" == typeof r ? q({
 			h: r,
 			s: t.s,
 			l: t.l,
 			a: t.a
-		}) : o(t.h);
+		}) : a(t.h);
 	}, r.prototype.isEqual = function(r) {
-		return this.toHex() === A(r).toHex();
+		return this.toHex() === q(r).toHex();
 	}, r;
 }();
-var A = function(r) {
-	return r instanceof q ? r : new q(r);
+var q = function(r) {
+	return r instanceof R ? r : new R(r);
 };
 
 // packages/global-styles-engine/build-module/utils/duotone.mjs
@@ -10201,7 +10219,7 @@ function getValuesFromColors(colors = []) {
 		a: []
 	};
 	colors.forEach((color) => {
-		const rgbColor = A(color).toRgb();
+		const rgbColor = q(color).toRgb();
 		values.r.push(rgbColor.r / 255);
 		values.g.push(rgbColor.g / 255);
 		values.b.push(rgbColor.b / 255);
@@ -10578,6 +10596,19 @@ function getResponsiveMediaQueries(configOrSettings) {
 	return mediaQueries;
 }
 
+// packages/global-styles-engine/build-module/utils/transform.mjs
+const ZERO_ANGLE_PATTERN = /^[+-]?(?:0+(?:\.0+)?|\.0+)(?:deg|grad|rad|turn)?$/i;
+/**
+* Checks whether a rotation is a zero angle, such as `0`, `0deg` or `-0turn`,
+* which turns nothing.
+*
+* @param rotate Rotation value.
+* @return Whether the rotation is a zero angle.
+*/
+function isZeroRotation(rotate) {
+	return typeof rotate === "string" && ZERO_ANGLE_PATTERN.test(rotate);
+}
+
 // packages/global-styles-engine/build-module/core/render.mjs
 var import_blocks = require_blocks();
 const ELEMENT_CLASS_NAMES = {
@@ -10927,7 +10958,8 @@ const STYLE_KEYS = [
 	"filter",
 	"outline",
 	"shadow",
-	"background"
+	"background",
+	"transform"
 ];
 function pickStyleKeys(treeToPickFrom, responsiveMediaQueries) {
 	return pickStyleAndPseudoKeys(treeToPickFrom, void 0, responsiveMediaQueries);
@@ -10956,9 +10988,14 @@ function getPseudoStyleNodes(node) {
 	return pseudoSelectors.flatMap((pseudoSelector) => {
 		const pseudoStyles = styles?.[pseudoSelector];
 		if (!pseudoStyles || typeof pseudoStyles !== "object") return [];
+		const defaultPseudoStyles = name && mediaQuery ? baseStyles?.[0]?.[pseudoSelector] : null;
 		return [{
 			styles: JSON.parse(JSON.stringify(pseudoStyles)),
-			baseStyles: [sourceStyles ?? styles, ...baseStyles ?? []],
+			baseStyles: [
+				...defaultPseudoStyles ? [defaultPseudoStyles] : [],
+				sourceStyles ?? styles,
+				...baseStyles ?? []
+			],
 			sourceStyles: sourceStyles?.[pseudoSelector],
 			selector,
 			selectorSuffix: pseudoSelector,
@@ -11183,6 +11220,48 @@ const getNodesWithSettings = (tree, blockSelectors) => {
 	});
 	return nodes;
 };
+const FIT_CONTENT_EXCLUSIONS = ":not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)";
+const TEXT_ALIGN_MARGINS = {
+	center: "margin-left: auto !important;margin-right: auto !important;",
+	right: "margin-left: auto !important;",
+	left: "margin-right: auto !important;"
+};
+/**
+* Returns a ruleset that fits a rotated block to its content, like the
+* `.has-rotation` rule in the block library common styles. Only children
+* of a flow layout fit, since other layouts and classic themes set margins
+* that would move the narrower box. A block with its own rotation is
+* skipped: `.has-rotation` fits it, and `0deg` keeps its full width.
+* The fitted box moves to where its text alignment puts the text.
+* Mirror of `get_rotation_fit_content_ruleset()` in PHP.
+*
+* @param selector     Block or block style variation selector.
+* @param declarations The node's declarations.
+* @param nodes        The node and the nodes it layers over, nearest first.
+* @param blockName    Block name, whose `transform.fitContent` support opts in.
+* @return The ruleset, or an empty string.
+*/
+function getRotationFitContentRuleset(selector, declarations, nodes, blockName) {
+	const getDeclaration = (property) => declarations.find((declaration) => declaration.startsWith(`${property}:`))?.slice(property.length + 1).trim();
+	const rotate = getDeclaration("rotate");
+	if (!rotate && !getDeclaration("text-align") || nodes.some((node) => node?.dimensions?.width !== void 0) || !(0, import_blocks.getBlockSupport)(blockName, "transform.fitContent", false)) return "";
+	let ruleset = "";
+	if (rotate && !isZeroRotation(rotate)) {
+		const fitSelector = `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not([style*="rotate:"])`)})`;
+		ruleset += `${fitSelector}{width: fit-content;}`;
+		Object.entries(TEXT_ALIGN_MARGINS).forEach(([textAlign, margins]) => {
+			ruleset += `${fitSelector}:where(.has-text-align-${textAlign}){${margins}}`;
+		});
+	}
+	const findNearest = (getValue) => nodes.map(getValue).find((value) => value !== void 0);
+	const textAlign = findNearest((node) => node?.typography?.textAlign);
+	if (typeof textAlign === "string" && Object.hasOwn(TEXT_ALIGN_MARGINS, textAlign)) {
+		const nearestRotate = rotate ?? findNearest((node) => node?.transform?.rotate);
+		const rotated = nearestRotate !== void 0 && !isZeroRotation(nearestRotate) ? ":where(.has-rotation, :not([style*=\"rotate:\"]))" : ".has-rotation";
+		ruleset += `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not(.has-text-align-left):not(.has-text-align-center):not(.has-text-align-right)${rotated}`)}){${TEXT_ALIGN_MARGINS[textAlign]}}`;
+	}
+	return ruleset;
+}
 /**
 * Renders CSS rules for a single style node.
 *
@@ -11201,7 +11280,7 @@ const getNodesWithSettings = (tree, blockSelectors) => {
 * @return Rendered CSS rules for the node.
 */
 function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles, hasBlockGapSupport, hasFallbackGapSupport, disableRootPadding }) {
-	const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, variationName } = node;
+	const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, elementName, variationName } = node;
 	let ruleset = "";
 	const effectiveSelector = selectorSuffix ? appendToSelector(selector, selectorSuffix) : selector;
 	const textClipEscapes = getStateTextClipEscapes(sourceStyles ?? styles, baseStyles);
@@ -11246,13 +11325,15 @@ function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles
 		hasFallbackGapSupport,
 		fallbackGapValue
 	});
-	const styleDeclarations = [...getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding), ...ownTextClipEscapes];
+	const declarations = getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding);
+	const styleDeclarations = [...declarations, ...ownTextClipEscapes];
 	if (styleDeclarations?.length) {
 		let generalSelector = `:root :where(${effectiveSelector})`;
 		if (skipSelectorWrapper) generalSelector = effectiveSelector;
 		else if (selectorSuffix) generalSelector = getPseudoRuleSelector(selector, selectorSuffix);
 		ruleset += `${generalSelector}{${styleDeclarations.join(";")};}`;
 	}
+	if (name && !elementName && !selectorSuffix) ruleset += getRotationFitContentRuleset(effectiveSelector, declarations, [sourceStyles ?? styles, ...baseStyles ?? []], name);
 	if (styles?.css) {
 		const cssFeatureSelector = featureSelectors && typeof featureSelectors === "object" ? featureSelectors.css : void 0;
 		let resolvedCssSelector;
@@ -11695,7 +11776,8 @@ lock$1(privateApis$11, {
 	getDuotoneUnsetStylesheet,
 	resolveStyle: resolveStyle$1,
 	getVariationStyle,
-	transformToStylesWithTextClipBase
+	transformToStylesWithTextClipBase,
+	isZeroRotation
 });
 
 // packages/global-styles-ui/build-module/context.mjs
@@ -12492,7 +12574,7 @@ function Subtitle({ children, level = 2 }) {
 const { getViewportBreakpoints, getViewportBreakpointValueInPixels } = unlock(privateApis$11);
 
 // packages/global-styles-ui/build-module/screen-block.mjs
-const { useHasDimensionsPanel: useHasDimensionsPanel$3, useHasTypographyPanel: useHasTypographyPanel$2, useHasBorderPanel: useHasBorderPanel$2, useSettingsForBlockElement: useSettingsForBlockElement$4, useHasColorPanel: useHasColorPanel$1, useHasFiltersPanel, useHasImageSettingsPanel, useHasBackgroundPanel: useHasBackgroundPanel$3, BackgroundPanel: StylesBackgroundPanel$2, BorderPanel: StylesBorderPanel$1, ColorPanel: StylesColorPanel, TypographyPanel: StylesTypographyPanel$1, DimensionsPanel: StylesDimensionsPanel$2, FiltersPanel: StylesFiltersPanel, ImageSettingsPanel, AdvancedPanel: StylesAdvancedPanel$2 } = unlock(import_block_editor.privateApis);
+const { useHasDimensionsPanel: useHasDimensionsPanel$3, useHasTypographyPanel: useHasTypographyPanel$2, useHasBorderPanel: useHasBorderPanel$2, useSettingsForBlockElement: useSettingsForBlockElement$4, useHasColorPanel: useHasColorPanel$1, useHasFiltersPanel, useHasImageSettingsPanel, useHasBackgroundPanel: useHasBackgroundPanel$3, useHasTransformPanel: useHasTransformPanel$1, BackgroundPanel: StylesBackgroundPanel$2, BorderPanel: StylesBorderPanel$1, ColorPanel: StylesColorPanel, TypographyPanel: StylesTypographyPanel$1, DimensionsPanel: StylesDimensionsPanel$2, FiltersPanel: StylesFiltersPanel, TransformPanel: StylesTransformPanel, ImageSettingsPanel, AdvancedPanel: StylesAdvancedPanel$2, useToolsPanelDropdownMenuProps } = unlock(import_block_editor.privateApis);
 
 // packages/global-styles-ui/build-module/screen-element.mjs
 const { useSettingsForBlockElement: useSettingsForBlockElement$3, useHasBackgroundPanel: useHasBackgroundPanel$2, useHasBorderPanel: useHasBorderPanel$1, useHasDimensionsPanel: useHasDimensionsPanel$2, useHasTypographyPanel: useHasTypographyPanel$1, BackgroundPanel: StylesBackgroundPanel$1, BorderPanel: StylesBorderPanel, DimensionsPanel: StylesDimensionsPanel$1, TypographyPanel: StylesTypographyPanel, AdvancedPanel: StylesAdvancedPanel$1, getBlockTypesForElement } = unlock(import_block_editor.privateApis);
@@ -12556,7 +12638,7 @@ const ELEMENTS = {
 };
 
 // packages/global-styles-ui/build-module/screen-block-list.mjs
-const { useHasDimensionsPanel: useHasDimensionsPanel$1, useHasTypographyPanel, useHasBorderPanel, useSettingsForBlockElement: useSettingsForBlockElement$2, useHasColorPanel, useHasBackgroundPanel: useHasBackgroundPanel$1, searchItems } = unlock(import_block_editor.privateApis);
+const { useHasDimensionsPanel: useHasDimensionsPanel$1, useHasTypographyPanel, useHasBorderPanel, useHasTransformPanel, useSettingsForBlockElement: useSettingsForBlockElement$2, useHasColorPanel, useHasBackgroundPanel: useHasBackgroundPanel$1, searchItems } = unlock(import_block_editor.privateApis);
 const ELEMENT_GROUPS = [
 	{
 		title: (0, import_i18n.__)("Elements"),
@@ -12658,9 +12740,10 @@ function useBlockHasGlobalStyles(blockName) {
 	const hasBackgroundPanel = useHasBackgroundPanel$1(settings);
 	const hasBorderPanel = useHasBorderPanel(settings);
 	const hasDimensionsPanel = useHasDimensionsPanel$1(settings);
+	const hasTransformPanel = useHasTransformPanel(settings);
 	const hasLayoutPanel = hasBorderPanel || hasDimensionsPanel;
 	const hasVariationsPanel = !!useBlockVariations(blockName)?.length;
-	return hasTypographyPanel || hasColorPanel || hasBackgroundPanel || hasLayoutPanel || hasVariationsPanel;
+	return hasTypographyPanel || hasColorPanel || hasBackgroundPanel || hasLayoutPanel || hasTransformPanel || hasVariationsPanel;
 }
 function ListMenuItem({ path, icon, title }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationButtonAsItem, {
@@ -12750,7 +12833,11 @@ function BlockAndElementList({ filterValue, styleFilter }) {
 		if (!filterValue && styleFilter === "all") return;
 		const blockCount = hasBlockResults ? blockTypesListRef.current?.childElementCount || 0 : 0;
 		const count = elementCount + blockCount;
-		const resultsFoundMessage = (0, import_i18n.sprintf)((0, import_i18n._n)("%d result found.", "%d results found.", count), count);
+		const resultsFoundMessage = (0, import_i18n.sprintf)(
+			/** translators: %d: number of results. */
+			(0, import_i18n._n)("%d result found.", "%d results found.", count),
+			count
+		);
 		debouncedSpeak(resultsFoundMessage, "polite");
 	}, [
 		filterValue,
@@ -12836,7 +12923,12 @@ function Variation({ variation, children, isPill = false, properties, showToolti
 	};
 	const isActive = (0, import_element.useMemo)(() => areGlobalStylesEqual(user, variation), [user, variation]);
 	let label = variation?.title;
-	if (variation?.description) label = (0, import_i18n.sprintf)((0, import_i18n._x)("%1$s (%2$s)", "variation label"), variation?.title, variation?.description);
+	if (variation?.description) label = (0, import_i18n.sprintf)(
+		/** translators: 1: variation title. 2: variation description. */
+		(0, import_i18n._x)("%1$s (%2$s)", "variation label"),
+		variation?.title,
+		variation?.description
+	);
 	const content = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: clsx("global-styles-ui-variations_item", { "is-active": isActive }),
 		role: "button",
@@ -12965,8 +13057,7 @@ var unbrotli_default = (function() {
 					}
 					var p = n[i] = { exports: {} };
 					e[i][0].call(p.exports, function(r) {
-						var n = e[i][1][r];
-						return o(n || r);
+						return o(e[i][1][r] || r);
 					}, p, p.exports, r, e, n, t);
 				}
 				return n[i].exports;
@@ -13001,11 +13092,11 @@ var unbrotli_default = (function() {
 				131071,
 				262143,
 				524287,
-				1048575,
+				0xfffff,
 				2097151,
 				4194303,
 				8388607,
-				16777215
+				0xffffff
 			]);
 			function BrotliBitReader(input) {
 				this.buf_ = new Uint8Array(BROTLI_IBUF_SIZE);
@@ -15603,7 +15694,7 @@ var unbrotli_default = (function() {
 						prev_byte1 = ringbuffer[pos - 1 & ringbuffer_mask];
 						prev_byte2 = ringbuffer[pos - 2 & ringbuffer_mask];
 					}
-					pos &= 1073741823;
+					pos &= 0x3fffffff;
 				}
 				output.write(ringbuffer, pos & ringbuffer_mask);
 			}
@@ -15628,8 +15719,7 @@ var unbrotli_default = (function() {
 			* it's own dictionary. 😜
 			*/
 			exports.init = function() {
-				var BrotliDecompressBuffer = require("./decode").BrotliDecompressBuffer;
-				return BrotliDecompressBuffer(base64.toByteArray(require("./dictionary.bin.js")));
+				return (0, require("./decode").BrotliDecompressBuffer)(base64.toByteArray(require("./dictionary.bin.js")));
 			};
 		}, {
 			"./decode": 3,
@@ -15845,7 +15935,7 @@ var unbrotli_default = (function() {
 				var tmp;
 				var output = [];
 				for (var i = start; i < end; i += 3) {
-					tmp = (uint8[i] << 16 & 16711680) + (uint8[i + 1] << 8 & 65280) + (uint8[i + 2] & 255);
+					tmp = (uint8[i] << 16 & 0xff0000) + (uint8[i + 1] << 8 & 65280) + (uint8[i + 2] & 255);
 					output.push(tripletToBase64(tmp));
 				}
 				return output.join("");
@@ -16246,8 +16336,7 @@ var inflate_default = (function() {
 					}
 					var p = n[i] = { exports: {} };
 					e[i][0].call(p.exports, function(r) {
-						var n = e[i][1][r];
-						return o(n || r);
+						return o(e[i][1][r] || r);
 					}, p, p.exports, r, e, n, t);
 				}
 				return n[i].exports;
@@ -16498,7 +16587,7 @@ var inflate_default = (function() {
 				var c, table = [];
 				for (var n = 0; n < 256; n++) {
 					c = n;
-					for (var k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+					for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1;
 					table[n] = c;
 				}
 				return table;
@@ -17677,7 +17766,7 @@ var inflate_default = (function() {
 								hold += input[next++] << bits;
 								bits += 8;
 							}
-							if (hold !== (state.total & 4294967295)) {
+							if (hold !== (state.total & 0xffffffff)) {
 								strm.msg = "incorrect length check";
 								state.mode = BAD;
 								break;

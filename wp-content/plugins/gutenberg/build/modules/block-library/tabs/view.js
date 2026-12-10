@@ -5,8 +5,6 @@ const { actions, state } = store("core/tabs", {
 	state: {
 		/**
 		* Gets a contextually aware list of tabs for the current tabs block.
-		*
-		* @type {Array}
 		*/
 		get tabsList() {
 			const tabsId = getContext()?.tabsId;
@@ -15,20 +13,16 @@ const { actions, state } = store("core/tabs", {
 		/**
 		* Gets the index of the active tab element whether it
 		* is a tab label or tab panel.
-		*
-		* @type {number|null}
 		*/
 		get tabIndex() {
 			const { attributes } = getElement();
-			const tabId = attributes?.id?.replace("tab__", "") || null;
+			const tabId = (attributes?.id)?.replace("tab__", "") || null;
 			if (!tabId) return null;
 			const { tabsList } = state;
 			return tabsList.findIndex((t) => t === tabId);
 		},
 		/**
 		* Whether the tab panel or tab label is the active tab.
-		*
-		* @type {boolean}
 		*/
 		get isActiveTab() {
 			const { activeTabIndex } = getContext();
@@ -43,8 +37,6 @@ const { actions, state } = store("core/tabs", {
 		* browser's find-in-page and by fragment navigation. The browser
 		* fires `beforematch` on the panel before revealing it, which is
 		* where the matching tab gets activated.
-		*
-		* @type {string|null}
 		*/
 		get isHidden() {
 			return state.isActiveTab ? null : "until-found";
@@ -56,8 +48,6 @@ const { actions, state } = store("core/tabs", {
 		* An inactive panel is hidden with `until-found`, which leaves it
 		* in the layout, so it stays focusable unless it is taken out of
 		* the tab sequence here.
-		*
-		* @type {number}
 		*/
 		get tabIndexAttribute() {
 			return state.isActiveTab ? 0 : -1;
@@ -67,7 +57,7 @@ const { actions, state } = store("core/tabs", {
 		/**
 		* Handles the keydown events for the tab buttons.
 		*
-		* @param {KeyboardEvent} event The keydown event.
+		* @param event The keydown event.
 		*/
 		handleTabKeyDown: withSyncEvent((event) => {
 			const { tabIndex, tabsList } = state;
@@ -90,7 +80,7 @@ const { actions, state } = store("core/tabs", {
 		/**
 		* Handles the click event for the tab label.
 		*
-		* @param {MouseEvent} event The click event.
+		* @param event The click event.
 		*/
 		handleTabClick: withSyncEvent((event) => {
 			event.preventDefault();
@@ -110,7 +100,7 @@ const { actions, state } = store("core/tabs", {
 		/**
 		* Moves focus to a specific tab without activating it.
 		*
-		* @param {number} tabIndex The index to move focus to.
+		* @param tabIndex The index to move focus to.
 		*/
 		moveFocus: (tabIndex) => {
 			const { tabsList } = state;
@@ -125,8 +115,8 @@ const { actions, state } = store("core/tabs", {
 		/**
 		* Sets the active tab index.
 		*
-		* @param {number}  tabIndex    The index of the active tab.
-		* @param {boolean} scrollToTab Whether to scroll to the tab element.
+		* @param tabIndex    The index of the active tab.
+		* @param scrollToTab Whether to scroll to the tab element.
 		*/
 		setActiveTab: (tabIndex, scrollToTab = false) => {
 			const { tabsList } = state;

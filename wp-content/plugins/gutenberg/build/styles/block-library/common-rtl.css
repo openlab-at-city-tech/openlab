@@ -113,12 +113,12 @@
 }
 
 body.admin-color-fresh {
-  --wp-admin-theme-color: #007cba;
-  --wp-admin-theme-color--rgb: 0, 124, 186;
-  --wp-admin-theme-color-darker-10: rgb(0, 107, 160.5);
-  --wp-admin-theme-color-darker-10--rgb: 0, 107, 160.5;
-  --wp-admin-theme-color-darker-20: #005a87;
-  --wp-admin-theme-color-darker-20--rgb: 0, 90, 135;
+  --wp-admin-theme-color: #006daa;
+  --wp-admin-theme-color--rgb: 0, 109, 170;
+  --wp-admin-theme-color-darker-10: rgb(0, 92.65, 144.5);
+  --wp-admin-theme-color-darker-10--rgb: 0, 92.65, 144.5;
+  --wp-admin-theme-color-darker-20: rgb(0, 76.3, 119);
+  --wp-admin-theme-color-darker-20--rgb: 0, 76.3, 119;
   --wp-admin-border-width-focus: 2px;
 }
 @media (min-resolution: 192dpi) {
@@ -212,6 +212,23 @@ body.admin-color-fresh {
 
 .has-fit-text {
   white-space: nowrap !important;
+}
+
+:root :where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)) {
+  width: fit-content;
+}
+
+:root .has-text-align-center:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)) {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+:root .has-text-align-right:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)) {
+  margin-left: auto !important;
+}
+
+:root .has-text-align-left:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)) {
+  margin-right: auto !important;
 }
 
 #end-resizable-editor-section {
@@ -381,4 +398,14 @@ html :where(.is-position-sticky) {
     padding-bottom: 0.1em;
     border-bottom: 0.065em solid;
   }
+}
+@property --wp--style--translate-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --wp--style--translate-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0;
 }

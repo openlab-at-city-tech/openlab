@@ -153,8 +153,8 @@ function gutenberg_enqueue_legacy_post_comments_block_styles( $block_name ) {
  *
  * @since 6.1.0
  *
- * @see https://github.com/WordPress/gutenberg/pull/41807
- * @see https://github.com/WordPress/gutenberg/pull/32514
+ * @link https://github.com/WordPress/gutenberg/pull/41807
+ * @link https://github.com/WordPress/gutenberg/pull/32514
  */
 function gutenberg_register_legacy_post_comments_block() {
 	$registry = WP_Block_Type_Registry::get_instance();

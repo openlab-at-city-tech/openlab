@@ -5,7 +5,7 @@ import { store } from "@wordpress/interactivity";
 * Uses a combination of user agent matching and feature detection to determine whether
 * the current browser supports rendering PDFs inline.
 *
-* @return {boolean} Whether or not the browser supports inline PDFs.
+* @return Whether or not the browser supports inline PDFs.
 */
 const browserSupportsPdfs = () => {
 	if (window.navigator.pdfViewerEnabled) return true;
@@ -19,8 +19,8 @@ const browserSupportsPdfs = () => {
 * Helper function for creating ActiveX objects, catching any errors that are thrown
 * when it's generated.
 *
-* @param {string} type The name of the ActiveX object to create.
-* @return {window.ActiveXObject|undefined} The generated ActiveXObject, or null if it failed.
+* @param type The name of the ActiveX object to create.
+* @return The generated ActiveXObject, or undefined if it failed.
 */
 const createActiveXObject = (type) => {
 	let ax;

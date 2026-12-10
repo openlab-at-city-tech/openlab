@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_block_library, _wordpress_deprecated, _wordpress_element, _wordpress_data, _wordpress_preferences, _wordpress_widgets, _wordpress_editor, _wordpress_core_data, _wordpress_api_fetch, _wordpress_i18n, react, react_jsx_runtime, react_dom, _wordpress_primitives, _wordpress_compose, _wordpress_theme, _wordpress_private_apis, _wordpress_components, _wordpress_block_editor, _wordpress_plugins, _wordpress_notices, _wordpress_commands, _wordpress_url, _wordpress_html_entities, _wordpress_keyboard_shortcuts, _wordpress_hooks, _wordpress_keycodes) {
+(function(exports, _wordpress_blocks, _wordpress_block_library, _wordpress_deprecated, _wordpress_element, _wordpress_data, _wordpress_preferences, _wordpress_widgets, _wordpress_editor, _wordpress_core_data, _wordpress_api_fetch, react_jsx_runtime, _wordpress_block_editor, _wordpress_plugins, _wordpress_i18n, _wordpress_primitives, _wordpress_notices, _wordpress_commands, _wordpress_url, _wordpress_html_entities, _wordpress_components, _wordpress_compose, _wordpress_theme, react, _wordpress_private_apis, _wordpress_keyboard_shortcuts, _wordpress_hooks, _wordpress_keycodes, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -43,9 +43,9 @@
 
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
+_wordpress_theme = __toESM(_wordpress_theme, 1);
 react = __toESM(react, 1);
 react_dom = __toESM(react_dom, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r(e) {
@@ -651,7 +651,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -3681,8 +3681,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -5418,8 +5417,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -7153,8 +7151,6 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	* Renders a `<div>` by default. Use the `render` prop to swap the
 	* underlying element while preserving the visually-hidden behavior.
 	*
-	* ## Composing with other components
-	*
 	* When composing with another component that uses the `render` prop
 	* pattern, keep `VisuallyHidden` as the **host** (outer component) and
 	* pass the other component via `render`. This keeps the other
@@ -7497,10 +7493,10 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	}
 	registerStyle$2("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 	var resets_module_default = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-	registerStyle$2("e5b1850198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._6889cbaa814dd733__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._5345eeb049827f3a__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){._5345eeb049827f3a__popup{border:1px solid CanvasText}}}}");
+	registerStyle$2("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$2 = {
-		"positioner": "_6889cbaa814dd733__positioner",
-		"popup": "_5345eeb049827f3a__popup"
+		"positioner": "_51de50fc81438bba__positioner",
+		"popup": "feb6cb21aecbfd94__popup"
 	};
 	/**
 	* Used to apply custom positioning to `Tooltip`'s floating content.
@@ -7630,10 +7626,10 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$1(targetDocument, hash, css);
 	}
-	registerStyle$1("e5b1850198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._6889cbaa814dd733__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._5345eeb049827f3a__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.04),0 6px 6px rgba(0,0,0,.03),0 8px 8px rgba(0,0,0,.02);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){._5345eeb049827f3a__popup{border:1px solid CanvasText}}}}");
+	registerStyle$1("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$1 = {
-		"positioner": "_6889cbaa814dd733__positioner",
-		"popup": "_5345eeb049827f3a__popup"
+		"positioner": "_51de50fc81438bba__positioner",
+		"popup": "feb6cb21aecbfd94__popup"
 	};
 	const POPUP_COLOR = { background: "#1e1e1e" };
 	const Popup = (0, _wordpress_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
@@ -7833,17 +7829,17 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 // packages/admin-ui/build-module/admin-theme-colors/index.mjs
 	const DEFAULT_THEME_COLORS = {
 		primary: "#3858e9",
-		background: "#222524"
+		background: "#121514"
 	};
 	const ADMIN_THEME_COLORS = /* @__PURE__ */ new Map([
 		["modern", DEFAULT_THEME_COLORS],
 		["fresh", {
-			primary: "#007cba",
-			background: "#25292b"
+			primary: "#006daa",
+			background: "#121618"
 		}],
 		["midnight", {
-			primary: "#cf4339",
-			background: "#3d4042"
+			primary: "#bf332b",
+			background: "#111416"
 		}],
 		["coffee", {
 			primary: "#916745",
@@ -7855,15 +7851,15 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		}],
 		["blue", {
 			primary: "#437aa8",
-			background: "#3876a8"
+			background: "#24567e"
 		}],
 		["ectoplasm", {
-			primary: "#646c3e",
-			background: "#4f386e"
+			primary: "#606e00",
+			background: "#544769"
 		}],
 		["sunrise", {
 			primary: "#ad631e",
-			background: "#cc4541"
+			background: "#933330"
 		}],
 		["light", {
 			primary: "#007cba",
@@ -10129,7 +10125,11 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		const navigateRegionsProps = (0, _wordpress_components.__unstableUseNavigateRegions)();
 		const className = clsx("edit-post-layout", "is-mode-" + mode, { "has-metaboxes": hasActiveMetaboxes });
 		function onPluginAreaError(name) {
-			createErrorNotice((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("The \"%s\" plugin has encountered an error and cannot be rendered."), name));
+			createErrorNotice((0, _wordpress_i18n.sprintf)(
+				/** translators: %s: plugin name */
+				(0, _wordpress_i18n.__)("The \"%s\" plugin has encountered an error and cannot be rendered."),
+				name
+			));
 		}
 		const { createSuccessNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const onActionPerformed = (0, _wordpress_element.useCallback)((actionId, items) => {
@@ -10150,7 +10150,11 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 				case "duplicate-post": {
 					const newItem = items[0];
 					const title = typeof newItem.title === "string" ? newItem.title : newItem.title?.rendered;
-					createSuccessNotice((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("\"%s\" successfully created."), (0, _wordpress_html_entities.decodeEntities)(title) || (0, _wordpress_i18n.__)("(no title)")), {
+					createSuccessNotice((0, _wordpress_i18n.sprintf)(
+						/** translators: %s: Title of the created post or template, e.g: "Hello world". */
+						(0, _wordpress_i18n.__)("\"%s\" successfully created."),
+						(0, _wordpress_html_entities.decodeEntities)(title) || (0, _wordpress_i18n.__)("(no title)")
+					), {
 						type: "snackbar",
 						id: "duplicate-post-action",
 						actions: [{
@@ -10352,7 +10356,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		(0, _wordpress_editor.registerCoreBlockBindingsSources)();
 		(0, _wordpress_widgets.registerLegacyWidgetBlock)({ inserter: false });
 		(0, _wordpress_widgets.registerWidgetGroupBlock)({ inserter: false });
-		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)({ enableFSEBlocks: settings.__unstableEnableFullSiteEditingBlocks });
+		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)();
 		if ((document.compatMode === "CSS1Compat" ? "Standards" : "Quirks") !== "Standards") console.warn("Your browser is using Quirks Mode. \nThis can cause rendering issues such as blocks overlaying meta boxes in the editor. Quirks Mode can be triggered by PHP errors or HTML code appearing before the opening <!DOCTYPE html>. Try checking the raw page source or your site's PHP error log and resolving errors there, removing any HTML before the doctype, or disabling plugins.");
 		window.addEventListener("dragover", (e) => e.preventDefault(), false);
 		window.addEventListener("drop", (e) => e.preventDefault(), false);
@@ -10388,9 +10392,9 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		try {
 			await Promise.all([
 				core.getCurrentUser(),
-				core.getEntitiesConfig("postType"),
-				core.getEntitiesConfig("taxonomy"),
-				core.getEntitiesConfig("root"),
+				core.getEntityConfig("postType", postType),
+				core.getEntityConfig("taxonomy", "category"),
+				core.getEntityConfig("root", "site"),
 				core.getEntityRecords("root", "taxonomy"),
 				core.getCurrentTheme(),
 				core.getThemeSupports(),
@@ -10490,5 +10494,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).editPost = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.blockLibrary, window.wp.deprecated, window.wp.element, window.wp.data, window.wp.preferences, window.wp.widgets, window.wp.editor, window.wp.coreData, window.wp.apiFetch, window.wp.i18n, window.React, window.ReactJSXRuntime, window.ReactDOM, window.wp.primitives, window.wp.compose, window.wp.theme, window.wp.privateApis, window.wp.components, window.wp.blockEditor, window.wp.plugins, window.wp.notices, window.wp.commands, window.wp.url, window.wp.htmlEntities, window.wp.keyboardShortcuts, window.wp.hooks, window.wp.keycodes);
+})({}, window.wp.blocks, window.wp.blockLibrary, window.wp.deprecated, window.wp.element, window.wp.data, window.wp.preferences, window.wp.widgets, window.wp.editor, window.wp.coreData, window.wp.apiFetch, window.ReactJSXRuntime, window.wp.blockEditor, window.wp.plugins, window.wp.i18n, window.wp.primitives, window.wp.notices, window.wp.commands, window.wp.url, window.wp.htmlEntities, window.wp.components, window.wp.compose, window.wp.theme, window.React, window.wp.privateApis, window.wp.keyboardShortcuts, window.wp.hooks, window.wp.keycodes, window.ReactDOM);
 //# sourceMappingURL=index.js.map

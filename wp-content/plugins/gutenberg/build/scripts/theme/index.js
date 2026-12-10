@@ -10,12 +10,12 @@
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -1148,6 +1148,37 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (typeof angle !== "number") return angle;
 		return (angle % 360 + 360) % 360;
 	}
+	/**
+	* @param {"raw" | "increasing" | "decreasing" | "longer" | "shorter"} arc
+	* @param {[number, number]} angles
+	* @returns {[number, number]}
+	*/
+	function adjust(arc, angles) {
+		let [a1, a2] = angles;
+		let none1 = isNone(a1);
+		let none2 = isNone(a2);
+		if (none1 && none2) return [a1, a2];
+		else if (none1) a1 = a2;
+		else if (none2) a2 = a1;
+		if (arc === "raw") return angles;
+		a1 = constrain(a1);
+		a2 = constrain(a2);
+		let angleDiff = a2 - a1;
+		if (arc === "increasing") {
+			if (angleDiff < 0) a2 += 360;
+		} else if (arc === "decreasing") {
+			if (angleDiff > 0) a1 += 360;
+		} else if (arc === "longer") {
+			if (-180 < angleDiff && angleDiff < 180) {
+				if (angleDiff > 0) a1 += 360;
+				else a2 += 360;
+			}
+		} else if (arc === "shorter") {
+			if (angleDiff > 180) a1 += 360;
+			else if (angleDiff < -180) a2 += 360;
+		}
+		return [a1, a2];
+	}
 
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/spaces/lch.js
 	var lch_default = new ColorSpace({
@@ -1732,9 +1763,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const g = .66;
 	const n = 2610 / 2 ** 14;
 	const ninv = 2 ** 14 / 2610;
-	const c1$1 = 3424 / 4096;
+	const c1$1 = .8359375;
 	const c2$1 = 2413 / 128;
-	const c3$1 = 2392 / 128;
+	const c3$1 = 18.6875;
 	const p$1 = 1.7 * 2523 / 32;
 	const pinv = 32 / (1.7 * 2523);
 	const d = -.56;
@@ -1932,9 +1963,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/spaces/ictcp.js
 /** @import { Matrix3x3, Vector3 } from "../types.js" */
-	const c1 = 3424 / 4096;
+	const c1 = .8359375;
 	const c2 = 2413 / 128;
-	const c3 = 2392 / 128;
+	const c3 = 18.6875;
 	const m1 = 2610 / 16384;
 	const m2 = 2523 / 32;
 	const im1 = 16384 / 2610;
@@ -1963,8 +1994,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		],
 		LMStoIPT: [
 			[
-				2048 / 4096,
-				2048 / 4096,
+				.5,
+				.5,
 				0
 			],
 			[
@@ -2329,7 +2360,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const cosh = Math.cos(hRad);
 		const sinh = Math.sin(hRad);
 		let Jroot = 0;
-		if (cam16.J !== void 0) Jroot = spow(cam16.J, 1 / 2) * .1;
+		if (cam16.J !== void 0) Jroot = spow(cam16.J, .5) * .1;
 		else if (cam16.Q !== void 0) Jroot = .25 * env.c * cam16.Q / ((env.aW + 4) * env.flRoot);
 		let alpha = 0;
 		if (cam16.C !== void 0) alpha = cam16.C / Jroot;
@@ -2386,7 +2417,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			J,
 			C,
 			h,
-			s: 50 * spow(env.c * alpha / (env.aW + 4), 1 / 2),
+			s: 50 * spow(env.c * alpha / (env.aW + 4), .5),
 			Q,
 			M: colorfulness,
 			H
@@ -2457,7 +2488,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const threshold = 2e-12;
 		const max_attempts = 15;
 		let attempt = 0;
-		let last = Infinity;
+		let last = 1e400;
 		let best = [
 			0,
 			0,
@@ -3261,8 +3292,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		1,
 		1
 	]) {
-		let tfar = Infinity;
-		let tnear = -Infinity;
+		let tfar = 1e400;
+		let tnear = -1e400;
 		let direction = [];
 		for (let i = 0; i < 3; i++) {
 			const a = start[i];
@@ -3669,9 +3700,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			0
 		],
 		darkorchid: [
-			153 / 255,
+			.6,
 			50 / 255,
-			204 / 255
+			.8
 		],
 		darkred: [
 			139 / 255,
@@ -3906,12 +3937,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		lightslategray: [
 			119 / 255,
 			136 / 255,
-			153 / 255
+			.6
 		],
 		lightslategrey: [
 			119 / 255,
 			136 / 255,
-			153 / 255
+			.6
 		],
 		lightsteelblue: [
 			176 / 255,
@@ -3949,7 +3980,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			0
 		],
 		mediumaquamarine: [
-			102 / 255,
+			.4,
 			205 / 255,
 			170 / 255
 		],
@@ -3986,7 +4017,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		mediumturquoise: [
 			72 / 255,
 			209 / 255,
-			204 / 255
+			.8
 		],
 		mediumvioletred: [
 			199 / 255,
@@ -4109,9 +4140,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			128 / 255
 		],
 		rebeccapurple: [
-			102 / 255,
-			51 / 255,
-			153 / 255
+			.4,
+			.2,
+			.6
 		],
 		red: [
 			1,
@@ -4373,6 +4404,140 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return get(color, [xyz_d65_default, "y"]);
 	}
 
+// node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/interpolation.js
+/**
+	* Functions related to color interpolation
+	*/
+	/** @import { ColorTypes, PlainColorObject, Ref } from "./types.js" */
+	/** @typedef {import("./types.js").MixOptions} MixOptions */
+	/** @typedef {import("./types.js").Range} Range */
+	/** @typedef {import("./types.js").RangeOptions} RangeOptions */
+	/** @typedef {import("./types.js").StepsOptions} StepsOptions */
+	/**
+	* Return an intermediate color between two colors
+	* @overload
+	* @param {ColorTypes} c1
+	* @param {ColorTypes} c2
+	* @param {MixOptions} [options]
+	* @returns {PlainColorObject}
+	*/
+	/**
+	* @overload
+	* @param {ColorTypes} c1
+	* @param {ColorTypes} c2
+	* @param {number} [p=0.5]
+	* @param {MixOptions} [options]
+	* @returns {PlainColorObject}
+	*/
+	function mix(c1, c2, p, o = {}) {
+		[c1, c2] = [getColor(c1), getColor(c2)];
+		if (type(p) === "object") [p, o] = [.5, p];
+		return range(c1, c2, o)(p ?? .5);
+	}
+	/**
+	* Creates a function that accepts a number and returns a color.
+	* For numbers in the range 0 to 1, the function interpolates;
+	* for numbers outside that range, the function extrapolates
+	* (and thus may not return the results you expect)
+	* @overload
+	* @param {Range} range
+	* @param {RangeOptions} [options]
+	* @returns {Range}
+	*/
+	/**
+	* @overload
+	* @param {ColorTypes} color1
+	* @param {ColorTypes} color2
+	* @param {RangeOptions & Record<string, any>} [options]
+	* @returns {Range}
+	*/
+	function range(color1, color2, options = {}) {
+		if (isRange(color1)) {
+			let [r, options] = [color1, color2];
+			return range(...r.rangeArgs.colors, {
+				...r.rangeArgs.options,
+				...options
+			});
+		}
+		let { space, outputSpace, progression, premultiplied } = options;
+		color1 = getColor(color1);
+		color2 = getColor(color2);
+		color1 = clone(color1);
+		color2 = clone(color2);
+		let rangeArgs = {
+			colors: [color1, color2],
+			options
+		};
+		if (space) space = ColorSpace.get(space);
+		else space = ColorSpace.registry[defaults_default.interpolationSpace] || color1.space;
+		outputSpace = outputSpace ? ColorSpace.get(outputSpace) : space;
+		color1 = to(color1, space);
+		color2 = to(color2, space);
+		color1 = toGamut(color1);
+		color2 = toGamut(color2);
+		let hueId = space.hueId;
+		let hueIndex = space.hueIndex;
+		if (hueId) {
+			let arc = options.hue = options.hue || "shorter";
+			let hue = [space, hueId];
+			let [θ1, θ2] = [get(color1, hue), get(color2, hue)];
+			if (isNone(θ1) && !isNone(θ2)) θ1 = θ2;
+			else if (isNone(θ2) && !isNone(θ1)) θ2 = θ1;
+			[θ1, θ2] = adjust(arc, [θ1, θ2]);
+			set(color1, hue, θ1);
+			set(color2, hue, θ2);
+		}
+		if (isNone(color1.alpha) && !isNone(color2.alpha)) color1.alpha = color2.alpha;
+		else if (isNone(color2.alpha) && !isNone(color1.alpha)) color2.alpha = color1.alpha;
+		if (premultiplied) {
+			color1.coords = premultiply(color1.coords, color1.alpha, hueIndex);
+			color2.coords = premultiply(color2.coords, color2.alpha, hueIndex);
+		}
+		return Object.assign((p) => {
+			p = progression ? progression(p) : p;
+			let coords = color1.coords.map((start, i) => {
+				let end = color2.coords[i];
+				return interpolate(start, end, p);
+			});
+			let alpha = interpolate(color1.alpha, color2.alpha, p);
+			let ret = {
+				space,
+				coords,
+				alpha
+			};
+			if (premultiplied) ret.coords = premultiply(ret.coords, alpha, hueIndex, true);
+			if (outputSpace !== space) ret = to(ret, outputSpace);
+			return ret;
+		}, { rangeArgs });
+	}
+	/**
+	* Premultiply a color's coordinates by its alpha, or undo premultiplication by dividing by it.
+	* Per CSS Color 4, the hue angle of a polar space is never premultiplied,
+	* `none` components stay `none`, a `none` alpha means no (un)premultiplication happens at all,
+	* and un-premultiplying by a zero alpha leaves the coords as they are, rather than dividing by zero.
+	* See https://drafts.csswg.org/css-color-4/#interpolation-alpha
+	* @param {(number | null)[]} coords
+	* @param {number | null} alpha
+	* @param {number} hueIndex - Index of the hue coordinate, or -1 if the space has none
+	* @param {boolean} [undo=false] - Divide by alpha instead of multiplying by it
+	* @returns {[number, number, number]}
+	*/
+	function premultiply(coords, alpha, hueIndex, undo = false) {
+		if (isNone(alpha) || undo && alpha === 0) return coords;
+		return coords.map((c, i) => {
+			if (i === hueIndex || isNone(c)) return c;
+			return undo ? c / alpha : c * alpha;
+		});
+	}
+	/**
+	* @param {any} val
+	* @returns {val is Range}
+	*/
+	function isRange(val) {
+		return type(val) === "function" && !!val.rangeArgs;
+	}
+	defaults_default.interpolationSpace = "lab";
+
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/spaces/hsl.js
 	var hsl_default = new ColorSpace({
 		id: "hsl",
@@ -4566,15 +4731,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			"background-interactive-neutral-weak",
 			"background-interactive-neutral-weak-disabled"
 		],
-		"primary-bgFill1": ["background-interactive-brand-strong"],
-		"primary-bgFill2": ["background-interactive-brand-strong-active"],
-		"primary-fgFill": [
-			"background-thumb-brand-strong",
-			"foreground-interactive-brand-strong",
-			"foreground-interactive-brand-strong-active"
-		],
 		"primary-surface4": ["background-interactive-brand-weak-active"],
 		"primary-fgSurface4": ["foreground-interactive-brand-active"],
+		"primary-bgFill1": ["background-interactive-brand-strong"],
 		"primary-fgSurface3": ["foreground-interactive-brand"],
 		"primary-stroke3": [
 			"background-indicator-brand",
@@ -4586,6 +4745,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		],
 		"primary-stroke4": ["stroke-interactive-brand-active"],
 		"primary-stroke1": ["stroke-surface-brand"],
+		"primary-bgFill2": ["background-interactive-brand-strong-active"],
+		"primary-fgFill": [
+			"background-thumb-brand-strong",
+			"foreground-interactive-brand-strong",
+			"foreground-interactive-brand-strong-active"
+		],
 		"primary-surface1": ["background-surface-brand"],
 		"info-surface2": ["background-surface-info-weak"],
 		"info-surface4": ["background-surface-info"],
@@ -4674,8 +4839,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		],
 		"bg-stroke1": ["background-track-neutral-weak", "stroke-surface-neutral-weak"],
 		"bg-fgFillDark": ["background-thumb-neutral"],
-		"bg-bgFillInverted2": ["background-interactive-neutral-strong-active"],
-		"bg-bgFillInverted1": ["background-interactive-neutral-strong"],
+		"bg-bgFillInverted2": ["background-interactive-neutral-strong"],
+		"bg-bgFillInverted1": ["background-interactive-neutral-strong-active"],
 		"bg-fgFillInverted": ["foreground-interactive-neutral-strong", "foreground-interactive-neutral-strong-active"],
 		"bg-surface1": ["background-surface-neutral-weak"],
 		"caution-surface2": ["background-surface-caution-weak"],
@@ -4718,16 +4883,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function getRelativeLuminance(color) {
 		if (typeof color === "string") {
 			ColorSpace.register(srgb_default);
-			return Math.max(getLuminance(color), 0);
+			return computeRelativeLuminance(color);
 		}
 		const cachedLuminance = objectLuminanceCache.get(color);
 		if (cachedLuminance && equals(cachedLuminance.color, color)) return cachedLuminance.luminance;
-		const luminance = Math.max(getLuminance(color), 0);
+		const luminance = computeRelativeLuminance(color);
 		objectLuminanceCache.set(color, {
 			color: clone(color),
 			luminance
 		});
 		return luminance;
+	}
+	function computeRelativeLuminance(color) {
+		const [red, green, blue] = to(color, srgb_linear_default).coords.map((channel) => channel ?? 0);
+		return Math.max(.2126 * red + .7152 * green + .0722 * blue, 0);
 	}
 	/**
 	* Calculate a WCAG 2.1 contrast ratio from precomputed relative luminances.
@@ -4820,7 +4989,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	};
 
 // packages/theme/build-module/color-ramps/lib/utils.mjs
-/**
+	function getContrastReferences(contrast) {
+		return [contrast, ...contrast.additionalReferences ?? []];
+	}
+	/**
 	* Build a dependency graph from the steps configuration
 	* @param config - The steps configuration object
 	*/
@@ -4836,8 +5008,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 		Object.entries(config).forEach(([stepName, stepConfig]) => {
 			const step = stepName;
-			const references = [stepConfig.contrast.reference, ...stepConfig.contrast.additionalReferences ?? []];
-			for (const reference of references) {
+			for (const { reference } of getContrastReferences(stepConfig.contrast)) {
+				if (reference === "neutralSurface") continue;
 				dependencies.get(step).push(reference);
 				dependents.get(reference).push(step);
 			}
@@ -4883,11 +5055,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function stepsForStep(stepName, config) {
 		const result = /* @__PURE__ */ new Set();
 		function visit(step) {
-			if (step === "seed" || result.has(step)) return;
+			if (step === "neutralSurface" || step === "seed" || result.has(step)) return;
 			const stepConfig = config[step];
 			if (!stepConfig) return;
-			visit(stepConfig.contrast.reference);
-			stepConfig.contrast.additionalReferences?.forEach(visit);
+			for (const { reference } of getContrastReferences(stepConfig.contrast)) visit(reference);
 			if (stepConfig.sameAsIfPossible) visit(stepConfig.sameAsIfPossible);
 			result.add(step);
 		}
@@ -5002,10 +5173,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const cmaxSeed = getMaxChromaAtLH(lSeed, hSeed, gamut);
 		const seedRelative = clamp01(cSeed / (cmaxSeed > 0 ? cmaxSeed : 1e-6));
 		const seedCarry = Math.pow(seedRelative, clamp01(carry));
-		const cCap = options.preserveNearGrayTint ? cSeed * (1 + (cSeed / .02) ** 2) : Infinity;
+		const cCap = options.preserveNearGrayTint ? cSeed * (1 + (cSeed / .02) ** 2) : 1e400;
 		return (lTarget) => {
 			const cmaxTarget = getMaxChromaAtLH(clamp01(lTarget), hSeed, gamut);
-			const cWithCarry = alpha * cmaxTarget * seedCarry;
+			const cIntendedBase = alpha * cmaxTarget;
+			const cWithCarry = options.preserveSeedSaturation ? Math.max(cIntendedBase * seedCarry, cmaxTarget * seedRelative) : cIntendedBase * seedCarry;
 			const t = continuousTaper(lSeed, lTarget, {
 				radiusLight,
 				radiusDark,
@@ -5055,7 +5227,19 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return 1 - (1 - opts.kDark) * w;
 	}
 	const MAX_CHROMA = .45;
+	const MAX_CACHED_CHROMAS = 1e3;
+	const maxChromaCache = /* @__PURE__ */ new Map();
 	function getMaxChromaAtLH(l, h, gamutSpace) {
+		if (gamutSpace !== srgb_default) return computeMaxChromaAtLH(l, h, gamutSpace);
+		const key = `${l} ${h}`;
+		const cached = maxChromaCache.get(key);
+		if (cached !== void 0) return cached;
+		const chroma = computeMaxChromaAtLH(l, h, gamutSpace);
+		if (maxChromaCache.size >= MAX_CACHED_CHROMAS) maxChromaCache.clear();
+		maxChromaCache.set(key, chroma);
+		return chroma;
+	}
+	function computeMaxChromaAtLH(l, h, gamutSpace) {
 		const probe = {
 			space: oklch_default,
 			coords: [
@@ -5166,30 +5350,40 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param params.config                - Ramp configuration defining contrast requirements
 	* @param params.mainDir               - Primary direction for the ramp (lighter/darker)
 	* @param params.oppDir                - Opposite direction from mainDir
+	* @param params.neutralSurface        - Neutral surface with the least contrast headroom
 	* @param params.pinLightness          - Optional lightness override for a given step
 	* @param params.pinLightness.stepName
 	* @param params.pinLightness.value
 	* @return Object containing ramp results and satisfaction status
 	*/
-	function calculateRamp({ seed, sortedSteps, config, mainDir, oppDir, pinLightness }) {
+	function calculateRamp({ seed, sortedSteps, config, mainDir, oppDir, neutralSurface, pinLightness }) {
 		const rampResults = {};
-		let maxDeficit = -Infinity;
+		let maxDeficit = -1e400;
 		let maxDeficitDirection = "lighter";
 		let maxDeficitStep;
 		const calculatedColors = /* @__PURE__ */ new Map();
 		calculatedColors.set("seed", seed);
+		if (neutralSurface) calculatedColors.set("neutralSurface", neutralSurface);
 		for (const stepName of sortedSteps) {
 			const { contrast, lightness: stepLightnessConstraint, taperChromaOptions, sameAsIfPossible } = config[stepName];
-			const referenceColors = [contrast.reference, ...contrast.additionalReferences ?? []].map((referenceName) => {
-				const referenceColor = calculatedColors.get(referenceName);
-				if (!referenceColor) throw new Error(`Reference color for step ${stepName} not found: ${referenceName}`);
-				return referenceColor;
+			const references = getContrastReferences(contrast).map(({ reference, target }) => {
+				const color = calculatedColors.get(reference);
+				if (!color) throw new Error(`Reference color for step ${stepName} not found: ${reference}`);
+				return {
+					color,
+					target,
+					emitted: neutralSurface ? getColorString(color) : ""
+				};
 			});
+			const meetsTargets = (candidate) => {
+				if (!neutralSurface) return references.every(({ color, target }) => getContrast(color, candidate) >= adjustContrastTarget(target));
+				const emittedCandidate = getColorString(candidate);
+				return references.every(({ emitted, target }) => getContrast(emitted, emittedCandidate) >= target);
+			};
 			if (sameAsIfPossible) {
 				const candidateColor = calculatedColors.get(sameAsIfPossible);
 				if (!candidateColor) throw new Error(`Same-as color for step ${stepName} not found: ${sameAsIfPossible}`);
-				const adjustedTarget = adjustContrastTarget(contrast.target);
-				if (referenceColors.every((referenceColor) => getContrast(referenceColor, candidateColor) >= adjustedTarget)) {
+				if (meetsTargets(candidateColor)) {
 					calculatedColors.set(stepName, candidateColor);
 					rampResults[stepName] = getColorString(candidateColor);
 					continue;
@@ -5198,13 +5392,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			function computeDirection(colors, followDirection) {
 				if (followDirection === "main") return mainDir;
 				if (followDirection === "opposite") return oppDir;
-				if (followDirection === "best") return computeBetterFgColorDirection(colors, contrast.preferLighter).better;
+				if (followDirection === "best") {
+					const { better, worse } = computeBetterFgColorDirection(colors, contrast.preferLighter);
+					if (neutralSurface && stepName === "fgFill") {
+						for (const direction of [better, worse]) if (meetsTargets(direction === "lighter" ? WHITE : BLACK)) return direction;
+						return oppDir;
+					}
+					return better;
+				}
 				return followDirection;
 			}
-			const computedDir = computeDirection(referenceColors, contrast.followDirection);
+			const computedDir = computeDirection(references.map(({ color }) => color), contrast.followDirection);
 			const endpoint = computedDir === "lighter" ? WHITE : BLACK;
-			const referenceColor = referenceColors.reduce((tightest, current) => getContrast(current, endpoint) < getContrast(tightest, endpoint) ? current : tightest);
-			const adjustedTarget = adjustContrastTarget(contrast.target);
+			const { color: referenceColor, target } = references.reduce((worst, next) => getContrast(next.color, endpoint) / next.target < getContrast(worst.color, endpoint) / worst.target ? next : worst);
+			const adjustedTarget = adjustContrastTarget(target);
 			let lightnessConstraint;
 			if (pinLightness?.stepName === stepName) lightnessConstraint = {
 				value: pinLightness.value,
@@ -5223,8 +5424,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				maxDeficitDirection = computedDir;
 				maxDeficitStep = stepName;
 			}
-			calculatedColors.set(stepName, searchResults.color);
-			rampResults[stepName] = getColorString(searchResults.color);
+			let color = searchResults.color;
+			if (neutralSurface && searchResults.reached && !meetsTargets(color) && meetsTargets(endpoint)) {
+				const towardEndpoint = (amount) => mix(searchResults.color, endpoint, amount, { space: oklab_default });
+				let low = 0;
+				let high = 1;
+				for (let i = 0; i < 10; i++) {
+					const amount = (low + high) / 2;
+					if (meetsTargets(towardEndpoint(amount))) high = amount;
+					else low = amount;
+				}
+				color = towardEndpoint(high);
+			}
+			calculatedColors.set(stepName, color);
+			rampResults[stepName] = getColorString(color);
 		}
 		return {
 			rampResults,
@@ -5233,11 +5446,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			maxDeficitStep
 		};
 	}
-	function buildRamp(seedArg, config, { mainDirection, pinLightness, rescaleToFitContrastTargets = true } = {}) {
+	function buildRamp(seedArg, config, { mainDirection, neutralSurface: neutralSurfaceColor, pinLightness, rescaleToFitContrastTargets = true } = {}) {
 		const parsedSeed = parseSeedColor(seedArg);
+		const neutralSurface = neutralSurfaceColor ? clampToGamut(parseSeedColor(neutralSurfaceColor)) : void 0;
 		let seed;
 		try {
 			seed = clampToGamut(parsedSeed);
+			if (neutralSurface) seed = clampToGamut(parseSeedColor(getColorString(seed)));
 		} catch (error) {
 			throw new Error(`Invalid seed color "${seedArg}": ${error instanceof Error ? error.message : "Unknown error"}`);
 		}
@@ -5258,13 +5473,28 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			config,
 			mainDir,
 			oppDir,
+			neutralSurface,
 			pinLightness
 		});
+		function getWarnings(ramp, candidate, steps = sortedSteps) {
+			const emitted = {
+				...ramp,
+				seed: getColorString(candidate),
+				neutralSurface: neutralSurfaceColor
+			};
+			return steps.filter((stepName) => {
+				const { contrast } = config[stepName];
+				return !contrast.ignoreWhenAdjustingSeed && getContrastReferences(contrast).some(({ reference, target }) => getContrast(ramp[stepName], emitted[reference]) < target);
+			});
+		}
 		let bestRamp = rampResults;
-		if (maxDeficit > .004 && rescaleToFitContrastTargets) {
-			const iterSteps = stepsForStep(maxDeficitStep, config);
+		if (maxDeficit > .004 && rescaleToFitContrastTargets && (!neutralSurface || getWarnings(rampResults, seed).length > 0)) {
+			const iterSteps = neutralSurface ? sortedSteps : stepsForStep(maxDeficitStep, config);
+			const seedL = get(seed, [oklch_default, "l"]);
+			let passing;
 			function getSeedForL(l) {
-				return clampToGamut(set(clone(seed), [oklch_default, "l"], l));
+				const color = clampToGamut(set(clone(seed), [oklch_default, "l"], l));
+				return neutralSurface ? clampToGamut(parseSeedColor(getColorString(color))) : color;
 			}
 			function getDeficitForSeed(s) {
 				const iterationResults = calculateRamp({
@@ -5273,30 +5503,86 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					config,
 					mainDir,
 					oppDir,
+					neutralSurface,
 					pinLightness
 				});
+				if (neutralSurface && getWarnings(iterationResults.rampResults, s).length === 0) {
+					passing = {
+						seed: s,
+						ramp: iterationResults.rampResults
+					};
+					return 0;
+				}
 				return iterationResults.maxDeficitDirection === maxDeficitDirection ? iterationResults.maxDeficit : -maxDeficit;
 			}
 			const lowerSeedL = maxDeficitDirection === "lighter" ? 0 : 1;
 			const lowerDeficit = -maxDeficit;
-			const upperSeedL = get(seed, [oklch_default, "l"]);
-			const bestSeed = solveWithBisect(getSeedForL, getDeficitForSeed, lowerSeedL, lowerDeficit, upperSeedL, maxDeficit);
-			bestRamp = calculateRamp({
-				seed: bestSeed,
-				sortedSteps,
-				config,
-				mainDir,
-				oppDir,
-				pinLightness
-			}).rampResults;
-			seed = bestSeed;
+			const bestSeed = solveWithBisect(getSeedForL, getDeficitForSeed, lowerSeedL, lowerDeficit, seedL, maxDeficit);
+			if (passing) {
+				const searched = passing;
+				const refine = (steps) => {
+					let closest = searched;
+					let failingL = seedL;
+					let passingL = get(closest.seed, [oklch_default, "l"]);
+					let failingColor = getColorString(seed);
+					for (let i = 0; i < 10; i++) {
+						const l = (failingL + passingL) / 2;
+						const candidate = getSeedForL(l);
+						const emitted = getColorString(candidate);
+						if (emitted === failingColor || emitted === getColorString(closest.seed)) break;
+						const { rampResults: ramp } = calculateRamp({
+							seed: candidate,
+							sortedSteps: steps,
+							config,
+							mainDir,
+							oppDir,
+							neutralSurface,
+							pinLightness
+						});
+						if (getWarnings(ramp, candidate, steps).length === 0) {
+							closest = {
+								seed: candidate,
+								ramp
+							};
+							passingL = l;
+						} else {
+							failingL = l;
+							failingColor = emitted;
+						}
+					}
+					return closest;
+				};
+				const failedSteps = new Set(getWarnings(rampResults, seed).flatMap((step) => stepsForStep(step, config)));
+				const refined = refine(sortedSteps.filter((step) => failedSteps.has(step)));
+				const { rampResults: refinedRamp } = calculateRamp({
+					seed: refined.seed,
+					sortedSteps,
+					config,
+					mainDir,
+					oppDir,
+					neutralSurface,
+					pinLightness
+				});
+				passing = getWarnings(refinedRamp, refined.seed).length === 0 ? {
+					seed: refined.seed,
+					ramp: refinedRamp
+				} : refine(sortedSteps);
+				bestRamp = passing.ramp;
+				seed = passing.seed;
+			} else {
+				bestRamp = calculateRamp({
+					seed: bestSeed,
+					sortedSteps,
+					config,
+					mainDir,
+					oppDir,
+					neutralSurface,
+					pinLightness
+				}).rampResults;
+				seed = bestSeed;
+			}
 		}
-		const serializedSeed = getColorString(seed);
-		const warnings = sortedSteps.filter((stepName) => {
-			const { contrast } = config[stepName];
-			if (contrast.ignoreWhenAdjustingSeed) return false;
-			return [contrast.reference, ...contrast.additionalReferences ?? []].some((referenceName) => getContrast(bestRamp[stepName], referenceName === "seed" ? serializedSeed : bestRamp[referenceName]) < contrast.target);
-		});
+		const warnings = getWarnings(bestRamp, seed);
 		if (mainDir === "darker") {
 			const tmpSurface1 = bestRamp.surface1;
 			bestRamp.surface1 = bestRamp.surface3;
@@ -5307,6 +5593,147 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			warnings: warnings.length ? warnings : void 0,
 			direction: mainDir
 		};
+	}
+
+// packages/theme/build-module/semantic-color-contrast-pairs.mjs
+/**
+	* Semantic color token paths used together for normal text.
+	*
+	* Paths omit the shared `wpds-color` prefix so build configuration and runtime
+	* tests can adapt the same pairs to DTCG token IDs and CSS custom properties.
+	*/
+	const MINIMUM_TEXT_CONTRAST = 4.5;
+	const NEUTRAL_CONTRAST_SURFACES = {
+		"background.surface.neutral": "surface2",
+		"background.surface.neutral-strong": "surface3",
+		"background.surface.neutral-weak": "surface1"
+	};
+	const brandSurfaces = [...Object.keys(NEUTRAL_CONTRAST_SURFACES), "background.surface.brand"];
+	const brandFocusTokens = [
+		"stroke.focus",
+		"background.interactive.brand-strong",
+		"background.interactive.brand-strong-active"
+	];
+	const SEMANTIC_COLOR_CONTRAST_PAIRS = [
+		...brandSurfaces.flatMap((background) => ["foreground.interactive.brand", "foreground.interactive.brand-active"].map((foreground) => ({
+			background,
+			foreground
+		}))),
+		{
+			background: "background.interactive.neutral",
+			foreground: "foreground.interactive.neutral"
+		},
+		{
+			background: "background.interactive.neutral",
+			foreground: "foreground.interactive.neutral-weak"
+		},
+		{
+			background: "background.interactive.neutral-active",
+			foreground: "foreground.interactive.neutral"
+		},
+		{
+			background: "background.interactive.neutral-active",
+			foreground: "foreground.interactive.neutral-weak"
+		},
+		{
+			background: "background.interactive.neutral-weak-active",
+			foreground: "foreground.interactive.neutral-active"
+		},
+		{
+			background: "background.surface.neutral",
+			foreground: "foreground.content.neutral"
+		},
+		{
+			background: "background.surface.neutral-strong",
+			foreground: "foreground.content.neutral"
+		},
+		{
+			background: "background.surface.neutral-weak",
+			foreground: "foreground.content.neutral"
+		},
+		{
+			background: "background.surface.neutral",
+			foreground: "foreground.content.neutral-weak"
+		},
+		{
+			background: "background.surface.neutral-weak",
+			foreground: "foreground.content.neutral-weak"
+		},
+		{
+			background: "background.surface.neutral-strong",
+			foreground: "foreground.content.neutral-weak"
+		},
+		{
+			background: "background.surface.info",
+			foreground: "foreground.content.info"
+		},
+		{
+			background: "background.surface.info-weak",
+			foreground: "foreground.content.info-weak"
+		},
+		{
+			background: "background.surface.success",
+			foreground: "foreground.content.success"
+		},
+		{
+			background: "background.surface.success-weak",
+			foreground: "foreground.content.success-weak"
+		},
+		{
+			background: "background.surface.warning",
+			foreground: "foreground.content.warning"
+		},
+		{
+			background: "background.surface.warning-weak",
+			foreground: "foreground.content.warning-weak"
+		},
+		{
+			background: "background.surface.caution",
+			foreground: "foreground.content.caution"
+		},
+		{
+			background: "background.surface.caution-weak",
+			foreground: "foreground.content.caution-weak"
+		},
+		{
+			background: "background.surface.error",
+			foreground: "foreground.content.error"
+		},
+		{
+			background: "background.surface.error-weak",
+			foreground: "foreground.content.error-weak"
+		},
+		{
+			background: "background.interactive.brand-strong",
+			foreground: "foreground.interactive.brand-strong"
+		},
+		{
+			background: "background.interactive.brand-strong-active",
+			foreground: "foreground.interactive.brand-strong-active"
+		},
+		{
+			background: "background.interactive.error-strong",
+			foreground: "foreground.interactive.error-strong"
+		},
+		{
+			background: "background.interactive.error-strong-active",
+			foreground: "foreground.interactive.error-strong-active"
+		},
+		{
+			background: "background.interactive.neutral-strong",
+			foreground: "foreground.interactive.neutral-strong"
+		},
+		{
+			background: "background.interactive.neutral-strong-active",
+			foreground: "foreground.interactive.neutral-strong-active"
+		}
+	];
+	const SEMANTIC_FOCUS_CONTRAST_PAIRS = brandSurfaces.flatMap((background) => brandFocusTokens.map((foreground) => ({
+		background,
+		foreground
+	})));
+	function getSemanticColorCustomProperty(token) {
+		return `--wpds-color-${token.replaceAll(".", "-")}`;
 	}
 
 // packages/theme/build-module/color-ramps/lib/ramp-configs.mjs
@@ -5481,7 +5908,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		fgFill: {
 			contrast: {
 				reference: "bgFill1",
-				additionalReferences: ["bgFill2"],
+				additionalReferences: [{
+					reference: "bgFill2",
+					target: 4.5
+				}],
 				followDirection: "best",
 				target: 4.5
 			},
@@ -5513,7 +5943,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		...step,
 		taperChromaOptions: {
 			...step.taperChromaOptions,
-			preserveNearGrayTint: true
+			preserveNearGrayTint: true,
+			preserveSeedSaturation: step.taperChromaOptions === BG_SURFACE_TAPER_CHROMA || step.taperChromaOptions === STROKE_TAPER_CHROMA
 		}
 	} : step;
 	const BG_RAMP_CONFIG = Object.fromEntries(Object.entries(BASE_RAMP_CONFIG).map(([stepName, step]) => [stepName, withNearGrayChromaLimit(step)]));
@@ -5582,6 +6013,47 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			taperChromaOptions: void 0
 		}
 	};
+	function createPrimaryRampConfig(brandSurface) {
+		const withSurfaceTargets = (config, target) => {
+			const existing = getContrastReferences(config.contrast);
+			return {
+				...config,
+				contrast: {
+					...config.contrast,
+					additionalReferences: [...config.contrast.additionalReferences ?? [], ...["neutralSurface", brandSurface].filter((reference) => !existing.some((current) => current.reference === reference && current.target >= target)).map((reference) => ({
+						reference,
+						target
+					}))]
+				}
+			};
+		};
+		return {
+			...ACCENT_RAMP_CONFIG,
+			surface2: {
+				...ACCENT_RAMP_CONFIG.surface2,
+				contrast: {
+					...ACCENT_RAMP_CONFIG.surface2.contrast,
+					reference: "seed"
+				}
+			},
+			bgFill1: withSurfaceTargets({
+				sameAsIfPossible: "seed",
+				contrast: {
+					reference: "neutralSurface",
+					target: 3,
+					followDirection: "main"
+				}
+			}, 3),
+			bgFill2: withSurfaceTargets(ACCENT_RAMP_CONFIG.bgFill2, 3),
+			stroke3: withSurfaceTargets(ACCENT_RAMP_CONFIG.stroke3, 3),
+			fgSurface3: withSurfaceTargets(ACCENT_RAMP_CONFIG.fgSurface3, MINIMUM_TEXT_CONTRAST),
+			fgSurface4: withSurfaceTargets(ACCENT_RAMP_CONFIG.fgSurface4, MINIMUM_TEXT_CONTRAST)
+		};
+	}
+	const PRIMARY_RAMP_CONFIGS = {
+		lighter: createPrimaryRampConfig("surface1"),
+		darker: createPrimaryRampConfig("surface3")
+	};
 
 // packages/theme/build-module/color-ramps/index.mjs
 /**
@@ -5606,13 +6078,197 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	/**
 	* Creates an accent ramp (ie used by primary, success, info, warning and error
 	* ramps).
+	* @param name   The accent ramp name.
 	* @param seed   The seed color for the accent ramp.
 	* @param bgRamp The ramp of the background on which the accent is shown.
 	*/
-	function buildAccentRamp(seed, bgRamp) {
+	function buildAccentRamp(name, seed, bgRamp) {
 		if (typeof seed !== "string" || seed.trim() === "") throw new Error("Seed color must be a non-empty string");
 		const bgRampInfo = bgRamp ? getBgRampInfo(bgRamp) : void 0;
-		return buildRamp(seed, ACCENT_RAMP_CONFIG, bgRampInfo);
+		if (name !== "primary" || !bgRamp) return buildRamp(seed, ACCENT_RAMP_CONFIG, bgRampInfo);
+		const endpoint = bgRamp.direction === "lighter" ? "#fff" : "#000";
+		const neutralSurface = Object.values(NEUTRAL_CONTRAST_SURFACES).map((step) => bgRamp.ramp[step]).reduce((worst, next) => getContrast(next, endpoint) < getContrast(worst, endpoint) ? next : worst);
+		return buildRamp(seed, PRIMARY_RAMP_CONFIGS[bgRamp.direction], {
+			...bgRampInfo,
+			neutralSurface
+		});
+	}
+
+// packages/theme/build-module/shadow.mjs
+/**
+	* Reference shadow opacity on white. On other backgrounds, the scale is the
+	* opacity that darkens them by the same perceived amount, divided by this.
+	*/
+	const REFERENCE_OPACITY = .05;
+	/**
+	* Highest scale. Near black, a black shadow has little left to darken, so no
+	* opacity reaches the target and the shadow shows less.
+	*/
+	const SCALE_MAX = 5;
+	/**
+	* Highest opacity for any single layer once scaled, so the heaviest layers
+	* don't turn into a solid dark band on dark backgrounds.
+	*/
+	const LAYER_OPACITY_MAX = .25;
+	/**
+	* Each shadow level is four black layers, with their opacity on a white
+	* background. Keep in sync with `tokens/shadow.json`, which holds the default
+	* values (tested in `test/shadow.test.ts`).
+	*/
+	const SHADOW_LEVELS = {
+		xs: [
+			{
+				offsetY: 1,
+				blur: 1,
+				opacity: .03
+			},
+			{
+				offsetY: 1,
+				blur: 2,
+				opacity: .02
+			},
+			{
+				offsetY: 3,
+				blur: 3,
+				opacity: .02
+			},
+			{
+				offsetY: 4,
+				blur: 4,
+				opacity: .01
+			}
+		],
+		sm: [
+			{
+				offsetY: 1,
+				blur: 2,
+				opacity: .05
+			},
+			{
+				offsetY: 2,
+				blur: 3,
+				opacity: .04
+			},
+			{
+				offsetY: 6,
+				blur: 6,
+				opacity: .03
+			},
+			{
+				offsetY: 8,
+				blur: 8,
+				opacity: .02
+			}
+		],
+		md: [
+			{
+				offsetY: 2,
+				blur: 3,
+				opacity: .05
+			},
+			{
+				offsetY: 4,
+				blur: 5,
+				opacity: .04
+			},
+			{
+				offsetY: 12,
+				blur: 12,
+				opacity: .03
+			},
+			{
+				offsetY: 16,
+				blur: 16,
+				opacity: .02
+			}
+		],
+		lg: [
+			{
+				offsetY: 5,
+				blur: 15,
+				opacity: .08
+			},
+			{
+				offsetY: 15,
+				blur: 27,
+				opacity: .07
+			},
+			{
+				offsetY: 30,
+				blur: 36,
+				opacity: .04
+			},
+			{
+				offsetY: 50,
+				blur: 43,
+				opacity: .02
+			}
+		]
+	};
+	/**
+	* CIELAB lightness (L*) of a color, from its sRGB channels.
+	*
+	* @param coords sRGB channels, 0 to 1.
+	*/
+	function lightness(coords) {
+		const y = getLuminance({
+			space: srgb_default,
+			coords,
+			alpha: 1
+		});
+		return 116 * (y > 216 / 24389 ? Math.cbrt(y) : (24389 / 27 * y + 16) / 116) - 16;
+	}
+	/**
+	* How much a black shadow at `opacity` darkens the background, in L*.
+	* Browsers composite in gamma-encoded sRGB, so each channel scales by
+	* `1 − opacity`.
+	*
+	* @param coords  Background sRGB channels, 0 to 1.
+	* @param opacity Shadow opacity.
+	*/
+	function darkening(coords, opacity) {
+		return lightness(coords) - lightness(coords.map((channel) => channel * (1 - opacity)));
+	}
+	/**
+	* Get how much to strengthen the shadows for a background color.
+	*
+	* Black shadows show less on darker backgrounds. The scale is chosen so a
+	* shadow darkens the background by the same perceived amount (CIELAB ΔL*) as
+	* it does on white: 1 on white, rising on darker backgrounds, and capped at 5.
+	*
+	* @param background An sRGB-parseable background color.
+	* @return Multiplier for every layer's opacity, rounded to one decimal.
+	*/
+	function getShadowScale(background) {
+		ColorSpace.register(srgb_default);
+		const coords = to(background, srgb_default).coords.map((channel) => Math.min(Math.max(channel ?? 0, 0), 1));
+		const target = darkening([
+			1,
+			1,
+			1
+		], REFERENCE_OPACITY);
+		const max = REFERENCE_OPACITY * SCALE_MAX;
+		if (darkening(coords, max) <= target) return SCALE_MAX;
+		let low = 0;
+		let high = max;
+		for (let i = 0; i < 20; i++) {
+			const mid = (low + high) / 2;
+			if (darkening(coords, mid) < target) low = mid;
+			else high = mid;
+		}
+		return Math.round(high / REFERENCE_OPACITY * 10) / 10;
+	}
+	const toHexAlpha = (opacity) => Math.round(opacity * 255).toString(16).padStart(2, "0");
+	/**
+	* Get the `--wpds-shadow-outer-*` custom properties for a background color, in
+	* the same format as the static design tokens stylesheet.
+	*
+	* @param background An sRGB-parseable background color.
+	* @return Custom property name and value pairs.
+	*/
+	function shadowTokensCSS(background) {
+		const scale = getShadowScale(background);
+		return Object.entries(SHADOW_LEVELS).map(([level, layers]) => [`--wpds-shadow-outer-${level}`, layers.map(({ offsetY, blur, opacity }) => `0px ${offsetY}px ${blur}px #000000${toHexAlpha(Math.min(opacity * scale, LAYER_OPACITY_MAX))}`).join(", ")]);
 	}
 
 // packages/theme/build-module/color-ramps/lib/default-ramps.mjs
@@ -5646,27 +6302,27 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		},
 		primary: {
 			ramp: {
-				bgFill1: "#3858e9",
-				bgFill2: "#2d48d9",
-				fgFill: "#eff0f2",
 				surface2: "#f6f8fe",
 				surface6: "#c6d1ed",
 				surface5: "#dbe2f4",
 				surface4: "#e4e9f7",
 				surface3: "#fff",
 				fgSurface4: "#0b0070",
-				fgSurface3: "#3858e9",
 				fgSurface2: "#5981ff",
 				fgSurface1: "#83a7ff",
-				stroke3: "#3858e9",
-				stroke4: "#2336c7",
-				stroke2: "#9cabd2",
-				stroke1: "#b0bcdb",
 				bgFillDark: "#1a1e27",
 				fgFillDark: "#eff0f2",
 				bgFillInverted2: "#1a1e27",
 				bgFillInverted1: "#1400a2",
 				fgFillInverted: "#eff0f2",
+				bgFill1: "#3858e9",
+				fgSurface3: "#3858e9",
+				stroke3: "#3858e9",
+				stroke4: "#2336c7",
+				stroke2: "#9cabd2",
+				stroke1: "#b0bcdb",
+				bgFill2: "#2d48d9",
+				fgFill: "#eff0f2",
 				surface1: "#ebeffa"
 			},
 			direction: "darker"
@@ -5808,141 +6464,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 	};
 
-// packages/theme/build-module/semantic-color-contrast-pairs.mjs
-/**
-	* Semantic color token paths used together for normal text.
-	*
-	* Paths omit the shared `wpds-color` prefix so build configuration and runtime
-	* tests can adapt the same pairs to DTCG token IDs and CSS custom properties.
-	*/
-	const MINIMUM_TEXT_CONTRAST = 4.5;
-	const SEMANTIC_COLOR_CONTRAST_PAIRS = [
-		{
-			background: "background.interactive.neutral",
-			foreground: "foreground.interactive.neutral"
-		},
-		{
-			background: "background.interactive.neutral",
-			foreground: "foreground.interactive.neutral-weak"
-		},
-		{
-			background: "background.interactive.neutral-active",
-			foreground: "foreground.interactive.neutral"
-		},
-		{
-			background: "background.interactive.neutral-active",
-			foreground: "foreground.interactive.neutral-weak"
-		},
-		{
-			background: "background.interactive.neutral-weak-active",
-			foreground: "foreground.interactive.neutral-active"
-		},
-		{
-			background: "background.surface.neutral",
-			foreground: "foreground.content.neutral"
-		},
-		{
-			background: "background.surface.neutral-strong",
-			foreground: "foreground.content.neutral"
-		},
-		{
-			background: "background.surface.neutral-weak",
-			foreground: "foreground.content.neutral"
-		},
-		{
-			background: "background.surface.neutral",
-			foreground: "foreground.content.neutral-weak"
-		},
-		{
-			background: "background.surface.neutral-weak",
-			foreground: "foreground.content.neutral-weak"
-		},
-		{
-			background: "background.surface.neutral-strong",
-			foreground: "foreground.content.neutral-weak"
-		},
-		{
-			background: "background.surface.info",
-			foreground: "foreground.content.info"
-		},
-		{
-			background: "background.surface.info-weak",
-			foreground: "foreground.content.info-weak"
-		},
-		{
-			background: "background.surface.success",
-			foreground: "foreground.content.success"
-		},
-		{
-			background: "background.surface.success-weak",
-			foreground: "foreground.content.success-weak"
-		},
-		{
-			background: "background.surface.warning",
-			foreground: "foreground.content.warning"
-		},
-		{
-			background: "background.surface.warning-weak",
-			foreground: "foreground.content.warning-weak"
-		},
-		{
-			background: "background.surface.caution",
-			foreground: "foreground.content.caution"
-		},
-		{
-			background: "background.surface.caution-weak",
-			foreground: "foreground.content.caution-weak"
-		},
-		{
-			background: "background.surface.error",
-			foreground: "foreground.content.error"
-		},
-		{
-			background: "background.surface.error-weak",
-			foreground: "foreground.content.error-weak"
-		},
-		{
-			background: "background.interactive.brand-strong",
-			foreground: "foreground.interactive.brand-strong"
-		},
-		{
-			background: "background.interactive.brand-strong-active",
-			foreground: "foreground.interactive.brand-strong-active"
-		},
-		{
-			background: "background.interactive.error-strong",
-			foreground: "foreground.interactive.error-strong"
-		},
-		{
-			background: "background.interactive.error-strong-active",
-			foreground: "foreground.interactive.error-strong-active"
-		},
-		{
-			background: "background.interactive.neutral-strong",
-			foreground: "foreground.interactive.neutral-strong"
-		},
-		{
-			background: "background.interactive.neutral-strong-active",
-			foreground: "foreground.interactive.neutral-strong-active"
-		}
-	];
-	const SEMANTIC_FOCUS_CONTRAST_PAIRS = [
-		"background.surface.neutral",
-		"background.surface.neutral-strong",
-		"background.surface.neutral-weak",
-		"background.surface.brand"
-	].flatMap((background) => [
-		"stroke.focus",
-		"background.interactive.brand-strong",
-		"background.interactive.brand-strong-active"
-	].map((foreground) => ({
-		background,
-		foreground
-	})));
-	function getSemanticColorCustomProperty(token) {
-		return `--wpds-color-${token.replaceAll(".", "-")}`;
-	}
-
 // packages/theme/build-module/theme-provider-color-warnings.mjs
 	function collectThemeProviderColorWarnings(ramps, colorValues) {
 		const warnings = [];
@@ -5982,7 +6503,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return seed === DEFAULT_SEED_COLORS.background ? DEFAULT_RAMPS.background : getCachedBgRamp(seed);
 	}
 	function getAccentRamp(rampName, seed, bgRamp) {
-		return bgRamp === DEFAULT_RAMPS.background && seed === DEFAULT_SEED_COLORS[rampName] ? DEFAULT_RAMPS[rampName] : getCachedAccentRamp(seed, bgRamp);
+		if (bgRamp === DEFAULT_RAMPS.background && seed === DEFAULT_SEED_COLORS[rampName]) return DEFAULT_RAMPS[rampName];
+		return getCachedAccentRamp(rampName, seed, bgRamp);
 	}
 	const legacyWpComponentsOverridesCSS = [
 		["--wp-components-color-accent", "var(--wp-admin-theme-color)"],
@@ -6027,12 +6549,17 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		return entries;
 	}
-	function generateStyles({ primary, colorEntries }) {
-		return Object.fromEntries([
+	function generateStyles({ primary, surface, colorEntries }) {
+		const styles = Object.fromEntries([
 			colorEntries,
+			shadowTokensCSS(surface),
 			legacyWpAdminThemeOverridesCSS(primary),
 			legacyWpComponentsOverridesCSS
 		].flat());
+		const accent = styles["--wp-admin-theme-color"];
+		const onFill = styles["--wpds-color-foreground-interactive-brand-strong"];
+		if (getContrast(accent, onFill) < 4.5) styles["--wp-components-color-accent-inverted"] = getContrast(accent, "#fff") >= 4.5 ? "#fff" : "#000";
+		return styles;
 	}
 	function generateThemeProviderColors(primary, background) {
 		const seeds = {
@@ -6050,6 +6577,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return {
 			styles: generateStyles({
 				primary: seeds.primary,
+				surface: bgRamp.ramp.surface2,
 				colorEntries
 			}),
 			warnings: collectThemeProviderColorWarnings(computedColorRamps, new Map(colorEntries))

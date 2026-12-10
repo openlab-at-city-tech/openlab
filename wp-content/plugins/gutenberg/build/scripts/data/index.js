@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -397,7 +397,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	}));
 
 // packages/data/build-module/redux-store/combine-reducers.mjs
-var import_equivalent_key_map = /* @__PURE__ */ __toESM(require_equivalent_key_map(), 1);
+	var import_equivalent_key_map = /* @__PURE__ */ __toESM(require_equivalent_key_map(), 1);
 	function combineReducers$1(reducers) {
 		const keys = Object.keys(reducers);
 		return function combinedReducer(state = {}, action) {
@@ -2197,7 +2197,7 @@ var import_equivalent_key_map = /* @__PURE__ */ __toESM(require_equivalent_key_m
 	}));
 
 // packages/data/build-module/plugins/persistence/storage/object.mjs
-var import_cjs = /* @__PURE__ */ __toESM(require_cjs(), 1);
+	var import_cjs = /* @__PURE__ */ __toESM(require_cjs(), 1);
 	let objectStorage;
 	const storage$1 = {
 		getItem(key) {
@@ -2254,7 +2254,7 @@ var import_cjs = /* @__PURE__ */ __toESM(require_cjs(), 1);
 	*
 	* @return Persistence interface.
 	*/
-	function createPersistenceInterface(options) {
+	function createPersistenceInterface(options = {}) {
 		const { storage = DEFAULT_STORAGE, storageKey = DEFAULT_STORAGE_KEY } = options;
 		let data;
 		/**
@@ -2300,7 +2300,7 @@ var import_cjs = /* @__PURE__ */ __toESM(require_cjs(), 1);
 	*
 	* @return Data plugin.
 	*/
-	function persistencePlugin(registry, pluginOptions) {
+	function persistencePlugin(registry, pluginOptions = {}) {
 		const persistence = createPersistenceInterface(pluginOptions);
 		/**
 		* Creates an enhanced store dispatch function, triggering the state of the
