@@ -43,7 +43,6 @@ function openlab_get_hidden_plugins() {
 		'cubepoints/cubepoints.php',
 		'dco-comment-attachment/dco-comment-attachment.php', // #3623
 		'demo-publication-checklist/plugin.php', // #3594
-		'distributor/distributor.php', // #3279
 		'dk-pdf/dk-pdf.php',
 		'download-media-library/download-media-library.php',
 		'dw-question-answer/dw-question-answer.php',
