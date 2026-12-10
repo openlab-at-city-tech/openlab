@@ -88,7 +88,6 @@ function openlab_get_hidden_plugins() {
 		'pdfembedder-premium/mobile_pdf_embedder.php',
 		'post-gallery-widget/post-gallery.php',
 		'publication-checklist/plugin.php', // #3594
-		'publishpress-checklists/publishpress-checklists.php', // #3594
 		'query-monitor/query-monitor.php',
 		'quiz-maker/quiz-maker.php',
 		'rederly.php',
