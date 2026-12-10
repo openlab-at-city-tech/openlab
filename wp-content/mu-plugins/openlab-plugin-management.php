@@ -50,7 +50,6 @@ function openlab_get_hidden_plugins() {
 		'easy-custom-sidebars/easy-custom-sidebars.php', // #3502
 		'easy-google-fonts/easy-google-fonts.php', // #3623
 		'easy-table/easy-table.php',
-		'echo-knowledge-base/echo-knowledge-base.php', // #3455
 		'edge-suite/edge-suite.php',
 		'elasticpress/elasticpress.php',
 		'elasticpress-buddypress/elasticpress-buddypress.php',
