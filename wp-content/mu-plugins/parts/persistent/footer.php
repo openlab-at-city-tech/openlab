@@ -55,9 +55,6 @@
 				</div>
 			</div>
 		</div>
-		<?php if (!$placeholder): ?>
-			<a class="visible-xs" id="go-to-top" href="#"><span class="fa fa-chevron-circle-up"></span><br />top</a>
-		<?php endif; ?>
 	</div>
 </footer>
 
@@ -84,38 +81,6 @@
             s.parentNode.insertBefore(ga, s);
         })();
 		<?php endif; ?>
-
-        jQuery(document).ready(function ($) {
-            getCurrentScroll();
-
-            //go to top functionality
-            $('#go-to-top').on('click', function (e) {
-                e.preventDefault();
-
-                var offsetHeight = $('#wpadminbar').height() + $('.navbar').height();
-
-                $.smoothScroll({
-                    offset: -offsetHeight
-                });
-
-            });
-
-        });
-        jQuery(window).on( 'scroll', function ($) {
-            getCurrentScroll();
-        });
-
-        function getCurrentScroll() {
-            //go to top button functionality
-            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-            if (currentScroll > 250) {
-                jQuery('#go-to-top').css('display', 'block');
-            } else {
-                jQuery('#go-to-top').css('display', 'none');
-            }
-
-        }
 
         //detection of bootstrap breakpoints
         function isBreakpoint(alias) {
