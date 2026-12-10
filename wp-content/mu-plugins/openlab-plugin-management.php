@@ -27,7 +27,6 @@ function openlab_get_hidden_plugins() {
 		'bbpress/bbpress.php',
 		'block-navigation/block-navigation.php', // #3623
 		'blog2social/blog2social.php',
-		'bookly-responsive-appointment-booking-tool/main.php',
 		'bp-avatar-on-register/bp-avatar-on-register.php', // #3483
 		'bp-avatar-on-upload/bp-avatar-on-upload.php',
 		'bp-customizable-group-categories/bp-customizable-group-categories.php',
