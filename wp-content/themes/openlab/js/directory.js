@@ -62,11 +62,14 @@
 				var $el = $( '#' + sidebarFilterId );
 				var $elLabel = $( 'label[for="' + sidebarFilterId + '"]' );
 
+				// The mobile drawer's copy of the form prefixes its IDs with 'drawer-'.
+				var baseFilterId = sidebarFilterId.replace( /^drawer-/, '' );
+
 				// Everything is enabled by default.
 				$el.prop( 'disabled', false ).removeClass( 'disabled-checkbox' );
 				$elLabel.removeClass( 'disabled-label' );
 
-				if ( -1 !== disabledFilters.indexOf( sidebarFilterId ) ) {
+				if ( -1 !== disabledFilters.indexOf( baseFilterId ) ) {
 					$el.prop( 'disabled', true ).addClass( 'disabled-checkbox' );
 					$elLabel.addClass( 'disabled-label' );
 				}

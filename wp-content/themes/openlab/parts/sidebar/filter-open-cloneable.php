@@ -27,16 +27,16 @@ if ( ! $show_cloneable && ! $show_open ) {
 	<div class="form-group">
 		<?php if ( $show_open ) : ?>
 			<div class="sidebar-filter-checkbox">
-				<label for="checkbox-is-open">
-					<input type="checkbox" name="is_open" id="checkbox-is-open" <?php checked( $is_open ); ?> value="1" /> <?php esc_html_e( 'Open', 'openlab-theme' ); ?>
+				<label for="<?php echo esc_attr( openlab_directory_filter_id( 'checkbox-is-open' ) ); ?>">
+					<input type="checkbox" name="is_open" id="<?php echo esc_attr( openlab_directory_filter_id( 'checkbox-is-open' ) ); ?>" <?php checked( $is_open ); ?> value="1" /> <?php esc_html_e( 'Open', 'openlab-theme' ); ?>
 				</label>
 			</div>
 		<?php endif; ?>
 
 		<?php if ( $show_cloneable ) : ?>
 			<div class="sidebar-filter-checkbox">
-				<label for="checkbox-is-cloneable">
-					<input type="checkbox" name="is_cloneable" id="checkbox-is-cloneable" <?php checked( $is_cloneable ); ?> value="1" /> <?php esc_html_e( 'Cloneable', 'openlab-theme' ); ?>
+				<label for="<?php echo esc_attr( openlab_directory_filter_id( 'checkbox-is-cloneable' ) ); ?>">
+					<input type="checkbox" name="is_cloneable" id="<?php echo esc_attr( openlab_directory_filter_id( 'checkbox-is-cloneable' ) ); ?>" <?php checked( $is_cloneable ); ?> value="1" /> <?php esc_html_e( 'Cloneable', 'openlab-theme' ); ?>
 				</label>
 			</div>
 		<?php endif; ?>

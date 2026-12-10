@@ -531,12 +531,20 @@ OpenLab.utility = (function ($) {
 				}
 			);
 
-			// Initial update
-			OpenLab.utility.updateAcademicUnitFilters( null );
+			// Initial update. Directory pages print the filter form twice (sidebar
+			// and mobile drawer), so each form is updated on its own.
+			$( '.academic-unit-type-select' ).closest( 'form' ).each(
+				function() {
+					OpenLab.utility.updateAcademicUnitFilters( null, this );
+				}
+			);
 		},
 
-		updateAcademicUnitFilters: function( changedSelect ) {
+		updateAcademicUnitFilters: function( changedSelect, form ) {
 			var selectedSlugs  = [];
+
+			// Only touch the selects in the form being changed.
+			var $form = changedSelect ? $( changedSelect ).closest( 'form' ) : $( form );
 
 			// Helper function to check if a value represents "no selection"
 			// Both empty string and "all" are treated as no selection
@@ -546,8 +554,8 @@ OpenLab.utility = (function ($) {
 
 			// Determine mutual exclusion based on which select changed
 			var excludeUnitType = '';
-			var $schoolSelect = $( '#school-select' );
-			var $officeSelect = $( '#office-select' );
+			var $schoolSelect = $form.find( 'select[data-unittype="school"]' );
+			var $officeSelect = $form.find( 'select[data-unittype="office"]' );
 
 			// topLevelChanged is true only on user-initiated changes to a school/office selector,
 			// never on the initial page-load call (changedSelect === null). This prevents the
@@ -589,7 +597,7 @@ OpenLab.utility = (function ($) {
 
 			// Build selectedSlugs from the selected units (excluding the disabled type)
 			// Note: both empty string and "all" are treated as "no selection" and don't add to filter
-			var $selectedUnits = $( '.academic-unit:selected' );
+			var $selectedUnits = $form.find( '.academic-unit:selected' );
 			$selectedUnits.each(
 				function( k, v ) {
 					// Skip empty values and "all" - they mean "no filter"
@@ -610,11 +618,12 @@ OpenLab.utility = (function ($) {
 			);
 
 			// Rebuild options for each academic unit selector based on selected parents
-			var $academicUnitSelectors = $( '.academic-unit-type-select select' );
+			var $academicUnitSelectors = $form.find( '.academic-unit-type-select select' );
 			$academicUnitSelectors.each(
 				function( k, v ) {
 					var $select = $( v );
 					var selectId = $select.attr( 'id' );
+					var isDepartmentSelect = 'department' === $select.data( 'unittype' );
 					var currentValue = $select.val();
 
 					// Get the full list of options for this select from memory
@@ -624,17 +633,13 @@ OpenLab.utility = (function ($) {
 						return;
 					}
 
-					// Clear current options
-					$select.empty();
-
 					// If this is the department select and a top-level selection changed, reset its value
-					var shouldResetSelection = false;
-					if ( selectId === 'department-select' && topLevelChanged ) {
-						shouldResetSelection = true;
+					if ( isDepartmentSelect && topLevelChanged ) {
 						currentValue = ''; // Reset to empty selection
 					}
 
-					// Rebuild options based on parent selection
+					// Work out which options belong in the select, based on parent selection
+					var includedOptions = [];
 					var hasEnabledOptions = false;
 					$.each(
 						fullOptions,
@@ -660,6 +665,33 @@ OpenLab.utility = (function ($) {
 							}
 
 							if ( shouldInclude ) {
+								includedOptions.push( optionData );
+
+								var optionClasses = optionData.classes || '';
+								if ( optionClasses.indexOf( 'academic-unit-nonempty' ) !== -1 ) {
+									hasEnabledOptions = true;
+								}
+							}
+						}
+					);
+
+					// Leave the options alone when they wouldn't change. Removing the
+					// options of the select that was just changed makes VoiceOver on iOS
+					// lose its place and jump to the top of the page.
+					var currentOptionValues = $select.find( 'option' ).map( function() { return this.value; } ).get();
+					var includedOptionValues = $.map( includedOptions, function( optionData ) { return optionData.value; } );
+
+					if ( currentOptionValues.join( '\n' ) === includedOptionValues.join( '\n' ) ) {
+						if ( currentValue !== $select.val() ) {
+							$select.val( currentValue );
+						}
+					} else {
+						// Clear current options
+						$select.empty();
+
+						$.each(
+							includedOptions,
+							function( idx, optionData ) {
 								var $option = $( '<option></option>' )
 									.val( optionData.value )
 									.text( optionData.text )
@@ -673,18 +705,13 @@ OpenLab.utility = (function ($) {
 								}
 
 								$select.append( $option );
-
-								var optionClasses = optionData.classes || '';
-								if ( optionClasses.indexOf( 'academic-unit-nonempty' ) !== -1 ) {
-									hasEnabledOptions = true;
-								}
 							}
-						}
-					);
+						);
+					}
 
 					// Only disable Department select if it has no enabled options
 					// School and Office selects are controlled by mutual exclusion logic
-					if ( selectId === 'department-select' ) {
+					if ( isDepartmentSelect ) {
 						if ( ! hasEnabledOptions ) {
 							$select.prop( 'disabled', true );
 						} else {

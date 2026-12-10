@@ -73,9 +73,9 @@ if ( 'school' === $url_param && 'all' !== $current_unit ) {
 
 ?>
 
-<div class="sidebar-filter styled-select academic-unit-type-select" id="academic-unit-type-select-<?php echo esc_attr( $url_param ); ?>">
-	<label for="<?php echo esc_attr( $url_param ); ?>-select" class="sr-only"><?php echo esc_html( $label ); ?></label>
-	<select name="<?php echo esc_attr( $url_param ); ?>" class="last-select" id="<?php echo esc_attr( $url_param ); ?>-select" data-unittype="<?php echo esc_attr( $url_param ); ?>">
+<div class="sidebar-filter styled-select academic-unit-type-select" id="<?php echo esc_attr( openlab_directory_filter_id( 'academic-unit-type-select-' . $url_param ) ); ?>">
+	<label for="<?php echo esc_attr( openlab_directory_filter_id( $url_param . '-select' ) ); ?>" class="sr-only"><?php echo esc_html( $label ); ?></label>
+	<select name="<?php echo esc_attr( $url_param ); ?>" class="last-select" id="<?php echo esc_attr( openlab_directory_filter_id( $url_param . '-select' ) ); ?>" data-unittype="<?php echo esc_attr( $url_param ); ?>">
 
 		<option class="academic-unit" value="" data-academic-unit-type="<?php echo esc_attr( $url_param ); ?>" data-parent="" <?php selected( '', $current_unit ) ?>><?php echo esc_html( $label ); ?></option>
 		<option class="academic-unit" value="all" data-parent="" data-academic-unit-type="<?php echo esc_attr( $url_param ); ?>" <?php selected( 'all', $current_unit ) ?>><?php echo esc_html( $all_name ); ?></option>

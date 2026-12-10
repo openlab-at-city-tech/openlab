@@ -35,17 +35,17 @@ if ( bp_is_members_directory() ) {
 <h2 class="sidebar-title"><?php echo $sidebar_title; ?></h2>
 <div class="sidebar-block">
     <div class="filter">
-        <form id="group_seq_form" name="group_seq_form" action="#" method="get">
+        <form id="<?php echo esc_attr( openlab_directory_filter_id( 'group_seq_form' ) ); ?>" name="group_seq_form" action="#" method="get">
 			<?php get_template_part( 'parts/sidebar/filter-search' ); ?>
 
-            <div id="sidebarCustomSelect" class="styled-select-parent">
+            <div id="<?php echo esc_attr( openlab_directory_filter_id( 'sidebarCustomSelect' ) ); ?>" class="styled-select-parent">
 				<p>Narrow down your results using some of the filters below.</p>
 
 				<?php if ( $is_search ) : ?>
 					<?php get_template_part( 'parts/sidebar/filter-group-type' ); ?>
 				<?php endif; ?>
 
-				<div class="styled-select" id="schoolSelect">
+				<div class="styled-select" id="<?php echo esc_attr( openlab_directory_filter_id( 'schoolSelect' ) ); ?>">
 					<?php
 					set_query_var( 'academic_unit_type', 'school' );
 					get_template_part( 'parts/sidebar/filter-academic-unit' );
@@ -53,7 +53,7 @@ if ( bp_is_members_directory() ) {
 				</div>
 
 				<?php if ( 'course' !== $group_type ) : ?>
-					<div class="styled-select" id="officeSelect">
+					<div class="styled-select" id="<?php echo esc_attr( openlab_directory_filter_id( 'officeSelect' ) ); ?>">
 						<?php
 						set_query_var( 'academic_unit_type', 'office' );
 						get_template_part( 'parts/sidebar/filter-academic-unit' );
@@ -61,7 +61,7 @@ if ( bp_is_members_directory() ) {
 					</div>
 				<?php endif; ?>
 
-				<div class="styled-select" id="departmentSelect">
+				<div class="styled-select" id="<?php echo esc_attr( openlab_directory_filter_id( 'departmentSelect' ) ); ?>">
 					<?php
 					set_query_var( 'academic_unit_type', 'department' );
 					get_template_part( 'parts/sidebar/filter-academic-unit' );
