@@ -330,6 +330,13 @@ function openlab_jetpack_module_management( $modules ) {
 }
 add_filter( 'jetpack_get_available_modules', 'openlab_jetpack_module_management' );
 
+/*
+ * Keep Jetpack's abilities for AI agents unregistered.
+ *
+ * Jetpack Forms registers its abilities without this check.
+ */
+add_filter( 'jetpack_wp_abilities_enabled', '__return_false' );
+
 /**
  * Remove Jetpack adminbar hooks that cause styling and functionality conflicts
  * Hooks into wp_head to maximize hook coverage
