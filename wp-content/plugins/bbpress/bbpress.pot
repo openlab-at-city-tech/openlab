@@ -2,37 +2,38 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: bbPress 2.6.23\n"
-"Report-Msgid-Bugs-To: https://bbpress.trac.wordpress.org\n"
-"Last-Translator: JOHN JAMES JACOBY <jjj@bbpress.org>\n"
-"Language-Team: ENGLISH <jjj@bbpress.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T18:25:35+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: ENGLISH <jjj@bbpress.org>\n"
+"Last-Translator: JOHN JAMES JACOBY <jjj@bbpress.org>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-15T10:15:45+00:00\n"
+"Project-Id-Version: bbPress 2.6.24\n"
+"Report-Msgid-Bugs-To: https://bbpress.trac.wordpress.org\n"
 "X-Domain: bbpress\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: bbpress.php
+#: bbpress.php:15
 #: includes/admin/icons.php:55
 msgid "bbPress"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: bbpress.php
+#: bbpress.php:16
+#: bbpress.php:19
 msgid "https://bbpress.org"
 msgstr ""
 
 #. Description of the plugin
-#: bbpress.php
+#: bbpress.php:17
 msgid "bbPress is forum software with a twist from the creators of WordPress."
 msgstr ""
 
 #. Author of the plugin
-#: bbpress.php
+#: bbpress.php:18
 msgid "The bbPress Contributors"
 msgstr ""
 
@@ -269,7 +270,6 @@ msgid "Evergreen"
 msgstr ""
 
 #. translators: 1: Reply ID, 2: Reply title
-#. translators: 1: Topic ID, 2: Topic title
 #: includes/admin/classes/class-bbp-admin.php:986
 #: includes/admin/classes/class-bbp-admin.php:1066
 #: includes/common/classes.php:496
@@ -793,7 +793,6 @@ msgstr ""
 msgid "Trash"
 msgstr ""
 
-#. translators: %s: Topic title
 #: includes/admin/classes/class-bbp-topic-replies-list-table.php:149
 #: includes/admin/replies.php:930
 #: includes/admin/topics.php:1117
@@ -1029,25 +1028,21 @@ msgstr ""
 msgid "You do not have permission to do that."
 msgstr ""
 
-#. translators: %1$s: Forum title
 #: includes/admin/forums.php:481
 #, php-format
 msgid "There was a problem opening the forum \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Forum title
 #: includes/admin/forums.php:483
 #, php-format
 msgid "Forum \"%1$s\" successfully opened."
 msgstr ""
 
-#. translators: %1$s: Forum title
 #: includes/admin/forums.php:489
 #, php-format
 msgid "There was a problem closing the forum \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Forum title
 #: includes/admin/forums.php:491
 #, php-format
 msgid "Forum \"%1$s\" successfully closed."
@@ -1127,7 +1122,6 @@ msgstr ""
 msgid "Custom field deleted."
 msgstr ""
 
-#. translators: %s: Date and time of the revision
 #: includes/admin/forums.php:790
 #, php-format
 msgid "Forum restored to revision from %s"
@@ -1544,7 +1538,6 @@ msgstr[1] ""
 msgid "1 reply not updated, somebody is editing it."
 msgstr ""
 
-#. translators: %s: Number of replies
 #: includes/admin/replies.php:275
 #, php-format
 msgid "%s reply not updated, somebody is editing it."
@@ -1584,49 +1577,41 @@ msgstr ""
 msgid "The reply was not found."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:672
 #, php-format
 msgid "There was a problem marking the reply \"%1$s\" as spam."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:674
 #, php-format
 msgid "Reply \"%1$s\" successfully marked as spam."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:680
 #, php-format
 msgid "There was a problem unmarking the reply \"%1$s\" as spam."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:682
 #, php-format
 msgid "Reply \"%1$s\" successfully unmarked as spam."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:688
 #, php-format
 msgid "There was a problem approving the reply \"%1$s\"."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:690
 #, php-format
 msgid "Reply \"%1$s\" successfully approved."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:696
 #, php-format
 msgid "There was a problem unapproving the reply \"%1$s\"."
 msgstr ""
 
-#. translators: %s: Reply title
 #: includes/admin/replies.php:698
 #, php-format
 msgid "Reply \"%1$s\" successfully unapproved."
@@ -1736,7 +1721,6 @@ msgstr ""
 msgid "View topic"
 msgstr ""
 
-#. translators: %s: Date and time of the revision
 #: includes/admin/replies.php:1138
 #, php-format
 msgid "Reply restored to revision from %s"
@@ -2339,7 +2323,6 @@ msgstr ""
 msgid "Passwords remain encrypted, and are converted as individual users log in."
 msgstr ""
 
-#. translators: %s: Current step number
 #: includes/admin/settings.php:1963
 #, php-format
 msgid "Up next: step %s"
@@ -2353,7 +2336,6 @@ msgstr ""
 msgid "Resume"
 msgstr ""
 
-#. translators: 1: Current step number, 2: Total number of steps
 #: includes/admin/settings.php:1974
 #, php-format
 msgid "Previously stopped at step %1$d of %2$d"
@@ -3668,7 +3650,6 @@ msgstr[1] ""
 msgid "1 topic not updated, somebody is editing it."
 msgstr ""
 
-#. translators: %s: Number of topics
 #: includes/admin/topics.php:280
 #, php-format
 msgid "%s topic not updated, somebody is editing it."
@@ -3696,109 +3677,91 @@ msgstr ""
 msgid "The topic was not found."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:828
 #, php-format
 msgid "There was a problem opening the topic \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:830
 #, php-format
 msgid "Topic \"%1$s\" successfully opened."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:836
 #, php-format
 msgid "There was a problem closing the topic \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:838
 #, php-format
 msgid "Topic \"%1$s\" successfully closed."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:844
 #, php-format
 msgid "There was a problem sticking the topic \"%1$s\" to front."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:846
 #, php-format
 msgid "Topic \"%1$s\" successfully stuck to front."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:852
 #, php-format
 msgid "There was a problem sticking the topic \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:854
 #, php-format
 msgid "Topic \"%1$s\" successfully stuck."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:860
 #, php-format
 msgid "There was a problem unsticking the topic \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:862
 #, php-format
 msgid "Topic \"%1$s\" successfully unstuck."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:868
 #, php-format
 msgid "There was a problem marking the topic \"%1$s\" as spam."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:870
 #, php-format
 msgid "Topic \"%1$s\" successfully marked as spam."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:876
 #, php-format
 msgid "There was a problem unmarking the topic \"%1$s\" as spam."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:878
 #, php-format
 msgid "Topic \"%1$s\" successfully unmarked as spam."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:884
 #, php-format
 msgid "There was a problem approving the topic \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:886
 #, php-format
 msgid "Topic \"%1$s\" successfully approved."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:892
 #, php-format
 msgid "There was a problem unapproving the topic \"%1$s\"."
 msgstr ""
 
-#. translators: %1$s: Topic title
 #: includes/admin/topics.php:894
 #, php-format
 msgid "Topic \"%1$s\" successfully unapproved."
@@ -3891,7 +3854,6 @@ msgstr ""
 msgid "Topic updated."
 msgstr ""
 
-#. translators: %s: Date and time of the revision
 #: includes/admin/topics.php:1366
 #, php-format
 msgid "Topic restored to revision from %s"
@@ -4077,7 +4039,7 @@ msgid "<strong>Error</strong>: Invalid email address."
 msgstr ""
 
 #. translators: %s: Reply URL
-#: includes/common/functions.php:2137
+#: includes/common/functions.php:2282
 #, php-format
 msgid ""
 "A new reply was posted in a password-protected discussion.\n"
@@ -4092,7 +4054,7 @@ msgid ""
 msgstr ""
 
 #. translators: 1: Reply author name, 2: Reply content, 3: Reply URL
-#: includes/common/functions.php:2159
+#: includes/common/functions.php:2304
 #, php-format
 msgid ""
 "%1$s wrote:\n"
@@ -4109,7 +4071,7 @@ msgid ""
 msgstr ""
 
 #. translators: %s: Topic URL
-#: includes/common/functions.php:2346
+#: includes/common/functions.php:2465
 #, php-format
 msgid ""
 "A new topic was posted in a password-protected discussion.\n"
@@ -4124,7 +4086,7 @@ msgid ""
 msgstr ""
 
 #. translators: 1: Topic author name, 2: Topic content, 3: Topic URL
-#: includes/common/functions.php:2368
+#: includes/common/functions.php:2487
 #, php-format
 msgid ""
 "%1$s wrote:\n"
@@ -5087,7 +5049,6 @@ msgid_plural "%s replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link, 2: Replies text, 3: Last update time, 4: Author link
 #: includes/forums/template.php:2279
 #, php-format
 msgid "This category has %1$s, %2$s, and was last updated %3$s by %4$s."
@@ -5095,7 +5056,6 @@ msgid_plural "This category has %1$s, %2$s, and was last updated %3$s by %4$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link, 2: Replies text, 3: Last update time, 4: Author link
 #: includes/forums/template.php:2281
 #, php-format
 msgid "This forum has %1$s, %2$s, and was last updated %3$s by %4$s."
@@ -5103,7 +5063,6 @@ msgid_plural "This forum has %1$s, %2$s, and was last updated %3$s by %4$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link, 2: Last update time, 3: Author link
 #: includes/forums/template.php:2287
 #, php-format
 msgid "This category has %1$s, and was last updated %2$s by %3$s."
@@ -5111,7 +5070,6 @@ msgid_plural "This category has %1$s, and was last updated %2$s by %3$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link, 2: Last update time, 3: Author link
 #: includes/forums/template.php:2289
 #, php-format
 msgid "This forum has %1$s, and was last updated %2$s by %3$s."
@@ -5119,7 +5077,6 @@ msgid_plural "This forum has %1$s, and was last updated %2$s by %3$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link, 2: Replies text
 #: includes/forums/template.php:2296
 #, php-format
 msgid "This category has %1$s and %2$s."
@@ -5127,7 +5084,6 @@ msgid_plural "This category has %1$s and %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link, 2: Replies text
 #: includes/forums/template.php:2298
 #, php-format
 msgid "This forum has %1$s and %2$s."
@@ -5135,7 +5091,6 @@ msgid_plural "This forum has %1$s and %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link
 #: includes/forums/template.php:2304
 #, php-format
 msgid "This category has %1$s."
@@ -5143,7 +5098,6 @@ msgid_plural "This category has %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: Plural form is selected by topic count. 1: Topics link
 #: includes/forums/template.php:2306
 #, php-format
 msgid "This forum has %1$s."
@@ -5532,8 +5486,6 @@ msgstr ""
 msgid "This reply was modified %1$s by %2$s."
 msgstr ""
 
-#. translators: %s: Author's display name
-#. translators: %s: Author's name
 #: includes/replies/template.php:1279
 #: includes/topics/template.php:1501
 #: includes/users/template.php:2154
@@ -5541,8 +5493,6 @@ msgstr ""
 msgid "View %s's profile"
 msgstr ""
 
-#. translators: %s: Author's display name
-#. translators: %s: Author's name
 #: includes/replies/template.php:1281
 #: includes/topics/template.php:1503
 #: includes/users/template.php:2156
@@ -6480,7 +6430,6 @@ msgstr ""
 msgid "Now Editing &ldquo;%s&rdquo;"
 msgstr ""
 
-#. translators: %s: Forum title
 #: templates/default/bbpress/form-forum.php:41
 #, php-format
 msgid "Create New Forum in &ldquo;%s&rdquo;"
@@ -6804,7 +6753,6 @@ msgstr ""
 msgid "Are you sure you want to delete this tag? This is permanent and cannot be undone."
 msgstr ""
 
-#. translators: %s: Forum title
 #: templates/default/bbpress/form-topic.php:49
 #, php-format
 msgid "Create New Topic in &ldquo;%s&rdquo;"

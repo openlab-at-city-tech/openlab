@@ -5,7 +5,7 @@
  *
  * bbPress is forum software with a twist from the creators of WordPress.
  *
- * $Id: bbpress.php 8677 2026-12-01 18:14:06Z johnjamesjacoby $
+ * $Id: bbpress.php 8789 2026-12-15 10:15:13Z johnjamesjacoby $
  *
  * @package bbPress
  * @subpackage Main
@@ -23,8 +23,8 @@
  * Domain Path:       /languages/
  * Requires PHP:      7.2
  * Requires at least: 6.0
- * Tested up to:      7.1
- * Version:           2.6.23
+ * Tested up to:      7.2
+ * Version:           2.6.24
  */
 
 // Exit if accessed directly
@@ -224,7 +224,7 @@ final class bbPress {
 
 		/** Versions **********************************************************/
 
-		$this->version    = '2.6.23';
+		$this->version    = '2.6.24';
 		$this->db_version = '264';
 
 		/** Paths *************************************************************/
