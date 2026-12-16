@@ -17,7 +17,6 @@ function openlab_get_hidden_plugins() {
 		'achievements/achievements.php',
 		'admin-commenters-comments-count/admin-commenters-comments-count.php', // #3483
 		'advanced-excerpt/advanced-excerpt.php', // #3623
-		'ajax-thumbnail-rebuild/ajax-thumbnail-rebuild.php',
 		'ambrosite-nextprevious-post-link-plus/ambrosite-post-link-plus.php',
 		'an-gradebook/GradeBook.php',
 		'ari-fancy-lightbox/ari-fancy-lightbox.php',
