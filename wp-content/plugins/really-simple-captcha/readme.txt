@@ -4,10 +4,10 @@ Tags: captcha
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://contactform7.com/donate/
-Stable tag: 2.5
+Stable tag: 2.5.1
 Requires at least: 7.1
 Requires PHP: 8.3
-Tested up to: 7.1
+Tested up to: 7.2
 
 Really Simple CAPTCHA is a CAPTCHA module intended to be called from other plugins. It is originally created for my Contact Form 7 plugin.
 
@@ -92,15 +92,12 @@ If you have any further questions, please submit them [to the support forum](htt
 
 == Changelog ==
 
+= 2.5.1 =
+
+* Removes deprecated `imagedestroy()` calls.
+
 = 2.5 =
 
 * Bumps up the minimum required WordPress version to 7.1.
 * Bumps up the minimum required PHP version to 8.3.
 * Changes the author name to Rock Lobster Inc. (a Japan-based company that the original author, Takayuki Miyoshi, owns)
-
-= 2.4 =
-
-* Bumps up the minimum required WordPress version to 6.6.
-* Introduces the ReallySimpleCaptcha_Filesystem trait.
-* Uses SHA-256 as the hash algorithm.
-* Uses `wp_rand()` instead of `mt_rand()`.

@@ -7,14 +7,14 @@
  * Author URI: https://github.com/rocklobster-in/
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 2.5
+ * Version: 2.5.1
  * Requires at least: 7.1
  * Requires PHP: 8.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-define( 'REALLYSIMPLECAPTCHA_VERSION', '2.5' );
+define( 'REALLYSIMPLECAPTCHA_VERSION', '2.5.1' );
 
 require_once __DIR__ . '/includes/filesystem.php';
 
@@ -204,8 +204,6 @@ class ReallySimpleCaptcha {
 					$file = wp_normalize_path( path_join( $dir, $filename ) );
 					imagepng( $im, $file );
 			}
-
-			imagedestroy( $im );
 
 			$this->chmod( $file, $this->file_mode );
 		}
