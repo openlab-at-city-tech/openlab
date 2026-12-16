@@ -307,6 +307,39 @@ class Crash_Reporter extends Abstract_Module {
 	}
 
 	/**
+	 * Record a non-crash diagnostic event through the same store/flush
+	 * pipeline: aggregated by fingerprint and stored locally. Delivery
+	 * follows the stored reports' channels — the scheduled flush (requires
+	 * the logging consent) and the compact uninstall-feedback summary.
+	 *
+	 * @param Product $product    Product the event belongs to.
+	 * @param string  $event_type Event type, e.g. `update_verification_failed`.
+	 * @param string  $message    Event message; sanitized before storage, so it must not rely on carrying secrets.
+	 *
+	 * @return bool Whether the event was stored.
+	 */
+	public static function report_event( $product, $event_type, $message ) {
+		if ( ! apply_filters( $product->get_slug() . '_sdk_enable_crash_reporter', true ) ) {
+			return false;
+		}
+
+		$report = [
+			'type'            => 0,
+			'event_type'      => (string) $event_type,
+			'message'         => self::sanitize_text( $message, self::MAX_MESSAGE_LENGTH ),
+			'file'            => '',
+			'line'            => 0,
+			'trace'           => [],
+			'in_sdk'          => true,
+			'request_context' => self::request_context(),
+			'product_version' => $product->get_version(),
+			'sdk_version'     => self::get_sdk_version(),
+		];
+
+		return self::store_report( $product, $report );
+	}
+
+	/**
 	 * Store a sanitized report into the product crash option, aggregating by
 	 * fingerprint.
 	 *

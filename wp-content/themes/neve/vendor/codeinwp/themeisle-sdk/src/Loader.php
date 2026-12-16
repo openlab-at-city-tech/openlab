@@ -62,6 +62,7 @@ final class Loader {
 		'migrator',
 		'ai_connect',
 		'support_hub',
+		'update_verifier',
 	];
 	/**
 	 * Holds the labels for the modules.
@@ -83,6 +84,9 @@ final class Loader {
 			'notice_plugin' => '%1$sWarning:%2$s This plugin has not been tested with your current version of %1$s%3$s%2$s. Please update %3$s %4$s.',
 			'theme'         => 'theme',
 			'plugin'        => 'plugin',
+		],
+		'update_verifier'  => [
+			'blocked' => 'The %1$s v%2$s update package could not be verified against the ThemeIsle release catalog (%3$s). The update was aborted and no files were changed. Please try again later or contact support if the problem persists.',
 		],
 		'dashboard_widget' => [
 			'title'   => 'WordPress Guides/Tutorials',
