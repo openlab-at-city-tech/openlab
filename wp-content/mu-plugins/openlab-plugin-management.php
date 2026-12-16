@@ -58,7 +58,6 @@ function openlab_get_hidden_plugins() {
 		'enable-jquery-migrate-helper/enable-jquery-migrate-helper.php',
 		'enhanced-tooltipglossary/enhanced-tooltipglossary.php', // #3301
 		'enigma/enigma.php',
-		'ewww-image-optimizer/ewww-image-optimizer.php',
 		'featured-content-gallery/content-gallery.php',
 		'fix-simplepie-errors/_fix-simplepie-errors.php',
 		'google-document-embedder/gviewer.php',
