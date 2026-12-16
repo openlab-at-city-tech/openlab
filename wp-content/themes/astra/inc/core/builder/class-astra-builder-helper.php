@@ -779,6 +779,12 @@ final class Astra_Builder_Helper {
 					'section' => 'section-header-color-switcher',
 					'pro'     => true,
 				),
+				'accessibility'     => array(
+					'name'    => __( 'Accessibility', 'astra' ),
+					'icon'    => 'universal-access',
+					'section' => 'section-hb-accessibility',
+					'pro'     => true,
+				),
 			);
 
 			// Merge the additional items into the existing header desktop items.
@@ -951,6 +957,12 @@ final class Astra_Builder_Helper {
 					'name'    => __( 'Color Switcher', 'astra' ),
 					'icon'    => 'art',
 					'section' => 'section-header-color-switcher',
+					'pro'     => true,
+				),
+				'accessibility'     => array(
+					'name'    => __( 'Accessibility', 'astra' ),
+					'icon'    => 'universal-access',
+					'section' => 'section-hb-accessibility',
 					'pro'     => true,
 				),
 			);

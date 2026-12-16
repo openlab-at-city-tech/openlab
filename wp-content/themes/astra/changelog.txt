@@ -1,5 +1,10 @@
 *** Astra Changelog ***
 
+2026-12-16 - version 4.14.5
+* Fix: WooCommerce - Product videos added with the WooCommerce Product Gallery Videos feature now fit the product gallery instead of showing oversized and cropped.
+* Fix: WooCommerce - Quantity plus and minus buttons now work in WooCommerce Composite Products components after a product is deselected and selected again.
+* Fix: Abilities - Updating site title or tagline visibility with the update-site-title-logo ability no longer hides them on every device or logs PHP warnings.
+
 2026-12-08 - version 4.14.4
 * New: Breadcrumbs - SureRank is now available as a Breadcrumb Source in the Customizer when SureRank Pro's Breadcrumbs module is enabled, styled by Astra's controls.
 * Improvement: Accessibility - Decorative SVG icons like menu arrows, scroll to top, mobile toggle, cart and social icons now set aria-hidden on the svg, so WAVE no longer flags missing alt text.
