@@ -174,7 +174,6 @@ function openlab_hide_plugins( $plugins ) {
 			'more-privacy-options/ds_wp3_private_blog.php',
 			'ol-portfolio/ol-portfolio.php',
 			'openlab-badges/openlab-badges.php',
-			'openlab-grade-comments/openlab-grade-comments.php',
 			'u-buddypress-forum-attachment/u-bp-forum-attachment.php',
 			'wds-citytech/wds-citytech.php',
 		);
