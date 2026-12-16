@@ -95,6 +95,7 @@ mappress-map.mapp-layout {
 .mapp-canvas-panel {
 	flex: 1;
 	height: 100%;
+	isolation: isolate;			/* Markers set their own z-index (10000 when highlighted): keep it inside the map, under the list in mini view */
 	margin: 0px;
 	overflow: hidden !important;
 	padding: 0px !important;
@@ -114,6 +115,34 @@ mappress-map.mapp-layout {
 	max-width: none !important;            /* themes cap img width, which collapses the Street View pegman sprite */
 	padding: 0 !important;                /* 2011 pads img tags, which interferes with map markers and tiles */
 	visibility: inherit !important;
+}
+
+/* Themes style every button (padding, size, background), which hides the MapLibre GL / Mapbox GL control icons.
+   The background is !important: a theme's :not() chain (Twenty Twenty-One) outranks any plain selector */
+.mapp-canvas .maplibregl-ctrl-group button:not(:disabled):hover, .mapp-canvas .mapboxgl-ctrl-group button:not(:disabled):hover {
+	background-color: rgb(0 0 0 / 5%) !important;
+}
+
+.mapp-canvas .maplibregl-ctrl-group button, .mapp-canvas .mapboxgl-ctrl-group button {
+	background-color: transparent !important;
+	box-shadow: none;
+	height: 29px;
+	margin: 0;
+	min-height: 0;
+	min-width: 0;
+	padding: 0;
+	width: 29px;
+}
+
+.mapp-canvas .mapboxgl-ctrl-attrib-button {
+	background-color: rgb(255 255 255 / 50%) !important;
+	box-shadow: none;
+	height: 24px;
+	margin: 0;
+	min-height: 0;
+	min-width: 0;
+	padding: 0;
+	width: 24px;
 }
 
 .leaflet-container .leaflet-control-attribution, .leaflet-container .leaflet-control-attribution * {
@@ -370,12 +399,26 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 	display: flex;
 	flex: 1;
 	flex-direction: column; 
+	min-width: 0;
 }
 
+/* First line: the icon and the title.  Anything else the template prints goes underneath, at full width */
 .mapp-list .mapp-info .mapp-template {
+	align-content: center;
 	align-items: center;
 	display: flex;
 	flex: 1;
+	flex-wrap: wrap;
+}
+
+.mapp-list .mapp-info .mapp-template > .mapp-title {
+	flex: 1;
+	min-width: 0;
+}
+
+.mapp-list .mapp-info .mapp-template > *:not(.mapp-icon):not(.mapp-title):not(.mapp-dir):not(.mapp-distance) {
+	flex: 0 0 100%;
+	margin-top: 6px;
 }
 
 .mapp-list .mapp-title {
@@ -384,9 +427,9 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 
 .mapp-list .mapp-item .mapp-icon {
 	border: none;                   /* 2011 */
-	max-width: 32px !important; 	/* 2012 tries to override */
-	max-height: 32px;
-	margin: 0 5px;
+	max-width: 24px !important; 	/* 2012 tries to override */
+	max-height: 24px;
+	margin: 0 8px 0 0;
 	padding: 0;                     /* 2011 */
 }
 
@@ -397,11 +440,66 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 	padding: 10px;
 }
 
-/* Make directions look like a link */
+/* Last line of a list item: directions and distance, when their settings are on */
+.mapp-list .mapp-item-toolbar {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	margin-top: 6px;
+}
+
+/* Directions: quiet until pointed at */
 .mapp-list .mapp-dir {
-	color: #4272db;
+	align-items: center;
+	color: #767676;
 	cursor: pointer;
+	display: inline-flex;
+	font-size: 13px;
+	gap: 4px;
+	padding: 3px 0;
 	white-space: nowrap;
+}
+
+.mapp-list .mapp-dir:hover, .mapp-list .mapp-dir:focus-visible {
+	color: #4272db;
+}
+
+/*
+	Directions link, in lists and popups: underlined when pointed at, darker while it's pressed.
+	No box around it after a click (themes add one); the keyboard still gets it
+*/
+.mapp-list .mapp-dir:hover, .mapp-iw .mapp-dir:hover {
+	text-decoration: underline;
+}
+
+.mapp-list .mapp-dir:active, .mapp-iw .mapp-dir:active {
+	color: #24479a;
+}
+
+.mapp-list .mapp-dir:focus:not(:focus-visible), .mapp-iw .mapp-dir:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.mapp-list .mapp-dir:focus-visible, .mapp-iw .mapp-dir:focus-visible {
+	border-radius: 2px;
+	outline: 2px solid #4272db;
+	outline-offset: 2px;
+}
+
+/* The drawing and the text take the link's colour (.mapp-layout * sets black on every element) */
+.mapp-list .mapp-dir svg, .mapp-list .mapp-dir svg * {
+	color: inherit;
+}
+
+/* Distance from the last search */
+.mapp-list .mapp-distance {
+	color: #767676;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.mapp-list .mapp-item-toolbar .mapp-distance {
+	margin-left: auto;
 }
 
 /*
@@ -871,10 +969,17 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 
 /* Make directions look like a link */
 .mapp-iw .mapp-dir {
+	align-items: center;
 	color: #4272db;
 	cursor: pointer;
+	display: inline-flex;
+	gap: 4px;
 	padding-top: 10px;
 	white-space: nowrap;
+}
+
+.mapp-iw .mapp-dir svg, .mapp-iw .mapp-dir svg * {
+	color: inherit;
 }
 
 /* Workarounds for IE, which doesn't like flex */
@@ -890,6 +995,39 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 /* Data table */
 .mapp-iw .mapp-table {
 	margin-top: 10px;
+}
+
+/* Opening hours in a list: one line for today, which opens to show the week */
+.mapp-hours-details > summary {
+	cursor: pointer;
+}
+
+.mapp-hours-details > summary:hover {
+	color: #4272db;
+}
+
+/* No box around the line after a click (themes add one); the keyboard still gets it */
+.mapp-hours-details > summary:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.mapp-hours-details[open] > summary {
+	margin-bottom: 4px;
+}
+
+/* Opening hours field: a line for each group of days.  Times that don't fit wrap under the times, not under the days */
+.mapp-hours-line {
+	display: flex;
+	gap: 8px;
+}
+
+.mapp-hours-days {
+	flex: 0 0 auto;
+	min-width: 70px;
+}
+
+.mapp-hours-times {
+	flex: 1;
 }
 
 .mapp-iw .mapp-label {
@@ -985,6 +1123,46 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 }
 
 /*
+	Narrow maps (mini view): a picture beside the text leaves the text too little room, so it goes on top,
+	and each data field's label goes above its value
+*/
+.mapp-mini .mapp-iw.mapp-thumb-left, .mapp-mini .mapp-iw.mapp-thumb-right {
+	flex-direction: column;
+}
+
+.mapp-mini .mapp-iw.mapp-has-thumb {
+	min-width: 240px;
+}
+
+.mapp-mini .mapp-iw.mapp-has-thumb .mapp-thumbnail {
+	height: 100px !important;
+	width: 100% !important;
+}
+
+/* A narrow map is usually a short one too: let the popup use more of its height */
+.mapp-mini .mapp-ib-wrapper {
+	max-height: 80%;
+}
+
+.mapp-mini .mapp-iw.mapp-has-thumb .mapp-thumbnail img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.mapp-mini .mapp-iw .mapp-body {
+	overflow-x: hidden;
+}
+
+.mapp-mini .mapp-iw .mapp-table, .mapp-mini .mapp-iw .mapp-table .mapp-row, .mapp-mini .mapp-iw .mapp-table .mapp-label, .mapp-mini .mapp-iw .mapp-table .mapp-cell {
+	display: block;
+}
+
+.mapp-mini .mapp-iw .mapp-table .mapp-cell {
+	padding: 0 0 6px 0;
+}
+
+/*
 	-----------------------------------------------------------------------------------
 	List thumbnail styles.  Thumbnail is prepended before item content.
 	-----------------------------------------------------------------------------------
@@ -1027,6 +1205,7 @@ a.leaflet-control-zoom-in, .leaflet-control-zoom-out {
 	width: 100px !important;
 	margin-left: 10px;
 }
+
 
 
 
@@ -1924,4 +2103,155 @@ img.mapp-icon, .mapp-icon img {
 	position: absolute;
 	top: 100%;
 	z-index: 10000;
+}
+/*
+	-----------------------------------------------------------------------------------
+	User-submitted locations
+	-----------------------------------------------------------------------------------
+*/
+.mapp-ul-add {
+	border-radius: 3px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+	left: 10px;
+	position: absolute;
+	top: 10px;
+	z-index: 1000;
+}
+
+.mapp-ul-disabled {
+	opacity: 0.5;
+}
+
+.mapp-ul-bar .mapp-ul-error {
+	flex: 1 1 100%;
+}
+
+.mapp-ul-bar {
+	align-items: center;
+	background: white;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	left: 10px;
+	padding: 8px;
+	position: absolute;
+	right: 10px;
+	top: 10px;
+	z-index: 1000;
+}
+
+.mapp-ul-hint {
+	flex: 1 1 100%;
+	font-size: 14px;
+}
+
+.mapp-ul-search {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+.mapp-ul-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mapp-ul-buttons button, .mapp-ul-add, .mapp-ul-done button {
+	border-radius: 3px;
+	font-size: 14px;
+	padding: 8px 12px;
+}
+
+.mapp-ul-done span {
+	flex: 1;
+	font-size: 14px;
+}
+
+.mapp-ul-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: min(360px, 70vw);
+	padding: 0 20px 20px 20px;
+}
+
+.mapp-ul-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.mapp-ul-label {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mapp-ul-field input[type="text"], .mapp-ul-field input[type="url"], .mapp-ul-field input[type="email"], .mapp-ul-field textarea, .mapp-ul-field select {
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	box-sizing: border-box;
+	font-size: 16px;			/* 16px stops phones zooming in on focus */
+	padding: 8px;
+	width: 100%;
+}
+
+.mapp-ul-help {
+	color: #555;
+	font-size: 13px;
+	margin-top: -8px;
+}
+
+.mapp-ul-consent {
+	align-items: flex-start;
+	display: flex;
+	font-size: 14px;
+	gap: 8px;
+}
+
+.mapp-ul-error {
+	color: #b32d2e;
+	font-size: 14px;
+}
+
+.mapp-ul-form .mapp-ul-buttons {
+	justify-content: flex-end;
+}
+
+/* Trap field for bots: off-screen, not display:none, which some bots skip */
+.mapp-ul-trap {
+	height: 1px;
+	left: -9999px;
+	opacity: 0;
+	position: absolute;
+	width: 1px;
+}
+
+/* Extra controls inside the search box (the map editor's upload button).  They sit at the far right, and the search
+   button moves left to stay next to the text it searches for */
+.mapp-autocomplete-buttons {
+	align-items: center;
+	display: flex;
+	height: 100%;
+	position: absolute;
+	right: 6px;
+}
+
+.mapp-autocomplete-buttons + .mapp-autocomplete-button {
+	right: 46px;
+}
+
+.mapp-edit-upload {
+	align-items: center;
+	background: none;
+	border: none;
+	color: black;
+	cursor: pointer;
+	display: flex;
+	height: 100%;
+	padding: 0 4px;
+}
+
+.mapp-edit-upload:hover, .mapp-edit-upload:focus-visible {
+	color: #1a73e8;
 }

@@ -193,6 +193,28 @@
 	top: 45%;
 }
 
+.mapp-pick-message .components-button {
+	margin-top: 15px;
+}
+
+/* Tips in the map editor's sidebar, for a map with no markers yet */
+.mapp-edit-tips {
+	background-color: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 4px;
+	margin: 12px;
+	padding: 10px 12px;
+}
+
+.mapp-edit-tips ul {
+	list-style: disc;
+	margin: 6px 0 0 18px;
+}
+
+.mapp-edit-tips li {
+	margin-bottom: 4px;
+}
+
 /* In post editor, right margin adds some room for scrollbar in modal to avoid accidental clicks outside */
 .mapp-pick-list {
 	flex: 1;
@@ -820,6 +842,65 @@ button.mapp-query-refresh {
 
 .mapp-poi-latlng-refresh {
 	margin-top: 16px;
+}
+
+/* Data tab - opening hours field */
+.mapp-hours {
+	margin-bottom: 15px;
+}
+
+.mapp-hours-label {
+	font-weight: 600;
+	margin-bottom: 5px;
+}
+
+.mapp-hours-day {
+	align-items: flex-start;
+	border-top: 1px solid #e0e0e0;
+	display: flex;
+	gap: 10px;
+	padding: 6px 0;
+}
+
+.mapp-hours-name {
+	align-items: center;
+	display: flex;
+	flex: 0 0 96px;
+	gap: 6px;
+	min-height: 30px;
+}
+
+.mapp-hours-periods {
+	flex: 1;
+}
+
+.mapp-hours-period {
+	align-items: center;
+	display: flex;
+	gap: 4px;
+	margin-bottom: 4px;
+}
+
+.mapp-hours-period input[type="time"] {
+	min-width: 0;
+	padding: 0 8px;
+	width: 108px;
+}
+
+.mapp-hours-period .components-button {
+	height: 24px;
+	min-width: 24px;
+	padding: 0;
+}
+
+.mapp-hours-closed {
+	color: gray;
+	line-height: 30px;
+}
+
+.mapp-hours-actions {
+	display: flex;
+	gap: 12px;
 }
 
 /* Data tab - data fields */
@@ -2412,6 +2493,10 @@ button.mapp-icons-edit-set-color {
 	margin: 5px 0;
 }
 
+.mapp-style-edit-id {
+	margin: 5px 0;
+}
+
 .mapp-style-edit-label {
 	margin-bottom: 5px;
 }
@@ -3163,4 +3248,35 @@ a.mapp-deactivate-help {
 .mapp-drawing-tool.mapp-active {
 	background-color: #e8f0fe;
 	color: #1a73e8;
+}
+
+/* Import page: copy maps from another site, import from WP Go Maps */
+.mapp-copy-page, .mapp-import-page ~ .mapp-wpgm-page {
+	margin: 20px 20px 0 2px;
+	max-width: 900px;
+}
+
+/* Import page in the free version */
+.mapp-import-teaser {
+	max-width: 900px;
+}
+
+.mapp-import-teaser h2 {
+	margin-top: 30px;
+}
+
+.mapp-import-pro {
+	background: #fcf0e6;
+	border-radius: 3px;
+	color: #8a3c00;
+	font-size: 11px;
+	font-weight: 700;
+	margin-left: 8px;
+	padding: 1px 6px;
+	vertical-align: middle;
+}
+
+.mapp-copy-page .mapp-copy-ids {
+	margin-bottom: 20px;
+	max-width: 600px;
 }

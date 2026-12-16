@@ -5,7 +5,7 @@ Plugin URI: https://www.mappresspro.com
 Author URI: https://www.mappresspro.com
 Pro Update URI: https://www.mappresspro.com
 Description: MapPress makes it easy to add Google Maps and OpenStreetMap maps to WordPress
-Version: 2.98.2
+Version: 2.98.5
 Author: Chris Richardson
 Text Domain: mappress-google-maps-for-wordpress
 Thanks to all the translators and to Scott DeJonge for his wonderful icons
@@ -26,6 +26,8 @@ require_once dirname( __FILE__ ) . '/mappress_map.php';
 require_once dirname( __FILE__ ) . '/mappress_settings.php';
 include_once dirname( __FILE__ ) . '/mappress_template.php';
 include_once dirname( __FILE__ ) . '/mappress_wpml.php';
+include_once dirname( __FILE__ ) . '/mappress_wpgm.php';
+include_once dirname( __FILE__ ) . '/mappress_hours.php';
 
 // define('MAPPRESS_FREE', true) in wp-config.php runs a Pro install as the free version, for testing
 if (is_dir(dirname( __FILE__ ) . '/pro') && !(defined('MAPPRESS_FREE') && MAPPRESS_FREE)) {
@@ -34,16 +36,17 @@ if (is_dir(dirname( __FILE__ ) . '/pro') && !(defined('MAPPRESS_FREE') && MAPPRE
 	include_once dirname( __FILE__ ) . '/pro/mappress_geocoder.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_icons.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_import.php';
+	include_once dirname( __FILE__ ) . '/pro/mappress_copy.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_meta.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_query.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_updater.php';
+	include_once dirname( __FILE__ ) . '/pro/mappress_user_location.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_widget.php';
 	include_once dirname( __FILE__ ) . '/pro/mappress_widget_map.php';
-	include_once dirname( __FILE__ ) . '/pro/mappress_wpgm.php';
 }
 
 class Mappress {
-	const VERSION = '2.98.2';
+	const VERSION = '2.98.5';
 
 	static
 		$api,
@@ -135,9 +138,11 @@ class Mappress {
 		add_action('activate_' . self::$basename, array(__CLASS__, 'activate'), 10, 2);
 		add_action('admin_init', array(__CLASS__, 'admin_init'), 10, 2);
 		add_action('current_screen', array('Mappress_Settings', 'review_admin_notice'));
+		add_action('mappress_map_save', array('Mappress_Settings', 'review_map_save'));
 		add_action('current_screen', array('Mappress_Settings', 'translate_admin_notice'));
 		add_action('current_screen', array('Mappress_Settings', 'engine_admin_notice'));
 		add_action('admin_post_mapp_engine_switch', array('Mappress_Settings', 'admin_post_engine_switch'));
+		add_action('admin_post_mapp_engine_revert', array('Mappress_Settings', 'admin_post_engine_revert'));
 
 		// Iframes
 		if (isset($_GET['mappress']))
@@ -243,12 +248,48 @@ class Mappress {
 		self::$pages['settings'] = add_submenu_page($parent, __('Settings', 'mappress-google-maps-for-wordpress'), __('Settings', 'mappress-google-maps-for-wordpress'), 'manage_options', 'mappress', array('Mappress_Settings', 'options_page'));
 		self::$pages['maps'] = add_submenu_page($parent, __('Maps', 'mappress-google-maps-for-wordpress'), __('Maps', 'mappress-google-maps-for-wordpress'), Mappress::cap(), 'mappress_maps', array(__CLASS__, 'map_library'));
 
-		if (self::$pro)
-			self::$pages['import'] = add_submenu_page($parent, __('Import', 'mappress-google-maps-for-wordpress'), __('Import', 'mappress-google-maps-for-wordpress'), 'manage_options', 'mappress_import', array('Mappress_Import', 'import_page'));
+		// In the free version the page shows what Pro's imports do
+		self::$pages['import'] = add_submenu_page($parent, __('Import', 'mappress-google-maps-for-wordpress'), __('Import', 'mappress-google-maps-for-wordpress'), 'manage_options', 'mappress_import', array(__CLASS__, 'import_page'));
 		self::$pages['support'] = add_submenu_page($parent, __('Support', 'mappress-google-maps-for-wordpress'), __('Support', 'mappress-google-maps-for-wordpress'), 'manage_options', 'mappress_support', array('Mappress_Settings', 'support_page'));
 		
 		if ($upgrade)
 			self::$pages['upgrade'] = add_submenu_page('mappress', __('Upgrade', 'mappress-google-maps-for-wordpress'), __('Upgrade', 'mappress-google-maps-for-wordpress'), 'manage_options', 'mappress_db', array('Mappress_Db', 'upgrade_page'));
+	}
+
+	/**
+	* Import page.  Pro: import from CSV / Google Sheets, and copy maps from another site.  Free: the same two, shown but not usable
+	*/
+	static function import_page() {
+		if (self::$pro) {
+			Mappress_Import::import_page();
+			Mappress_Copy::page();
+			Mappress_Wpgm::page();
+			return;
+		}
+
+		$url = 'https://mappresspro.com/purchase/?utm_source=mappress&utm_medium=plugin&utm_content=import';
+		$badge = sprintf("<a class='mapp-import-pro' href='%s' target='_blank' rel='noopener'>PRO</a>", esc_url($url));
+		?>
+		<div class='mapp-import-page mapp-import-teaser'>
+			<h1><?php _e('Import Maps', 'mappress-google-maps-for-wordpress'); ?></h1>
+
+			<h2><?php _e('Import from a File or Google Sheets', 'mappress-google-maps-for-wordpress'); ?><?php echo $badge; ?></h2>
+			<p><?php _e('Create maps and locations in bulk from a CSV file or a Google Sheet.', 'mappress-google-maps-for-wordpress'); ?></p>
+
+			<h2><?php _e('Copy Maps from Another Site', 'mappress-google-maps-for-wordpress'); ?><?php echo $badge; ?></h2>
+			<p><?php _e('Moving to a new site?  Copy all your maps from another WordPress site that runs MapPress, and attach each one to its post.', 'mappress-google-maps-for-wordpress'); ?></p>
+			<table class='form-table' role='presentation'>
+				<tr><th scope='row'><?php _e('Site address', 'mappress-google-maps-for-wordpress'); ?></th><td><input type='text' class='regular-text' placeholder='https://example.com' disabled /></td></tr>
+				<tr><th scope='row'><?php _e('Username', 'mappress-google-maps-for-wordpress'); ?></th><td><input type='text' class='regular-text' disabled /></td></tr>
+				<tr><th scope='row'><?php _e('Application password', 'mappress-google-maps-for-wordpress'); ?></th><td><input type='text' class='regular-text' disabled /></td></tr>
+			</table>
+			<p><button type='button' class='button' disabled><?php _e('Copy maps', 'mappress-google-maps-for-wordpress'); ?></button></p>
+
+			<p><a class='button button-primary' href='<?php echo esc_url($url); ?>' target='_blank' rel='noopener'><?php _e('Upgrade to MapPress Pro', 'mappress-google-maps-for-wordpress'); ?></a></p>
+
+			<?php Mappress_Wpgm::page(); ?>
+		</div>
+		<?php
 	}
 
 	static function admin_notices() {
@@ -702,17 +743,19 @@ class Mappress {
 		Mappress_Settings::register();
 		Mappress_Template::register();
 		Mappress_WPML::register();
+		Mappress_Wpgm::register();
+		Mappress_Hours::register();
 
 		if (self::$pro) {
-			Mappress_Filter::register();
 			Mappress_ACF::register();
 			Mappress_Icons::register();
 			Mappress_Import::register();
+			Mappress_Copy::register();
 			Mappress_Meta::register();
 			Mappress_Query::register();
+			Mappress_User_Location::register();
 			Mappress_Widget::register();
 			Mappress_Widget_Map::register();
-			Mappress_Wpgm::register();
 		}
 
 		self::styles_register();
@@ -869,18 +912,53 @@ class Mappress {
 
 				self::$options->save();
 			}            		
+
+			// 2.98.3: sites drawing OpenFreeMap with Leaflet move to MapLibre GL, once.  An admin notice says so and
+			// offers the way back (Mappress_Settings::engine_admin_notice).  Sites on Mapbox tiles are only invited,
+			// because Mapbox bills Mapbox GL differently; sites on Google are left alone.
+			if (version_compare($current_version, '2.98.3', '<') && empty(self::$options->engineAuto)
+			&& self::$options->engine == 'leaflet' && self::get_tile_service() == 'ofm') {
+				self::$options->engine = 'maplibre';
+				self::$options->tileService = 'ofm';
+				self::$options->engineAuto = 'switched';
+				self::$options->save();
+			}
 		}
 
-		// After an update, clear caching plugins that can keep serving old MapPress styles.  The actions do nothing if
-		// the plugin isn't active.
-		// - WP Fastest Cache doesn't clear its minified files when a plugin updates (unless WPFC_CLEAR_CACHE_AFTER_PLUGIN_UPDATE is defined)
-		// - LiteSpeed Cache doesn't purge on plugin updates by default, so cached pages can keep an old combined CSS file
-		if ($current_version && $current_version != self::VERSION) {
-			do_action('wpfc_clear_all_cache', true);
-			do_action('litespeed_purge_all', 'MapPress update');
-		}
+		// After an update, clear caching plugins that can keep serving old MapPress scripts and styles
+		if ($current_version && $current_version != self::VERSION)
+			self::clear_caches();
 
 		update_option('mappress_version', self::VERSION);
+	}
+
+	/**
+	* Clear the cache of whichever of the most used caching plugins is active.  None of them clears itself when
+	* another plugin updates, so cached pages can keep running an old MapPress script or style
+	*/
+	static function clear_caches() {
+		// LiteSpeed Cache: doesn't purge on plugin updates by default
+		if (has_action('litespeed_purge_all'))
+			do_action('litespeed_purge_all', 'MapPress update');
+
+		// WP Rocket: cached pages, then its minified CSS and JS
+		if (function_exists('rocket_clean_domain')) {
+			rocket_clean_domain();
+			if (function_exists('rocket_clean_minify'))
+				rocket_clean_minify();
+		}
+
+		// WP Fastest Cache: pages and minified files (true)
+		if (has_action('wpfc_clear_all_cache'))
+			do_action('wpfc_clear_all_cache', true);
+
+		// W3 Total Cache: all of its caches
+		if (function_exists('w3tc_flush_all'))
+			w3tc_flush_all();
+
+		// WP Super Cache
+		if (function_exists('wp_cache_clear_cache'))
+			wp_cache_clear_cache();
 	}
 
 	// Prevent shortcodes on admin screens
@@ -954,6 +1032,7 @@ class Mappress {
 				|| in_array($screen->base, ['post', 'post-new'], true)                          // Classic
 			),
 			'isIE' => $is_IE,
+			'labelLanguage' => (self::get_language()) ? self::get_language() : substr(get_locale(), 0, 2),		// Place names on MapLibre GL and Mapbox GL
 			'language' => self::get_language(),
 			'liq' => self::get_api_keys()->liq,
 			'mapbox' => self::get_api_keys()->mapbox,
@@ -1054,7 +1133,7 @@ class Mappress {
 			$l10n['options']['poiFields'] = Mappress_Settings::sanitize_poi_fields(self::$options->poiFields);		
 
 		// Global settings
-		$options = array('alignment', 'clustering', 'clusteringOptions', 'country', 'defaultIcon', 'directions', 'directionsList',
+		$options = array('alignment', 'clustering', 'clusteringOptions', 'country', 'defaultIcon', 'directions', 'directionsList', 'distanceList',
 		'directionsPopup', 'directionsServer', 'directionsText', 'engine', 'filter', 'filterMaps', 'filtersOpen', 'filtersPos', 'geocoder', 'geolocate',
 		'highlight', 'highlightIcon', 'iconScale', 'initialOpenInfo', 'layout', 'lines', 'lineOpts',
 		'mashupClick', 'menuControl', 'mini', 'poiList', 'poiListKml', 'poiListOpen', 'poiListPageSize', 'poiListViewport', 'poiZoom', 'radius', 'scrollWheel', 'search', 'searchMaps',
@@ -1091,7 +1170,8 @@ class Mappress {
 
 	static function plugin_action_links($links, $file) {
 		$settings_link = "<a href='" . admin_url("admin.php?page=mappress") . "'>" . __('Settings', 'mappress-google-maps-for-wordpress') . "</a>";
-		array_unshift( $links, $settings_link);
+		$support_link = "<a href='" . admin_url("admin.php?page=mappress_support") . "'>" . __('Support', 'mappress-google-maps-for-wordpress') . "</a>";
+		array_unshift($links, $settings_link, $support_link);
 		return $links;
 	}
 
@@ -1108,7 +1188,10 @@ class Mappress {
 		if (self::$options->engine == 'google' && self::$options->deregister && self::$loaded && (stripos($src, 'maps.googleapis.com') !== false || stripos($src, 'maps.google.com')))
 			return '';
 
-		// Shield scripts from JS optimizers (SiteGround Speed Optimizer, WP Rocket, Autoptimize, LiteSpeed, Cloudflare Rocket Loader, etc.).  
+		// Shield scripts from JS optimizers (SiteGround Speed Optimizer, WP Rocket, LiteSpeed, Cloudflare Rocket Loader, etc.).  
+		// Autoptimize ignores these attributes (it excludes by script path).  It is deliberately NOT excluded there: it defers
+		// MapPress together with React and the other scripts MapPress needs, which works.  Excluding only MapPress would run
+		// it before them ('React is not defined')
 		// Re-minifying maplibre-gl bundle corrupts its style parser, producing a silent blank map and the "Cannot read properties of undefined (reading 'kind')" console error.
 		if (strpos($handle, 'mappress') === 0) {
 			$skip = ' data-no-optimize="1" data-no-minify="1" data-no-defer="1" data-cfasync="false" data-wpr-no-optimize="1" ';
@@ -1141,6 +1224,10 @@ class Mappress {
 
 			if ($type == 'backend' || $type == 'settings')
 				wp_enqueue_script('mappress_admin');
+
+			// The map editor opens the media library (POI images, KML / GPX upload) on screens that don't load it themselves, e.g. post lists
+			if ($type == 'backend' && is_admin() && current_user_can('upload_files'))
+				wp_enqueue_media();
 
 			if ($type == 'settings') {
 				if (function_exists('wp_enqueue_code_editor'))

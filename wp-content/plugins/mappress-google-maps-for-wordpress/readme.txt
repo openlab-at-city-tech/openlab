@@ -5,7 +5,7 @@ Tags: map, maps, google maps, openstreetmap, leaflet
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.98.2
+Stable tag: 2.98.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,8 +46,9 @@ Upgrade to [MapPress Pro](https://mappresspro.com/mappress) to build a store loc
 * Google overlays for traffic, bicycling and transit
 * Directions from Google Maps
 * Geocoders from Google, Nominatim, and Mapbox
-* KML map overlays
+* KML and KMZ map overlays
 * GPX tracks
+* Upload KML, KMZ and GPX files
 * Draw polygons, circles, and lines
 * Generate maps using PHP
 * WPML compatible
@@ -64,6 +65,9 @@ Upgrade to [MapPress Pro](https://mappresspro.com/mappress) to build a store loc
 * Generate maps automatically from custom fields
 * Automatically assign marker icons by taxonomy, tag, or category
 * Advanced Custom Fields (ACF) integration
+* User-submitted locations
+* Import locations from CSV or Google Sheets
+* Copy maps from another MapPress site
 
 = Localization =
 MapPress is translated by volunteers. You can help translate it into your language at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/mappress-google-maps-for-wordpress/).  Many thanks to everyone who has created and updated translations.
@@ -112,7 +116,7 @@ MapPress itself sets no cookies and doesn't track visitors. Its default maps loa
 Yes.  If a map stops loading after enabling aggressive JavaScript optimization, exclude the MapPress scripts from minification or deferral.  If markers or clusters disappear after updating MapPress, your caching plugin is probably serving an old combined CSS file: clear its cache, including minified CSS and JavaScript.
 
 = Does MapPress support WPML and multilingual sites? =
-Yes.  MapPress is WPML compatible, including translation of map and marker content.
+Yes.  MapPress is WPML compatible, including translation of map and marker content.  Map labels follow each page's language.
 
 = How do I report a security issue? =
 Please [contact us](https://mappresspro.com/contact).  Thanks to the security researchers who help keep MapPress safe, including vuxvinh, shovon.bd and kta1kri.
@@ -134,6 +138,39 @@ Please [contact us](https://mappresspro.com/contact).  Thanks to the security re
 9. Pro: filters for mashups and maps, by post type, category, tag or custom field
 
 == Changelog ==
+
+= 2.98.5 =
+* Added: sort attribute for mashup shortcodes, e.g. sort="distance"
+* Fixed: front-end search did not zoom to the place with MapLibre GL and Mapbox GL
+* Fixed: zoom buttons were dark with some themes (MapLibre GL and Mapbox GL)
+
+= 2.98.4 =
+* Changed: new custom map styles get an ID based on their name, shown in the style picker
+* Fixed: marker descriptions edited on the HTML tab were not saved after switching back to the Visual tab
+* Fixed: theme button styles could hide the zoom controls with MapLibre GL and Mapbox GL
+
+= 2.98.3 =
+* Added: user-submitted locations (Pro)
+* Added: the import from WP Go Maps (maps, markers and shapes) is now included in the free version
+* Added: opening hours data field
+* Added: template tags for directions and distance, and a setting to show the distance from the last search in the POI list
+* Added: curved travel lines, line icons and animated icons with MapLibre GL and Mapbox GL
+* Added: upload KML, KMZ and GPX files in the map editor
+* Added: KMZ files now work with all map engines
+* Added: copy maps from another MapPress site (Pro)
+* Added: mashup filters now have a setting to show only values used on the map
+* Added: the filter 'mappress_filter_values' receives the mashup's query as a third argument
+* Added: map labels follow the site language on MapLibre GL and Mapbox GL
+* Changed: improved performance for mashups with many markers
+* Changed: The AJAX action mapp_filters_get has been removed
+* Changed: WP Rocket, W3 Total Cache and WP Super Cache caches are cleared when MapPress updates
+* Changed: in the POI list, anything a template prints after the icon and title is shown underneath them, and icons are smaller
+* Changed: popups on narrow maps show the picture above the text
+* Fixed: custom OpenFreeMap styles entered as JSON were not displayed
+* Fixed: a mashup limited to a post type showed all post types when the Post type filter didn't offer that type
+* Fixed: errors in the map style editor when switching between URL and JSON
+* Fixed: on narrow maps a highlighted marker could show over the POI list
+* Fixed: clicking a cluster on a filtered mashup showed all markers again
 
 = 2.98.2 =
 * Added: cluster radius setting, and a clusterRadius shortcode attribute to set the radius for a single map or mashup, for example [mashup clusterRadius="40"]
