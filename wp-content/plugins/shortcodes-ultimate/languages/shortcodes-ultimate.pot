@@ -187,7 +187,7 @@ msgstr ""
 msgid "This option enables potentially unsafe features of the plugin such as onlick attribute of the Button shortcode. The option is enabled by default and is turned off automatically once you have more than one non-admin user on the site."
 msgstr ""
 
-#: admin/class-shortcodes-ultimate-admin-settings.php:176, includes/shortcodes/button.php:376, includes/shortcodes/csv-table.php:83, includes/shortcodes/meta.php:73, includes/shortcodes/post.php:69, includes/shortcodes/table.php:65, includes/shortcodes/user.php:61, admin/partials/notices/unsafe-features.php:18
+#: admin/class-shortcodes-ultimate-admin-settings.php:176, includes/shortcodes/csv-table.php:83, includes/shortcodes/meta.php:73, includes/shortcodes/post.php:69, includes/shortcodes/table.php:65, includes/shortcodes/user.php:61, admin/partials/notices/unsafe-features.php:18
 msgid "Learn more"
 msgstr ""
 
@@ -1692,11 +1692,6 @@ msgstr ""
 
 #: includes/shortcodes/button.php:156
 msgid "Styled button"
-msgstr ""
-
-#. translators: do not translate the <b>onclick</b> part, the <b>Unsafe features</b> must be translated
-#: includes/shortcodes/button.php:375
-msgid "The <b>onclick</b> attribute cannot be used while <b>Unsafe features</b> option is turned off"
 msgstr ""
 
 #. translators: Dep. – Deprecated
