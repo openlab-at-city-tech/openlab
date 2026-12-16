@@ -192,9 +192,6 @@ function openlab_hide_plugins( $plugins ) {
 		'elementskit-lite/elementskit-lite.php' => [
 			8100, // bmi - http://redmine.citytech.cuny.edu/issues/3100
 		],
-		'fixed-toc/fixed-toc.php'         => array(
-			12249, // openlabguide - https://redmine.citytech.cuny.edu/issues/2562
-		),
 		'h5p/h5p.php'                     => array(
 			11188, // bio-oer - https://redmine.citytech.cuny.edu/issues/2088
 			11261, // openstax-bio - https://redmine.citytech.cuny.edu/issues/2088
