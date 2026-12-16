@@ -27,6 +27,8 @@ class TRP_Process_Gettext {
     protected $pending_gettext_storage = array();
     protected $pending_gettext_mt_candidates = array();
     protected $catalog_entry_index = array();
+    protected $locale_cache = array();
+    protected $is_admin_request;
 
     /**
      * TRP_Gettext_Manager constructor.
@@ -136,7 +138,7 @@ class TRP_Process_Gettext {
         }
 
         /* get_locale() returns WP Settings Language (WPLANG). It might not be a language in TP so it may not have a TP table. */
-        $current_locale = get_locale();
+        $current_locale = $this->get_current_gettext_locale();
         global $trp_translated_gettext_texts_language;
         if ( !$this->skip_gettext_querying && ( !in_array( $current_locale, $this->settings['translation-languages'] ) || empty( $trp_translated_gettext_texts_language ) || $trp_translated_gettext_texts_language !== $current_locale ) ) {
             return $translation;
@@ -199,8 +201,7 @@ class TRP_Process_Gettext {
                         if ( isset( $trp_translated_gettext_texts[ $runtime_map_key ] ) ) {
                             $trp_translated_gettext_text = $trp_translated_gettext_texts[ $runtime_map_key ];
 
-                        $sprintf_reference = ( $original_plural !== null && $plural_form != 0 ) ? $original_plural : $text;
-                        if (!empty($trp_translated_gettext_text['translated']) && $translation != $trp_translated_gettext_text['translated'] && $this->is_sprintf_compatible( $trp_translated_gettext_text['translated'], $sprintf_reference ) ) {
+                        if (!empty($trp_translated_gettext_text['translated']) && $translation != $trp_translated_gettext_text['translated'] && $this->is_gettext_translation_sprintf_compatible( $trp_translated_gettext_text['translated'], $text, $original_plural ) ) {
                             $translation = str_replace(trim($text), trp_sanitize_string($trp_translated_gettext_text['translated']), $text);
                         }
                             $stored_translation = $trp_translated_gettext_text['translated'];
@@ -229,8 +230,7 @@ class TRP_Process_Gettext {
                             $trp_translated_gettext_text = $this->resolve_or_insert_gettext_row_for_preview( $current_locale, $text, $translation, $domain, $context, $plural_form, $original_plural );
 
                             if ( ! empty( $trp_translated_gettext_text['id'] ) ) {
-                                $sprintf_reference = ( $original_plural !== null && $plural_form != 0 ) ? $original_plural : $text;
-                                if ( ! empty( $trp_translated_gettext_text['translated'] ) && $translation != $trp_translated_gettext_text['translated'] && $this->is_sprintf_compatible( $trp_translated_gettext_text['translated'], $sprintf_reference ) ) {
+                                if ( ! empty( $trp_translated_gettext_text['translated'] ) && $translation != $trp_translated_gettext_text['translated'] && $this->is_gettext_translation_sprintf_compatible( $trp_translated_gettext_text['translated'], $text, $original_plural ) ) {
                                     $translation = str_replace(trim($text), trp_sanitize_string($trp_translated_gettext_text['translated']), $text);
                                 }
 
@@ -246,6 +246,12 @@ class TRP_Process_Gettext {
                     $this->maybe_queue_gettext_for_machine_translation( $db_id, $text, $translation, $domain, $context, $plural_form, $original_plural, $current_locale, $stored_translation );
                 }
                 $this->store_resolved_gettext_cache_entry( $cache_key, $translation, $db_id );
+            }
+
+            // The caller checks below only decide whether to wrap the string, so don't pay for a backtrace when it can't be
+            // wrapped anyway, e.g. on the default language. The backtrace itself can't be cached, it depends on the caller.
+            if ( ! $this->can_wrap_gettext() ) {
+                return $translation;
             }
 
             $blacklist_functions = $this->get_gettext_blacklist_functions( $current_locale, $translation, $text, $domain );
@@ -269,30 +275,23 @@ class TRP_Process_Gettext {
                 }
             }
             unset( $callstack_functions );//maybe free up some memory
-            global $trp_output_buffer_started;
-            // Order emails also clean up gettext markers in wp_mail, including admin/AJAX sends.
-            // Not in cron: the wp_mail filter that removes the markers is a frontend hook, which is not registered there.
-            $wrap_order_email = TRP_Woocommerce_Emails::is_order_email() && ! wp_doing_cron();
-            if ( did_action( 'init' ) && ( ( isset( $trp_output_buffer_started ) && $trp_output_buffer_started ) || $wrap_order_email ) ) {
-                if ( ( !empty( $TRP_LANGUAGE ) && $this->settings["default-language"] != $TRP_LANGUAGE ) || ( isset( $_REQUEST['trp-edit-translation'] ) && $_REQUEST['trp-edit-translation'] == 'preview' ) ) {
-                    //add special start and end tags so that it does not influence html in any way. we will replace them with < and > at the start of the translate function
-	                /**
-	                 * Compatibility with Woocomerce Payments
-	                 *
-	                 * In the file woocommerce-payments/includes/class-wc-payments-customer-service.php there is this line of code
-	                 * $description = sprintf( __( 'Name: %1$s, Username: %2$s', 'woocommerce-payments' ), $name, $wc_customer->get_username() ); that should return admin or guest
-	                 * but for some reason it returns our gettext string without the stripped gettext.
-	                 */
 
-		                $is_date_format_context = $text === 'Y' && (
-			                stripos( $context, 'date format' ) !== false ||
-			                stripos( $context, 'time format' ) !== false
-                        );
+            //add special start and end tags so that it does not influence html in any way. we will replace them with < and > at the start of the translate function
+            /**
+             * Compatibility with Woocomerce Payments
+             *
+             * In the file woocommerce-payments/includes/class-wc-payments-customer-service.php there is this line of code
+             * $description = sprintf( __( 'Name: %1$s, Username: %2$s', 'woocommerce-payments' ), $name, $wc_customer->get_username() ); that should return admin or guest
+             * but for some reason it returns our gettext string without the stripped gettext.
+             */
 
-		                if ( !$is_date_format_context && ( ($text != 'Name: %1$s, Username: %2$s' && $text != 'Name: %1$s, Guest' && $domain == 'woocommerce-payments') || $domain != 'woocommerce-payments') ) {
-			                $translation = $this->process_gettext_tags( $translation, $this->skip_gettext_querying, $text, $domain, $db_id );
-		                }
-                }
+            $is_date_format_context = $text === 'Y' && (
+                stripos( $context, 'date format' ) !== false ||
+                stripos( $context, 'time format' ) !== false
+            );
+
+            if ( !$is_date_format_context && ( ($text != 'Name: %1$s, Username: %2$s' && $text != 'Name: %1$s, Guest' && $domain == 'woocommerce-payments') || $domain != 'woocommerce-payments') ) {
+                $translation = $this->process_gettext_tags( $translation, $this->skip_gettext_querying, $text, $domain, $db_id );
             }
         }
         return $translation;
@@ -325,21 +324,67 @@ class TRP_Process_Gettext {
     }
 
     /**
-     * Return the locale used for gettext processing in the current request.
+     * Return get_locale(), without running the 'locale' filters again for every gettext string.
      *
-     * Prefer TP's resolved language when available to avoid repeated get_locale() calls
-     * on the hot path.
+     * The value is remembered per TranslatePress language. The real function is always called when the locale can change
+     * without $TRP_LANGUAGE changing: inside switch_to_locale(), in admin requests (where TranslatePress does not control
+     * the locale) and before the language of the request is known.
+     *
+     * Don't clear this on the 'change_locale' action instead: WordPress already translates strings (e.g. the weekday names
+     * in WP_Locale) before firing it.
      *
      * @return string
      */
     protected function get_current_gettext_locale() {
-        global $TRP_LANGUAGE;
+        global $TRP_LANGUAGE, $wp_locale_switcher;
 
-        if ( ! empty( $TRP_LANGUAGE ) ) {
-            return $TRP_LANGUAGE;
+        if ( empty( $TRP_LANGUAGE ) || ( $wp_locale_switcher instanceof WP_Locale_Switcher && $wp_locale_switcher->is_switched() ) ) {
+            return get_locale();
         }
 
-        return get_locale();
+        if ( isset( $this->locale_cache[ $TRP_LANGUAGE ] ) ) {
+            return $this->locale_cache[ $TRP_LANGUAGE ];
+        }
+
+        if ( $this->is_admin_request === null ) {
+            $trp                    = TRP_Translate_Press::get_trp_instance();
+            $this->is_admin_request = $trp->get_component( 'url_converter' )->is_admin_request();
+        }
+
+        $locale = get_locale();
+
+        if ( ! $this->is_admin_request ) {
+            $this->locale_cache[ $TRP_LANGUAGE ] = $locale;
+        }
+
+        return $locale;
+    }
+
+    /**
+     * Whether a gettext string can be wrapped in trp-gettext tags at this point of the request.
+     *
+     * @return bool
+     */
+    protected function can_wrap_gettext() {
+        global $TRP_LANGUAGE, $trp_output_buffer_started;
+
+        $is_default_language = empty( $TRP_LANGUAGE ) || $this->settings['default-language'] == $TRP_LANGUAGE;
+        if ( $is_default_language && ! $this->is_translation_editor_preview() ) {
+            return false;
+        }
+
+        if ( ! did_action( 'init' ) ) {
+            return false;
+        }
+
+        // The output buffer callbacks clean up the gettext markers, so only wrap once the buffer has started.
+        if ( ! empty( $trp_output_buffer_started ) ) {
+            return true;
+        }
+
+        // Order emails also clean up gettext markers in wp_mail, including admin/AJAX sends.
+        // Not in cron: the wp_mail filter that removes the markers is a frontend hook, which is not registered there.
+        return TRP_Woocommerce_Emails::is_order_email() && ! wp_doing_cron();
     }
 
     /**
@@ -356,7 +401,8 @@ class TRP_Process_Gettext {
             $wp_lookup_locale = determine_locale();
         }
 
-        return ( ! empty( $wp_lookup_locale ) && strtolower( $wp_lookup_locale ) !== strtolower( $current_locale ) );
+        // Runs for most translated strings: skip strtolower() when the locales match exactly.
+        return ( ! empty( $wp_lookup_locale ) && $wp_lookup_locale !== $current_locale && strtolower( $wp_lookup_locale ) !== strtolower( $current_locale ) );
     }
 
     /**
@@ -442,6 +488,19 @@ class TRP_Process_Gettext {
         }
 
         return $this->gettext_hook_has_listeners[ $hook_name ];
+    }
+
+    /**
+     * Forget memoized filter results when the filters that produced them change mid-request,
+     * for example when a WooCommerce email context starts or ends.
+     *
+     * @return void
+     */
+    public function reset_filter_result_caches() {
+        $this->gettext_hook_has_listeners        = array();
+        $this->skip_gettext_processing_cache     = array();
+        $this->gettext_blacklist_functions_cache = array();
+        $this->process_gettext_tags_cache        = array();
     }
 
     /**
@@ -1038,7 +1097,7 @@ class TRP_Process_Gettext {
         if ( $context == 'trp_context' && $original_plural === null ){
             return $translation;
         }
-        if ( $original_plural !== null && $plural_form != 0 ){
+        if ( $original_plural !== null && ! $this->plural_forms->is_singular_form( $plural_form, get_locale() ) ){
             $text = $original_plural;
         }
 
@@ -1050,6 +1109,27 @@ class TRP_Process_Gettext {
         }
 
         return $translation;
+    }
+
+    /**
+     * Whether a stored gettext translation can be served without breaking the caller's sprintf().
+     *
+     * For ngettext strings the translation of a plural form is accepted when its placeholders match
+     * either the singular or the plural msgid. A form index doesn't say which msgid it stands for:
+     * Latvian form 0 is used for 0, 10-20, 30..., and Russian form 0 for 1, 21, 31..., so a valid
+     * translation of the same form can carry the placeholders of either msgid.
+     *
+     * @param string      $translated      Stored translation.
+     * @param string      $text            Original (singular) msgid.
+     * @param string|null $original_plural Original plural msgid, null for non-plural strings.
+     *
+     * @return bool
+     */
+    public function is_gettext_translation_sprintf_compatible( $translated, $text, $original_plural = null ){
+        if ( $this->is_sprintf_compatible( $translated, $text ) ){
+            return true;
+        }
+        return $original_plural !== null && $this->is_sprintf_compatible( $translated, $original_plural );
     }
 
     public function is_sprintf_compatible($string, $original_text = null){

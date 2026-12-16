@@ -112,10 +112,26 @@ class TRP_Gettext_Manager {
 		if ( class_exists( 'WooCommerce' ) ) {
 			// WooCommerce launches some ajax calls before wp_head, so we need to apply_gettext_filter earlier to catch them
 			remove_action( 'wp_loaded', array( $this, 'apply_woocommerce_gettext_filter' ), 19 );
+
+			// The general filters added below also cover the woocommerce domain. Leaving the woocommerce-only
+			// ones attached processes every woocommerce string twice and adds a callback to every gettext call.
+			$this->remove_gettext_filters( 'woocommerce_' );
 		}
 
 		$this->call_gettext_filters();
 
+	}
+
+	/**
+	 * Remove the gettext filters added by call_gettext_filters() with the same prefix.
+	 *
+	 * @param string $prefix Callback prefix, e.g. 'woocommerce_'.
+	 */
+	public function remove_gettext_filters( $prefix = '' ) {
+		remove_filter( 'gettext', array( $this->process_gettext, $prefix . 'process_gettext_strings_no_context' ), 100 );
+		remove_filter( 'gettext_with_context', array( $this->process_gettext, $prefix . 'process_gettext_strings_with_context' ), 100 );
+		remove_filter( 'ngettext', array( $this->process_gettext, $prefix . 'process_ngettext_strings' ), 100 );
+		remove_filter( 'ngettext_with_context', array( $this->process_gettext, $prefix . 'process_ngettext_strings_with_context' ), 100 );
 	}
 
 	public function apply_woocommerce_gettext_filter() {
@@ -587,7 +603,7 @@ class TRP_Gettext_Manager {
 		$gettext_queue = array_values( $gettext_queue );
 				$new_strings = array();
 		foreach ( $gettext_queue as $gettext_string ) {
-			$new_strings[] = ( $gettext_string['original_plural'] && (int)$gettext_string['plural_form'] > 0 ) ? $gettext_string['original_plural'] : $gettext_string['original'];
+			$new_strings[] = ( $gettext_string['original_plural'] && ! $this->plural_forms->is_singular_form( $gettext_string['plural_form'], $language ) ) ? $gettext_string['original_plural'] : $gettext_string['original'];
 				}
 
 				if ( ! $this->trp_query ) {

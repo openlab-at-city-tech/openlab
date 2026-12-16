@@ -25,6 +25,7 @@ class TRP_Query{
     protected $gettext_normalized = null;
     protected $gettext_original_lookup_hash_available = null;
     protected $database_column_character_sets = array();
+    protected $original_hash_support = array();
 
     /* gettext query components */
     protected $gettext_table_creation;
@@ -249,14 +250,17 @@ class TRP_Query{
             // table not in database. Create new table
             $charset_collate = $this->db->get_charset_collate();
 
-            $sql = "CREATE TABLE `" . $table_name . "`(
+            $sql = "CREATE TABLE `" . $table_name . "` (
                                     id bigint(20) AUTO_INCREMENT NOT NULL PRIMARY KEY,
                                     original  longtext NOT NULL,
                                     translated  longtext,
                                     status int(20) DEFAULT " . $this::NOT_TRANSLATED .",
                                     block_type int(20) DEFAULT " . $this::BLOCK_TYPE_REGULAR_STRING .",
                                     original_id bigint(20) DEFAULT NULL,
-                                    UNIQUE KEY id (id) )
+                                    original_hash char(32) DEFAULT NULL,
+                                    UNIQUE KEY id (id),
+                                    UNIQUE KEY original_hash_unique (original_hash),
+                                    KEY original_id_lookup (original_id) )
                                      $charset_collate;";
             require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
             dbDelta( $sql );
@@ -268,6 +272,7 @@ class TRP_Query{
             // for existing tables a function was added in class-upgrade on version 2.7.4
             $sql_index_block_type = "CREATE INDEX block_type ON `" . $table_name . "` (block_type);";
             $this->db->query( $sql_index_block_type );
+            $this->reset_original_hash_support( $table_name );
 
             $this->maybe_record_automatic_translation_error(array( 'details' => 'Error creating regular tables' ) );
 
@@ -555,10 +560,28 @@ class TRP_Query{
 		    }
 
 		    $destination_table_name = $this->get_table_name( $language_code, $default_language );
+		    $hash_support           = $this->get_original_hash_support( $destination_table_name );
 
-		    // get all tb from $source_table_name and copy to $destination_table_name
-		    $sql = 'INSERT INTO `' . $destination_table_name . '` (id, original, translated, status, block_type) SELECT NULL, original, "", ' . $this::NOT_TRANSLATED . ', block_type FROM `' . $source_table_name . '` WHERE block_type = ' . self::BLOCK_TYPE_ACTIVE . ' OR block_type = ' . self::BLOCK_TYPE_DEPRECATED;
-		    $this->db->query( $sql );
+		    if ( ! $hash_support['column'] ) {
+			    // get all tb from $source_table_name and copy to $destination_table_name
+			    $sql = 'INSERT INTO `' . $destination_table_name . '` (id, original, translated, status, block_type) SELECT NULL, original, "", ' . $this::NOT_TRANSLATED . ', block_type FROM `' . $source_table_name . '` WHERE block_type = ' . self::BLOCK_TYPE_ACTIVE . ' OR block_type = ' . self::BLOCK_TYPE_DEPRECATED;
+			    $this->db->query( $sql );
+			    return;
+		    }
+
+		    // copy through PHP so original_hash is computed the same way as on every other write
+		    $blocks = $this->db->get_results( 'SELECT original, block_type FROM `' . $source_table_name . '` WHERE block_type = ' . self::BLOCK_TYPE_ACTIVE . ' OR block_type = ' . self::BLOCK_TYPE_DEPRECATED, ARRAY_A );
+
+		    $rows = array();
+		    foreach ( $blocks as $block ) {
+			    $hash          = $this->get_original_hash( $block['original'] );
+			    $rows[ $hash ] = $this->db->prepare( '(%s, %s, %d, %d, %s)', $block['original'], '', self::NOT_TRANSLATED, (int) $block['block_type'], $hash );
+		    }
+
+		    ksort( $rows );
+		    foreach ( array_chunk( $rows, 200 ) as $chunk ) {
+			    $this->db->query( 'INSERT INTO `' . $destination_table_name . '` (original, translated, status, block_type, original_hash) VALUES ' . implode( ', ', $chunk ) . ' ON DUPLICATE KEY UPDATE id = id' );
+		    }
 	    }
     }
 
@@ -576,15 +599,18 @@ class TRP_Query{
             // table not in database. Create new table
             $charset_collate = $this->db->get_charset_collate();
 
-            $sql = "CREATE TABLE `" . $table_name . "`(
+            $sql = "CREATE TABLE `" . $table_name . "` (
                                     id bigint(20) AUTO_INCREMENT NOT NULL PRIMARY KEY,
-                                    original TEXT NOT NULL )
+                                    original TEXT NOT NULL,
+                                    original_hash char(32) DEFAULT NULL,
+                                    UNIQUE KEY original_hash_unique (original_hash) )
                                      $charset_collate;";
             require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
             dbDelta( $sql );
 
             $sql_index = "CREATE INDEX index_original ON `" . $table_name . "` (original(100));";
             $this->db->query( $sql_index );
+            $this->reset_original_hash_support( $table_name );
         }
     }
 
@@ -605,10 +631,41 @@ class TRP_Query{
         $originals_table = $this->get_table_name_for_original_strings();
         $table_name = sanitize_text_field( $this->get_table_name( $language_code, $this->settings['default-language'] ) );
 
+        $insert_columns = 'original';
+        $select_columns = 'DISTINCT ( BINARY t1.original )';
+        $on_duplicate   = '';
+
+        // The originals table can already have a unique original_hash (e.g. recreated by the database optimization tool).
+        // The SQL hash must match md5() of the original as PHP reads it back, in the connection charset.
+        $hash_support = $this->get_original_hash_support( $originals_table );
+        if ( $hash_support['column'] ) {
+            $connection_charset = isset( $this->db->charset ) ? (string) $this->db->charset : '';
+            if ( $connection_charset === '' ) {
+                // DB_CHARSET defined as '' leaves $wpdb->charset empty and the server's connection charset in use
+                $connection_charset = (string) $this->db->get_var( 'SELECT @@character_set_connection' );
+            }
+            $target_original_charset = $this->get_database_column_character_set( $originals_table, 'original' );
+
+            if ( $this->db->last_error !== '' || ! preg_match( '/^[a-zA-Z0-9_]+$/', $connection_charset ) || ! preg_match( '/^[a-zA-Z0-9_]+$/', $target_original_charset ) ) {
+                if ( $this->db->last_error === '' ) {
+                    $this->db->last_error = 'Could not determine safe character sets for the original_hash column.';
+                }
+                $this->record_error_preserving_last_error( 'last_error_insert_original_strings' );
+                return false;
+            }
+
+            $insert_columns .= ', original_hash';
+            $select_columns .= ", MD5( CONVERT( CONVERT( BINARY t1.original USING $target_original_charset ) USING $connection_charset ) )";
+            if ( $hash_support['unique'] ) {
+                // qualified, because a plain "id" is ambiguous in INSERT ... SELECT ... JOIN (MySQL error 1052)
+                $on_duplicate = " ON DUPLICATE KEY UPDATE `$originals_table`.id = `$originals_table`.id";
+            }
+        }
+
         /*
         *  select all string that are in the dictionary table and are not in the original tables and insert them in the original
         */
-        $insert_records = $this->db->query( $this->db->prepare( "INSERT INTO `$originals_table` (original) SELECT DISTINCT ( BINARY t1.original ) FROM `$table_name` t1 LEFT JOIN `$originals_table` t2 ON ( t2.original = BINARY t1.original ) WHERE t2.id IS NULL AND t1.id > %d AND t1.id <= %d AND LENGTH(t1.original) < 20000", $inferior_limit, ($inferior_limit + $batch_size) ) );
+        $insert_records = $this->db->query( $this->db->prepare( "INSERT INTO `$originals_table` ($insert_columns) SELECT $select_columns FROM `$table_name` t1 LEFT JOIN `$originals_table` t2 ON ( t2.original = BINARY t1.original ) WHERE t2.id IS NULL AND t1.id > %d AND t1.id <= %d AND LENGTH(t1.original) < 20000" . $on_duplicate, $inferior_limit, ($inferior_limit + $batch_size) ) );
 
         $this->record_error_preserving_last_error( 'last_error_insert_original_strings' );
 
@@ -719,6 +776,17 @@ class TRP_Query{
 
         $originals_table = $this->get_table_name_for_original_strings();
         $new_strings     = array_unique( array_map( 'strval', array_values( $new_strings ) ) );
+        $hash_support    = $this->get_original_hash_support( $originals_table );
+
+        if ( $hash_support['unique'] ) {
+            $original_rows = $this->original_strings_sync_by_hash( $originals_table, $new_strings );
+
+            if ( count( $original_rows ) < count( $new_strings ) ) {
+                $this->record_missing_original_ids( count( $new_strings ) - count( $original_rows ) );
+            }
+
+            return $original_rows;
+        }
 
         $lookup        = $this->get_original_string_rows( $originals_table, $new_strings );
         $original_rows = $lookup['found'];
@@ -728,18 +796,23 @@ class TRP_Query{
         $insert_strings = array();
         foreach ( $new_strings as $string ) {
             if ( !isset( $original_rows[ $string ] ) && !isset( $lookup_failed[ $string ] ) ) {
-                $insert_strings[ $string ] = $this->db->prepare( "(%s)", $string );
+                // the column exists but is not unique yet while the optimization runs: keep filling it
+                $insert_strings[ $string ] = $hash_support['column'] ? $this->db->prepare( "(%s, %s)", $string, $this->get_original_hash( $string ) ) : $this->db->prepare( "(%s)", $string );
             }
         }
 
         if ( !empty( $insert_strings ) ) {
+            $insert_columns = $hash_support['column'] ? 'original, original_hash' : 'original';
+            // the unique index can be added by the optimization while this request runs: a concurrent duplicate is then a no-op
+            $on_duplicate   = $hash_support['column'] ? ' ON DUPLICATE KEY UPDATE id = id' : '';
+
             //insert the strings that are missing
-            $inserted = $this->db->query( "INSERT INTO `$originals_table` (original) VALUES " . implode( ',', $insert_strings ) );
+            $inserted = $this->db->query( "INSERT INTO `$originals_table` ($insert_columns) VALUES " . implode( ',', $insert_strings ) . $on_duplicate );
 
             // one string the table rejects (e.g. longer than the TEXT column) fails the whole insert, so retry them one by one
             if ( $inserted === false && count( $insert_strings ) > 1 ) {
                 foreach ( $insert_strings as $insert_string ) {
-                    $this->db->query( "INSERT INTO `$originals_table` (original) VALUES " . $insert_string );
+                    $this->db->query( "INSERT INTO `$originals_table` ($insert_columns) VALUES " . $insert_string . $on_duplicate );
                 }
             }
 
@@ -855,6 +928,103 @@ class TRP_Query{
             'details'                        => sprintf( 'Could not find or create original string ids for %d strings in %s. Their translations are saved with original_id 0.', $missing_count, $this->get_table_name_for_original_strings() ),
             'disable_automatic_translations' => false,
         ) );
+    }
+
+    /**
+     * original_strings_sync() for an originals table with a unique original_hash.
+     *
+     * Same contract as original_strings_sync(): the result can be partial. A string that can't be resolved (rejected by
+     * the column, e.g. an emoji in a utf8mb3 table or an original longer than TEXT, or owned by a row with a stale hash)
+     * is left out, the other strings keep their ids.
+     *
+     * @param string $originals_table Originals table name.
+     * @param array  $new_strings     Original strings.
+     *
+     * @return array Objects with original and id, keyed by original.
+     */
+    protected function original_strings_sync_by_hash( $originals_table, $new_strings ) {
+        $strings_by_hash = array();
+        foreach ( $new_strings as $string ) {
+            $strings_by_hash[ $this->get_original_hash( $string ) ] = (string) $string;
+        }
+        // same order in every request, which makes deadlocks between concurrent inserts unlikely
+        ksort( $strings_by_hash );
+
+        $found   = $this->get_rows_by_original_hash( $originals_table, $strings_by_hash );
+        $missing = array_diff_key( $strings_by_hash, $found );
+
+        if ( ! empty( $missing ) ) {
+            $insert_rows = array();
+            foreach ( $missing as $hash => $string ) {
+                $insert_rows[ $hash ] = $this->db->prepare( '(%s, %s)', $string, $hash );
+            }
+            // ON DUPLICATE KEY instead of INSERT IGNORE, so invalid-data errors are still reported
+            $inserted = $this->db->query( "INSERT INTO `$originals_table` (original, original_hash) VALUES " . implode( ',', $insert_rows ) . ' ON DUPLICATE KEY UPDATE id = id' );
+
+            // one string the table rejects fails the whole insert, so retry them one by one
+            if ( $inserted === false && count( $insert_rows ) > 1 ) {
+                foreach ( $insert_rows as $insert_row ) {
+                    $this->db->query( "INSERT INTO `$originals_table` (original, original_hash) VALUES " . $insert_row . ' ON DUPLICATE KEY UPDATE id = id' );
+                }
+            }
+
+            $found += $this->get_rows_by_original_hash( $originals_table, $missing );
+        }
+
+        $original_ids = array();
+        foreach ( $found as $row ) {
+            $original_ids[ $row['original'] ] = (object) array( 'original' => $row['original'], 'id' => $row['id'] );
+        }
+
+        return $original_ids;
+    }
+
+    /**
+     * Return the rows whose original exactly matches one of the given originals, keyed by original_hash.
+     *
+     * @param string $table_name        Originals or dictionary table name.
+     * @param array  $originals_by_hash Originals keyed by their original_hash.
+     * @param string $columns           Columns to select, must include original.
+     *
+     * @return array
+     */
+    public function get_rows_by_original_hash( $table_name, $originals_by_hash, $columns = 'id, original' ) {
+        if ( empty( $originals_by_hash ) ) {
+            return array();
+        }
+
+        $placeholders = implode( ', ', array_fill( 0, count( $originals_by_hash ), '%s' ) );
+        $rows         = $this->db->get_results(
+            $this->db->prepare( "SELECT $columns, original_hash FROM `$table_name` WHERE original_hash IN ( $placeholders )", array_keys( $originals_by_hash ) ),
+            ARRAY_A
+        );
+
+        $found = array();
+        foreach ( (array) $rows as $row ) {
+            if ( $originals_by_hash[ $row['original_hash'] ] === $row['original'] ) {
+                $found[ $row['original_hash'] ] = $row;
+            }
+        }
+
+        return $found;
+    }
+
+    /**
+     * Return the given ids that exist in a table, as keys.
+     *
+     * @param string $table_name Table name.
+     * @param array  $ids        Ids.
+     *
+     * @return array
+     */
+    protected function get_existing_ids( $table_name, $ids ) {
+        $ids = array_filter( array_map( 'intval', $ids ) );
+
+        if ( empty( $ids ) ) {
+            return array();
+        }
+
+        return array_flip( array_map( 'intval', $this->db->get_col( "SELECT id FROM `$table_name` WHERE id IN (" . implode( ',', array_unique( $ids ) ) . ")" ) ) );
     }
 
     /**
@@ -1063,7 +1233,26 @@ class TRP_Query{
 			return false;
 		}
 
-		$placeholder_array_mapping = array( 'id'=>'%d', 'original'=>'%s', 'translated' => '%s', 'status' => '%d', 'block_type'=>'%d', 'original_id'=>'%d' );
+		// check_invalid_text retries with the arguments exactly as the caller passed them
+		$requested_update_strings = $update_strings;
+		$requested_columns        = $columns_to_update;
+
+		$table_name   = sanitize_text_field( $this->get_table_name( $language_code ) );
+		$hash_support = $this->get_original_hash_support( $table_name );
+		if ( $hash_support['column'] ) {
+			$prepared = $this->prepare_update_strings_for_original_hash( $update_strings, $table_name, $columns_to_update, $hash_support['unique'] );
+			if ( empty( $prepared['strings'] ) ) {
+				// true when everything is already translated (saved first by a concurrent request), so the MT chunk
+				// save keeps its locks instead of translating and billing the strings again
+				return $prepared['skipped_translated'] > 0;
+			}
+			$update_strings = $prepared['strings'];
+			if ( in_array( 'original', $columns_to_update, true ) ) {
+				$columns_to_update[] = 'original_hash';
+			}
+		}
+
+		$placeholder_array_mapping = array( 'id'=>'%d', 'original'=>'%s', 'translated' => '%s', 'status' => '%d', 'block_type'=>'%d', 'original_id'=>'%d', 'original_hash' => '%s' );
 		$columns_query_part = '';
 		foreach ( $columns_to_update as $column ) {
 			$columns_query_part .= $column . ',';
@@ -1071,7 +1260,7 @@ class TRP_Query{
 		}
 		$columns_query_part = rtrim( $columns_query_part, ',' );
 
-		$query = "INSERT INTO `" . sanitize_text_field( $this->get_table_name( $language_code ) ) . "` ( " . $columns_query_part . " ) VALUES ";
+		$query = "INSERT INTO `" . $table_name . "` ( " . $columns_query_part . " ) VALUES ";
 
 		$values = array();
 		$place_holders = array();
@@ -1129,13 +1318,14 @@ class TRP_Query{
 		$prepared_query = $this->db->prepare($query . ' ', $values);
 		$cache_table    = sanitize_text_field( $this->get_table_name( $language_code ) );
 		$cache_update   = TRP_Dynamic_Cache::before_update( $this->db, $cache_table, $update_strings, $columns_to_update, $invalidate_cache );
-		$result         = $this->db->query( $prepared_query );
+		$result         = $this->query_with_lock_retry( $prepared_query );
 		$cache_changed  = TRP_Dynamic_Cache::after_update( $this->db, $cache_table, $cache_update, $result );
         if( !$this->check_invalid_text ){
             $trp = TRP_Translate_Press::get_trp_instance();
             $this->check_invalid_text = $trp->get_component( 'check_invalid_text' );
         }
-        $this->check_invalid_text->update_translations_without_invalid_text( $update_strings, $language_code, $columns_to_update, $invalidate_cache );
+        // retried with the arguments exactly as the caller passed them, each retry resolves its rows by hash again
+        $this->check_invalid_text->update_translations_without_invalid_text( $requested_update_strings, $language_code, $requested_columns, $invalidate_cache );
         $this->maybe_record_automatic_translation_error(array( 'details' => 'Error running update_strings()' ) );
 
         if ( $cache_changed && $result > 0 ) {
@@ -1143,6 +1333,124 @@ class TRP_Query{
         }
 
         return false !== $result;
+	}
+
+	/**
+	 * Prepare update_strings() rows for a dictionary table that has the original_hash column.
+	 *
+	 * Once the hash is unique, rows are resolved against the row owning their original, then kept at one row per
+	 * id and per hash (MySQL 8 rejects a multi-row ON DUPLICATE KEY insert repeating a unique key, error 1869),
+	 * in hash order, which makes deadlocks between concurrent requests unlikely (the write retries once if one happens).
+	 *
+	 * @param array  $update_strings    Rows passed to update_strings().
+	 * @param string $table_name        Dictionary table name.
+	 * @param array  $columns_to_update Columns written by update_strings().
+	 * @param bool   $hash_is_unique    Whether original_hash has its unique index.
+	 *
+	 * @return array Rows to write ('strings') and the number of rows skipped because they are already translated ('skipped_translated').
+	 */
+	protected function prepare_update_strings_for_original_hash( $update_strings, $table_name, $columns_to_update, $hash_is_unique ) {
+		$originals_by_hash = array();
+		foreach ( $update_strings as $key => $string ) {
+			if ( isset( $string['original'] ) ) {
+				$hash                                    = $this->get_original_hash( $string['original'] );
+				$update_strings[ $key ]['original_hash'] = $hash;
+				$originals_by_hash[ $hash ]              = (string) $string['original'];
+			}
+		}
+
+		$writes_original = in_array( 'original', $columns_to_update, true );
+
+		// without the unique index, rows writing the original can only conflict on id
+		if ( ! $hash_is_unique && $writes_original ) {
+			return array( 'strings' => $update_strings, 'skipped_translated' => 0 );
+		}
+
+		$owners   = $this->get_rows_by_original_hash( $table_name, $originals_by_hash, 'id, original, status' );
+		$resolved = $writes_original ? $this->resolve_update_strings_by_original( $update_strings, $owners ) : $this->resolve_update_strings_by_id( $update_strings, $owners, $table_name );
+
+		$strings     = array();
+		$seen_ids    = array();
+		$seen_hashes = array();
+		foreach ( $resolved['strings'] as $string ) {
+			$id   = empty( $string['id'] ) ? 0 : (int) $string['id'];
+			$hash = isset( $string['original_hash'] ) ? $string['original_hash'] : '';
+
+			if ( ( $id && isset( $seen_ids[ $id ] ) ) || ( $hash !== '' && isset( $seen_hashes[ $hash ] ) ) ) {
+				continue;
+			}
+
+			$seen_ids[ $id ]      = true;
+			$seen_hashes[ $hash ] = true;
+			$strings[]            = $string;
+		}
+
+		usort( $strings, function ( $a, $b ) {
+			return strcmp( isset( $a['original_hash'] ) ? $a['original_hash'] : (string) $a['id'], isset( $b['original_hash'] ) ? $b['original_hash'] : (string) $b['id'] );
+		} );
+
+		return array( 'strings' => $strings, 'skipped_translated' => $resolved['skipped_translated'] );
+	}
+
+	/**
+	 * Point rows that write the original (render and machine translation saves) to the row owning their original.
+	 *
+	 * An untranslated owner is updated in place. A translated owner is never overwritten: the row is skipped. This also
+	 * covers rows sent with an id whose new (e.g. sanitized) original belongs to another row.
+	 *
+	 * @param array $update_strings Rows with original_hash.
+	 * @param array $owners         Rows owning the hashes, keyed by hash.
+	 *
+	 * @return array Rows ('strings', caller ids first) and the number of skipped rows ('skipped_translated').
+	 */
+	protected function resolve_update_strings_by_original( $update_strings, $owners ) {
+		$direct     = array();
+		$redirected = array();
+		$skipped    = 0;
+
+		foreach ( $update_strings as $string ) {
+			$owner = isset( $owners[ $string['original_hash'] ] ) ? $owners[ $string['original_hash'] ] : null;
+
+			if ( ! $owner || ( ! empty( $string['id'] ) && (int) $string['id'] === (int) $owner['id'] ) ) {
+				$direct[] = $string;
+			} elseif ( (int) $owner['status'] !== self::NOT_TRANSLATED ) {
+				$skipped++;
+			} else {
+				$string['id'] = (int) $owner['id'];
+				$redirected[] = $string;
+			}
+		}
+
+		return array( 'strings' => array_merge( $direct, $redirected ), 'skipped_translated' => $skipped );
+	}
+
+	/**
+	 * Keep translation editor rows (update by id) on existing rows.
+	 *
+	 * An id merged away by the duplicate cleanup is redirected to the row owning its original; otherwise the row is
+	 * dropped, so a row without original is never inserted.
+	 *
+	 * @param array  $update_strings Rows with id and, when known, original_hash.
+	 * @param array  $owners         Rows owning the hashes, keyed by hash.
+	 * @param string $table_name     Dictionary table name.
+	 *
+	 * @return array Rows ('strings', caller ids first) and 'skipped_translated' (always 0).
+	 */
+	protected function resolve_update_strings_by_id( $update_strings, $owners, $table_name ) {
+		$existing_ids = $this->get_existing_ids( $table_name, wp_list_pluck( $update_strings, 'id' ) );
+		$direct       = array();
+		$redirected   = array();
+
+		foreach ( $update_strings as $string ) {
+			if ( ! empty( $string['id'] ) && isset( $existing_ids[ (int) $string['id'] ] ) ) {
+				$direct[] = $string;
+			} elseif ( isset( $string['original_hash'], $owners[ $string['original_hash'] ] ) ) {
+				$string['id'] = (int) $owners[ $string['original_hash'] ]['id'];
+				$redirected[] = $string;
+			}
+		}
+
+		return array( 'strings' => array_merge( $direct, $redirected ), 'skipped_translated' => 0 );
 	}
 
 	/**
@@ -1160,25 +1468,41 @@ class TRP_Query{
 		if ( count( $new_strings ) == 0 ) {
 			return;
 		}
-		$query = "INSERT INTO `" . sanitize_text_field( $this->get_table_name( $language_code ) ) . "` ( original, translated, status, block_type, original_id ) VALUES ";
+		$table_name   = sanitize_text_field( $this->get_table_name( $language_code ) );
+		$hash_support = $this->get_original_hash_support( $table_name );
+		$hash_column  = $hash_support['column'] ? ', original_hash' : '';
+		$query = "INSERT INTO `" . $table_name . "` ( original, translated, status, block_type, original_id" . $hash_column . " ) VALUES ";
 
         $values = array();
-        $place_holders = array();
-        $new_strings = array_unique( $new_strings );
+        $new_strings = array_values( array_unique( $new_strings ) );
+        $hashes      = array_map( array( $this, 'get_original_hash' ), $new_strings );
+        if ( $hash_support['column'] ) {
+            // same order in every request, which makes deadlocks between concurrent inserts unlikely
+            array_multisort( $hashes, SORT_STRING, $new_strings );
+        }
 
         //make sure we have the same strings in the original table as well
         $original_inserts = $this->original_strings_sync( $language_code, $new_strings );
 
-        foreach ( $new_strings as $string ) {
+        foreach ( $new_strings as $i => $string ) {
             $original_id = isset( $original_inserts[ $string ] ) ? $original_inserts[ $string ]->id : 0;
             array_push( $values, $string, NULL, self::NOT_TRANSLATED, $block_type, $original_id );
-            $place_holders[] = "('%s','%s','%d','%d', %d)";
+            if ( $hash_support['column'] ) {
+                $values[] = $hashes[ $i ];
+            }
         }
-		$query .= implode( ', ', $place_holders );
+        $place_holder = $hash_support['column'] ? "('%s','%s','%d','%d', %d, %s)" : "('%s','%s','%d','%d', %d)";
+		$query .= implode( ', ', array_fill( 0, count( $new_strings ), $place_holder ) );
+
+		if ( $hash_support['column'] ) {
+			// another request may have inserted the same original meanwhile: keep that row. Also used while the unique
+			// index is not there yet, as the optimization can add it during this request (the support check is cached)
+			$query .= ' ON DUPLICATE KEY UPDATE id = id';
+		}
 
         // you cannot insert multiple rows at once using insert() method.
         // but by using prepare you cannot insert NULL values.
-        $this->db->query( $this->db->prepare($query . ' ', $values) );
+        $this->query_with_lock_retry( $this->db->prepare($query . ' ', $values) );
         if( !$this->check_invalid_text ){
             $trp = TRP_Translate_Press::get_trp_instance();
             $this->check_invalid_text = $trp->get_component( 'check_invalid_text' );
@@ -1325,6 +1649,216 @@ class TRP_Query{
         );
 
         return strtoupper( (string) $engine ) === 'MYISAM' ? 83 : 100;
+    }
+
+    /**
+     * Return the identity hash of a regular (non-gettext) original string.
+     *
+     * @param string $original Original string, exactly as stored.
+     *
+     * @return string
+     */
+    public function get_original_hash( $original ) {
+        return md5( (string) $original );
+    }
+
+    /**
+     * Return all dictionary tables, for every default language.
+     *
+     * Also the live dictionary tables whose name the trp_table_name_dictionary filter moved outside the default prefix.
+     *
+     * @return array
+     */
+    public function get_all_dictionary_table_names() {
+        $tables = $this->db->get_col( $this->db->prepare( 'SHOW TABLES LIKE %s', $this->db->esc_like( $this->db->prefix . 'trp_dictionary_' ) . '%' ) );
+        $listed = array_flip( array_map( 'strtolower', $tables ) );
+
+        foreach ( array_slice( $this->get_live_regular_strings_table_names(), 1 ) as $table_name ) {
+            if ( ! isset( $listed[ strtolower( $table_name ) ] ) && $this->table_exists( $table_name ) ) {
+                $tables[]                             = $table_name;
+                $listed[ strtolower( $table_name ) ] = true;
+            }
+        }
+
+        return $tables;
+    }
+
+    /**
+     * Return the problems of a table's id column that prevent id-cursor batch processing.
+     *
+     * @param string $table_name Table name.
+     *
+     * @return array Problems, empty when the id is a NOT NULL AUTO_INCREMENT primary key. False when the id column is missing.
+     */
+    public function get_table_id_schema_problems( $table_name ) {
+        $column = $this->db->get_row(
+            $this->db->prepare(
+                "SELECT IS_NULLABLE, EXTRA
+                FROM information_schema.COLUMNS
+                WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s AND COLUMN_NAME = 'id'",
+                $table_name
+            ),
+            ARRAY_A
+        );
+
+        if ( empty( $column ) ) {
+            return false;
+        }
+
+        $primary_columns = $this->db->get_col(
+            $this->db->prepare(
+                "SELECT COLUMN_NAME
+                FROM information_schema.STATISTICS
+                WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s AND INDEX_NAME = 'PRIMARY'
+                ORDER BY SEQ_IN_INDEX",
+                $table_name
+            )
+        );
+
+        $problems = array();
+
+        if ( $column['IS_NULLABLE'] !== 'NO' ) {
+            $problems[] = 'id must be NOT NULL';
+        }
+
+        if ( stripos( $column['EXTRA'], 'auto_increment' ) === false ) {
+            $problems[] = 'AUTO_INCREMENT is missing from id';
+        }
+
+        if ( $primary_columns !== array( 'id' ) ) {
+            $problems[] = 'PRIMARY KEY (id) is missing';
+        }
+
+        return $problems;
+    }
+
+    /**
+     * Return why a regular strings table cannot be given an original_hash by the dictionary optimization.
+     *
+     * Tables created by TranslatePress have none of these problems. A table can get them from a broken export/import,
+     * or be a table matching the dictionary prefix that TranslatePress did not create (e.g. a manual backup copy).
+     *
+     * @param string $table_name Originals or dictionary table name.
+     *
+     * @return array Problems, empty when the table can be optimized.
+     */
+    public function get_original_hash_table_problems( $table_name ) {
+        if ( ! preg_match( '/^[a-zA-Z0-9_-]+$/', $table_name ) ) {
+            return array( 'the table name contains unsupported characters' );
+        }
+
+        // a failed schema query must not read as a broken schema
+        $problems = $this->get_table_id_schema_problems( $table_name );
+        if ( $this->db->last_error !== '' ) {
+            return array( sprintf( 'its schema could not be read (%s)', $this->db->last_error ) );
+        }
+        if ( $problems === false ) {
+            $problems = array( 'the id column is missing' );
+        }
+
+        $required = ( $table_name === $this->get_table_name_for_original_strings() ) ? array( 'original' ) : array( 'original', 'translated', 'status', 'block_type' );
+        foreach ( $required as $column_name ) {
+            $column_exists = $this->table_column_exists( $table_name, $column_name );
+            if ( $this->db->last_error !== '' ) {
+                return array( sprintf( 'its schema could not be read (%s)', $this->db->last_error ) );
+            }
+            if ( ! $column_exists ) {
+                $problems[] = sprintf( 'the %s column is missing', $column_name );
+            }
+        }
+
+        return $problems;
+    }
+
+    /**
+     * Return whether a regular strings table can be given an original_hash by the dictionary optimization.
+     *
+     * @param string $table_name Originals or dictionary table name.
+     *
+     * @return bool
+     */
+    public function original_hash_table_is_eligible( $table_name ) {
+        return $this->get_original_hash_table_problems( $table_name ) === array();
+    }
+
+    /**
+     * Run a dictionary write, retrying it once when InnoDB rolled it back as a deadlock victim.
+     *
+     * Concurrent page loads, and the dictionary optimization (rows updated in id order while page loads insert in hash
+     * order), can deadlock. Without the retry the error would be recorded and could switch automatic translation off.
+     * A lock wait timeout is not retried: it already made the visitor wait innodb_lock_wait_timeout seconds.
+     *
+     * @param string $query Prepared query.
+     *
+     * @return int|bool Result of wpdb::query().
+     */
+    protected function query_with_lock_retry( $query ) {
+        $result = $this->db->query( $query );
+
+        if ( $result === false && stripos( $this->db->last_error, 'Deadlock found' ) !== false ) {
+            usleep( 50000 );
+            $result = $this->db->query( $query );
+        }
+
+        return $result;
+    }
+
+    /**
+     * Return the regular strings tables TranslatePress reads and writes with the current settings.
+     *
+     * The originals table and the dictionary table of every translation language. Other tables matching the
+     * dictionary prefix belong to a previous default language or were not created by TranslatePress.
+     *
+     * @return array Table names, including tables that do not exist yet.
+     */
+    public function get_live_regular_strings_table_names() {
+        $tables = array( $this->get_table_name_for_original_strings() );
+
+        foreach ( $this->settings['translation-languages'] as $language_code ) {
+            if ( $language_code !== $this->settings['default-language'] ) {
+                $tables[] = $this->get_table_name( $language_code );
+            }
+        }
+
+        return $tables;
+    }
+
+    /**
+     * Return whether a regular strings table has the original_hash column ('column') and its unique index ('unique').
+     *
+     * Checked per table and cached per request, as a table can miss the column even after the optimization
+     * finished (e.g. created by an older plugin version). SHOW COLUMNS is used because this runs on write requests.
+     *
+     * @param string $table_name Originals or dictionary table name.
+     *
+     * @return array
+     */
+    public function get_original_hash_support( $table_name ) {
+        $table_name = sanitize_text_field( $table_name );
+
+        if ( ! isset( $this->original_hash_support[ $table_name ] ) ) {
+            $has_column = (bool) $this->db->get_var( "SHOW COLUMNS FROM `$table_name` LIKE 'original_hash'" );
+
+            $this->original_hash_support[ $table_name ] = array(
+                'column' => $has_column,
+                'unique' => $has_column && $this->table_index_exists( $table_name, 'original_hash_unique' ),
+            );
+        }
+
+        return $this->original_hash_support[ $table_name ];
+    }
+
+    /**
+     * Forget the cached original_hash support, after a table was changed.
+     *
+     * @param string|null $table_name Table name, or null for all tables.
+     */
+    public function reset_original_hash_support( $table_name = null ) {
+        if ( $table_name === null ) {
+            $this->original_hash_support = array();
+        } else {
+            unset( $this->original_hash_support[ sanitize_text_field( $table_name ) ] );
+        }
     }
 
     /**
@@ -2217,6 +2751,18 @@ class TRP_Query{
         }
 
         $table_name = ( $string_type === 'gettext' ) ? $this->get_gettext_table_name( $language ) : $this->get_table_name( $language );
+
+        if ( $string_type !== 'gettext' ) {
+            $hash_support = $this->get_original_hash_support( $table_name );
+            if ( $hash_support['unique'] ) {
+                // Rows with a hash are unique. Only rows written without one (an older plugin version, third-party code)
+                // can still be duplicates. The next plugin update flags the dictionary optimization again when it finds
+                // such rows, and the optimization merges them by translation quality. Deleting here could remove the row
+                // update_strings() redirected the editor's save to.
+                return 0;
+            }
+        }
+
         $original_charset = $this->get_database_column_character_set( $table_name, 'original' );
 
         if ( $this->db->last_error !== '' || ! preg_match( '/^[a-zA-Z0-9_]+$/', $original_charset ) ) {
@@ -2229,6 +2775,17 @@ class TRP_Query{
 
             if ( $this->db->last_error !== '' || ! preg_match( '/^[a-zA-Z0-9_]+$/', $domain_charset ) ) {
                 return false;
+            }
+        }
+
+        if ( $string_type !== 'gettext' ) {
+            // keeping an id that no longer exists would delete every row with that original
+            $existing_ids        = $this->get_existing_ids( sanitize_text_field( $table_name ), wp_list_pluck( $update_string_array, 'id' ) );
+            $update_string_array = array_filter( $update_string_array, function ( $string ) use ( $existing_ids ) {
+                return isset( $existing_ids[ (int) $string['id'] ] );
+            } );
+            if ( empty( $update_string_array ) ) {
+                return 0;
             }
         }
 

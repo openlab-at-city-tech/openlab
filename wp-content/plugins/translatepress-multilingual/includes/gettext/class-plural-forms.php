@@ -44,6 +44,24 @@ class TRP_Plural_Forms {
 		return $this->gettext_select_plural_form( $count, $header, $language );
 	}
 
+	/**
+	 * Whether a plural form index is the one used for a single item (n = 1) in the given language.
+	 *
+	 * Form 0 is not always the singular. In Latvian, for example, form 0 is used for 0, 10-20, 30...
+	 * and n = 1 maps to form 1, so the form has to be decided with the language's plural expression.
+	 *
+	 * @param int    $plural_form Plural form index.
+	 * @param string $language    Language code.
+	 *
+	 * @return bool
+	 */
+	public function is_singular_form( $plural_form, $language ){
+		if ( ! isset( $this->gettext_plural_forms_headers[ $language ] ) ){
+			return (int) $plural_form === 0;
+		}
+		return (int) $plural_form === (int) $this->get_plural_form( 1, $language );
+	}
+
 	public function get_number_of_plural_forms( $language ){
 		list( $nplurals, $expression )     = $this->nplurals_and_expression_from_header( $this->gettext_plural_forms_headers[$language] );
 		return $nplurals;

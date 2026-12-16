@@ -2092,11 +2092,32 @@ function trp_exclude_problematic_gettext_strings ( $return, $translation, $text,
  * When the IPN request comes do not translate anything outputted.
  * MyPOS expects "OK" string which does not have to be translated as regular string.
  * Paypal had trpst in the details sent.
+ *
+ * WooCommerce emails sent during the callback (e.g. gateways calling payment_complete()
+ * there) are still translated, otherwise their regular strings, like product names, stay
+ * in the default language.
  */
 add_action( 'woocommerce_api_request', 'trp_woo_wc_api_handle_api_request', 1 );
 function trp_woo_wc_api_handle_api_request( ){
-    add_filter( 'trp_skip_gettext_processing', '__return_true' );
-    add_filter( 'trp_stop_translating_page', '__return_true' );
+    add_filter( 'trp_skip_gettext_processing', 'trp_woo_wc_api_skip_translation_outside_emails' );
+    add_filter( 'trp_stop_translating_page', 'trp_woo_wc_api_skip_translation_outside_emails' );
+}
+
+/**
+ * Leave the wc-api response untouched, but not the WooCommerce emails built and sent during it.
+ *
+ * The check is the email context, not is_order_email(): WooCommerce sets up the email locale
+ * before it assigns the order to the email, and the default subject and heading are built then.
+ *
+ * @param bool $skip
+ * @return bool
+ */
+function trp_woo_wc_api_skip_translation_outside_emails( $skip ){
+    if ( class_exists( 'TRP_Woocommerce_Emails' ) && TRP_Woocommerce_Emails::is_translating_email() ) {
+        return $skip;
+    }
+
+    return true;
 }
 
 /**
