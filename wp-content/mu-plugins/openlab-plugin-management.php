@@ -308,6 +308,13 @@ function openlab_tablepress_stylesheet( $atts ) {
 }
 add_filter( 'tablepress_shortcode_table_default_shortcode_atts', 'openlab_tablepress_stylesheet' );
 
+/*
+ * Hide Enable Media Replace's Bulk Enhance page, its Media Library filter, and its notice.
+ *
+ * Its queue table and cron job are created only from that page.
+ */
+add_filter( 'emr/feature/bulk', '__return_false' );
+
 /** Jetpack **/
 
 /**
@@ -329,6 +336,13 @@ function openlab_jetpack_module_management( $modules ) {
 	return $modules;
 }
 add_filter( 'jetpack_get_available_modules', 'openlab_jetpack_module_management' );
+
+/*
+ * Keep Jetpack's abilities for AI agents unregistered.
+ *
+ * Jetpack Forms registers its abilities without this check.
+ */
+add_filter( 'jetpack_wp_abilities_enabled', '__return_false' );
 
 /**
  * Remove Jetpack adminbar hooks that cause styling and functionality conflicts
