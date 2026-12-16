@@ -29,29 +29,44 @@
 								// to gate on yet, and the install prompt always installs >= 2.35.
 								$ml_gallery_installed_path = metaslider_plugin_is_installed( 'ml-slider-lightbox' );
 								$ml_gallery_version        = $ml_gallery_installed_path ? metaslider_lightbox_version() : '';
-								if ( ! $ml_gallery_installed_path || ( $ml_gallery_version && version_compare( $ml_gallery_version, '2.35', '>=' ) ) ) :
+								$show_convert_to_gallery   = ! $ml_gallery_installed_path || ( $ml_gallery_version && version_compare( $ml_gallery_version, '2.35', '>=' ) );
+
+								// Each option confirms first when its plugin can convert, else offers to install, activate or update it
+								$convert_to_gallery_url   = metaslider_gallery_plugin_active() ? metaslider_convert_to_gallery_url( $this->slider->id ) : '';
+								$convert_to_downloads_url = metaslider_convert_to_downloads_url( $this->slider->id );
 								?>
-								<?php
-								// Shared icon + label for both the "plugin active" link and the "plugin not
-								// active" button below, so the SVG markup only needs to be maintained once.
-								$convert_to_gallery_icon_label = '<svg class="w-6 p-0.5 text-gray-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-								    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-								</svg>
-									<span class="text-sm text-gray-darkest">' . esc_html__('Convert to Gallery', 'ml-slider') . '</span>';
-								?>
-								<?php if ( metaslider_gallery_plugin_active() ) : ?>
-								<a class="ms-toolbar-button tipsy-tooltip-bottom-toolbar"
-								    title="<?php esc_attr_e('Convert this slideshow into a MetaSlider Gallery', 'ml-slider'); ?>"
-								    href="<?php echo esc_url( metaslider_convert_to_gallery_url( $this->slider->id ) ); ?>"
-								    target="_blank" rel="noopener"><?php echo $convert_to_gallery_icon_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'ml-slider'); ?></span></a>
-								<?php else : ?>
-								<button @click.prevent="showGalleryConvertNotice()"
-								    class="ms-toolbar-button tipsy-tooltip-bottom-toolbar"
-								    title="<?php esc_attr_e('Convert this slideshow into a MetaSlider Gallery', 'ml-slider'); ?>"><?php echo $convert_to_gallery_icon_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-								<?php endif; ?>
+								<div class="ms-convert-menu" @keydown="convertMenuKeydown($event)" @focusout="convertMenuFocusout($event)">
+									<button type="button"
+									    id="ms-convert-menu-toggle"
+									    class="ms-toolbar-button"
+									    aria-haspopup="true"
+									    aria-controls="ms-convert-menu"
+									    :aria-expanded="convertMenuOpen ? 'true' : 'false'"
+									    @click.prevent="toggleConvertMenu($event)">
+									    <svg class="w-6 p-0.5 text-gray-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+									        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+									    </svg>
+									    <span class="text-sm text-gray-darkest"><?php esc_html_e( 'Convert to...', 'ml-slider' ); ?></span>
+									</button>
+									<div id="ms-convert-menu" class="ms-convert-menu-list" role="menu" aria-labelledby="ms-convert-menu-toggle" v-show="convertMenuOpen" style="display:none">
+										<?php if ( $show_convert_to_gallery ) : ?>
+										<button type="button" role="menuitem" class="ms-convert-menu-item" @click.prevent="closeConvertMenu(); showGalleryConvertNotice(<?php echo esc_attr( wp_json_encode( $convert_to_gallery_url ) ); ?>)">
+										    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+										        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+										    </svg>
+										    <?php esc_html_e( 'Gallery', 'ml-slider' ); ?>
+										</button>
+										<?php endif; ?>
+										<button type="button" role="menuitem" id="convert-to-downloads" class="ms-convert-menu-item" @click.prevent="closeConvertMenu(); showDownloadsConvertNotice(<?php echo esc_attr( wp_json_encode( $convert_to_downloads_url ) ); ?>)">
+										    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+										        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+										    </svg>
+										    <?php esc_html_e( 'File Download', 'ml-slider' ); ?>
+										</button>
+									</div>
+								</div>
 
 								<span class="border-l h-8 mx-2"></span>
-								<?php endif; ?>
 
 								<button @click.prevent="addSlide()" id="add-new-slide" class='ms-toolbar-button tipsy-tooltip-bottom-toolbar' title='<?php esc_attr_e("Add a new slide", "ml-slider") ?>'>
                                     <svg class="w-6 p-0.5 text-gray-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">

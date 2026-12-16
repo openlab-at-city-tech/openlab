@@ -161,6 +161,7 @@ class MetaSlider_Slideshow_Settings
      * 
      * @since 3.92
      * @since 3.114.0 Saves cropMultiply as an integer from 1 to 4
+     * @since 3.115.1 Moves value sanitizing to sanitize_values()
      * 
      * @param array $settings Slideshow settings
      * 
@@ -175,6 +176,20 @@ class MetaSlider_Slideshow_Settings
             $settings[$checkbox] = (isset($settings[$checkbox]) && 'on' == $settings[$checkbox]) ? 'true' : 'false';
         }
 
+        return self::sanitize_values($settings);
+    }
+
+    /**
+     * Sanitize slideshow setting values, without the on/off checkbox conversion
+     *
+     * @since 3.115.1
+     *
+     * @param array $settings Slideshow settings
+     *
+     * @return array
+     */
+    public static function sanitize_values($settings)
+    {
         /* Convert submitted dropdown values from 'on' or 'off' to boolean values in string format (e.g. true becomes 'true') and sanitize the rest
          * Reason is these settings have true/false + string options, so is better to handle all as strings
          * Keep original value if is different to 'on' and 'off'. 
@@ -183,6 +198,11 @@ class MetaSlider_Slideshow_Settings
 
         foreach ($dropdowns as $dropdown) {
             if (isset($settings[$dropdown])) {
+                // An array here can only come from a hand-edited import file and can't be a map key
+                if (!is_scalar($settings[$dropdown])) {
+                    unset($settings[$dropdown]);
+                    continue;
+                }
                 $map = array(
                     'on' => 'true', 
                     'off' => 'false',

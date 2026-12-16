@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-03T17:40:51+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:03+0000\n"
+"PO-Revision-Date: 2026-12-14 18:24+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider\n"
 "Language: tr_TR\n"
@@ -657,8 +657,10 @@ msgstr "Video içe aktarılamadı."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "Önce %s eklentisini etkinleştirin."
@@ -719,24 +721,28 @@ msgid "This slideshow is no longer available."
 msgstr "Bu slayt gösterisi artık mevcut değil."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2
 msgid "Smartphone"
 msgstr "Akıllı telefon"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Tablet"
 msgstr "Tablet"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "Dizüstü bilgisayar"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -750,8 +756,8 @@ msgstr "Geçersiz istek. Bu bir slayt gösterisi değil."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -760,9 +766,12 @@ msgstr "Geçersiz istek. Bu bir slayt gösterisi değil."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "Erişim reddedildi"
 
@@ -812,6 +821,45 @@ msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr ""
 "Bu slayt gösterisini bir galeriye dönüştürmek için MetaSlider Galerisi'ni "
 "yükleyin."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Sunucunuz zip dosyalarını desteklemiyor; bu nedenle bu slayt gösterisi "
+"indirilebilir bir dosyaya dönüştürülemiyor. PHP Zip uzantısını "
+"etkinleştirmesi için barındırma sağlayıcınızla iletişime geçin."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Bu slayt gösterisini indirilebilir bir dosyaya dönüştürmek için MetaSlider "
+"Downloads eklentisini güncelleyin."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "MetaSlider Downloads eklentisini güncelleyin"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Bu slayt gösterisini indirilebilir bir dosyaya dönüştürmek için MetaSlider "
+"Downloads eklentisini etkinleştirin."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "MetaSlider Downloads eklentisini etkinleştirin"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Bu slayt gösterisini indirilebilir bir dosyaya dönüştürmek için MetaSlider "
+"Downloads eklentisini yükleyin."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "MetaSlider Downloads eklentisini yükleyin"
 
 #: admin/Notices.php:111
 msgid ""
@@ -900,13 +948,13 @@ msgstr "Daha fazla oku"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -928,13 +976,13 @@ msgstr ""
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "Erişim reddedildi. Üzgünüm, bu görevi tamamlamak için izniniz yok."
 
@@ -949,13 +997,13 @@ msgstr "Erişim reddedildi. Üzgünüm, bu görevi tamamlamak için izniniz yok.
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -964,8 +1012,10 @@ msgstr "Erişim reddedildi. Üzgünüm, bu görevi tamamlamak için izniniz yok.
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "Geçersiz istek"
 
@@ -1195,12 +1245,14 @@ msgid "Clear search"
 msgstr "arama temizle"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "Kapat"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1233,9 +1285,9 @@ msgid "Link Text"
 msgstr "Bağlantı Metni"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "Bulunamadı."
 
@@ -1323,38 +1375,42 @@ msgstr "Önceki"
 msgid "Next"
 msgstr "Sonraki"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "İçe aktarma dosyası geçersiz."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "URL'den video içe aktarılamadı: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "URL'den metin parçası içe aktarılamadı: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "URL'den görüntü içe aktarılamadı: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "Önizlemede tıklama devre dışı"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "Sadece http/https URL'leri kabul edilmektedir."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "URL, izin verilen bir dosya türüne işaret etmiyor."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "URL, yasaklı bir adrese çözülüyor."
 
@@ -1439,18 +1495,18 @@ msgstr "Yayımlandı"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "Çöp Kutusu"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "Geri Yükle"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "Kalıcı Olarak Sil"
@@ -1460,7 +1516,7 @@ msgid "Select all slideshows"
 msgstr "Tüm slayt gösterilerini seç"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "Önizleme"
@@ -1499,7 +1555,7 @@ msgstr "Kullanım"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "Görüntü"
 
@@ -1522,133 +1578,133 @@ msgstr "Livid Video"
 msgid "Local Video"
 msgstr "Yerel Video"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "Harici Görüntü"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "Harici Video"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr "Özel HTML"
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 #, fuzzy
 msgid "Layer"
 msgstr "Katman Slaytı"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr "Gönderi Akışı"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "Gönderi Resimleri"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 #, fuzzy
 msgid "Folder"
 msgstr "Fold"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "Degrade"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "%s'yi seç"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "Düzenle"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "shortcode kopyalamak için tıklayın."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "Kullanımı Görüntüle"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "Bu Slayt Gösterisini Kullanan İçerik"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "Tema Ayarı"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "Seçenek"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 #, fuzzy
 msgid "Empty Trash"
 msgstr "Çöp Kutusu"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "Tüm Temalar"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(Tema Yok)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 #, fuzzy
 msgid "All Slide Types"
 msgstr "Slayt Türleri"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 #, fuzzy
 msgid "All Usage"
 msgstr "Kullanım"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "Kullanımda"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 #, fuzzy
 msgid "Not In Use"
 msgstr "Nasıl Kullanılır"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "Filtre"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 #, fuzzy
 msgid "Clear filters"
 msgstr "arama temizle"
@@ -1660,7 +1716,7 @@ msgid "(%s Weeks)"
 msgstr "( %s Hafta)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "Slayt Gösterileri"
@@ -1703,6 +1759,7 @@ msgid "Filter slideshows list"
 msgstr "Slayt gösterilerini filtrele‎"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "Ara"
@@ -1730,7 +1787,12 @@ msgstr ""
 "aktarın. Bir slayt gösterisini ve görsellerini MetaSlider Slideshow'a "
 "kopyalamak için İçe Aktar'a tıklayın. Orijinal içerik değişmeden kalır."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "Desteklenen eklentiler: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1740,7 +1802,7 @@ msgstr ""
 "düğmeler ve görseller yerlerini korur; animasyonları mümkün olduğunca "
 "yakından eşleştirilir. Arka plan videoları içe aktarılmaz."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1749,7 +1811,7 @@ msgstr ""
 "gösterileri için MetaSlider Slideshow Pro gerekir. Arka plan videoları içe "
 "aktarılmaz."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1758,8 +1820,8 @@ msgstr ""
 "görseller yerlerini ve animasyonlarını korur; bunları katman "
 "düzenleyicisinde düzenleyebilirsiniz."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1770,11 +1832,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "Şimdi yükselt"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "İçe aktarma sırasında bir sorun mu yaşıyorsunuz?"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 #, fuzzy
 msgid "Contact support"
 msgstr "destekle iletişime geçin"
@@ -2249,6 +2311,7 @@ msgstr "Flip"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770, fuzzy
 msgid "Random"
 msgstr "Random"
@@ -2587,6 +2650,7 @@ msgid "Standard"
 msgstr "Standart"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "Devre Dışı"
@@ -3014,7 +3078,7 @@ msgid "Toggle Shortcode"
 msgstr "Shortcode'u Değiştir"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "Çöpe atılmış Slaytlar"
 
@@ -3026,53 +3090,49 @@ msgstr "Silinmiş Slaytları Değiştir"
 msgid "View trashed slides"
 msgstr "Çöpe atılmış slaytları görüntüle"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "Galeriyi Dönüştür"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "Şuna dönüştür..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "Bu slayt gösterisini bir MetaSlider Galerisi'ne dönüştürün"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "Galeri"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(yeni sekmede açılır)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "Dosya indirme"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "Yeni bir slayt ekle"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "Slayt Ekle"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "Kaydet & önizlemeyi aç"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "Yeni bir slayt gösterisi ekle"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "Yeni"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "Bu slayt gösterisini kopyala"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "Kopyala"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
@@ -3080,21 +3140,21 @@ msgstr ""
 "Özel CSS eklemek, bir MetaSlider Pro özelliğidir. Daha fazla bilgi için "
 "tıklayın."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "CSS Ekle"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "Slayt gösterisini kaydet"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "Kaydet"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "Yayınlanan Slaytlara Dön"
 
@@ -3118,7 +3178,7 @@ msgstr "Yardım Merkezi"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "İçe Aktar"
@@ -3142,7 +3202,7 @@ msgid "Redirecting..."
 msgstr "Yönlendiriliyor..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "Hızlı Başlangıç"
 
@@ -3180,20 +3240,20 @@ msgstr "Slayt Türü"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "Arka Plan Rengi"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr "Katman Slaytı"
 
@@ -3287,6 +3347,8 @@ msgid "Create %s slideshow?"
 msgstr "%s slayt gösterisi oluşturulsun mu?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3338,7 +3400,7 @@ msgstr "Medya Kütüphanesini Aç"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "Tema Editörü"
 
@@ -3382,8 +3444,8 @@ msgid "Comparison Chart"
 msgstr "Karşılaştırma Tablosu"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "Ücretsiz"
 
@@ -4200,12 +4262,14 @@ msgstr "Videoyu döngüye al"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "Slaytı gizle:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4218,6 +4282,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4235,11 +4300,13 @@ msgid "Hide slide on %s"
 msgstr "%s üzerinde slaytı gizle"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "Altyazıyı gizle:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4251,6 +4318,7 @@ msgstr ""
 "genişliklerinde gizlenecektir"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4349,6 +4417,61 @@ msgstr "Bunu etkinleştirerek resim alt metnini miras alabilirsiniz"
 #: admin/views/slides/tabs/seo.php:48
 msgid "Use the image alt text"
 msgstr "Resim alt metnini kullan"
+
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "Güvenlik denetimi başarısız oldu."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "Bunu yapmak için izniniz yok."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "Galeri bulunamadı."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "Bu galeride dönüştürülebilecek resim veya video yok."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "Slayt gösterisi oluşturulamadı."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "Adsız galeri"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "Bu galerideki öğelerin hiçbiri slayt gösterisinde kullanılamaz."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "Bu slayt gösterisi galerinizden oluşturuldu. Galeri değiştirilmedi."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "%d öğe slayt gösterisine eklenemedi."
+msgstr[1] "%d öğeler slayt gösterisine eklenemedi."
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] ""
+msgstr[1] ""
+"%d YouTube, Vimeo veya WooCommerce öğesi için MetaSlider Slideshow Pro "
+"gerekir."
+msgstr[1] ""
+"%d YouTube, Vimeo veya WooCommerce öğeleri için MetaSlider Slideshow Pro "
+"gerekir."
 
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
@@ -4451,8 +4574,8 @@ msgid "No slideshows found."
 msgstr "Hiç slayt gösterisi bulunamadı."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24
 msgid "Slideshow"
 msgstr "Slayt Gösterisi"
@@ -4782,7 +4905,7 @@ msgid "TikTok Carousel"
 msgstr "TikTok Carousel"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4833,7 +4956,7 @@ msgid "Select Slider:"
 msgstr "Kaydırıcıyı Seçin:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "Slayt gösterileri bulunamadı"
@@ -4925,6 +5048,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "Cihaz"
@@ -4954,9 +5078,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "Bir Livid video URL'si girin:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4984,6 +5109,7 @@ msgstr ""
 "deneyin."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -5047,7 +5173,7 @@ msgstr ""
 "ancak bu site PHP %2$s ile çalışıyor. PHP güncellenene kadar MetaSlider "
 "Slideshow kapalıdır."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -5057,84 +5183,84 @@ msgstr ""
 "MetaSlider Pro yüklü ancak güncel değil. Bunu %shere%s "
 "güncelleyebilirsiniz. Bu bildirim hakkında daha fazla bilgi edinin %shere%s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "Ayarlar & Yardım"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "Pro'ya Yükselt"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "Diğer Eklentilerden İçe Aktar"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "Tüm Slayt Gösterileri"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "Slayt Gösterisi Oluştur"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "Resim Klasörü"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "Slayt başarıyla geri yüklendi"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "Slaytı geri yükleme girişimi başarısız oldu."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "Slayt başarıyla çöp kutusuna atıldı"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "Tek seferde en fazla %s slaytı değiştirebilirsiniz."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 #, fuzzy
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "Geçersiz istek. Bu bir slayt gösterisi değil."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 #, fuzzy
 msgid "Bad request. This slide is not in the trash."
 msgstr "Geçersiz istek. Bu bir slayt gösterisi değil."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 #, fuzzy
 msgid "Some slides could not be changed."
 msgstr "Video içe aktarılamadı."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 #, fuzzy
 msgid "The slides were changed"
 msgstr "Slayt sıralama panelini aç/kapat"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "Slayt kalıcı olarak silindi"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5146,19 +5272,19 @@ msgstr ""
 "MetaSlider özelliklerini bu seçeneğe ekliyoruz. <a href=\"%s\">Daha fazla "
 "bilgi edinin</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "Slayt kalıcı olarak silindi."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "Slayt geri yüklendi."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "Slayt sıralama panelini aç/kapat"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5168,27 +5294,27 @@ msgstr ""
 "Çöp kutusuna atılan slaytları görüntülüyorsunuz, bunlar %s gün içinde "
 "otomatik olarak silinecek."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "Slayt gösterisini çöp kutusuna taşı"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "Slayt gösterisi ekle"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "Slayt gösterisi seçin"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "Slayt gösterisi ekleyin"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr "Metin, videolar ve daha fazlasını ekleyerek slaytlar oluşturun"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
@@ -5196,7 +5322,7 @@ msgstr ""
 "Katman slaytları ile farklı unsurlardan güzel, şık katmanlar "
 "oluşturabilirsiniz."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5204,28 +5330,28 @@ msgstr ""
 "Bir resimle başlarsınız ve ardından metin, video, renkler, animasyonlar, "
 "daha fazla resim ve hatta kısa kodlar ekleyebilirsiniz."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 #, fuzzy
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "MetaSlider Pro hakkında daha fazla bilgi edinin"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "Vimeo videolarınızla slayt gösterileri oluşturun"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
@@ -5233,7 +5359,7 @@ msgstr ""
 "Vimeo slaytları ile Vimeo videolarınızla güzel slayt gösterileri "
 "oluşturabilirsiniz."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5241,11 +5367,11 @@ msgstr ""
 "Vimeo slaytları, videolarınızı otomatik oynatma, sessiz, kontrolleri "
 "gizleme yeteneği ve daha fazlasıyla görüntüler."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "YouTube videolarınızla slayt gösterileri oluşturun"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
@@ -5253,7 +5379,7 @@ msgstr ""
 "YouTube slaytları ile YouTube videolarınızla güzel slayt gösterileri "
 "oluşturabilirsiniz."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5261,11 +5387,11 @@ msgstr ""
 "YouTube slaytları, videolarınızı otomatik oynatma, sessiz, tembel yükleme, "
 "kontrolleri gizleme yeteneği ve daha fazlasıyla görüntüler."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "Gönderilerinizle slayt gösterileri oluşturun"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5273,7 +5399,7 @@ msgstr ""
 "Gönderi Akışı slaytları ile en son gönderilerinizi, etkinliklerinizi veya "
 "WooCommerce ürünlerinizi kullanarak slayt gösterileri oluşturabilirsiniz."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5281,11 +5407,11 @@ msgstr ""
 "Gönderi Akışı slaytları, gönderilerinizi görüntüler, metin, özel alanlar ve "
 "daha fazlasıyla otomatik olarak görüntüler."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "WordPress dışındaki depolanan resimlerle slayt gösterileri oluşturun"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5293,7 +5419,7 @@ msgstr ""
 "Harici URL slaytları ile CDN'ler veya resim barındırma hizmetleri gibi "
 "WordPress dışı kaynaklardan doğrudan resimleri yükleyebilirsiniz."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5301,11 +5427,11 @@ msgstr ""
 "Harici URL slaytları, istediğiniz her yerde depolanan resimleri kullanarak "
 "MetaSlider'ın tüm gücünü size sunar."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "WordPress dışındaki videolarla slayt gösterileri oluşturun"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5313,7 +5439,7 @@ msgstr ""
 "Dış Video slaytlarıyla, WordPress dışındaki kaynaklardan videoları doğrudan "
 "ekleyebilirsiniz."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5324,11 +5450,11 @@ msgstr ""
 "sessiz, tembel yükleme, kontrolleri gizleme yeteneği ve daha fazlası "
 "bulunmaktadır."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "Özel HTML ile slayt gösterileri oluşturun"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5336,11 +5462,11 @@ msgstr ""
 "Özel HTML slaytlarıyla, resimler, HTML ve CSS kullanarak slaytlar "
 "tasarlayabilirsiniz. Bu, düzen ve stil üzerinde tam kontrol sağlar."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "Arka plan renkleri ve metin ile slaytlar oluşturun"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5350,11 +5476,11 @@ msgstr ""
 "slaytlar oluşturabilirsiniz. Sadece metin slaytları, harekete geçirme "
 "çağrıları veya hızlı afişler için mükemmel."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "TikTok Videolarıyla slayt gösterileri oluşturun"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
@@ -5362,11 +5488,11 @@ msgstr ""
 "Bir TikTok Slaytı, slayt gösterinizde TikTok.com'dan doğrudan bir video "
 "gösterecektir."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "Bir klasörden görüntülerle slayt gösterileri oluşturun"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
@@ -5374,7 +5500,7 @@ msgstr ""
 "Görüntü Klasörü slayt türü, belirtilen bir klasörden görüntüleri alır ve "
 "bunları slayt olarak gösterir."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
@@ -5382,11 +5508,11 @@ msgstr ""
 "Bu slayt türü, WordPress Medya Kütüphanenizdeki klasörlerden görüntüleri "
 "gösterir."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "Gönderi Görselleri ile slayt gösterileri oluşturun"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
@@ -5394,7 +5520,7 @@ msgstr ""
 "Gönderi Görselleri slayt türü, mevcut gönderiden görüntüleri alır ve "
 "bunları slayt olarak gösterir."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5403,11 +5529,11 @@ msgstr ""
 "WooCommerce galerilerini, Gelişmiş Özel Alanlar görsellerini ve "
 "galerilerini destekler."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "WooCommerce ürünlerinizle slayt gösterileri oluşturun"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
@@ -5415,7 +5541,7 @@ msgstr ""
 "WooCommerce slaytlarıyla, WooCommerce ürünlerinizle slayt gösterileri "
 "oluşturabilirsiniz."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5423,46 +5549,46 @@ msgstr ""
 "WooCommerce slaytları, ürünlerinizi otomatik olarak resimlerle, metinle, "
 "özel alanlarla ve daha fazlasıyla gösterecektir."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "Premium Destek"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 #, fuzzy
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "Destek"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "Dokümantasyon"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "Bir inceleme bırak"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "İzin Verilen Dosyalar"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "Yükleniyor..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "Yükleme Tamamlandı"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "İçe aktarılacak dosya eksik"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5509,9 +5635,12 @@ msgstr "Yerine geçecek metin parçasını seç"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Geçersiz nonce"
 
@@ -5736,19 +5865,453 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "%s üzerinde video slaydını gizle"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "%s'yi etkinleştir"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "%s'yi yükle"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "İndir"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "Dosya ayrıntılarını ekle"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+#, fuzzy
+msgid "Select Tag"
+msgstr "Resimleri seçin"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "Devam et"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "Aramak için özel alanın veya meta anahtarının adını yazın"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "%s için yapılandırma"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+#, fuzzy
+msgid "Enable links"
+msgstr "TinyMCE'yi Etkinleştir"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+#, fuzzy
+msgid "Please enter a number"
+msgstr "Lütfen geçerli bir URL girin."
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "Dosya kategorileri"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "Tüm kategorileri görüntüle"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "Özel kategori sayısı"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "Görüntülenecek en fazla kategori sayısını yazın"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "Dosya etiketleri"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "Tüm etiketleri görüntüle"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "Özel etiket sayısı"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "Görüntülenecek en fazla etiket sayısını girin"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "Açıklama"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "Varsayılan kelime uzunluğunu göster"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "Özel kelime uzunluğu"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "Görüntülenecek en fazla kelime uzunluğunu girin"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "Biçimlendirmeli açıklama"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "Varsayılan uzunluğu göster"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "Özel blok uzunluğu (paragraf, div vb.)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr "Görüntülenecek en fazla blok uzunluğunu girin (paragraf, div vb.)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "%s düğmesi"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "İndirme düğmesi yapılandırması"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+#, fuzzy
+msgid "Background Color (default)"
+msgstr "Arka Plan Rengi slaytı"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+#, fuzzy
+msgid "Text Color (default)"
+msgstr "Metin Rengi"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+#, fuzzy
+msgid "Background Color (hover)"
+msgstr "Arka Plan Rengi"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+#, fuzzy
+msgid "Text Color (hover)"
+msgstr "Metin Rengi"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s slayt"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+#, fuzzy
+msgid "Caption Template"
+msgstr "Altyazı Hızı"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "Dosya filtreleri"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+#, fuzzy
+msgid "Display Settings"
+msgstr "Küresel Ayarlar"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "Aşağıda belirli terimler seçilmediği sürece tüm dosyalar dahil edilir."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "Aşağıda belirli dosyalar seçilmediği sürece tüm dosyalar dahil edilir."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "Dosyaları seçin"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "Kaynak dosyalar"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "Dosya başlığı"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "Dosya kimliği"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "Dosya sayfası bağlantısı"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "Dosya tarihi"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "Açıklama (biçimlendirmeli)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "Dosya görseli URL'si"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "Dosya Boyutu"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "Dosya Sürümü"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "İndirme Sayısı"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "İndirme URL'si"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "Düğme Metni"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+#, fuzzy
+msgid "Custom Fields"
+msgstr "Özel tema"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "Yayın tarihi"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "Yazar"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "Dosya Kısa Adı"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+#, fuzzy
+msgid "Modified Date"
+msgstr "Değiştirilme tarihine göre sırala"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "Dosya Sayfası"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "Dosyayı İndir"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "Azalan"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "Artan"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "karakter"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "Kategorilere ve etiketlere göre filtrele"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "Dosyalara göre filtrele"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "%s dosyalarınızla slayt gösterileri oluşturun"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "Kaynak dosyaları seçin:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr ""
+"\"Slayt gösterisine ekle\"yi tıkladıktan sonra %s slaydınızı yapılandırmaya "
+"devam edebilirsiniz."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s, WordPress sitenizdeki dosyaları paylaşmanızı ve her dosyanın kaç kez "
+"indirildiğini görmenizi sağlar."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr ""
+"Medya Kitaplığınızdaki dosyaları, bir bağlantıyı, %1$s, %2$s veya %3$s "
+"paylaşın"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "Her indirmeyi sayın ve raporları görüntüleyin"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "Dosyaları parola, oturum açma veya kabul edilmesi gereken koşullarla koruyun"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "Dosyaları kategorilere ve etiketlere göre sıralayın"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "Dosyaları bloklar ve kısa kodlarla gösterin"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+#, fuzzy
+msgid "Slide Link"
+msgstr "Sola Kaydır"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "Şuna Göre Sırala"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "Dosya Sınırı"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "Yeni satırları koru"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "Görseli olmayan dosyaları dahil et"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "Görseli olmayan dosyaların başlığı boş bir slaytta gösterilir."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "Dosya Başlığı Uzunluğu"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "{title} etiketine uygulanır."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+msgstr[0] ""
+msgstr[1] ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"Geçerli seçenekler %d dosya slaydı oluşturacak. Farklı bir görünüm elde "
+"etmek için Dosya Filtreleri ve Görüntüleme Ayarları sekmelerindeki "
+"seçenekleri düzenleyin."
+msgstr[1] ""
+"Geçerli seçenekler %d dosya slaydı oluşturacak. Farklı bir görünüm elde "
+"etmek için Dosya Filtreleri ve Görüntüleme Ayarları sekmelerindeki "
+"seçenekleri değiştirin."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr ""
+"Bu slaydın kaç dosya slaydı oluşturacağını görmek için lütfen bu sayfayı "
+"yenileyin"
+
+#: modules/publishpress_cart/helper.php:282
 #, fuzzy
 msgid "Order Now"
 msgstr "Şuna Göre Sırala"
@@ -5758,98 +6321,20 @@ msgstr "Şuna Göre Sırala"
 msgid "Insert Product Details"
 msgstr "Ürün Ayrıntıları Ekle"
 
-#: modules/publishpress_cart/slide.php:268
-#, fuzzy
-msgid "Select Tag"
-msgstr "Resimleri seçin"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "Devam et"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "Aramak için özel alanın veya meta anahtarının adını yazın"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "%s için yapılandırma"
-
-#: modules/publishpress_cart/slide.php:275
-#, fuzzy
-msgid "Enable links"
-msgstr "TinyMCE'yi Etkinleştir"
-
-#: modules/publishpress_cart/slide.php:276
-#, fuzzy
-msgid "Please enter a number"
-msgstr "Lütfen geçerli bir URL girin."
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "Tüm kategorileri görüntüle"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "Özel kategori sayısı"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "Görüntülenecek en fazla kategori sayısını yazın"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 #, fuzzy
 msgid "Product Tags"
 msgstr "Ürün Kategorileri"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "Tüm etiketleri görüntüle"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "Özel etiket sayısı"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "Görüntülenecek en fazla etiket sayısını girin"
-
 #: modules/publishpress_cart/slide.php:291
 #, fuzzy
 msgid "Content"
 msgstr "Devam et"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "Varsayılan kelime uzunluğunu göster"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "Özel kelime uzunluğu"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "Görüntülenecek en fazla kelime uzunluğunu girin"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "Biçimlendirilmiş içerik"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "Varsayılan uzunluğu göster"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "Özel blok uzunluğu (paragraf, div vb.)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr "Görüntülenecek en fazla blok uzunluğunu girin (paragraf, div vb.)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5861,46 +6346,10 @@ msgstr "%s Satın Alma Düğmesi"
 msgid "Configuration for Buy Button"
 msgstr "Satın Alma Düğmesi yapılandırması"
 
-#: modules/publishpress_cart/slide.php:309
-#, fuzzy
-msgid "Background Color (default)"
-msgstr "Arka Plan Rengi slaytı"
-
-#: modules/publishpress_cart/slide.php:310
-#, fuzzy
-msgid "Text Color (default)"
-msgstr "Metin Rengi"
-
-#: modules/publishpress_cart/slide.php:311
-#, fuzzy
-msgid "Background Color (hover)"
-msgstr "Arka Plan Rengi"
-
-#: modules/publishpress_cart/slide.php:312
-#, fuzzy
-msgid "Text Color (hover)"
-msgstr "Metin Rengi"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s slayt"
-
-#: modules/publishpress_cart/slide.php:503
-#, fuzzy
-msgid "Caption Template"
-msgstr "Altyazı Hızı"
-
 #: modules/publishpress_cart/slide.php:507
 #, fuzzy
 msgid "Product Filters"
 msgstr "Ürün Kategorileri"
-
-#: modules/publishpress_cart/slide.php:511
-#, fuzzy
-msgid "Display Settings"
-msgstr "Küresel Ayarlar"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5998,29 +6447,10 @@ msgstr "Üst Sol"
 msgid "Availability"
 msgstr "Kullanılabilirlik"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-#, fuzzy
-msgid "Custom Fields"
-msgstr "Özel tema"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "Yayın tarihi"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "Yazar"
-
 #: modules/publishpress_cart/slide.php:768
 #, fuzzy
 msgid "Product Slug"
 msgstr "Ürün Demosu"
-
-#: modules/publishpress_cart/slide.php:769
-#, fuzzy
-msgid "Modified Date"
-msgstr "Değiştirilme tarihine göre sırala"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -6031,59 +6461,33 @@ msgstr "Stok miktarı"
 msgid "Product Page"
 msgstr "Ürün Demosu"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "Azalan"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "Artan"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "karakter"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "Kategorilere ve etiketlere göre filtrele"
-
 #: modules/publishpress_cart/slide.php:931
 #, fuzzy
 msgid "Filter by products"
 msgstr "Türe göre filtrele"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 #, fuzzy
 msgid "Not available"
 msgstr "SD (varsa)"
 
-#: modules/publishpress_cart/slide.php:1435
+#: modules/publishpress_cart/slide.php:1434
 #, fuzzy
 msgid "Available"
 msgstr "SD (varsa)"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "%s ürünlerinizle slayt gösterileri oluşturun"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "Kaynak ürünleri seçin:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr ""
-"\"Slayt gösterisine ekle\"yi tıkladıktan sonra %s slaydınızı yapılandırmaya "
-"devam edebilirsiniz."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -6094,46 +6498,32 @@ msgstr ""
 "üyelikler, etkinlikler ve hizmetler için eksiksiz bir ödeme sayfasına "
 "dönüştürür."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "Stripe ve PayPal ile ödeme alın"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr "Tek seferlik ödemeler, taksitler, abonelikler ve ücretsiz denemeler"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr ""
 "Başlangıç ve bitiş tarihleri olan ve satış sayısı sınırlandırılabilen "
 "satışlar"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr "Temanızın tasarımını kullanan, blok ve kısa kod içeren ödeme sayfaları"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "Aylık ücret olmadan WordPress'te siparişler, müşteriler ve raporlar"
-
-#: modules/publishpress_cart/tabs/display.php:10
-#, fuzzy
-msgid "Slide Link"
-msgstr "Sola Kaydır"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "Şuna Göre Sırala"
 
 #: modules/publishpress_cart/tabs/display.php:21
 #, fuzzy
 msgid "Product Limit"
 msgstr "Ürün Demosu"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "Yeni satırları koru"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -6147,10 +6537,6 @@ msgstr "Öne çıkan görseli olmayan ürünlerin açıklaması boş bir slaytta
 msgid "Product Title Length"
 msgstr "Ürün başlığı uzunluğu"
 
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "{title} etiketine uygulanır."
-
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
 #, php-format
@@ -6163,13 +6549,11 @@ msgstr[1] ""
 "The current options will generate %d product slides. Adjust the options in "
 "the Product Filters and Display Settings tabs to get a different display."
 msgstr[0] ""
-"Geçerli seçenekler %d ürün slaydı oluşturacak. Farklı bir görüntüleme elde "
-"etmek için Ürün Filtreleri ve Görüntüleme Ayarları sekmelerindeki "
-"seçenekleri ayarlayın."
+"%d ürün slaydı oluşturulacak. Farklı bir görünüm elde etmek için Ürün "
+"Filtreleri ve Görüntüleme Ayarları sekmelerindeki seçenekleri düzenleyin."
 msgstr[1] ""
-"Geçerli seçenekler %d adet ürün slaydı oluşturacak. Farklı bir görüntüleme "
-"elde etmek için Ürün Filtreleri ve Görüntüleme Ayarları sekmelerindeki "
-"seçenekleri ayarlayın."
+"%d ürün slaydı oluşturulacak. Farklı bir görünüm elde etmek için Ürün "
+"Filtreleri ve Görüntüleme Ayarları sekmelerindeki seçenekleri değiştirin."
 
 #: modules/publishpress_cart/tabs/template.php:29
 msgid ""
@@ -9067,6 +9451,7 @@ msgstr "1 slayt hazırlanıyor..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "Tanımsız bir hata oluştu"
@@ -9290,6 +9675,51 @@ msgstr "Galeri dönüştürme bildirimi kapandı"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"Bu işlem, kaydedilmiş slayt gösterisinden yeni bir galeri oluşturur. Slayt "
+"gösterisi değiştirilmez."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "Galeriyi Dönüştür"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(yeni sekmede açılır)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "İndirmeleri dönüştürme bildirimi açıldı"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "İndirmeleri dönüştürme bildirimi kapatıldı"
+
+#: admin/assets/dist/js/app.js:2
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider İndirmeleri"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"Bu işlem, kaydedilmiş slayt gösterisindeki görselleri ve videoları bir ZIP "
+"dosyasına koyar ve bu dosya için yeni bir indirme oluşturur. YouTube "
+"videoları gibi dosyası olmayan slaytlar atlanır. Slayt gösterisi "
+"değiştirilmez."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "Dosya İndirmesine Dönüştür"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9623,10 +10053,6 @@ msgstr "Portföy"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "Alternatif Metin"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "Açıklama"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10633,7 +11059,6 @@ msgid "Advanced Settings"
 msgstr "Gelişmiş Ayarlar"
 
 #: admin/assets/dist/js/app.js:2
-#, fuzzy
 msgid ""
 "Settings for Post Feed, WooCommerce, the legacy Theme Editor, caching, and "
 "the slide list."
@@ -11181,6 +11606,7 @@ msgstr "galeri"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11289,7 +11715,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "MetaSlider'ı İnceleyin &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 #, fuzzy
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
@@ -11303,7 +11729,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (Alt veya ⌥ (Seçenek) + P tuşlarını kullanın)"

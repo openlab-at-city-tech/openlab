@@ -5,7 +5,7 @@
  * Plugin Name: MetaSlider Slideshow
  * Plugin URI:  https://www.metaslider.com
  * Description: MetaSlider gives you the power to create a beautiful slideshow, carousel, or gallery on your WordPress site.
- * Version:     3.115.0
+ * Version:     3.116.0
  * Author:      MetaSlider
  * Author URI:  https://www.metaslider.com
  * License:     GPL-2.0+
@@ -68,7 +68,7 @@ if (! class_exists('MetaSliderPlugin')) {
          *
          * @var string
          */
-        public $version = '3.115.0';
+        public $version = '3.116.0';
 
         /**
          * Pro installed version number
@@ -158,6 +158,7 @@ if (! class_exists('MetaSliderPlugin')) {
                 $this->admin = new MetaSlider_Admin_Pages($this);
                 // Import from other slider plugins (registers its own AJAX + assets).
                 MetaSlider_Import::get_instance();
+                MetaSlider_Convert_Gallery::get_instance();
             }
 
             // Load in slideshow related classes
@@ -205,7 +206,7 @@ if (! class_exists('MetaSliderPlugin')) {
             if (! defined('METASLIDER_VERSION')) {
                 $assets_version = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? uniqid() : $this->version;
 
-                define('METASLIDER_VERSION', '3.115.0'); // We need it defined as string due `composer build` doesn't detect $this->version
+                define('METASLIDER_VERSION', '3.116.0'); // We need it defined as string due `composer build` doesn't detect $this->version
                 define('METASLIDER_ASSETS_VERSION', $assets_version);
                 define('METASLIDER_BASE_URL', plugin_dir_url(metaslider_plugin_is_installed('ml-slider')));
                 define('METASLIDER_ASSETS_URL', METASLIDER_BASE_URL . 'assets/');
@@ -251,6 +252,8 @@ if (! class_exists('MetaSliderPlugin')) {
                 'metasliderquickstart' => METASLIDER_PATH . 'inc/metaslider.quickstart.class.php',
                 'metappcarthelper' => METASLIDER_PATH . 'modules/publishpress_cart/helper.php',
                 'metappcartslide' => METASLIDER_PATH . 'modules/publishpress_cart/slide.php',
+                'metamsdownloadshelper' => METASLIDER_PATH . 'modules/metaslider_downloads/helper.php',
+                'metamsdownloadsslide' => METASLIDER_PATH . 'modules/metaslider_downloads/slide.php',
                 'metaslider_abilities' => METASLIDER_PATH . 'admin/abilities/Abilities.php',
                 'metaslider_abilities_slideshows' => METASLIDER_PATH . 'admin/abilities/Slideshows.php',
                 'metaslider_abilities_slides' => METASLIDER_PATH . 'admin/abilities/Slides.php',
@@ -262,6 +265,7 @@ if (! class_exists('MetaSliderPlugin')) {
                 'metaslider_import_master_slider' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-master-slider.php',
                 'metaslider_import_wp_carousel' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-wp-carousel.php',
                 'metaslider_import_depicter' => METASLIDER_PATH . 'inc/import/sources/class-ms-import-depicter.php',
+                'metaslider_convert_gallery' => METASLIDER_PATH . 'inc/convert/class-ms-convert-gallery.php',
             );
 
             // Let an older Pro keep serving its own copy of these - see pro_owns_local_video_slide()
@@ -697,6 +701,7 @@ if (! class_exists('MetaSliderPlugin')) {
             }
 
             $ppcart = new MetaPPCartSlide();
+            $msdownloads = new MetaMSDownloadsSlide();
         }
 
         /**

@@ -115,12 +115,25 @@ class MetaPPCartHelper
      */
     public function get_stock_status($product_id)
     {
-        if (! $this->get_meta($product_id, 'manage_stock')) {
+        if (! $this->manages_stock($product_id)) {
             return 'instock';
         }
 
         // PublishPress Cart closes checkout below 1
         return (int) $this->get_meta($product_id, 'limit') < 1 ? 'outofstock' : 'instock';
+    }
+
+    /**
+     * Whether the product limits its sales.
+     *
+     * @since 3.116.0
+     * @param int $product_id Product ID
+     * @return bool
+     */
+    public function manages_stock($product_id)
+    {
+        // PublishPress Cart checks that the meta is set, so even a stored 0 counts
+        return metadata_exists('post', $product_id, '_ppcart_manage_stock');
     }
 
     /**
@@ -340,7 +353,7 @@ class MetaPPCartHelper
      */
     public function get_stock($product_id)
     {
-        if (! $this->get_meta($product_id, 'manage_stock')) {
+        if (! $this->manages_stock($product_id)) {
             return '';
         }
 

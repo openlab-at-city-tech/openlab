@@ -619,6 +619,8 @@ return $theme;
      * @param int|string $slideshow_id The id of the current slideshow
      * @param array      $theme        The selected theme object
      * @return bool true on successful update, false on failure.
+     *
+     * @since 3.115.1 Sanitizes the theme folder, title, type and version before saving
      */
     public function set($slideshow_id, $theme)
     {
@@ -683,6 +685,13 @@ return $theme;
         }
         if (isset($theme['edit_settings'])) {
             unset($theme['edit_settings']);
+        }
+
+        // Comes straight from the request and is shown in the slideshows list
+        foreach (array('folder', 'title', 'type', 'version') as $key) {
+            if (isset($theme[$key])) {
+                $theme[$key] = is_scalar($theme[$key]) ? sanitize_text_field((string) $theme[$key]) : '';
+            }
         }
 
         $res = (bool) update_post_meta( $slideshow_id, 'metaslider_slideshow_theme', $theme );

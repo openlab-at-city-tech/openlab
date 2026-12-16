@@ -250,6 +250,7 @@ class MetaSlider_Admin_Pages extends MetaSliderPlugin
             'proUser' => metaslider_pro_is_active(),
             'hoplink' => metaslider_get_upgrade_link(),
             'gallery_convert_ad' => metaslider_gallery_convert_ad(),
+            'downloads_convert_ad' => metaslider_downloads_convert_ad(),
             'privacy_link' => metaslider_get_privacy_link(),
             'metaslider_admin_assets' => METASLIDER_ADMIN_ASSETS_URL,
             'metaslider_page' => admin_url('admin.php?page=metaslider'),
