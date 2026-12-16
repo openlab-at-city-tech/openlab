@@ -155,7 +155,6 @@ function openlab_hide_plugins( $plugins ) {
 	if ( ! is_network_admin() ) {
 		$network_admin_only = array(
 			'achievements/loader.php',
-			'bp-groupblog/loader.php',
 			'buddypress-group-documents/index.php',
 			'bp-include-non-member-comments/bp-include-non-member-comments.php',
 			'bp-mpo-activity-filter/bp-mpo-activity-filter.php',
