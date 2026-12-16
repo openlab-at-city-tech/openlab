@@ -79,7 +79,7 @@
 		/**
 		 * Toggle sub control visibility CSS.
 		 *
-		 * @since x.x.x
+		 * @since 4.4.0
 		 */
 		subControlsToggleCSS( controlValue, dependents ) {
 			$.each( dependents, function( controlOption, dependentSubControls ) {
@@ -103,7 +103,7 @@
 		 * Initializes the logic for showing and hiding sub controls
 		 * when a setting changes.
 		 *
-		 * @since x.x.x
+		 * @since 4.4.0
 		 * @method _initSubControlsToggle
 		 * @return void
 		 */

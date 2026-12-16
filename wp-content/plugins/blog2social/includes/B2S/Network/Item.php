@@ -919,7 +919,7 @@ class B2S_Network_Item {
         $html .= '</button>';
         $html .= '<button type="button" class="b2s-edit-template-mode-btn b2s-edit-template-mode-btn-ai" data-mode="ai">';
         $html .= '<svg class="b2s-ass-button-icon" aria-hidden="true"><use href="#i-robot"></use></svg>';
-        $html .= esc_html__('AI Assistant Template', 'blog2social');
+        $html .= esc_html__('AI Template', 'blog2social');
         $html .= '</button>';
         $html .= '</div>';
         $html .= '<span class="b2s-ass-register-btn b2s-ass-connected btn-success-assistini-connected b2s-ai-ass-connected-indicator" style="display:' . ($assConnected ? 'inline-block' : 'none') . ';">' . esc_html($connectedLabel) . '</span>';

@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-09-16T17:25:49+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:02+0000\n"
+"PO-Revision-Date: 2026-12-14 18:21+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider\n"
 "|| n % 10 == 6 || n % 10 == 9);\n"
@@ -628,8 +628,10 @@ msgstr "Hindi nagawa ang slide."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "Paki-activate muna ang %s."
@@ -689,24 +691,28 @@ msgid "This slideshow is no longer available."
 msgstr "Ang slideshow na ito ay hindi na available."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Smartphone"
 msgstr "Smartphone"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Tablet"
 msgstr "Tablet"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Laptop"
 msgstr "Laptop"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Desktop"
@@ -720,8 +726,8 @@ msgstr "Masamang kahilingan. Ito ay hindi isang slideshow."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -730,9 +736,12 @@ msgstr "Masamang kahilingan. Ito ay hindi isang slideshow."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019, fuzzy
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018, fuzzy
 msgid "Access denied"
 msgstr "Access denied"
 
@@ -781,6 +790,45 @@ msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr ""
 "I-install ang MetaSlider Gallery upang i-convert ang slideshow na ito sa "
 "isang gallery."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Hindi sinusuportahan ng iyong server ang mga zip file, kaya hindi "
+"mada-download ang slideshow na ito bilang file. Hilingin sa iyong hosting "
+"provider na paganahin ang PHP Zip extension."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"I-update ang MetaSlider Downloads para ma-download ang slideshow na ito "
+"bilang file."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "I-update ang MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"I-activate ang MetaSlider Downloads para ma-download ang slideshow na ito "
+"bilang file."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "I-activate ang MetaSlider Downloads"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"I-install ang MetaSlider Downloads para ma-download ang slideshow na ito "
+"bilang file."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "I-install ang MetaSlider Downloads"
 
 #: admin/Notices.php:111
 msgid ""
@@ -866,13 +914,13 @@ msgstr "Magbasa ng higit pa"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -894,13 +942,13 @@ msgstr ""
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr ""
 "Access denied. Paumanhin, wala kang pahintulot upang tapusin ang gawaing "
@@ -917,13 +965,13 @@ msgstr ""
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -932,8 +980,10 @@ msgstr ""
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "Masamang kahilingan"
 
@@ -1161,12 +1211,14 @@ msgid "Clear search"
 msgstr "I-clear ang paghahanap"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "Isara"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1199,9 +1251,9 @@ msgid "Link Text"
 msgstr "Link Text"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "Hindi natagpuan."
 
@@ -1291,38 +1343,42 @@ msgstr "Nakaraan"
 msgid "Next"
 msgstr "Susunod"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "Hindi wasto ang import file."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "Nabigo na i-import ang video mula sa URL: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "Nabigo na i-import ang text track mula sa URL: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "Nabigo ang pag-import ng imahe mula sa URL: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "Hindi pinagana ang pag-click sa preview"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "Tanging http/https URLs ang pinapayagan."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "Ang URL ay hindi tumutukoy sa isang pinapayagang uri ng file."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "Ang URL ay nagreresolba sa isang hindi pinapayagang address."
 
@@ -1409,18 +1465,18 @@ msgstr "Naka-publish"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "Basura"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "Ibalik"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "Permanenteng Burahin"
@@ -1430,7 +1486,7 @@ msgid "Select all slideshows"
 msgstr "Piliin ang lahat ng mga slideshow"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Preview"
 msgstr "Preview"
@@ -1469,7 +1525,7 @@ msgstr "Paggamit"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "Larawan"
 
@@ -1491,127 +1547,127 @@ msgstr "Video ng Livid.com"
 msgid "Local Video"
 msgstr "Local Video"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "Panlabas na Larawan"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "Panlabas na Video"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050, fuzzy
+#: ml-slider.php:1055, fuzzy
 msgid "Custom HTML"
 msgstr "Custom HTML"
 
-#: admin/Table.php:344, fuzzy
+#: admin/Table.php:345, fuzzy
 msgid "Layer"
 msgstr "Layer"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054, fuzzy
+#: ml-slider.php:1059, fuzzy
 msgid "Post Feed"
 msgstr "Post Feed"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "Mga Post ng Imahe"
 
-#: admin/Table.php:348, fuzzy
+#: admin/Table.php:349, fuzzy
 msgid "Folder"
 msgstr "Folder"
 
-#: admin/Table.php:349, fuzzy
+#: admin/Table.php:350, fuzzy
 msgid "Gradient"
 msgstr "Gradient"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "Piliin ang %s"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "I-edit"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "I-click upang kopyahin ang shortcode."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "Tingnan ang Paggamit"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "Nilalaman na Gumagamit ng Slideshow na Ito"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "Setting ng Tema"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "Opsyon"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 msgid "Empty Trash"
 msgstr "Alisan ng laman ang basurahan"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "Lahat ng Tema"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(Walang Tema)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 msgid "All Slide Types"
 msgstr "Lahat ng uri ng slide"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 msgid "All Usage"
 msgstr "Lahat ng paggamit"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "Ginagamit"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 msgid "Not In Use"
 msgstr "Hindi ginagamit"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "Salain"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 msgid "Clear filters"
 msgstr "I-clear ang mga filter"
 
@@ -1622,7 +1678,7 @@ msgid "(%s Weeks)"
 msgstr "( %s Linggo)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "Mga Slideshow"
@@ -1664,6 +1720,7 @@ msgid "Filter slideshows list"
 msgstr "I-filter ang listahan ng mga slideshow"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "Maghanap"
@@ -1691,7 +1748,12 @@ msgstr ""
 "at ang mga larawan nito papunta sa MetaSlider Slideshow. Hindi mababago ang "
 "orihinal."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "Mga sinusuportahang plugin: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1702,7 +1764,7 @@ msgstr ""
 "hangga't maaari ang kanilang mga animation. Hindi ini-import ang mga "
 "background video."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1711,7 +1773,7 @@ msgstr ""
 "Slideshow Pro para sa mga slideshow na may mga layer. Hindi ini-import ang "
 "mga background video."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1720,8 +1782,8 @@ msgstr ""
 "kanilang puwesto ang text, mga button at larawan pati ang kanilang mga "
 "animation, at mae-edit mo ang mga ito sa editor ng layer."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1732,11 +1794,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "Mag-upgrade ngayon"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "May problema sa pag-import?"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 msgid "Contact support"
 msgstr "Makipag-ugnayan sa suporta"
 
@@ -2213,6 +2275,7 @@ msgstr "Flip"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770, fuzzy
 msgid "Random"
 msgstr "Random"
@@ -2554,6 +2617,7 @@ msgid "Standard"
 msgstr "Pamantayan"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "Naka-disable"
@@ -2980,7 +3044,7 @@ msgid "Toggle Shortcode"
 msgstr "I-toggle ang Shortcode"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "Nakatapon na Slides"
 
@@ -2992,53 +3056,49 @@ msgstr "I-toggle ang Mga Nakatagong Slides"
 msgid "View trashed slides"
 msgstr "Tingnan ang mga nakatapon na slides"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "I-convert sa Gallery"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "I-convert sa..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "I-convert ang slideshow na ito sa isang MetaSlider Gallery"
+#: admin/views/pages/parts/toolbar.php:57, fuzzy
+msgid "Gallery"
+msgstr "Gallery"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(bubukas sa bagong tab)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "Pag-download ng File"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "Magdagdag ng bagong slide"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "Magdagdag ng Slide"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "I-save at buksan ang preview"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "Magdagdag ng bagong slideshow"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "Bago"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "Ulitin ang slideshow na ito"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "Ulitin"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
@@ -3046,21 +3106,21 @@ msgstr ""
 "Ang pagdaragdag ng mga pasadyang CSS ay isang tampok ng MetaSlider "
 "Slideshow Pro. I-click upang matuto nang higit pa."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "Magdagdag ng CSS"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "I-save ang slideshow"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "I-save"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "Bumalik sa Na-publish na mga Slide"
 
@@ -3083,7 +3143,7 @@ msgstr "Sentro ng Tulong"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "Mag-import"
@@ -3107,7 +3167,7 @@ msgid "Redirecting..."
 msgstr "Nire-redirect..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "Mabilis na Simula"
 
@@ -3146,20 +3206,20 @@ msgstr "Uri ng Slide"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051, fuzzy
+#: ml-slider.php:1056, fuzzy
 msgid "Background Color"
 msgstr "Background Color"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055, fuzzy
+#: ml-slider.php:1060, fuzzy
 msgid "Layer Slide"
 msgstr "Layer Slide"
 
@@ -3252,6 +3312,8 @@ msgid "Create %s slideshow?"
 msgstr "Lumikha ng %s slideshow?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3303,7 +3365,7 @@ msgstr "Buksan ang Media Library"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719, fuzzy
+#: ml-slider.php:724, fuzzy
 msgid "Theme Editor"
 msgstr "Theme Editor"
 
@@ -3347,8 +3409,8 @@ msgid "Comparison Chart"
 msgstr "Tsart ng Paghahambing"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "Libre"
 
@@ -4185,12 +4247,14 @@ msgstr "Ulitin ang video"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "Itago ang slide sa:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4203,6 +4267,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4220,11 +4285,13 @@ msgid "Hide slide on %s"
 msgstr "Itago ang slide sa %s"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "Itago ang caption sa:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4236,6 +4303,7 @@ msgstr ""
 "na katumbas o higit pa sa %spx"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4336,6 +4404,61 @@ msgstr "I-enable ito upang ipamana ang alternatibong teksto ng larawan"
 msgid "Use the image alt text"
 msgstr "Gamitin ang alternatibong teksto ng larawan"
 
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "Nabigo ang pagsusuri sa seguridad."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "Wala kang pahintulot na gawin ito."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "Hindi nahanap ang gallery."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "Walang mga larawan o video sa gallery na ito na maaaring i-convert."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "Hindi nagawa ang slideshow."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "Gallery na Walang Pamagat"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "Wala sa mga item sa gallery na ito ang maaaring gamitin sa isang slideshow."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "Ginawa ang slideshow na ito mula sa iyong gallery. Hindi binago ang gallery."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "Hindi maidagdag sa slideshow ang %d item."
+msgstr[1] "Hindi maidagdag sa slideshow ang %d mga item."
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] ""
+msgstr[1] ""
+"Kailangan ng MetaSlider Slideshow Pro ang %d item sa gallery mula sa "
+"YouTube, Vimeo o WooCommerce."
+msgstr[1] ""
+"Kailangan ng MetaSlider Slideshow Pro ang %d mga item sa gallery mula sa "
+"YouTube, Vimeo o WooCommerce."
+
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
 #, php-format
@@ -4433,8 +4556,8 @@ msgid "No slideshows found."
 msgstr "Walang natagpuang slideshow."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24, fuzzy
 msgid "Slideshow"
 msgstr "Slideshow"
@@ -4755,7 +4878,7 @@ msgid "TikTok Carousel"
 msgstr "Carousel ng TikTok"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4806,7 +4929,7 @@ msgid "Select Slider:"
 msgstr "Pumili ng Slider:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "Walang natagpuang slideshow"
@@ -4897,6 +5020,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522, fuzzy
 msgid "Device"
 msgstr "Device"
@@ -4926,9 +5050,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "Ilagay ang URL ng isang video sa Livid.com:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4954,6 +5079,7 @@ msgstr ""
 "subukang muli."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -5014,7 +5140,7 @@ msgstr ""
 "site na ito ay tumatakbo sa PHP %2$s. Ang MetaSlider Slideshow ay naka-off "
 "hanggang ma-update ang PHP."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -5024,80 +5150,80 @@ msgstr ""
 "Naka-install ang MetaSlider Slideshow Pro, pero luma na ito. Maaari mo "
 "itong i-update %1$sdito%2$s. Matuto pa tungkol sa abisong ito %3$sdito%4$s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "Mga Setting & Tulong"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "Mag-upgrade sa Pro"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "Mag-import mula sa Iba pang Plugin"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "Lahat ng Slideshows"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "Lumikha ng Slideshow"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "Folder ng Imahe"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "Ang slide ay matagumpay na naibalik"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "Nabigo ang pagtatangkang ibalik ang slide."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "Ang slide ay matagumpay na na-trash"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "Maaari kang magpalit ng hanggang %s slide nang sabay-sabay."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "Hindi wastong kahilingan. Wala ang slide na ito sa slideshow na ito."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 msgid "Bad request. This slide is not in the trash."
 msgstr "Hindi wastong kahilingan. Wala ang slide na ito sa basurahan."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 msgid "Some slides could not be changed."
 msgstr "Hindi napalitan ang ilang slide."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 msgid "The slides were changed"
 msgstr "Napalitan na ang mga slide"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "Ang slide ay permanenteng natanggal"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5109,19 +5235,19 @@ msgstr ""
 "<b>FlexSlider</b>. Idinadagdag namin ang lahat ng bagong tampok ng "
 "MetaSlider Slideshow sa opsyong ito. <a href=\"%s\">Alamin ang higit pa</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "Slide permanenteng natanggal."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "Slide naibalik."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "I-toggle ang panel ng reorder ng slide"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5131,29 +5257,29 @@ msgstr ""
 "Tinutukoy mo ang mga slide na na-trash, na awtomatikong mabubura sa loob ng "
 "%s na araw."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "Ilipat ang slideshow sa trash"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "Magdagdag ng slideshow"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "Pumili ng slideshow"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "Ipasok ang slideshow"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr ""
 "Gumawa ng mga slide sa pamamagitan ng pagdaragdag ng teksto, mga video at "
 "higit pa sa iyong mga larawan"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
@@ -5161,7 +5287,7 @@ msgstr ""
 "Sa Layer slides, makakagawa ka ng maganda at modernong mga layer ng iba't "
 "ibang elemento."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5169,27 +5295,27 @@ msgstr ""
 "Nagsisimula ka sa isang larawan at pagkatapos ay makakagdag ka ng teksto, "
 "video, kulay, animations, higit pang mga larawan, at kahit na mga shortcode."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "Alamin ang higit pa tungkol sa MetaSlider Slideshow Pro"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "Gumawa ng mga slideshow gamit ang iyong mga video sa Vimeo"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
@@ -5197,7 +5323,7 @@ msgstr ""
 "Sa Vimeo slides, makakagawa ka ng magaganda at kaakit-akit na slideshow "
 "gamit ang iyong mga video sa Vimeo."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5205,11 +5331,11 @@ msgstr ""
 "Ipinapakita ng Vimeo slides ang iyong mga video na may auto play, mute, "
 "kakayahang itago ang mga kontrol, at marami pang iba."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "Gumawa ng mga slideshow gamit ang iyong mga video sa YouTube"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
@@ -5217,7 +5343,7 @@ msgstr ""
 "Sa YouTube slides, makakagawa ka ng magaganda at kaakit-akit na slideshow "
 "gamit ang iyong mga video sa YouTube."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5225,11 +5351,11 @@ msgstr ""
 "Ipinapakita ng YouTube slides ang iyong mga video na may auto play, mute, "
 "lazy load, kakayahang itago ang mga kontrol, at marami pang iba."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "Gumawa ng mga slideshow gamit ang iyong mga post"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5237,7 +5363,7 @@ msgstr ""
 "Sa Post Feed slides, makakagawa ka ng mga slideshow gamit ang iyong "
 "pinakabagong mga post, mga kaganapan, o mga produkto ng WooCommerce."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5245,13 +5371,13 @@ msgstr ""
 "Awtomatikong ipapakita ng Post Feed slides ang iyong mga post na may mga "
 "larawan, teksto, mga custom field, at marami pang iba."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr ""
 "Gumawa ng mga slideshow gamit ang mga larawan na nakaimbak sa labas ng "
 "WordPress"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5260,7 +5386,7 @@ msgstr ""
 "direkta mula sa mga hindi WordPress na pinagmulan tulad ng mga CDN o mga "
 "host ng imahe."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5269,11 +5395,11 @@ msgstr ""
 "kapangyarihan ng MetaSlider Slideshow, gamit ang mga imaheng naka-imbak "
 "kahit saan mo gusto."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "Gumawa ng mga slideshow na may mga video na naka-imbak sa labas ng WordPress"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5281,7 +5407,7 @@ msgstr ""
 "Sa mga slide na may External Video, maaari mong idagdag ang mga video nang "
 "direkta mula sa mga hindi WordPress na pinagmulan."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5292,11 +5418,11 @@ msgstr ""
 "image, auto play, mute, lazy load, ang kakayahang itago ang mga control, at "
 "marami pang iba."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "Gumawa ng mga slideshow na may custom HTML"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5305,11 +5431,11 @@ msgstr ""
 "ang mga imahe, HTML at CSS. Ito ay nagbibigay sa iyo ng kumpletong kontrol "
 "sa layout at styling."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "Lumikha ng mga slide na may mga background color at teksto"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5319,11 +5445,11 @@ msgstr ""
 "ang isang solid o gradient na background color. Perpekto para sa mga slide "
 "na may teksto lamang, mga tawag sa aksyon o mabilis na banner."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "Gumawa ng mga slideshow na may mga Tiktok Videos"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
@@ -5331,11 +5457,11 @@ msgstr ""
 "Ang isang TikTok Slide ay ipapakita ang isang video sa iyong slideshow nang "
 "direkta mula sa TikTok.com."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "Gumawa ng mga slideshow na may mga imahe mula sa isang folder"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
@@ -5343,7 +5469,7 @@ msgstr ""
 "Ang uri ng slide na Image Folder ay kumukuha ng mga imahe mula sa isang "
 "tinukoy na folder at ipinapakita ang mga ito bilang mga slide."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
@@ -5351,11 +5477,11 @@ msgstr ""
 "Ang uri ng slide na ito ay nagpapakita ng mga imahe mula sa mga folder sa "
 "iyong WordPress Media Library."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "Gumawa ng mga slideshow na may mga Post Images"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
@@ -5363,7 +5489,7 @@ msgstr ""
 "Ang uri ng slide na Post Images ay kumukuha ng mga imahe mula sa "
 "kasalukuyang post at ipinapakita ang mga ito bilang mga slide."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5372,11 +5498,11 @@ msgstr ""
 "nilalaman ng post, mga WooCommerce gallery, mga advanced custom fields "
 "images at galleries."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "Gumawa ng mga slideshow na may iyong mga produkto sa WooCommerce"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
@@ -5384,7 +5510,7 @@ msgstr ""
 "Sa mga slide na WooCommerce, maaari kang bumuo ng mga slideshow na may "
 "iyong mga produkto sa WooCommerce."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5393,45 +5519,45 @@ msgstr ""
 "produkto na may mga larawan, teksto, pasadyang mga patlang, at marami pang "
 "iba."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "Premium na Suporta"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "Suporta"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "Dokumentasyon"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "Mag-iwan ng pagsusuri"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "Mga Pinapayagang File"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "Nag-upload..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "Kumpletong Pag-upload"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "Nawawala ang import na file"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5478,9 +5604,12 @@ msgstr "Pumili ng kapalit na text track"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Hindi wastong nonce"
 
@@ -5707,19 +5836,449 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "Itago ang video slide sa %s"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "I-activate ang %s"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "I-install ang %s"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "I-download"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "Ilagay ang mga Detalye ng File"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+msgid "Select Tag"
+msgstr "Pumili ng Tag"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "Magpatuloy"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "I-type ang pangalan ng custom field o meta key para maghanap"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "Configuration para sa %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+msgid "Enable links"
+msgstr "Paganahin ang mga link"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+msgid "Please enter a number"
+msgstr "Maglagay ng numero"
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "Mga Kategorya ng File"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "Ipakita ang lahat ng kategorya"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "Custom na bilang ng mga kategorya"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "I-type ang maximum na bilang ng mga kategoryang ipapakita"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "Mga Tag ng File"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "Ipakita ang lahat ng tag"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "Custom na bilang ng mga tag"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "I-type ang maximum na bilang ng mga tag na ipapakita"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "Paglalarawan"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "Ipakita ang default na haba ng salita"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "Custom na haba ng salita"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "I-type ang maximum na haba ng salita na ipapakita"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "Paglalarawang may format"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "Ipakita ang default na haba"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "Custom na haba ng mga block (talata, div, atbp.)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr "I-type ang maximum na haba ng mga block na ipapakita (talata, div, atbp.)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "Button ng %s"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "Configuration ng Button sa Pag-download"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+msgid "Background Color (default)"
+msgstr "Kulay ng Background (default)"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+msgid "Text Color (default)"
+msgstr "Kulay ng Teksto (default)"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+msgid "Background Color (hover)"
+msgstr "Kulay ng Background (kapag naka-hover)"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+msgid "Text Color (hover)"
+msgstr "Kulay ng Teksto (kapag naka-hover)"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, fuzzy, php-format
+msgid "%s Slide"
+msgstr "%s Slide"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+msgid "Caption Template"
+msgstr "Template ng Caption"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "Mga Filter ng File"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+msgid "Display Settings"
+msgstr "Mga Setting ng Display"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr ""
+"Isasama ang lahat ng file maliban kung pumili ng mga partikular na termino "
+"sa ibaba."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr ""
+"Isasama ang lahat ng file maliban kung pumili ng mga partikular na file sa "
+"ibaba."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "Pumili ng mga file"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "Mga source file"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "Pamagat ng File"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "ID ng File"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "Link sa Pahina ng File"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "Petsa ng File"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "Paglalarawan (may pag-format)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "URL ng Larawan ng File"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "Laki ng File"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "Bersyon ng File"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "Bilang ng Pag-download"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "URL ng Pag-download"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "Teksto ng Button"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+msgid "Custom Fields"
+msgstr "Mga Custom na Field"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "Petsa ng Pag-publish"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "May-akda"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "Slug ng File"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+msgid "Modified Date"
+msgstr "Petsa ng Pagbabago"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "Pahina ng File"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "I-download ang File"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "PABABA"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "PATAAS"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "mga character"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "I-filter ayon sa mga kategorya at tag"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "I-filter ayon sa mga file"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "Gumawa ng mga slideshow gamit ang iyong mga file na %s"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "Piliin ang mga source file:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr ""
+"Maaari mong ipagpatuloy ang pag-configure sa iyong %s slide pagkatapos "
+"i-click ang \"Idagdag sa slideshow\"."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"Hinahayaan ka ng %s na magbahagi ng mga file mula sa iyong site na "
+"WordPress at makita kung ilang beses na-download ang bawat file."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr ""
+"Magbahagi ng mga file mula sa iyong Media Library, isang link, %1$s, %2$s o "
+"%3$s"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "Bilangin ang bawat pag-download at tingnan ang mga ulat"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr ""
+"Protektahan ang mga file gamit ang password, pag-login o mga tuntuning "
+"kailangang tanggapin"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "Ayusin ang mga file ayon sa mga kategorya at tag"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "Ipakita ang mga file gamit ang mga block at shortcode"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+msgid "Slide Link"
+msgstr "Link ng Slide"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "Ayusin Ayon sa"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "Limitasyon ng File"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "Panatilihin ang mga Bagong Linya"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "Isama ang mga file na walang larawan"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr ""
+"Ipinapakita ng mga file na walang larawan ang caption ng mga ito sa "
+"blangkong slide."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "Haba ng Pamagat ng File"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "Nalalapat sa tag na {title}."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+msgstr[0] ""
+msgstr[1] ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"Bubuo ang kasalukuyang mga opsyon ng %d slide ng file. Isaayos ang mga "
+"opsyon sa mga tab na Mga Filter ng File at Mga Setting ng Display para "
+"makakuha ng ibang display."
+msgstr[1] ""
+"Bubuo ang kasalukuyang mga opsyon ng %d mga slide ng file. Isaayos ang mga "
+"opsyon sa mga tab na Mga Filter ng File at Mga Setting ng Display para "
+"makakuha ng ibang display."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr ""
+"I-refresh ang pahinang ito para makita kung ilang slide ng file ang bubuuin "
+"ng slide na ito"
+
+#: modules/publishpress_cart/helper.php:282
 msgid "Order Now"
 msgstr "Umorder Ngayon"
 
@@ -5728,93 +6287,18 @@ msgstr "Umorder Ngayon"
 msgid "Insert Product Details"
 msgstr "Ilagay ang Mga Detalye ng Produkto"
 
-#: modules/publishpress_cart/slide.php:268
-msgid "Select Tag"
-msgstr "Pumili ng Tag"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "Magpatuloy"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "I-type ang pangalan ng custom field o meta key para maghanap"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "Configuration para sa %s"
-
-#: modules/publishpress_cart/slide.php:275
-msgid "Enable links"
-msgstr "Paganahin ang mga link"
-
-#: modules/publishpress_cart/slide.php:276
-msgid "Please enter a number"
-msgstr "Maglagay ng numero"
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "Ipakita ang lahat ng kategorya"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "Custom na bilang ng mga kategorya"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "I-type ang maximum na bilang ng mga kategoryang ipapakita"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 msgid "Product Tags"
 msgstr "Mga Tag ng Produkto"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "Ipakita ang lahat ng tag"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "Custom na bilang ng mga tag"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "I-type ang maximum na bilang ng mga tag na ipapakita"
-
 #: modules/publishpress_cart/slide.php:291
 msgid "Content"
 msgstr "Nilalaman"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "Ipakita ang default na haba ng salita"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "Custom na haba ng salita"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "I-type ang maximum na haba ng salita na ipapakita"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "Nilalamang may pag-format"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "Ipakita ang default na haba"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "Custom na haba ng mga block (talata, div, atbp.)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr "I-type ang maximum na haba ng mga block na ipapakita (talata, div, atbp.)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5826,39 +6310,9 @@ msgstr "%s Buy Button"
 msgid "Configuration for Buy Button"
 msgstr "Configuration para sa Buy Button"
 
-#: modules/publishpress_cart/slide.php:309
-msgid "Background Color (default)"
-msgstr "Kulay ng Background (default)"
-
-#: modules/publishpress_cart/slide.php:310
-msgid "Text Color (default)"
-msgstr "Kulay ng Teksto (default)"
-
-#: modules/publishpress_cart/slide.php:311
-msgid "Background Color (hover)"
-msgstr "Kulay ng Background (kapag naka-hover)"
-
-#: modules/publishpress_cart/slide.php:312
-msgid "Text Color (hover)"
-msgstr "Kulay ng Teksto (kapag naka-hover)"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, fuzzy, php-format
-msgid "%s Slide"
-msgstr "%s Slide"
-
-#: modules/publishpress_cart/slide.php:503
-msgid "Caption Template"
-msgstr "Template ng Caption"
-
 #: modules/publishpress_cart/slide.php:507
 msgid "Product Filters"
 msgstr "Mga Filter ng Produkto"
-
-#: modules/publishpress_cart/slide.php:511
-msgid "Display Settings"
-msgstr "Mga Setting ng Display"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5952,26 +6406,9 @@ msgstr "Natitirang Stock"
 msgid "Availability"
 msgstr "Availability"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-msgid "Custom Fields"
-msgstr "Mga Custom na Field"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "Petsa ng Pag-publish"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "May-akda"
-
 #: modules/publishpress_cart/slide.php:768
 msgid "Product Slug"
 msgstr "Slug ng Produkto"
-
-#: modules/publishpress_cart/slide.php:769
-msgid "Modified Date"
-msgstr "Petsa ng Pagbabago"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -5981,56 +6418,30 @@ msgstr "Dami ng Stock"
 msgid "Product Page"
 msgstr "Pahina ng Produkto"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "PABABA"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "PATAAS"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "mga character"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "I-filter ayon sa mga kategorya at tag"
-
 #: modules/publishpress_cart/slide.php:931
 msgid "Filter by products"
 msgstr "I-filter ayon sa mga produkto"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 msgid "Not available"
 msgstr "Hindi available"
 
-#: modules/publishpress_cart/slide.php:1435, fuzzy
+#: modules/publishpress_cart/slide.php:1434, fuzzy
 msgid "Available"
 msgstr "Available"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "Gumawa ng mga slideshow gamit ang iyong mga produkto sa %s"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "Piliin ang mga source na produkto:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr ""
-"Maaari mong ipagpatuloy ang pag-configure sa iyong %s slide pagkatapos "
-"i-click ang \"Idagdag sa slideshow\"."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -6041,48 +6452,35 @@ msgstr ""
 "digital na produkto, online na kurso, coaching, membership, event, at "
 "serbisyo."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "Tumanggap ng mga bayad gamit ang Stripe at PayPal"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr "Mga isang-beses na bayad, hulugan, subscription, at libreng pagsubok"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr ""
 "Mga bentahang may petsa ng pagsisimula at pagtatapos, at limitasyon sa "
 "bilang ng mga benta"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr ""
 "Mga checkout page na gumagamit ng disenyo ng iyong tema, gamit ang block at "
 "mga shortcode"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr ""
 "Mga order, customer, at ulat sa loob ng WordPress, nang walang buwanang "
 "bayad"
 
-#: modules/publishpress_cart/tabs/display.php:10
-msgid "Slide Link"
-msgstr "Link ng Slide"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "Ayusin Ayon sa"
-
 #: modules/publishpress_cart/tabs/display.php:21
 msgid "Product Limit"
 msgstr "Limitasyon ng Produkto"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "Panatilihin ang mga Bagong Linya"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -6098,10 +6496,6 @@ msgstr ""
 msgid "Product Title Length"
 msgstr "Haba ng Pamagat ng Produkto"
 
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "Nalalapat sa tag na {title}."
-
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
 #, php-format
@@ -6114,11 +6508,11 @@ msgstr[1] ""
 "The current options will generate %d product slides. Adjust the options in "
 "the Product Filters and Display Settings tabs to get a different display."
 msgstr[0] ""
-"Ang bubuuin ng mga kasalukuyang opsyon ay %d slide ng produkto. Ayusin ang "
-"mga opsyon sa mga tab na Mga Filter ng Produkto at Mga Setting ng Display "
-"para makakuha ng ibang display."
+"Bubuo ang kasalukuyang mga opsyon ng %d slide ng produkto. Isaayos ang mga "
+"opsyon sa mga tab na Mga Filter ng Produkto at Mga Setting ng Display para "
+"makakuha ng ibang display."
 msgstr[1] ""
-"Ang bubuuin ng mga kasalukuyang opsyon ay %d slide ng produkto. Ayusin ang "
+"Bubuo ang kasalukuyang mga opsyon ng %d mga slide ng produkto. Isaayos ang "
 "mga opsyon sa mga tab na Mga Filter ng Produkto at Mga Setting ng Display "
 "para makakuha ng ibang display."
 
@@ -9046,6 +9440,7 @@ msgstr "Naghahanda ng 1 slide..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "Isang hindi natukoy na error ang nangyari"
@@ -9268,6 +9663,51 @@ msgstr "Nakasara ang paunawa ng pag-convert ng Gallery"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"Gumagawa ito ng bagong gallery mula sa naka-save na slideshow. Hindi "
+"mababago ang slideshow."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "I-convert sa Gallery"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(bubukas sa bagong tab)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "Binuksan ang abiso tungkol sa pag-convert ng mga download"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "Isinara ang abiso tungkol sa pag-convert ng mga download"
+
+#: admin/assets/dist/js/app.js:2, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider Downloads"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"Inilalagay nito sa ZIP file ang mga larawan at video ng naka-save na "
+"slideshow at gumagawa ng bagong file na mada-download. Nilalaktawan ang mga "
+"slide na walang file, gaya ng mga video sa YouTube. Hindi mababago ang "
+"slideshow."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "I-convert bilang Download ng File"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9587,10 +10027,6 @@ msgstr "Portfolio"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "Alt Teksto"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "Paglalarawan"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -11143,6 +11579,7 @@ msgstr "gallery"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11253,7 +11690,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "Suriin ang MetaSlider Slideshow &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
 msgstr "Pumili ng slideshow upang ipasok sa post"
@@ -11266,7 +11703,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (Gamitin ang Alt o ⌥ (Option) + P na mga susi)"

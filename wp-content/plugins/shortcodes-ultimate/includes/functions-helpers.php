@@ -547,5 +547,12 @@ function su_current_user_can_read_post( $post_id ) {
 		return false;
 	}
 
+	// Non-viewable post types can store sensitive records with publish status.
+	$post_type = get_post_type_object( get_post_type( $post_id ) );
+
+	if ( ! $post_type || ( ! is_post_type_viewable( $post_type ) && ! current_user_can( 'edit_post', $post_id ) ) ) {
+		return false;
+	}
+
 	return true;
 }

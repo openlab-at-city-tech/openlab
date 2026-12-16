@@ -368,6 +368,11 @@ class TRP_Import_Export_Writer {
             return $counts;
         }
 
+        // A table with original_hash holds one row per original (its unique index rejects a second one), whatever the
+        // block type: the rows of one original are merged, keeping the strongest block type.
+        $hash_support = $this->trp_query->get_original_hash_support( $table );
+        $by_original  = $hash_support['column'];
+
         $clean = array();
         foreach ( $rows as $row ) {
             if ( ! is_array( $row ) || ! isset( $row['original'] ) || ! is_string( $row['original'] ) || $row['original'] === '' ) {
@@ -386,9 +391,17 @@ class TRP_Import_Export_Writer {
                 $translated = null;
                 $status     = TRP_Query::NOT_TRANSLATED;
             }
-            $key = $block_type . '|' . $original;
+            $key = $by_original ? $original : $block_type . '|' . $original;
             if ( isset( $clean[ $key ] ) ) {
                 $counts['unchanged']++;
+                if ( $by_original ) {
+                    $block_type = $this->get_strongest_block_type( $clean[ $key ]['block_type'], $block_type );
+                    // an untranslated copy must not replace a translated one of the same original
+                    if ( $translated === null && $clean[ $key ]['translated'] !== null ) {
+                        $clean[ $key ]['block_type'] = $block_type;
+                        continue;
+                    }
+                }
             }
             $clean[ $key ] = array(
                 'original'   => $original,
@@ -401,7 +414,7 @@ class TRP_Import_Export_Writer {
             return $counts;
         }
 
-        $existing  = $this->get_existing_dictionary_rows( $table, array_keys( array_column( $clean, 'original', 'original' ) ) );
+        $existing  = $this->get_existing_dictionary_rows( $table, array_keys( array_column( $clean, 'original', 'original' ) ), $by_original );
         $to_update = array();
         $to_insert = array();
         foreach ( $clean as $key => $row ) {
@@ -430,17 +443,20 @@ class TRP_Import_Export_Writer {
                 $counts[ $outcome ]++;
                 continue;
             }
+            if ( $by_original ) {
+                $row['block_type'] = $this->get_strongest_block_type( (int) $current->block_type, $row['block_type'] );
+            }
             $to_update[] = array_merge( $row, array( 'outcome' => $outcome, 'id' => (int) $current->id ) );
         }
 
         $changed = false;
         if ( $to_update ) {
-            $updated = $this->update_dictionary_rows( $table, $to_update );
+            $updated = $this->update_dictionary_rows( $table, $to_update, $by_original );
             $this->count_updates( $counts, $to_update, $updated );
             $changed = $updated;
         }
         if ( $to_insert ) {
-            $inserted            = $this->insert_dictionary_rows( $table, $language_code, $to_insert );
+            $inserted            = $this->insert_dictionary_rows( $table, $language_code, $to_insert, $by_original );
             $counts['inserted'] += $inserted;
             $counts['skipped']  += count( $to_insert ) - $inserted;
             $changed             = $changed || $inserted > 0;
@@ -454,8 +470,9 @@ class TRP_Import_Export_Writer {
         return $counts;
     }
 
-    // Keyed by "block_type|original"; BINARY matches like original_strings_sync(), and the first row wins when the table holds duplicates.
-    protected function get_existing_dictionary_rows( $table, $originals ) {
+    // Keyed by "block_type|original" (by original alone when $by_original); BINARY matches like original_strings_sync(),
+    // and the first row wins when the table holds duplicates.
+    protected function get_existing_dictionary_rows( $table, $originals, $by_original = false ) {
         $placeholders = implode( ', ', array_fill( 0, count( $originals ), 'BINARY %s' ) );
         $rows         = $this->db->get_results(
             $this->db->prepare(
@@ -465,7 +482,7 @@ class TRP_Import_Export_Writer {
         );
         $map = array();
         foreach ( (array) $rows as $row ) {
-            $key = (int) $row->block_type . '|' . $row->original;
+            $key = $by_original ? $row->original : (int) $row->block_type . '|' . $row->original;
             if ( ! isset( $map[ $key ] ) ) {
                 $map[ $key ]               = $row;
                 $map[ $key ]->translations = array();
@@ -478,7 +495,8 @@ class TRP_Import_Export_Writer {
     }
 
     // Not TRP_Query::insert_strings(): it forces translated NULL and status 0.
-    protected function insert_dictionary_rows( $table, $language_code, $rows ) {
+    // $with_hash: the table has original_hash, which every row must get (rows are unique per original).
+    protected function insert_dictionary_rows( $table, $language_code, $rows, $with_hash = false ) {
         $originals = array_keys( array_column( $rows, 'original', 'original' ) );
         if ( $language_code !== $this->get_current_default_language() ) {
             $this->trp_query->original_strings_sync( $language_code, $originals );
@@ -487,34 +505,57 @@ class TRP_Import_Export_Writer {
 
         $values = array();
         foreach ( $rows as $row ) {
-            $values[] = $this->prepare_tuple( array(
+            $columns = array(
                 array( 'type' => '%s', 'value' => $row['original'] ),
                 array( 'type' => '%s', 'value' => $row['translated'] ),
                 array( 'type' => '%d', 'value' => $row['status'] ),
                 array( 'type' => '%d', 'value' => $row['block_type'] ),
                 array( 'type' => '%d', 'value' => isset( $original_ids[ $row['original'] ] ) ? $original_ids[ $row['original'] ] : null ),
-            ) );
+            );
+            if ( $with_hash ) {
+                $columns[] = array( 'type' => '%s', 'value' => $this->trp_query->get_original_hash( $row['original'] ) );
+            }
+            $values[] = $this->prepare_tuple( $columns );
         }
-        $result = $this->track_write( $this->db->query( "INSERT INTO `" . sanitize_text_field( $table ) . "` ( original, translated, status, block_type, original_id ) VALUES " . implode( ', ', $values ) ) );//phpcs:ignore
+        $hash_column = $with_hash ? ', original_hash' : '';
+        // a row of the same original saved meanwhile (page load, translation) is kept: the import counts it as skipped
+        $on_duplicate = $with_hash ? ' ON DUPLICATE KEY UPDATE id = id' : '';
+        $result = $this->track_write( $this->db->query( "INSERT INTO `" . sanitize_text_field( $table ) . "` ( original, translated, status, block_type, original_id" . $hash_column . " ) VALUES " . implode( ', ', $values ) . $on_duplicate ) );//phpcs:ignore
         return ( $result === false ) ? 0 : (int) $result;
     }
 
-    protected function update_dictionary_rows( $table, $rows ) {
+    protected function update_dictionary_rows( $table, $rows, $with_hash = false ) {
         $values = array();
         foreach ( $rows as $row ) {
-            $values[] = $this->prepare_tuple( array(
+            $columns = array(
                 array( 'type' => '%d', 'value' => $row['id'] ),
                 array( 'type' => '%s', 'value' => $row['original'] ),
                 array( 'type' => '%s', 'value' => $row['translated'] ),
                 array( 'type' => '%d', 'value' => $row['status'] ),
                 array( 'type' => '%d', 'value' => $row['block_type'] ),
-            ) );
+            );
+            if ( $with_hash ) {
+                $columns[] = array( 'type' => '%s', 'value' => $this->trp_query->get_original_hash( $row['original'] ) );
+            }
+            $values[] = $this->prepare_tuple( $columns );
         }
+        // original is written, so its hash is written with it
+        $hash_column = $with_hash ? ', original_hash' : '';
+        $hash_update = $with_hash ? ', original_hash = VALUES( original_hash )' : '';
         $result = $this->track_write( $this->db->query(
-            "INSERT INTO `" . sanitize_text_field( $table ) . "` ( id, original, translated, status, block_type ) VALUES " . implode( ', ', $values ) .
-            " ON DUPLICATE KEY UPDATE original = VALUES( original ), translated = VALUES( translated ), status = VALUES( status ), block_type = VALUES( block_type )"//phpcs:ignore
+            "INSERT INTO `" . sanitize_text_field( $table ) . "` ( id, original, translated, status, block_type" . $hash_column . " ) VALUES " . implode( ', ', $values ) .
+            " ON DUPLICATE KEY UPDATE original = VALUES( original ), translated = VALUES( translated ), status = VALUES( status ), block_type = VALUES( block_type )" . $hash_update//phpcs:ignore
         ) );
         return ( $result !== false );
+    }
+
+    // The block type a merged row keeps: active translation block, then deprecated block, then regular string.
+    protected function get_strongest_block_type( $first, $second ) {
+        $strength = array( TRP_Query::BLOCK_TYPE_ACTIVE => 3, TRP_Query::BLOCK_TYPE_DEPRECATED => 2, TRP_Query::BLOCK_TYPE_REGULAR_STRING => 1 );
+        $first    = (int) $first;
+        $second   = (int) $second;
+
+        return ( ( isset( $strength[ $second ] ) ? $strength[ $second ] : 0 ) > ( isset( $strength[ $first ] ) ? $strength[ $first ] : 0 ) ) ? $second : $first;
     }
 
     // Rows: array( 'original', 'translated', 'domain', 'context', 'plural_form', 'original_plural', 'status' ).

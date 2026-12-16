@@ -2,7 +2,7 @@
  * Astra Theme Customizer Style Guide
  *
  * @package Astra
- * @since  x.x.x
+ * @since  4.8.0
  */
 
 (function($, api) {

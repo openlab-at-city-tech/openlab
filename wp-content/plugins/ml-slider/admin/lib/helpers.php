@@ -917,3 +917,76 @@ return '<div class="ms-gallery-ad-toolbar"><div class="mb-2">' .
         '<a href="' . esc_url($link) . '" target="_blank" class="ms-ad-button">' .
         $text . ' &rarr;</a></div>';
 }
+
+/**
+ * Returns the URL that turns a slideshow into a MetaSlider Downloads zip, or '' when
+ * MetaSlider Downloads isn't active, is too old to convert (it needs 1.2.0), or the server can't make zip files.
+ *
+ * @since 3.116.0
+ *
+ * @param int $slider_id The slideshow (ml-slider) post ID.
+ * @return string
+ */
+function metaslider_convert_to_downloads_url($slider_id)
+{
+    if (!class_exists('MetaSlider_Downloads_Convert') || !method_exists('MetaSlider_Downloads_Convert', 'url')) {
+        return '';
+    }
+
+    // Without zip support the popup explains why instead of offering to convert
+    if (method_exists('MetaSlider_Downloads_Convert', 'can_zip') && !MetaSlider_Downloads_Convert::can_zip()) {
+        return '';
+    }
+
+    return (string) MetaSlider_Downloads_Convert::url('slideshow', (int) $slider_id);
+}
+
+/**
+ * Ad shown (in a popup) when "Convert to File Download" is clicked but MetaSlider Downloads
+ * can't convert: it isn't installed, isn't active, needs an update, or the server can't make zip files.
+ *
+ * @since 3.116.0
+ *
+ * @return string HTML.
+ */
+function metaslider_downloads_convert_ad()
+{
+    if (class_exists('MetaSlider_Downloads_Convert') && method_exists('MetaSlider_Downloads_Convert', 'can_zip') && !MetaSlider_Downloads_Convert::can_zip()) {
+        return '<div class="ms-gallery-ad-toolbar"><div class="mb-2">' .
+            esc_html__('Your server does not support zip files, so this slideshow can\'t be turned into a file download. Ask your host to turn on the PHP Zip extension.', 'ml-slider') .
+            '</div></div>';
+    }
+
+    // Runs on every MetaSlider admin page, so check the standard path instead of scanning every plugin's header
+    $file = 'metaslider-downloads/metaslider-downloads.php';
+    $path = file_exists(trailingslashit(WP_PLUGIN_DIR) . $file) ? $file : '';
+    $active = $path && function_exists('is_plugin_active') && is_plugin_active($path);
+
+    if ($active) {
+        $content = esc_html__('Update MetaSlider Downloads to turn this slideshow into a file download.', 'ml-slider');
+        $text = esc_html__('Update MetaSlider Downloads', 'ml-slider');
+        $link = self_admin_url('plugins.php?plugin_status=upgrade');
+    } elseif ($path) {
+        $content = esc_html__('Activate MetaSlider Downloads to turn this slideshow into a file download.', 'ml-slider');
+        $text = esc_html__('Activate MetaSlider Downloads', 'ml-slider');
+        $link = wp_nonce_url(
+            sprintf(
+                self_admin_url('plugins.php?action=activate&plugin=%s'),
+                str_replace('/', '%2F', $path)
+            ),
+            'activate-plugin_' . $path
+        );
+    } else {
+        $content = esc_html__('Install MetaSlider Downloads to turn this slideshow into a file download.', 'ml-slider');
+        $text = esc_html__('Install MetaSlider Downloads', 'ml-slider');
+        $link = wp_nonce_url(
+            self_admin_url('update.php?action=install-plugin&plugin=metaslider-downloads'),
+            'install-plugin_metaslider-downloads'
+        );
+    }
+
+    return '<div class="ms-gallery-ad-toolbar"><div class="mb-2">' .
+        $content . '</div>' .
+        '<a href="' . esc_url($link) . '" target="_blank" class="ms-ad-button">' .
+        $text . ' &rarr;</a></div>';
+}

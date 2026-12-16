@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-09-16T17:25:49+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:02+0000\n"
+"PO-Revision-Date: 2026-12-14 18:21+0000\n"
 "X-Generator: Poedit 3.2.2\n"
 "X-Domain: ml-slider\n"
 "Language: fa_IR\n"
@@ -618,8 +618,10 @@ msgstr "ایجاد اسلاید ممکن نشد."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "لطفاً ابتدا %s را فعال کنید."
@@ -675,24 +677,28 @@ msgid "This slideshow is no longer available."
 msgstr "این اسلایدشو دیگر در دسترس نیست."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2
 msgid "Smartphone"
 msgstr "اسمارت‌فون"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2
 msgid "Tablet"
 msgstr "تبلت"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "لپ‌تاپ"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -706,8 +712,8 @@ msgstr "درخواست نامعتبر. این یک اسلایدشو نیست."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -716,9 +722,12 @@ msgstr "درخواست نامعتبر. این یک اسلایدشو نیست."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "دسترسی رد شد"
 
@@ -764,6 +773,45 @@ msgstr "گالری MetaSlider را فعال کنید تا این اسلایدش�
 #: admin/lib/helpers.php:905
 msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr "گالری MetaSlider را نصب کنید تا این اسلایدشو به یک گالری تبدیل شود."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"سرور شما از فایل‌های zip پشتیبانی نمی‌کند، بنابراین نمی‌توان این اسلایدشو "
+"را به فایل قابل‌دانلود تبدیل کرد. از میزبان خود بخواهید افزونه PHP Zip را "
+"فعال کند."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"MetaSlider Downloads را به‌روزرسانی کنید تا این اسلایدشو به فایل "
+"قابل‌دانلود تبدیل شود."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "به‌روزرسانی MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"MetaSlider Downloads را فعال کنید تا این اسلایدشو به فایل قابل‌دانلود تبدیل "
+"شود."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "فعال‌سازی MetaSlider Downloads"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"MetaSlider Downloads را نصب کنید تا این اسلایدشو به فایل قابل‌دانلود تبدیل "
+"شود."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "نصب MetaSlider Downloads"
 
 #: admin/Notices.php:111
 msgid ""
@@ -850,13 +898,13 @@ msgstr "بیشتر بخوانید"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -876,13 +924,13 @@ msgstr "بررسی امنیت ناموفق بود. لطفاً صفحه را تا
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "دسترسی رد شد. متأسفیم، شما مجوز انجام این کار را ندارید."
 
@@ -897,13 +945,13 @@ msgstr "دسترسی رد شد. متأسفیم، شما مجوز انجام ای
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -912,8 +960,10 @@ msgstr "دسترسی رد شد. متأسفیم، شما مجوز انجام ای
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "درخواست نامعتبر"
 
@@ -1141,12 +1191,14 @@ msgid "Clear search"
 msgstr "پاک کردن جستجو"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "بستن"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1179,9 +1231,9 @@ msgid "Link Text"
 msgstr "متن لینک"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "یافت نشد."
 
@@ -1268,38 +1320,42 @@ msgstr "قبلی"
 msgid "Next"
 msgstr "بعدی"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "فایل واردات نامعتبر است."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "عدم موفقیت در واردات ویدیو از URL: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "عدم موفقیت در واردات متن از URL: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "عدم موفقیت در واردات تصویر از URL: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "کلیک در پیش‌نمایش غیرفعال است"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "فقط URLهای http/https مجاز هستند."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "URL به نوع فایل مجاز اشاره نمی‌کند."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "URL به آدرس غیرمجاز ارجاع می‌دهد."
 
@@ -1386,18 +1442,18 @@ msgstr "منتشرشده"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "سطل زباله"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "بازگردانی"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "حذف دائمی"
@@ -1407,7 +1463,7 @@ msgid "Select all slideshows"
 msgstr "همه اسلایدشوها را انتخاب کنید"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "پیش‌نمایش"
@@ -1446,7 +1502,7 @@ msgstr "استفاده"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "تصویر"
 
@@ -1468,127 +1524,127 @@ msgstr "ویدیوی Livid.com"
 msgid "Local Video"
 msgstr "ویدیو محلی"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "تصویر خارجی"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "ویدیو خارجی"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr "HTML سفارشی"
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 msgid "Layer"
 msgstr "لایه"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr "فید پست"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "تصاویر پست"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 msgid "Folder"
 msgstr "پوشه"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "گرادیان"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "%s را انتخاب کنید"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "ویرایش"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "برای کپی کردن shortcode کلیک کنید."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "مشاهده استفاده"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "محتوا با استفاده از این اسلایدشو"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "تنظیمات تم"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "گزینه"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 msgid "Empty Trash"
 msgstr "خالی کردن زباله‌دان"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "تمام تم‌ها"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(بدون تم)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 msgid "All Slide Types"
 msgstr "همه انواع اسلاید"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 msgid "All Usage"
 msgstr "همه موارد استفاده"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "در حال استفاده"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 msgid "Not In Use"
 msgstr "در حال استفاده نیست"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "فیلتر"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 msgid "Clear filters"
 msgstr "پاک کردن فیلترها"
 
@@ -1599,7 +1655,7 @@ msgid "(%s Weeks)"
 msgstr "(%s هفته)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "اسلایدشوها"
@@ -1641,6 +1697,7 @@ msgid "Filter slideshows list"
 msgstr "فیلتر کردن فهرست اسلایدشوها"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "جستجو"
@@ -1667,7 +1724,12 @@ msgstr ""
 "کنید. برای کپی کردن یک اسلایدشو و تصاویر آن در MetaSlider Slideshow، روی "
 "«وارد کردن» کلیک کنید. نسخه اصلی بدون تغییر باقی می‌ماند."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "افزونه‌های پشتیبانی‌شده: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1677,7 +1739,7 @@ msgstr ""
 "و تصاویر در جای خود باقی می‌مانند و انیمیشن‌هایشان تا حد ممکن مشابه‌سازی "
 "می‌شود. ویدیوهای پس‌زمینه وارد نمی‌شوند."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1685,7 +1747,7 @@ msgstr ""
 "اسلایدها به‌عنوان اسلایدهای تصویری وارد می‌شوند. اسلایدشوهای دارای لایه به "
 "MetaSlider Slideshow Pro نیاز دارند. ویدیوهای پس‌زمینه وارد نمی‌شوند."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1694,8 +1756,8 @@ msgstr ""
 "تصاویر در جای خود و با انیمیشن‌هایشان باقی می‌مانند و می‌توانید آن‌ها را در "
 "ویرایشگر لایه ویرایش کنید."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1706,11 +1768,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "هم‌اکنون ارتقا دهید"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "در وارد کردن مشکلی پیش آمده است؟"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 msgid "Contact support"
 msgstr "تماس با پشتیبانی"
 
@@ -2183,6 +2245,7 @@ msgstr "چرخش"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770
 msgid "Random"
 msgstr "تصادفی"
@@ -2517,6 +2580,7 @@ msgid "Standard"
 msgstr "استاندارد"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "غیرفعال"
@@ -2938,7 +3002,7 @@ msgid "Toggle Shortcode"
 msgstr "shortcode را تغییر دهید"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "اسلایدهای حذف شده"
 
@@ -2950,53 +3014,49 @@ msgstr "اسلایدهای حذف شده را تغییر دهید"
 msgid "View trashed slides"
 msgstr "مشاهده اسلایدهای حذف شده"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "تبدیل به گالری"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "تبدیل به..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "این اسلایدشو را به یک گالری MetaSlider تبدیل کنید"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "گالری"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(در برگه‌ای جدید باز می‌شود)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "فایل قابل‌دانلود"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "اضافه کردن یک اسلاید جدید"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "قرار دادن اسلاید"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "ذخیره و نمایش پیش‌نمایش"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "اضافه کردن یک اسلایدشو جدید"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "جدید"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "تکرار این اسلایدشو"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "تکرار"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
@@ -3004,21 +3064,21 @@ msgstr ""
 "اضافه کردن CSS سفارشی یک ویژگی MetaSlider Pro است. برای یادگیری بیشتر کلیک "
 "کنید."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "اضافه کردن CSS"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "ذخیره اسلایدشو"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "ذخیره"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "بازگشت به اسلایدهای منتشر شده"
 
@@ -3041,7 +3101,7 @@ msgstr "مرکز کمک"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "وارد کردن"
@@ -3065,7 +3125,7 @@ msgid "Redirecting..."
 msgstr "در حال هدایت..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "شروع سریع"
 
@@ -3102,20 +3162,20 @@ msgstr "نوع اسلاید"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "رنگ پس‌زمینه"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr "اسلاید لایه"
 
@@ -3208,6 +3268,8 @@ msgid "Create %s slideshow?"
 msgstr "آیا می‌خواهید اسلایدشو %s را ایجاد کنید؟"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3258,7 +3320,7 @@ msgstr "کتابخانه رسانه را باز کنید"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "ویرایشگر تم"
 
@@ -3302,8 +3364,8 @@ msgid "Comparison Chart"
 msgstr "جدول مقایسه"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "رایگان"
 
@@ -4119,12 +4181,14 @@ msgstr "چرخش ویدیو"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "مخفی کردن اسلاید در:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4137,6 +4201,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4154,11 +4219,13 @@ msgid "Hide slide on %s"
 msgstr "اسلاید را در %s پنهان کنید"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "مخفی کردن عنوان در:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4170,6 +4237,7 @@ msgstr ""
 "مخفی خواهد شد"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4269,6 +4337,56 @@ msgstr "این گزینه را فعال کنید تا متن جایگزین تص
 msgid "Use the image alt text"
 msgstr "از متن جایگزین تصویر استفاده کنید"
 
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "بررسی امنیتی ناموفق بود."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "اجازه انجام این کار را ندارید."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "گالری پیدا نشد."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "این گالری تصویر یا ویدیویی برای تبدیل ندارد."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "ایجاد اسلایدشو ممکن نشد."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "گالری بدون عنوان"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "هیچ‌کدام از موارد این گالری را نمی‌توان در اسلایدشو استفاده کرد."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "این اسلایدشو از گالری شما ساخته شده است. گالری تغییری نکرده است."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "نمی‌توان %d مورد را به اسلایدشو اضافه کرد."
+msgstr[1] ""
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] "%d مورد YouTube، Vimeo یا WooCommerce به MetaSlider Slideshow Pro نیاز دارد."
+msgstr[1] ""
+
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
 #, php-format
@@ -4362,8 +4480,8 @@ msgid "No slideshows found."
 msgstr "هیچ اسلایدشویی پیدا نشد."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24
 msgid "Slideshow"
 msgstr "اسلایدشو"
@@ -4683,7 +4801,7 @@ msgid "TikTok Carousel"
 msgstr "کاروسل تیک‌تاک"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4734,7 +4852,7 @@ msgid "Select Slider:"
 msgstr "انتخاب اسلاید:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "اسلایدشو پیدا نشد"
@@ -4825,6 +4943,7 @@ msgstr "سئو"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "دستگاه"
@@ -4852,9 +4971,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "نشانی اینترنتی ویدیوی Livid.com را وارد کنید:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4880,6 +5000,7 @@ msgstr ""
 "دوباره تلاش کنید."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -4940,7 +5061,7 @@ msgstr ""
 "را اجرا می‌کند. اسلایدشو MetaSlider تا زمانی که PHP به‌روزرسانی نشود، "
 "غیرفعال است."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -4950,80 +5071,80 @@ msgstr ""
 "MetaSlider Slideshow Pro نصب شده است، اما به‌روز نیست. می‌توانید آن را "
 "%1$sاز اینجا%2$s به‌روزرسانی کنید. دربارهٔ این اعلان %3$sبیشتر بدانید%4$s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "تنظیمات و کمک"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "به Pro ارتقاء دهید"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "وارد کردن از افزونه‌های دیگر"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "تمام اسلایدشوها"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "ایجاد اسلایدشو"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "پوشه تصویر"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "اسلاید با موفقیت بازیابی شد"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "تلاش برای بازیابی اسلاید ناموفق بود."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "اسلاید با موفقیت به سطل زباله منتقل شد"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "می‌توانید هم‌زمان حداکثر %s اسلاید را تغییر دهید."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "درخواست نامعتبر است. این اسلاید در این اسلایدشو نیست."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 msgid "Bad request. This slide is not in the trash."
 msgstr "درخواست نامعتبر است. این اسلاید در زباله‌دان نیست."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 msgid "Some slides could not be changed."
 msgstr "برخی از اسلایدها را نمی‌توان تغییر داد."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 msgid "The slides were changed"
 msgstr "اسلایدها تغییر کردند"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "اسلاید به طور دائمی حذف شد"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5035,19 +5156,19 @@ msgstr ""
 "ویژگی‌های جدید MetaSlider را به این گزینه اضافه می‌کنیم. <a "
 "href=\"%s\">بیشتر بدانید</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "اسلاید به طور دائمی حذف شد."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "اسلاید بازیابی شد."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "پنل تغییر ترتیب اسلاید را روشن/خاموش کنید"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5057,27 +5178,27 @@ msgstr ""
 "شما در حال مشاهده اسلایدهایی هستید که به سطل زباله منتقل شده‌اند و به طور "
 "خودکار در %s روز حذف خواهند شد."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "انتقال نمایش اسلاید به سطل زباله"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "اضافه کردن نمایش اسلاید"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "انتخاب اسلایدشو"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "درج نمایش اسلاید"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr "با افزودن متن، ویدیو و موارد دیگر به تصاویر خود، اسلایدها ایجاد کنید"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
@@ -5085,7 +5206,7 @@ msgstr ""
 "با اسلایدهای لایه‌ای، می‌توانید لایه‌های زیبا و شیک از عناصر مختلف ایجاد "
 "کنید."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5093,28 +5214,28 @@ msgstr ""
 "شما با یک تصویر شروع می‌کنید و سپس می‌توانید متن، ویدیو، رنگ‌ها، "
 "انیمیشن‌ها، تصاویر بیشتر و حتی کدهای کوتاه را اضافه کنید."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 #, fuzzy
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "بیشتر در مورد MetaSlider Pro بدانید"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "با ویدیوهای Vimeo خود، نمایش اسلاید ایجاد کنید"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
@@ -5122,7 +5243,7 @@ msgstr ""
 "با اسلایدهای Vimeo، می‌توانید نمایش اسلایدهای زیبایی با ویدیوهای Vimeo خود "
 "بسازید."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5130,11 +5251,11 @@ msgstr ""
 "اسلایدهای Vimeo ویدیوهای شما را با پخش خودکار، بی‌صدا، امکان پنهان کردن "
 "کنترل‌ها و موارد دیگر نمایش خواهند داد."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "با ویدیوهای YouTube خود، نمایش اسلاید ایجاد کنید"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
@@ -5142,7 +5263,7 @@ msgstr ""
 "با اسلایدهای یوتیوب، می‌توانید اسلایدشوهای زیبایی با ویدیوهای یوتیوب خود "
 "بسازید."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5150,11 +5271,11 @@ msgstr ""
 "اسلایدهای یوتیوب ویدیوهای شما را با پخش خودکار، بی‌صدا، بارگذاری تنبل، "
 "قابلیت مخفی کردن کنترل‌ها و بسیاری امکانات دیگر نمایش می‌دهند."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "اسلایدشوهایی با پست‌های خود بسازید"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5162,7 +5283,7 @@ msgstr ""
 "با اسلایدهای فید پست، می‌توانید اسلایدشوهایی با آخرین پست‌ها، رویدادها یا "
 "محصولات WooCommerce خود بسازید."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5170,11 +5291,11 @@ msgstr ""
 "اسلایدهای فید پست به طور خودکار پست‌های شما را با تصاویر، متن، فیلدهای "
 "سفارشی و بسیاری امکانات دیگر نمایش می‌دهند."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "اسلایدشوهایی با تصاویری که در خارج از WordPress ذخیره شده‌اند بسازید"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5182,7 +5303,7 @@ msgstr ""
 "با اسلایدهای URL خارجی، می‌توانید تصاویر را به طور مستقیم از منابع غیر "
 "WordPress مانند CDNها یا میزبان‌های تصویر بارگذاری کنید."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5190,11 +5311,11 @@ msgstr ""
 "اسلایدهای URL خارجی تمام قدرت MetaSlider را به شما می‌دهند و از تصاویری که "
 "هر جایی که بخواهید ذخیره شده‌اند استفاده می‌کنند."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "اسلایدشوهایی با ویدیوهایی که در خارج از WordPress ذخیره شده‌اند بسازید"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5202,7 +5323,7 @@ msgstr ""
 "با اسلایدهای ویدیو خارجی، می‌توانید ویدیوها را به طور مستقیم از منابع غیر "
 "WordPress اضافه کنید."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5212,11 +5333,11 @@ msgstr ""
 "ویژگی‌ها شامل زیرنویس‌های متنی، تصاویر کاور، پخش خودکار، بی‌صدا، بارگذاری "
 "تنبل، قابلیت مخفی کردن کنترل‌ها و بسیاری امکانات دیگر هستند."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "اسلایدشوهایی با HTML سفارشی بسازید"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5224,11 +5345,11 @@ msgstr ""
 "با اسلایدهای HTML سفارشی، می‌توانید اسلایدها را با استفاده از تصاویر، HTML "
 "و CSS طراحی کنید. این به شما کنترل کامل بر روی چینش و طراحی می‌دهد."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "ایجاد اسلایدها با رنگ‌های پس‌زمینه و متن"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5238,11 +5359,11 @@ msgstr ""
 "جامد یا گرادیانت ایجاد کنید. مناسب برای اسلایدهای فقط متنی، فراخوانی به عمل "
 "یا بنرهای سریع."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "اسلایدشوهایی با ویدیوهای TikTok بسازید"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
@@ -5250,11 +5371,11 @@ msgstr ""
 "یک اسلاید TikTok ویدیو را به طور مستقیم از TikTok.com در اسلایدشوی شما "
 "نمایش می‌دهد."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "اسلایدشوهایی با تصاویری از یک پوشه بسازید"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
@@ -5262,7 +5383,7 @@ msgstr ""
 "نوع اسلاید پوشه تصویر، تصاویر را از یک پوشه مشخص استخراج کرده و به عنوان "
 "اسلاید نمایش می‌دهد."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
@@ -5270,11 +5391,11 @@ msgstr ""
 "این نوع اسلاید تصاویر را از پوشه‌ها در کتابخانه رسانه‌های WordPress شما "
 "نمایش می‌دهد."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "ایجاد اسلایدشو با تصاویر پست"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
@@ -5282,7 +5403,7 @@ msgstr ""
 "نوع اسلاید تصاویر پست، تصاویر را از پست فعلی استخراج کرده و به عنوان اسلاید "
 "نمایش می‌دهد."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5290,11 +5411,11 @@ msgstr ""
 "این نوع اسلاید از تصاویر ویژه، تصاویر محتوای پست، گالری‌های WooCommerce، "
 "تصاویر و گالری‌های فیلدهای سفارشی پیشرفته پشتیبانی می‌کند."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "ایجاد اسلایدشو با محصولات WooCommerce شما"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
@@ -5302,7 +5423,7 @@ msgstr ""
 "با اسلایدهای WooCommerce، می‌توانید اسلایدشوهایی با محصولات WooCommerce خود "
 "بسازید."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5310,46 +5431,46 @@ msgstr ""
 "اسلایدهای WooCommerce به صورت خودکار محصولات شما را با تصاویر، متن، فیلدهای "
 "سفارشی و موارد دیگر نمایش می‌دهند."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "پشتیبانی پریمیوم"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 #, fuzzy
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "پشتیبانی"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "مستندات"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "یک بررسی بگذارید"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "فایل‌های مجاز"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "در حال بارگذاری..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "بارگذاری کامل"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "فایل واردات گم شده است"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5396,9 +5517,12 @@ msgstr "انتخاب ترک متن جایگزین"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Nonce نامعتبر"
 
@@ -5622,19 +5746,438 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "اسلاید ویدئویی را در %s پنهان کنید"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "%s را فعال کنید"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "%s را نصب کنید"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "دانلود"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "درج جزئیات فایل"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+msgid "Select Tag"
+msgstr "انتخاب برچسب"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "ادامه"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "برای جستجو، نام یک custom field یا کلید متا را وارد کنید"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "پیکربندی %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+msgid "Enable links"
+msgstr "فعال‌کردن پیوندها"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+msgid "Please enter a number"
+msgstr "لطفاً یک عدد وارد کنید"
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "دسته‌بندی‌های فایل"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "نمایش همه دسته‌بندی‌ها"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "تعداد دلخواه دسته‌بندی‌ها"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "حداکثر تعداد دسته‌بندی‌هایی را که باید نمایش داده شوند وارد کنید"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "برچسب‌های فایل"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "نمایش همه برچسب‌ها"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "تعداد دلخواه برچسب‌ها"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "حداکثر تعداد برچسب‌هایی را که باید نمایش داده شوند وارد کنید"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "توضیحات"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "نمایش طول پیش‌فرض متن"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "طول دلخواه متن"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "حداکثر طول متنی را که باید نمایش داده شود وارد کنید"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "توضیحات همراه با قالب‌بندی"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "نمایش طول پیش‌فرض"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "طول دلخواه بلوک‌ها (پاراگراف، div و غیره)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr ""
+"حداکثر طول بلوک‌هایی را که باید نمایش داده شوند وارد کنید (پاراگراف، div و "
+"غیره)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "%s دکمه"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "پیکربندی دکمه دانلود"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+msgid "Background Color (default)"
+msgstr "رنگ پس‌زمینه (پیش‌فرض)"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+msgid "Text Color (default)"
+msgstr "رنگ متن (پیش‌فرض)"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+msgid "Background Color (hover)"
+msgstr "رنگ پس‌زمینه (هنگام قرارگیری نشانگر)"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+msgid "Text Color (hover)"
+msgstr "رنگ متن (هنگام قرارگیری نشانگر)"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s اسلاید"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+msgid "Caption Template"
+msgstr "قالب زیرنویس"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "فیلترهای فایل"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+msgid "Display Settings"
+msgstr "تنظیمات نمایش"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "همه فایل‌ها گنجانده می‌شوند، مگر اینکه در زیر عبارت‌های خاصی انتخاب کنید."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "همه فایل‌ها گنجانده می‌شوند، مگر اینکه در زیر فایل‌های خاصی انتخاب کنید."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "انتخاب فایل‌ها"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "فایل‌های منبع"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "عنوان فایل"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "شناسه فایل"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "پیوند صفحه فایل"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "تاریخ فایل"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "توضیحات (همراه با قالب‌بندی)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "نشانی اینترنتی تصویر فایل"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "اندازهٔ فایل"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "نسخهٔ فایل"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "تعداد دانلود"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "نشانی اینترنتی دانلود"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "متن دکمه"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+msgid "Custom Fields"
+msgstr "فیلدهای سفارشی"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "تاریخ انتشار"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "نویسنده"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "نامک فایل"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+msgid "Modified Date"
+msgstr "تاریخ ویرایش"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "صفحهٔ فایل"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "دانلود فایل"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "نزولی"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "صعودی"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "نویسه"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "فیلتر بر اساس دسته‌ها و برچسب‌ها"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "فیلتر بر اساس فایل‌ها"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "با فایل‌های %s خود اسلایدشو بسازید"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "فایل‌های مبدأ را انتخاب کنید:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr ""
+"پس از کلیک روی «افزودن به اسلایدشو»، می‌توانید پیکربندی اسلاید %s را ادامه "
+"دهید."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s به شما امکان می‌دهد فایل‌ها را از سایت WordPress خود به اشتراک بگذارید و "
+"ببینید هر فایل چند بار دانلود شده است."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr ""
+"فایل‌ها را از کتابخانهٔ رسانه، یک پیوند، %1$s، %2$s یا %3$s به اشتراک "
+"بگذارید"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "تعداد همهٔ دانلودها را بشمارید و گزارش‌ها را ببینید"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "از فایل‌ها با گذرواژه، ورود به سیستم یا پذیرش شرایط محافظت کنید"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "فایل‌ها را در دسته‌ها و برچسب‌ها مرتب کنید"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "فایل‌ها را با بلوک‌ها و کدهای کوتاه نمایش دهید"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+msgid "Slide Link"
+msgstr "پیوند اسلاید"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "ترتیب بر اساس"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "محدودیت فایل"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "حفظ خطوط جدید"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "فایل‌های بدون تصویر را هم شامل کنید"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "فایل‌های بدون تصویر، شرح خود را در یک اسلاید خالی نمایش می‌دهند."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "طول عنوان فایل"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "برای برچسب {title} اعمال می‌شود."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+msgstr[0] ""
+msgstr[1] ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"تنظیمات فعلی %d اسلاید فایل ایجاد می‌کنند. برای نمایش متفاوت، گزینه‌ها را "
+"در زبانه‌های فیلترهای فایل و تنظیمات نمایش تغییر دهید."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr ""
+"لطفاً این صفحه را تازه‌سازی کنید تا ببینید این اسلاید چند اسلاید فایل ایجاد "
+"می‌کند"
+
+#: modules/publishpress_cart/helper.php:282
 msgid "Order Now"
 msgstr "همین حالا سفارش دهید"
 
@@ -5643,95 +6186,18 @@ msgstr "همین حالا سفارش دهید"
 msgid "Insert Product Details"
 msgstr "درج جزئیات محصول"
 
-#: modules/publishpress_cart/slide.php:268
-msgid "Select Tag"
-msgstr "انتخاب برچسب"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "ادامه"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "برای جستجو، نام یک custom field یا کلید متا را وارد کنید"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "پیکربندی %s"
-
-#: modules/publishpress_cart/slide.php:275
-msgid "Enable links"
-msgstr "فعال‌کردن پیوندها"
-
-#: modules/publishpress_cart/slide.php:276
-msgid "Please enter a number"
-msgstr "لطفاً یک عدد وارد کنید"
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "نمایش همه دسته‌بندی‌ها"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "تعداد دلخواه دسته‌بندی‌ها"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "حداکثر تعداد دسته‌بندی‌هایی را که باید نمایش داده شوند وارد کنید"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 msgid "Product Tags"
 msgstr "برچسب‌های محصول"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "نمایش همه برچسب‌ها"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "تعداد دلخواه برچسب‌ها"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "حداکثر تعداد برچسب‌هایی را که باید نمایش داده شوند وارد کنید"
-
 #: modules/publishpress_cart/slide.php:291
 msgid "Content"
 msgstr "محتوا"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "نمایش طول پیش‌فرض متن"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "طول دلخواه متن"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "حداکثر طول متنی را که باید نمایش داده شود وارد کنید"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "محتوا با قالب‌بندی"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "نمایش طول پیش‌فرض"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "طول دلخواه بلوک‌ها (پاراگراف، div و غیره)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr ""
-"حداکثر طول بلوک‌هایی را که باید نمایش داده شوند وارد کنید (پاراگراف، div و "
-"غیره)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5743,39 +6209,9 @@ msgstr "دکمه خرید %s"
 msgid "Configuration for Buy Button"
 msgstr "پیکربندی دکمه خرید"
 
-#: modules/publishpress_cart/slide.php:309
-msgid "Background Color (default)"
-msgstr "رنگ پس‌زمینه (پیش‌فرض)"
-
-#: modules/publishpress_cart/slide.php:310
-msgid "Text Color (default)"
-msgstr "رنگ متن (پیش‌فرض)"
-
-#: modules/publishpress_cart/slide.php:311
-msgid "Background Color (hover)"
-msgstr "رنگ پس‌زمینه (هنگام قرارگیری نشانگر)"
-
-#: modules/publishpress_cart/slide.php:312
-msgid "Text Color (hover)"
-msgstr "رنگ متن (هنگام قرارگیری نشانگر)"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s اسلاید"
-
-#: modules/publishpress_cart/slide.php:503
-msgid "Caption Template"
-msgstr "قالب زیرنویس"
-
 #: modules/publishpress_cart/slide.php:507
 msgid "Product Filters"
 msgstr "فیلترهای محصول"
-
-#: modules/publishpress_cart/slide.php:511
-msgid "Display Settings"
-msgstr "تنظیمات نمایش"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5863,26 +6299,9 @@ msgstr "موجودی باقی‌مانده"
 msgid "Availability"
 msgstr "دسترس‌پذیری"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-msgid "Custom Fields"
-msgstr "فیلدهای سفارشی"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "تاریخ انتشار"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "نویسنده"
-
 #: modules/publishpress_cart/slide.php:768
 msgid "Product Slug"
 msgstr "نامک محصول"
-
-#: modules/publishpress_cart/slide.php:769
-msgid "Modified Date"
-msgstr "تاریخ ویرایش"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -5892,56 +6311,30 @@ msgstr "تعداد موجودی"
 msgid "Product Page"
 msgstr "صفحه محصول"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "نزولی"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "صعودی"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "نویسه"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "فیلتر بر اساس دسته‌ها و برچسب‌ها"
-
 #: modules/publishpress_cart/slide.php:931
 msgid "Filter by products"
 msgstr "فیلتر بر اساس محصولات"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 msgid "Not available"
 msgstr "در دسترس نیست"
 
-#: modules/publishpress_cart/slide.php:1435
+#: modules/publishpress_cart/slide.php:1434
 msgid "Available"
 msgstr "در دسترس"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "با محصولات %s اسلایدشو بسازید"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "محصولات منبع را انتخاب کنید:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr ""
-"پس از کلیک روی «افزودن به اسلایدشو»، می‌توانید پیکربندی اسلاید %s را ادامه "
-"دهید."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -5951,42 +6344,29 @@ msgstr ""
 "%s سایت WordPress شما را به یک فرایند پرداخت کامل برای محصولات دیجیتال، "
 "دوره‌های آنلاین، مربیگری، عضویت‌ها، رویدادها و خدمات تبدیل می‌کند."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "دریافت پرداخت با Stripe و PayPal"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr "پرداخت‌های یک‌باره، اقساطی، اشتراک‌ها و دوره‌های آزمایشی رایگان"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr "فروش با تاریخ شروع و پایان و محدودیت تعداد فروش"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr "صفحه‌های پرداخت با طراحی قالب شما، با استفاده از بلوک و کدهای کوتاه"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "سفارش‌ها، مشتریان و گزارش‌ها در WordPress، بدون هزینه ماهانه"
-
-#: modules/publishpress_cart/tabs/display.php:10
-msgid "Slide Link"
-msgstr "پیوند اسلاید"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "ترتیب بر اساس"
 
 #: modules/publishpress_cart/tabs/display.php:21
 msgid "Product Limit"
 msgstr "محدودیت محصولات"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "حفظ خطوط جدید"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -6000,10 +6380,6 @@ msgstr "محصولات بدون تصویر شاخص، عنوان خود را ر�
 msgid "Product Title Length"
 msgstr "طول عنوان محصول"
 
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "برای برچسب {title} اعمال می‌شود."
-
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
 #, php-format
@@ -6016,8 +6392,8 @@ msgstr[1] ""
 "The current options will generate %d product slides. Adjust the options in "
 "the Product Filters and Display Settings tabs to get a different display."
 msgstr[0] ""
-"گزینه‌های فعلی %d اسلاید محصول ایجاد می‌کنند. برای نمایش متفاوت، گزینه‌ها "
-"را در زبانه‌های فیلترهای محصول و تنظیمات نمایش تغییر دهید."
+"تنظیمات فعلی %d اسلاید محصول ایجاد می‌کنند. برای نمایش متفاوت، گزینه‌ها را "
+"در زبانه‌های فیلترهای محصول و تنظیمات نمایش تغییر دهید."
 
 #: modules/publishpress_cart/tabs/template.php:29
 msgid ""
@@ -8892,6 +9268,7 @@ msgstr "در حال آماده‌سازی ۱ اسلاید..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "خطای تعریف‌نشده‌ای رخ داده است"
@@ -9116,6 +9493,50 @@ msgstr "اعلانیه تبدیل گالری بسته شد"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"این کار از اسلایدشوی ذخیره‌شده یک گالری جدید ایجاد می‌کند. اسلایدشو تغییری "
+"نمی‌کند."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "تبدیل به گالری"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(در برگه‌ای جدید باز می‌شود)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "اعلان تبدیل دانلودها باز شد"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "اعلان تبدیل دانلودها بسته شد"
+
+#: admin/assets/dist/js/app.js:2, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider Downloads"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"تصاویر و ویدیوهای اسلایدشوی ذخیره‌شده را در یک فایل زیپ قرار می‌دهد و "
+"دانلود فایل جدیدی برای آن ایجاد می‌کند. اسلایدهای بدون فایل، مانند ویدیوهای "
+"YouTube، نادیده گرفته می‌شوند. اسلایدشو تغییری نمی‌کند."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "تبدیل به دانلود فایل"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9435,10 +9856,6 @@ msgstr "پرتفوی"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "متن جایگزین"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "توضیحات"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10976,6 +11393,7 @@ msgstr "گالری"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11086,7 +11504,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "بررسی MetaSlider &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 #, fuzzy
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
@@ -11100,7 +11518,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (از کلیدهای Alt یا ⌥ (Option) + P استفاده کنید)"

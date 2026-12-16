@@ -1264,7 +1264,7 @@ HTML;
                         return;
                     }
                     
-                    var slide_width = li_width + " . $this->get_setting( 'carouselMargin' ) . " + 'px';
+                    var slide_width = li_width + " . (int) $this->get_setting( 'carouselMargin' ) . " + 'px';
                     $(':root').css('--ms-slide-width', slide_width);
                 };
                 ms_loop_carousel_continuously_adjust();

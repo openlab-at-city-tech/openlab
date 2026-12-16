@@ -193,6 +193,37 @@ class Astra_Update_Site_Title_Logo extends Astra_Abstract_Ability {
 	}
 
 	/**
+	 * Save a responsive visibility option as the device => 0|1 map the theme reads.
+	 *
+	 * Devices missing from the input keep their saved value.
+	 *
+	 * @since 4.14.5
+	 *
+	 * @param string $option Astra option name.
+	 * @param array  $input  Device => bool map from the ability input.
+	 * @return void
+	 */
+	private function update_responsive_visibility( $option, $input ) {
+		$current    = (array) astra_get_option( $option );
+		$visibility = array();
+
+		foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
+			if ( array_key_exists( $device, $input ) ) {
+				$visible = rest_sanitize_boolean( $input[ $device ] );
+			} elseif ( isset( $current[ $device ] ) ) {
+				$visible = $current[ $device ];
+			} else {
+				// Recover values saved by earlier versions as a device list, e.g. array( 'desktop', 'tablet' ).
+				$visible = in_array( $device, $current, true );
+			}
+
+			$visibility[ $device ] = $visible ? 1 : 0;
+		}
+
+		astra_update_option( $option, $visibility );
+	}
+
+	/**
 	 * Execute the ability.
 	 *
 	 * @param array $args Input arguments.
@@ -245,24 +276,12 @@ class Astra_Update_Site_Title_Logo extends Astra_Abstract_Ability {
 		}
 
 		if ( isset( $args['display_site_title'] ) && is_array( $args['display_site_title'] ) ) {
-			$visibility = array();
-			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-				if ( isset( $args['display_site_title'][ $device ] ) && $args['display_site_title'][ $device ] ) {
-					$visibility[] = $device;
-				}
-			}
-			astra_update_option( 'display-site-title-responsive', $visibility );
+			$this->update_responsive_visibility( 'display-site-title-responsive', $args['display_site_title'] );
 			$updated[] = 'site_title_visibility';
 		}
 
 		if ( isset( $args['display_tagline'] ) && is_array( $args['display_tagline'] ) ) {
-			$visibility = array();
-			foreach ( array( 'desktop', 'tablet', 'mobile' ) as $device ) {
-				if ( isset( $args['display_tagline'][ $device ] ) && $args['display_tagline'][ $device ] ) {
-					$visibility[] = $device;
-				}
-			}
-			astra_update_option( 'display-site-tagline-responsive', $visibility );
+			$this->update_responsive_visibility( 'display-site-tagline-responsive', $args['display_tagline'] );
 			$updated[] = 'tagline_visibility';
 		}
 

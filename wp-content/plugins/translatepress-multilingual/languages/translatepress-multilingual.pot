@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: TranslatePress Multilingual 3.4.1\n"
+"Project-Id-Version: TranslatePress Multilingual 3.4.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/translatepress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T10:57:04+02:00\n"
+"POT-Creation-Date: 2026-12-15T10:57:39+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: translatepress-multilingual\n"
@@ -60,7 +60,7 @@ msgid "<strong>Extra Languages add-on</strong> requires TranslatePress version %
 msgstr ""
 
 #: add-ons-advanced/extra-languages/class-extra-languages.php:157
-#: add-ons-advanced/seo-pack/class-seo-pack.php:872
+#: add-ons-advanced/seo-pack/class-seo-pack.php:883
 #: add-ons-pro/multiple-domains/class-multiple-domains.php:583
 #: includes/class-error-manager.php:170
 #: includes/class-plugin-notices.php:359
@@ -77,10 +77,10 @@ msgstr ""
 #: includes/class-plugin-notices.php:715
 #: includes/class-reviews.php:129
 #: includes/class-reviews.php:132
-#: includes/class-upgrade.php:1527
-#: includes/class-upgrade.php:2215
-#: includes/upgrade/class-batch-processor.php:609
-#: includes/upgrade/class-batch-processor.php:1260
+#: includes/class-upgrade.php:1764
+#: includes/class-upgrade.php:2452
+#: includes/upgrade/class-batch-processor.php:626
+#: includes/upgrade/class-batch-processor.php:1362
 msgid "Dismiss this notice."
 msgstr ""
 
@@ -230,11 +230,11 @@ msgstr ""
 msgid "Search WooCommerce Slugs"
 msgstr ""
 
-#: add-ons-advanced/seo-pack/class-seo-pack.php:867
+#: add-ons-advanced/seo-pack/class-seo-pack.php:878
 msgid "Automatic and manual slug translation changes performed when <strong>TranslatePress - Multilingual</strong> 2.8.4 was active had to be removed because of some issues with that version. All slug translations from before that version are now in use. Thank you for understanding!"
 msgstr ""
 
-#: add-ons-advanced/seo-pack/class-seo-pack.php:868
+#: add-ons-advanced/seo-pack/class-seo-pack.php:879
 msgid "If you absolutely need them, the removed translations can be found in tables trp_slug_original_obsolete and trp_slug_translation_obsolete."
 msgstr ""
 
@@ -975,41 +975,61 @@ msgstr ""
 msgid "Transforms the language switcher into a button showing the other available language, not the current one.<br> Only works when there are exactly two languages, the default one and a translation one.<br>This will affect the shortcode language switcher and floating language switcher as well.<br> To achieve this in menu language switcher go to Appearance->Menus->Language Switcher and select Opposite Language."
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:26
-#: includes/upgrade/class-upgrade-tasks-registry.php:25
+#: includes/advanced-settings/remove-duplicates-from-db.php:13
+msgid "Pending gettext database optimization"
+msgstr ""
+
+#: includes/advanced-settings/remove-duplicates-from-db.php:14
+#: includes/upgrade/class-upgrade-tasks-registry.php:26
 msgid "TranslatePress gettext database optimization failed."
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:26
-#: includes/upgrade/class-batch-processor.php:509
-#: includes/upgrade/class-batch-processor.php:608
-msgid "Retry"
-msgstr ""
-
-#: includes/advanced-settings/remove-duplicates-from-db.php:41
+#: includes/advanced-settings/remove-duplicates-from-db.php:15
 #, php-format
 msgid "TranslatePress needs to optimize its gettext database tables. Back up the database, then <a href=\"%s\">start the optimization</a>."
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:55
-msgid "Pending gettext database optimization"
+#: includes/advanced-settings/remove-duplicates-from-db.php:21
+msgid "Pending dictionary database optimization"
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:65
+#: includes/advanced-settings/remove-duplicates-from-db.php:22
+#: includes/upgrade/class-upgrade-tasks-registry.php:35
+msgid "TranslatePress dictionary database optimization failed."
+msgstr ""
+
+#: includes/advanced-settings/remove-duplicates-from-db.php:23
+#, php-format
+msgid "TranslatePress needs to remove duplicate strings from its dictionary database tables. Back up the database, then <a href=\"%s\">start the optimization</a>."
+msgstr ""
+
+#: includes/advanced-settings/remove-duplicates-from-db.php:50
+#: includes/upgrade/class-batch-processor.php:507
+#: includes/upgrade/class-batch-processor.php:624
+msgid "Retry"
+msgstr ""
+
+#: includes/advanced-settings/remove-duplicates-from-db.php:50
+#: includes/upgrade/class-batch-processor.php:508
+#: includes/upgrade/class-batch-processor.php:625
+msgid "Start over"
+msgstr ""
+
+#: includes/advanced-settings/remove-duplicates-from-db.php:79
 #: partials/trp-remove-duplicate-rows.php:11
 msgid "Optimize TranslatePress database tables"
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:66
+#: includes/advanced-settings/remove-duplicates-from-db.php:80
 #, php-format
 msgid "<a href=\"%s\">Click here</a> to access the database optimization tool."
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:66
+#: includes/advanced-settings/remove-duplicates-from-db.php:80
 msgid "It helps remove possible duplicate translations, clear unnecessary data and repair possible metadata issues."
 msgstr ""
 
-#: includes/advanced-settings/remove-duplicates-from-db.php:66
+#: includes/advanced-settings/remove-duplicates-from-db.php:80
 #, php-format
 msgid "<a href=\"%s\" target=\"_blank\">Here</a> you can observe the last 5 SQL errors relevant to TranslatePress if they exist."
 msgstr ""
@@ -2453,26 +2473,26 @@ msgstr ""
 
 #: includes/class-translation-manager.php:1065
 #: includes/class-translation-manager.php:1090
-#: includes/class-upgrade.php:438
+#: includes/class-upgrade.php:467
 msgid "IMPORTANT: It is strongly recommended to first backup the database!"
 msgstr ""
 
 #: includes/class-translation-manager.php:1066
 #: includes/class-translation-manager.php:1091
-#: includes/class-upgrade.php:439
+#: includes/class-upgrade.php:468
 msgid "Are you sure you want to continue?"
 msgstr ""
 
 #: includes/class-translation-manager.php:1071
 #: includes/class-translation-manager.php:1095
-#: includes/class-upgrade.php:449
-#: includes/class-upgrade.php:463
+#: includes/class-upgrade.php:479
+#: includes/class-upgrade.php:493
 msgid "TranslatePress data update"
 msgstr ""
 
 #: includes/class-translation-manager.php:1071
 #: includes/class-translation-manager.php:1095
-#: includes/class-upgrade.php:463
+#: includes/class-upgrade.php:493
 msgid "We need to update your translations database to the latest version."
 msgstr ""
 
@@ -2482,7 +2502,7 @@ msgstr ""
 
 #: includes/class-translation-manager.php:1074
 #: includes/class-translation-manager.php:1098
-#: includes/class-upgrade.php:464
+#: includes/class-upgrade.php:494
 msgid "Run the updater"
 msgstr ""
 
@@ -2594,232 +2614,248 @@ msgstr ""
 msgid "Twitter Image"
 msgstr ""
 
-#: includes/class-upgrade.php:231
+#: includes/class-upgrade.php:250
 #, php-format
 msgid "Removing cdata dictionary strings for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:232
+#: includes/class-upgrade.php:251
 #, php-format
 msgid "Removing untranslated dictionary links for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:233
+#: includes/class-upgrade.php:252
 #, php-format
 msgid "Removing duplicated gettext strings for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:234
+#: includes/class-upgrade.php:253
 #, php-format
 msgid "Removing duplicated dictionary strings for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:235
+#: includes/class-upgrade.php:254
 #, php-format
 msgid "Removing untranslated dictionary strings where translation is available for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:236
+#: includes/class-upgrade.php:255
 #, php-format
 msgid "Inserting original strings for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:237
+#: includes/class-upgrade.php:256
 #, php-format
 msgid "Cleaning original strings table for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:238
+#: includes/class-upgrade.php:257
 #, php-format
 msgid "Updating original string ids for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:239
+#: includes/class-upgrade.php:258
 #, php-format
 msgid "Regenerating original meta table for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:240
+#: includes/class-upgrade.php:259
 #, php-format
 msgid "Cleaning original meta table for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:241
+#: includes/class-upgrade.php:260
 #, php-format
 msgid "Replacing original id NULL with value for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:242
+#: includes/class-upgrade.php:261
 #, php-format
 msgid "Inserting gettext original strings for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:243
+#: includes/class-upgrade.php:262
 #, php-format
 msgid "Cleaning gettext original strings table for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:244
+#: includes/class-upgrade.php:263
 #, php-format
 msgid "Updating gettext original string ids for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:245
+#: includes/class-upgrade.php:264
 msgid "Starting gettext database optimization in the background..."
 msgstr ""
 
-#: includes/class-upgrade.php:246
+#: includes/class-upgrade.php:265
+msgid "Starting dictionary database optimization in the background..."
+msgstr ""
+
+#: includes/class-upgrade.php:266
 msgid "Migrating taxonomy and post type base slugs to new table structure..."
 msgstr ""
 
-#: includes/class-upgrade.php:247
+#: includes/class-upgrade.php:267
 #, php-format
 msgid "Migrating post slugs to new table structure for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:248
+#: includes/class-upgrade.php:268
 #, php-format
 msgid "Migrating term slugs to new table structure for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:249
+#: includes/class-upgrade.php:269
 msgid "Finishing up..."
 msgstr ""
 
-#: includes/class-upgrade.php:449
-msgid "TranslatePress needs to optimize gettext database tables. Translations continue to work while this runs in the background."
-msgstr ""
-
-#: includes/class-upgrade.php:450
+#: includes/class-upgrade.php:480
 msgid "Before starting, we strongly recommend creating a database backup."
 msgstr ""
 
-#: includes/class-upgrade.php:451
+#: includes/class-upgrade.php:481
 msgid "Start optimization"
 msgstr ""
 
-#: includes/class-upgrade.php:541
+#: includes/class-upgrade.php:546
 msgid "Update aborted! Could not schedule gettext database optimization."
 msgstr ""
 
-#: includes/class-upgrade.php:606
+#: includes/class-upgrade.php:550
+msgid "Update aborted! Could not schedule dictionary database optimization."
+msgstr ""
+
+#: includes/class-upgrade.php:587
+msgid "TranslatePress needs to optimize gettext database tables. Translations continue to work while this runs in the background."
+msgstr ""
+
+#: includes/class-upgrade.php:591
+msgid "TranslatePress needs to remove duplicate strings from its dictionary database tables. Translations continue to work while this runs in the background."
+msgstr ""
+
+#: includes/class-upgrade.php:594
+msgid "TranslatePress needs to optimize its gettext database tables and remove duplicate strings from its dictionary database tables. Translations continue to work while this runs in the background."
+msgstr ""
+
+#: includes/class-upgrade.php:843
 #, php-format
 msgid "Database optimization did not complete successfully. We recommend restoring the original database or <a href=\"%s\" >trying again.</a>"
 msgstr ""
 
-#: includes/class-upgrade.php:622
+#: includes/class-upgrade.php:859
 msgid "Update aborted! Your user account doesn't have the capability to perform database updates."
 msgstr ""
 
-#: includes/class-upgrade.php:627
+#: includes/class-upgrade.php:864
 msgid "Update aborted! Invalid nonce."
 msgstr ""
 
-#: includes/class-upgrade.php:649
-#: includes/class-upgrade.php:787
+#: includes/class-upgrade.php:886
+#: includes/class-upgrade.php:1024
 msgid "Back to TranslatePress Settings"
 msgstr ""
 
-#: includes/class-upgrade.php:653
+#: includes/class-upgrade.php:890
 msgid "Successfully updated database!"
 msgstr ""
 
-#: includes/class-upgrade.php:663
+#: includes/class-upgrade.php:900
 #, php-format
 msgid "Updating database to version %s+"
 msgstr ""
 
-#: includes/class-upgrade.php:667
-#: includes/class-upgrade.php:748
+#: includes/class-upgrade.php:904
+#: includes/class-upgrade.php:985
 #, php-format
 msgid "Processing table for language %s..."
 msgstr ""
 
-#: includes/class-upgrade.php:676
+#: includes/class-upgrade.php:913
 msgid "Update aborted! Incorrect action."
 msgstr ""
 
-#: includes/class-upgrade.php:679
-msgid "Update aborted! Start the gettext database optimization separately from the Advanced settings page."
+#: includes/class-upgrade.php:916
+msgid "Update aborted! Start this database optimization separately from the Advanced settings page."
 msgstr ""
 
-#: includes/class-upgrade.php:682
+#: includes/class-upgrade.php:919
 msgid "Update aborted! Incorrect language code."
 msgstr ""
 
-#: includes/class-upgrade.php:745
-#: includes/class-upgrade.php:753
+#: includes/class-upgrade.php:982
+#: includes/class-upgrade.php:990
 msgid " done."
 msgstr ""
 
-#: includes/class-upgrade.php:811
+#: includes/class-upgrade.php:1048
 #: includes/upgrade/gettext-optimization/class-gettext-originals-lookup-hash-migration.php:1003
 #, php-format
 msgid "Update aborted while %1$s. SQL error: %2$s"
 msgstr ""
 
-#: includes/class-upgrade.php:894
+#: includes/class-upgrade.php:1131
 msgid "inserting original strings"
 msgstr ""
 
-#: includes/class-upgrade.php:901
+#: includes/class-upgrade.php:1138
 msgid "checking original string insertion progress"
 msgstr ""
 
-#: includes/class-upgrade.php:918
+#: includes/class-upgrade.php:1155
 msgid "cleaning duplicate original strings"
 msgstr ""
 
-#: includes/class-upgrade.php:948
+#: includes/class-upgrade.php:1185
 msgid "updating original string IDs"
 msgstr ""
 
-#: includes/class-upgrade.php:955
+#: includes/class-upgrade.php:1192
 msgid "checking original string ID update progress"
 msgstr ""
 
-#: includes/class-upgrade.php:1220
+#: includes/class-upgrade.php:1457
 msgid "inserting gettext original strings"
 msgstr ""
 
-#: includes/class-upgrade.php:1227
+#: includes/class-upgrade.php:1464
 msgid "checking gettext original insertion progress"
 msgstr ""
 
-#: includes/class-upgrade.php:1253
+#: includes/class-upgrade.php:1490
 msgid "cleaning duplicate gettext original strings"
 msgstr ""
 
-#: includes/class-upgrade.php:1280
+#: includes/class-upgrade.php:1517
 msgid "updating gettext original string IDs"
 msgstr ""
 
-#: includes/class-upgrade.php:1287
+#: includes/class-upgrade.php:1524
 msgid "checking gettext original string ID update progress"
 msgstr ""
 
-#: includes/class-upgrade.php:1525
+#: includes/class-upgrade.php:1762
 #, php-format
 msgid "All individual TranslatePress add-on plugins <a href=\"%1$s\" target=\"_blank\">have been discontinued</a> and are now included in the premium Personal, Business and Developer versions of TranslatePress. Please log into your <a href=\"%2$s\" target=\"_blank\">account page</a>, download the new premium version and install it. Your individual addons settings will be ported over."
 msgstr ""
 
-#: includes/class-upgrade.php:1551
+#: includes/class-upgrade.php:1788
 msgid "reading gettext strings with missing original IDs"
 msgstr ""
 
-#: includes/class-upgrade.php:2241
+#: includes/class-upgrade.php:2478
 msgid "Brand-new Language Switcher Settings are here!"
 msgstr ""
 
-#: includes/class-upgrade.php:2244
+#: includes/class-upgrade.php:2481
 msgid "Explore pre-made templates, switch colors, flag styles, spacing, layouts & more. Use the live preview to perfect your switcher in seconds."
 msgstr ""
 
-#: includes/class-upgrade.php:2248
+#: includes/class-upgrade.php:2485
 msgid "Start customizing"
 msgstr ""
 
-#: includes/class-upgrade.php:2249
+#: includes/class-upgrade.php:2486
 msgid "Read documentation"
 msgstr ""
 
@@ -2827,7 +2863,7 @@ msgstr ""
 msgid "<strong>TranslatePress</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server."
 msgstr ""
 
-#: includes/compatibility-functions.php:2254
+#: includes/compatibility-functions.php:2275
 msgid "Detected long query limitation on WPEngine hosting. Some large pages may appear untranslated. You can remove limitation by adding the following to your site’s wp-config.php: define( 'WPE_GOVERNOR', false ); "
 msgstr ""
 
@@ -3589,56 +3625,56 @@ msgid "Page translations for %s were not imported: the language is not set up on
 msgstr ""
 
 #. translators: %s is a language code.
-#: includes/import-export/class-import-export-writer.php:529
+#: includes/import-export/class-import-export-writer.php:570
 #, php-format
 msgid "Theme and plugin strings for %s were not imported: it is not a valid language code."
 msgstr ""
 
 #. translators: %s is a language name.
-#: includes/import-export/class-import-export-writer.php:536
+#: includes/import-export/class-import-export-writer.php:577
 #, php-format
 msgid "Theme and plugin strings for %s were not imported: the language is not set up on this site."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:692
+#: includes/import-export/class-import-export-writer.php:733
 msgid "Translated slugs were not imported: they need the SEO Pack add-on, which is not active on this site."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:747
+#: includes/import-export/class-import-export-writer.php:788
 msgid "The translated slugs could not be written to the database."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:814
-#: includes/import-export/class-import-export-writer.php:861
+#: includes/import-export/class-import-export-writer.php:855
+#: includes/import-export/class-import-export-writer.php:902
 msgid "Some translation details were not imported: their database table could not be created. Check that the database user is allowed to create tables, then import the file again."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1000
+#: includes/import-export/class-import-export-writer.php:1041
 msgid "The settings were not imported: the settings in the file are damaged."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1004
+#: includes/import-export/class-import-export-writer.php:1045
 msgid "The settings were not imported: the file does not contain the main TranslatePress settings."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1012
+#: includes/import-export/class-import-export-writer.php:1053
 msgid "The settings were not imported: the file has no valid default language."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1086
+#: includes/import-export/class-import-export-writer.php:1127
 msgid "Automatic User Language Detection settings were not imported: the add-on is not active on this site."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1093
+#: includes/import-export/class-import-export-writer.php:1134
 msgid "Automatic User Language Detection settings were not imported: the settings in the file are damaged."
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1109
+#: includes/import-export/class-import-export-writer.php:1150
 msgid "Translated post type and taxonomy slugs were not imported: the SEO Pack add-on is not active on this site."
 msgstr ""
 
 #. translators: 1: a number, 2: which language list, e.g. "the site languages".
-#: includes/import-export/class-import-export-writer.php:1172
+#: includes/import-export/class-import-export-writer.php:1213
 #, php-format
 msgid "Only the first %1$d language in %2$s was imported."
 msgid_plural "Only the first %1$d languages in %2$s were imported."
@@ -3646,32 +3682,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: which language list, e.g. "the site languages", 2: language codes.
-#: includes/import-export/class-import-export-writer.php:1188
+#: includes/import-export/class-import-export-writer.php:1229
 #, php-format
 msgid "A language in %1$s is not available on this site and was left out: %2$s."
 msgid_plural "Some languages in %1$s are not available on this site and were left out: %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/import-export/class-import-export-writer.php:1203
+#: includes/import-export/class-import-export-writer.php:1244
 msgid "the site languages"
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1204
+#: includes/import-export/class-import-export-writer.php:1245
 msgid "the published languages"
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1206
+#: includes/import-export/class-import-export-writer.php:1247
 msgid "the language settings"
 msgstr ""
 
 #. translators: %s is the reason the custom language codes were rejected.
-#: includes/import-export/class-import-export-writer.php:1412
+#: includes/import-export/class-import-export-writer.php:1453
 #, php-format
 msgid "The custom languages in the file were not imported: %s"
 msgstr ""
 
-#: includes/import-export/class-import-export-writer.php:1431
+#: includes/import-export/class-import-export-writer.php:1472
 msgid "Some advanced settings in the file are not used by this version of TranslatePress and were ignored."
 msgstr ""
 
@@ -4682,82 +4718,95 @@ msgstr ""
 msgid "String Translation Editor"
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:54
+#: includes/upgrade/class-batch-processor.php:56
 msgid "Every minute"
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:107
-#: includes/upgrade/class-batch-processor.php:288
+#: includes/upgrade/class-batch-processor.php:109
+#: includes/upgrade/class-batch-processor.php:295
 msgid "Could not load the background task."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:154
+#: includes/upgrade/class-batch-processor.php:161
 msgid "Waiting to start background processing..."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:184
-#: includes/upgrade/class-batch-processor.php:303
+#: includes/upgrade/class-batch-processor.php:191
+#: includes/upgrade/class-batch-processor.php:310
 msgid "Background processing could not start."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:330
-#: includes/upgrade/class-batch-processor.php:453
+#: includes/upgrade/class-batch-processor.php:337
+#: includes/upgrade/class-batch-processor.php:460
 msgid "Background processing completed."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:352
+#: includes/upgrade/class-batch-processor.php:359
 msgid "A previous batch item failed."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:494
-#: includes/upgrade/class-batch-processor.php:651
+#: includes/upgrade/class-batch-processor.php:501
+#: includes/upgrade/class-batch-processor.php:672
 msgid "TranslatePress background processing did not complete successfully."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:497
-#: includes/upgrade/class-batch-processor.php:654
-#: includes/upgrade/class-batch-processor.php:656
+#: includes/upgrade/class-batch-processor.php:504
+#: includes/upgrade/class-batch-processor.php:675
+#: includes/upgrade/class-batch-processor.php:677
 #, php-format
 msgid "Error: %s"
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:619
+#: includes/upgrade/class-batch-processor.php:636
 msgid "You do not have permission to view this task status."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:628
+#: includes/upgrade/class-batch-processor.php:645
 msgid "Invalid batch task."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:641
+#: includes/upgrade/class-batch-processor.php:658
 msgid "TranslatePress is processing a background task."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:649
+#: includes/upgrade/class-batch-processor.php:667
+msgid "This site cannot run background requests. Keep this page open until the process completes."
+msgstr ""
+
+#: includes/upgrade/class-batch-processor.php:670
 msgid "TranslatePress background processing completed successfully."
 msgstr ""
 
-#: includes/upgrade/class-batch-processor.php:1228
+#: includes/upgrade/class-batch-processor.php:1330
 #, php-format
 msgid "Processing %s..."
 msgstr ""
 
-#: includes/upgrade/class-upgrade-tasks-registry.php:23
+#: includes/upgrade/class-upgrade-tasks-registry.php:24
 #, php-format
 msgid "%s is optimizing gettext database tables in the background. Translations continue to work while this runs."
 msgstr ""
 
-#: includes/upgrade/class-upgrade-tasks-registry.php:24
+#: includes/upgrade/class-upgrade-tasks-registry.php:25
 msgid "TranslatePress gettext database optimization completed successfully."
 msgstr ""
 
-#. translators: %s: Link with the text "an isolated incident".
 #: includes/upgrade/class-upgrade-tasks-registry.php:33
+#, php-format
+msgid "%s is removing duplicate strings from the dictionary database tables in the background. Translations continue to work while this runs."
+msgstr ""
+
+#: includes/upgrade/class-upgrade-tasks-registry.php:34
+msgid "TranslatePress dictionary database optimization completed successfully."
+msgstr ""
+
+#. translators: %s: Link with the text "an isolated incident".
+#: includes/upgrade/class-upgrade-tasks-registry.php:43
 #, php-format
 msgid "TranslatePress has detected and cleaned up some failed translation entries in your database following %s. No further action is required."
 msgstr ""
 
-#: includes/upgrade/class-upgrade-tasks-registry.php:34
+#: includes/upgrade/class-upgrade-tasks-registry.php:44
 msgid "an isolated incident"
 msgstr ""
 
@@ -4784,6 +4833,100 @@ msgstr ""
 #: includes/upgrade/gettext-optimization/class-gettext-originals-lookup-hash-migration.php:936
 #, php-format
 msgid "Update aborted! Gettext original meta still references %d duplicate original ids."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:107
+msgid "Waiting for the database to be less busy..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:187
+msgid "Optimizing dictionary tables..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:198
+msgid "Finishing dictionary database optimization..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:272
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:1559
+#, php-format
+msgid "Rechecking table %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:283
+msgid "Dictionary database optimization completed."
+msgstr ""
+
+#. translators: %s: comma-separated database table names
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:286
+#, php-format
+msgid "Skipped tables that TranslatePress does not use: %s."
+msgstr ""
+
+#. translators: %s: table names and row ids
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:290
+#, php-format
+msgid "Some strings are stored with characters the database connection cannot read; they were kept separate with their translations (%s). Check that DB_CHARSET in wp-config.php matches the database tables (usually utf8mb4)."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:389
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:433
+#, php-format
+msgid "Preparing table %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:429
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:458
+#, php-format
+msgid "Repairing original ids in %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:485
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:672
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:680
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:697
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:753
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:801
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:1517
+#, php-format
+msgid "Removing duplicate strings from %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:518
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:1510
+#, php-format
+msgid "Computing string hashes for %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:684
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:719
+#, php-format
+msgid "Verifying table %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:765
+#, php-format
+msgid "Merging %d duplicate originals..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:776
+#, php-format
+msgid "Indexing original ids in %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:782
+#, php-format
+msgid "Merging duplicate originals (%s)..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:1520
+#, php-format
+msgid "Adding the unique index to %s..."
+msgstr ""
+
+#: includes/upgrade/tasks/class-dictionary-tables-optimization.php:1575
+#, php-format
+msgid "Finished table %s."
 msgstr ""
 
 #: includes/upgrade/tasks/class-gettext-tables-optimization.php:144

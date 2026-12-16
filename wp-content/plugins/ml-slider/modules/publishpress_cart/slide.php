@@ -1059,12 +1059,12 @@ class MetaPPCartSlide extends MetaSlide
             $meta_query[] = array('key' => '_thumbnail_id', 'value' => 0, 'compare' => '>', 'type' => 'NUMERIC');
         }
 
-        // PublishPress Cart sells out a product that manages stock once its limit is below 1
+        // PublishPress Cart sells out a product once Limit product sales is set, whatever its value, and the limit is below 1
         $stock = $this->get_filter_value('stock', $this->stock_options());
         if ('outofstock' === $stock) {
             $meta_query[] = array(
                 'relation' => 'AND',
-                array('key' => '_ppcart_manage_stock', 'value' => '1'),
+                array('key' => '_ppcart_manage_stock', 'compare' => 'EXISTS'),
                 array(
                     'relation' => 'OR',
                     array('key' => '_ppcart_limit', 'compare' => 'NOT EXISTS'),
@@ -1075,7 +1075,6 @@ class MetaPPCartSlide extends MetaSlide
             $meta_query[] = array(
                 'relation' => 'OR',
                 array('key' => '_ppcart_manage_stock', 'compare' => 'NOT EXISTS'),
-                array('key' => '_ppcart_manage_stock', 'value' => '1', 'compare' => '!='),
                 array('key' => '_ppcart_limit', 'value' => 1, 'compare' => '>=', 'type' => 'NUMERIC'),
             );
         }

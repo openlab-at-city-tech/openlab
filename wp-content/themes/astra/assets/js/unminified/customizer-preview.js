@@ -154,7 +154,7 @@ function astra_responsive_font_size( control, selector, dispatchCustomEvent = fa
 /**
  * Font extras control dynamic CSS.
  *
- * @since x.x.x
+ * @since 4.0.0
  */
 function astra_font_extras_css( control, selector ) {
 	wp.customize( 'astra-settings[' + control + ']', function( value ) {

@@ -773,6 +773,19 @@ class Astra_Menu {
 						),
 					),
 				),
+				'accessibility'         => array(
+					'title'     => __( 'Accessibility', 'astra' ),
+					'class'     => 'ast-addon',
+					'title_url' => astra_get_pro_url( '/docs/accessibility-widget/', 'free-theme', 'dashboard', 'documentation' ),
+					'links'     => array(
+						array(
+							'link_class'   => 'ast-learn-more',
+							'link_url'     => astra_get_pro_url( '/docs/accessibility-widget/', 'free-theme', 'dashboard', 'documentation' ),
+							'link_text'    => __( 'Documentation', 'astra' ),
+							'target_blank' => true,
+						),
+					),
+				),
 				'advanced-headers'      => array(
 					'title'           => __( 'Page Headers', 'astra' ),
 					'description'     => __( 'Make your header layouts look more appealing and sexy!', 'astra' ),

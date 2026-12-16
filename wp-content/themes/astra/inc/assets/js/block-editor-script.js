@@ -1,7 +1,7 @@
 /**
  * Safely access an iframe's document, returning null if cross-origin.
  *
- * @since x.x.x
+ * @since 4.13.5
  * @param {HTMLIFrameElement} iframe
  * @return {Document|null}
  */

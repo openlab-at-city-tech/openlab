@@ -58,9 +58,16 @@ class TRP_Upgrade {
         }else{
 
             // Updates that require admins to trigger manual update of db because of long duration. Set an option in DB if this is the case.
-            $updates = $this->get_updates_details();
-            foreach ( $updates as $update ) {
+            $updates                  = $this->get_updates_details();
+            $background_batch_flags = $this->get_background_optimization_batch_flags();
+            foreach ( $updates as $update_key => $update ) {
                 if ( version_compare( $update['version'], $stored_database_version, '>' ) ) {
+                    // A background optimization of this version that already completed is not flagged again. Otherwise a
+                    // build whose plugin version is below the updater entry (development, pre-release) would ask for it
+                    // again on every request, right next to its completion notice.
+                    if ( isset( $background_batch_flags[ $update_key ] ) && get_option( $background_batch_flags[ $update_key ] ) === 'yes' ) {
+                        continue;
+                    }
                     update_option( $update['option_name'], 'no' );
                 }
             }
@@ -80,6 +87,10 @@ class TRP_Upgrade {
 
             if ( get_option( 'trp_updated_database_gettext_tables_optimization', 'is not set' ) === 'is not set' ) {
                 update_option( 'trp_updated_database_gettext_tables_optimization', $this->gettext_tables_optimization_is_ready() ? 'yes' : 'no' );
+            }
+
+            if ( get_option( 'trp_updated_database_dictionary_tables_optimization', 'is not set' ) === 'is not set' ) {
+                update_option( 'trp_updated_database_dictionary_tables_optimization', $this->dictionary_tables_optimization_is_ready() ? 'yes' : 'no' );
             }
 
             // Updates that can be done right way. They should take very little time.
@@ -158,6 +169,14 @@ class TRP_Upgrade {
         if( version_compare( TRP_PLUGIN_VERSION, $stored_database_version, '!=' ) ){
             // Any plugin version change discards browser caches, including manual (non-updater) updates.
             TRP_Dynamic_Cache::invalidate();
+
+            // Rows written without original_hash (by an older plugin version after a downgrade, or by third-party code)
+            // are not covered by the unique index, so their originals can be inserted again. Flag the optimization
+            // again to hash and merge them. Only on a version change, as it queries every dictionary table.
+            if ( ! empty( $stored_database_version ) && get_option( 'trp_updated_database_dictionary_tables_optimization' ) === 'yes' && $this->dictionary_tables_have_rows_without_hash() ) {
+                update_option( 'trp_updated_database_dictionary_tables_optimization', 'no' );
+            }
+
             update_option( 'trp_plugin_version', TRP_PLUGIN_VERSION );
 		}
 	}
@@ -243,6 +262,7 @@ class TRP_Upgrade {
             'gettext_original_id_cleanup'                   => __('Cleaning gettext original strings table for language %s...', 'translatepress-multilingual' ),
             'gettext_original_id_update'                    => __('Updating gettext original string ids for language %s...', 'translatepress-multilingual' ),
             'gettext_tables_optimization'                   => __('Starting gettext database optimization in the background...', 'translatepress-multilingual' ),
+            'dictionary_tables_optimization'                => __('Starting dictionary database optimization in the background...', 'translatepress-multilingual' ),
             'migrate_old_slugs_to_the_new_translate_table_structure_post_type_and_tax_284' => __( 'Migrating taxonomy and post type base slugs to new table structure...', 'translatepress-multilingual' ),
             'migrate_old_slugs_to_the_new_translate_table_structure_post_meta_284'         => __( 'Migrating post slugs to new table structure for language %s...', 'translatepress-multilingual' ),
             'migrate_old_slugs_to_the_new_translate_table_structure_term_meta_284'         => __( 'Migrating term slugs to new table structure for language %s...', 'translatepress-multilingual' ),
@@ -367,6 +387,15 @@ class TRP_Upgrade {
                     'execute_only_once' => true,
                     'background_only'   => true,
                 ),
+                'dictionary_tables_optimization' => array(
+                    'version'           => '3.4.3',
+                    'option_name'       => 'trp_updated_database_dictionary_tables_optimization',
+                    'callback'          => array( $this,'trp_start_dictionary_tables_optimization'),
+                    'batch_size'        => 1,
+                    'message_initial'   => '',
+                    'execute_only_once' => true,
+                    'background_only'   => true,
+                ),
                 'migrate_old_slugs_to_the_new_translate_table_structure_post_type_and_tax_284' => array(
                     'version'            => '0',
                     'option_name'        => 'trp_migrate_old_slug_to_new_parent_and_translate_slug_table_post_type_and_tax_284',
@@ -419,7 +448,7 @@ class TRP_Upgrade {
                 foreach ( $updates_needed as $update_key => $update ) {
                 $option = get_option( $update['option_name'], 'is not set' );
                 if ( $option === 'no' && $option_db_error_message !== 'no' ) {
-                        if ( $update_key === 'gettext_tables_optimization' && $this->gettext_tables_optimization_batch_has_started() ) {
+                        if ( $this->background_optimization_batch_has_started( $update_key ) ) {
                             continue;
                         }
                     add_action( 'admin_notices', array( $this, 'admin_notice_update_database' ) );
@@ -439,14 +468,15 @@ class TRP_Upgrade {
             __( 'Are you sure you want to continue?', 'translatepress-multilingual' )
         );
 
-        if ( $this->only_gettext_tables_optimization_is_pending() ) {
+        $pending_background_optimizations = $this->get_pending_background_optimizations();
+        if ( ! empty( $pending_background_optimizations ) && $this->only_background_optimizations_are_pending() ) {
             $url = wp_nonce_url(
-                add_query_arg( array( 'trp_start_gettext_tables_optimization' => '1' ) ),
-                'trp_start_gettext_tables_optimization'
+                add_query_arg( array( 'trp_start_database_optimization' => 'all' ) ),
+                'trp_start_database_optimization'
             );
 
             $html = '<div id="message" class="notice notice-warning">';
-            $html .= '<p><strong>' . esc_html__( 'TranslatePress data update', 'translatepress-multilingual' ) . '</strong> &#8211; ' . esc_html__( 'TranslatePress needs to optimize gettext database tables. Translations continue to work while this runs in the background.', 'translatepress-multilingual' ) . '</p>';
+            $html .= '<p><strong>' . esc_html__( 'TranslatePress data update', 'translatepress-multilingual' ) . '</strong> &#8211; ' . esc_html( $this->get_background_optimizations_notice_text( $pending_background_optimizations ) ) . '</p>';
             $html .= '<p>' . esc_html__( 'Before starting, we strongly recommend creating a database backup.', 'translatepress-multilingual' ) . '</p>';
             $html .= '<p class="submit"><a href="' . esc_url( $url ) . '" onclick="return confirm( ' . esc_attr( wp_json_encode( $database_update_confirmation_message ) ) . ' );" class="button-primary">' . esc_html__( 'Start optimization', 'translatepress-multilingual' ) . '</a></p>';
             $html .= '</div>';
@@ -467,10 +497,12 @@ class TRP_Upgrade {
 	}
 
     /**
-     * Start gettext table optimization directly from the admin notice.
+     * Start background database optimizations from the admin notice or the Advanced settings page.
+     *
+     * The trp_start_database_optimization parameter is 'all' or one key of get_background_optimizations().
      */
-    public function maybe_start_gettext_tables_optimization_from_notice() {
-        if ( empty( $_GET['trp_start_gettext_tables_optimization'] ) ) {
+    public function maybe_start_database_optimization_from_notice() {
+        if ( empty( $_GET['trp_start_database_optimization'] ) ) {
             return;
         }
 
@@ -479,41 +511,139 @@ class TRP_Upgrade {
         }
 
         $nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
-        if ( ! wp_verify_nonce( $nonce, 'trp_start_gettext_tables_optimization' ) ) {
+        if ( ! wp_verify_nonce( $nonce, 'trp_start_database_optimization' ) ) {
             return;
         }
 
-        $this->trp_start_gettext_tables_optimization();
+        $requested = sanitize_text_field( wp_unslash( $_GET['trp_start_database_optimization'] ) );
 
-        wp_safe_redirect( remove_query_arg( array( 'trp_start_gettext_tables_optimization', '_wpnonce' ) ) );
+        foreach ( $this->get_pending_background_optimizations() as $update_key => $optimization ) {
+            $batch_status = get_option( $optimization['batch_flag'], 'is not set' );
+
+            // never restart a running task; a failed one is resumed with the batch processor's Retry link
+            if ( ( $requested !== 'all' && $requested !== $update_key ) || $batch_status === 'no' || ( $requested === 'all' && $batch_status === 'failed' ) ) {
+                continue;
+            }
+
+            $this->start_background_optimization( $optimization['batch_flag'], $optimization['start_error'] );
+        }
+
+        wp_safe_redirect( remove_query_arg( array( 'trp_start_database_optimization', '_wpnonce' ) ) );
         exit;
     }
 
     /**
-     * Return whether gettext table optimization is the only pending DB updater item.
+     * Return the background-only database optimizations, keyed by their get_updates_details() key.
      *
-     * @return bool
+     * @return array
      */
-    protected function only_gettext_tables_optimization_is_pending() {
-        $updates_needed = $this->get_updates_details();
-        $pending_keys   = array();
+    public function get_background_optimizations() {
+        $batch_flags = $this->get_background_optimization_batch_flags();
 
-        foreach ( $updates_needed as $key => $update ) {
-            if ( get_option( $update['option_name'], 'is not set' ) === 'no' ) {
-                $pending_keys[] = $key;
-            }
-        }
-
-        return count( $pending_keys ) === 1 && $pending_keys[0] === 'gettext_tables_optimization';
+        return array(
+            'gettext_tables_optimization'    => array(
+                'batch_flag'  => $batch_flags['gettext_tables_optimization'],
+                'start_error' => __( 'Update aborted! Could not schedule gettext database optimization.', 'translatepress-multilingual' ),
+            ),
+            'dictionary_tables_optimization' => array(
+                'batch_flag'  => $batch_flags['dictionary_tables_optimization'],
+                'start_error' => __( 'Update aborted! Could not schedule dictionary database optimization.', 'translatepress-multilingual' ),
+            ),
+        );
     }
 
     /**
-     * Return whether the background gettext optimizer task has already started.
+     * Return the batch flag of each background-only optimization, keyed by its get_updates_details() key.
+     *
+     * Without translated strings: check_for_necessary_updates() runs on plugins_loaded, before translations may load.
+     *
+     * @return array
+     */
+    protected function get_background_optimization_batch_flags() {
+        return array(
+            'gettext_tables_optimization'    => 'trp_gettext_tables_optimization_330',
+            'dictionary_tables_optimization' => 'trp_dictionary_tables_optimization_343',
+        );
+    }
+
+    /**
+     * Describe what the notice's "Start optimization" button starts: the pending optimizations not running or failed.
+     *
+     * @param array $pending_optimizations From get_pending_background_optimizations().
+     *
+     * @return string
+     */
+    protected function get_background_optimizations_notice_text( $pending_optimizations ) {
+        $to_start = array();
+        foreach ( $pending_optimizations as $update_key => $optimization ) {
+            if ( ! in_array( get_option( $optimization['batch_flag'], 'is not set' ), array( 'no', 'failed' ), true ) ) {
+                $to_start[] = $update_key;
+            }
+        }
+        sort( $to_start );
+
+        if ( $to_start === array( 'gettext_tables_optimization' ) ) {
+            // unchanged wording, keeps the existing translations
+            return __( 'TranslatePress needs to optimize gettext database tables. Translations continue to work while this runs in the background.', 'translatepress-multilingual' );
+        }
+
+        if ( $to_start === array( 'dictionary_tables_optimization' ) ) {
+            return __( 'TranslatePress needs to remove duplicate strings from its dictionary database tables. Translations continue to work while this runs in the background.', 'translatepress-multilingual' );
+        }
+
+        return __( 'TranslatePress needs to optimize its gettext database tables and remove duplicate strings from its dictionary database tables. Translations continue to work while this runs in the background.', 'translatepress-multilingual' );
+    }
+
+    /**
+     * Return the background optimizations whose updater option is 'no'.
+     *
+     * @return array
+     */
+    protected function get_pending_background_optimizations() {
+        $updates_needed = $this->get_updates_details();
+        $pending        = array();
+
+        foreach ( $this->get_background_optimizations() as $update_key => $optimization ) {
+            if ( get_option( $updates_needed[ $update_key ]['option_name'], 'is not set' ) === 'no' ) {
+                $pending[ $update_key ] = $optimization;
+            }
+        }
+
+        return $pending;
+    }
+
+    /**
+     * Return whether every pending DB updater item is a background optimization.
      *
      * @return bool
      */
-    protected function gettext_tables_optimization_batch_has_started() {
-        return in_array( get_option( 'trp_gettext_tables_optimization_330', 'is not set' ), array( 'no', 'failed' ), true );
+    protected function only_background_optimizations_are_pending() {
+        $background = $this->get_background_optimizations();
+
+        foreach ( $this->get_updates_details() as $key => $update ) {
+            if ( ! isset( $background[ $key ] ) && get_option( $update['option_name'], 'is not set' ) === 'no' ) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Return whether the background task of an optimization has already started (running or failed).
+     *
+     * @param string $update_key Key from get_updates_details().
+     *
+     * @return bool
+     */
+    protected function background_optimization_batch_has_started( $update_key ) {
+        $optimizations = $this->get_background_optimizations();
+
+        if ( ! isset( $optimizations[ $update_key ] ) ) {
+            return false;
+        }
+
+        return in_array( get_option( $optimizations[ $update_key ]['batch_flag'], 'is not set' ), array( 'no', 'failed' ), true );
     }
 
     public function trp_successfully_run_database_optimization($language_code= null, $inferior_size = null, $batch_size = null){
@@ -528,18 +658,125 @@ class TRP_Upgrade {
          * @return array|bool
          */
     public function trp_start_gettext_tables_optimization() {
+        $optimizations = $this->get_background_optimizations();
+
+        return $this->start_background_optimization( 'trp_gettext_tables_optimization_330', $optimizations['gettext_tables_optimization']['start_error'] );
+    }
+
+        /**
+         * Schedule dictionary database optimization in the background.
+         *
+         * @return array|bool
+         */
+    public function trp_start_dictionary_tables_optimization() {
+        $optimizations = $this->get_background_optimizations();
+
+        return $this->start_background_optimization( 'trp_dictionary_tables_optimization_343', $optimizations['dictionary_tables_optimization']['start_error'] );
+    }
+
+        /**
+         * Start a background optimization task from the beginning.
+         *
+         * @param string $batch_flag     Batch task flag name.
+         * @param string $fallback_error Error returned when the task could not be scheduled.
+         *
+         * @return array|bool
+         */
+    protected function start_background_optimization( $batch_flag, $fallback_error ) {
         $trp = TRP_Translate_Press::get_trp_instance();
         $batch_processor = $trp->get_component( 'batch_processor' );
 
-        if ( $batch_processor && $batch_processor->start_task( 'trp_gettext_tables_optimization_330', true ) ) {
+        if ( $batch_processor && $batch_processor->start_task( $batch_flag, true ) ) {
             return true;
         }
 
-        $batch_error = get_option( 'trp_batch_error_trp_gettext_tables_optimization_330', array() );
+        $batch_error = get_option( 'trp_batch_error_' . $batch_flag, array() );
 
         return array(
-            'error' => ! empty( $batch_error['error'] ) ? $batch_error['error'] : __( 'Update aborted! Could not schedule gettext database optimization.', 'translatepress-multilingual' ),
+            'error' => ! empty( $batch_error['error'] ) ? $batch_error['error'] : $fallback_error,
         );
+    }
+
+        /**
+         * Check if the originals table and every dictionary table have a unique original_hash.
+         *
+         * @return bool
+         */
+    protected function dictionary_tables_optimization_is_ready() {
+        if ( ! $this->trp_query ) {
+            $trp = TRP_Translate_Press::get_trp_instance();
+            /* @var TRP_Query */
+            $this->trp_query = $trp->get_component( 'query' );
+        }
+
+        $tables          = $this->trp_query->get_all_dictionary_table_names();
+        $originals_table = $this->trp_query->get_table_name_for_original_strings();
+
+        if ( $this->trp_query->table_exists( $originals_table ) ) {
+            $tables[] = $originals_table;
+        }
+
+        $live_tables = array_map( 'strtolower', $this->trp_query->get_live_regular_strings_table_names() );
+
+        foreach ( $tables as $table_name ) {
+            if ( ! $this->trp_query->original_hash_table_is_eligible( $table_name ) ) {
+                // a used table must be repaired, the optimization reports it when started
+                if ( in_array( strtolower( $table_name ), $live_tables, true ) ) {
+                    return false;
+                }
+
+                // tables the optimization skips (previous default language, manual copies) cannot block it
+                continue;
+            }
+
+            $hash_support = $this->trp_query->get_original_hash_support( $table_name );
+            if ( ! $hash_support['unique'] ) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Check whether a table with the unique original_hash has rows without a hash.
+     *
+     * The unique index also covers NULL values, so each check is an index lookup.
+     *
+     * @return bool
+     */
+    protected function dictionary_tables_have_rows_without_hash() {
+        if ( ! $this->trp_query ) {
+            $trp = TRP_Translate_Press::get_trp_instance();
+            /* @var TRP_Query */
+            $this->trp_query = $trp->get_component( 'query' );
+        }
+
+        global $wpdb;
+
+        $tables          = $this->trp_query->get_all_dictionary_table_names();
+        $originals_table = $this->trp_query->get_table_name_for_original_strings();
+
+        if ( $this->trp_query->table_exists( $originals_table ) ) {
+            $tables[] = $originals_table;
+        }
+
+        foreach ( $tables as $table_name ) {
+            if ( ! $this->trp_query->original_hash_table_is_eligible( $table_name ) ) {
+                continue;
+            }
+
+            $hash_support = $this->trp_query->get_original_hash_support( $table_name );
+            if ( ! $hash_support['unique'] ) {
+                continue;
+            }
+
+            if ( $wpdb->get_var( 'SELECT 1 FROM `' . esc_sql( $table_name ) . '` WHERE original_hash IS NULL LIMIT 1' ) !== null ) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
         /**
@@ -676,7 +913,7 @@ class TRP_Upgrade {
 				$this->stop_and_print_error( __('Update aborted! Incorrect action.', 'translatepress-multilingual' ) );
 			}
 			if ( ! empty( $updates_needed[ $_REQUEST['trp_updb_action'] ]['background_only'] ) ) {
-				$this->stop_and_print_error( __( 'Update aborted! Start the gettext database optimization separately from the Advanced settings page.', 'translatepress-multilingual' ) );
+				$this->stop_and_print_error( __( 'Update aborted! Start this database optimization separately from the Advanced settings page.', 'translatepress-multilingual' ) );
 			}
 			if ( !in_array( $_REQUEST['trp_updb_lang'], $this->settings['translation-languages'] ) ) {//phpcs:ignore
 				$this->stop_and_print_error( __('Update aborted! Incorrect language code.', 'translatepress-multilingual' ) );

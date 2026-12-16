@@ -3,10 +3,10 @@ Contributors: gn_themes
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: shortcode, shortcodes, carousel, lightbox, block editor
-Stable tag: 7.9.3
+Stable tag: 7.9.4
 Requires PHP: 7.0
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 
 
 Add 50+ shortcodes with live preview for tabs, accordions, buttons, FAQs, sliders and boxes. Works in Block Editor and Classic Editor.
@@ -200,6 +200,12 @@ Upgrade normally
 
 == Changelog ==
 
+
+= 7.9.4 =
+
+- Fixed stored XSS through Button shortcodes in comments by restricting onclick handlers to trusted post content. Buttons in comments and widgets continue to render without onclick handlers.
+- Fixed unauthorized disclosure of data from non-public post types through shortcodes. Thanks to Ief Falot for reporting.
+- Tested with WordPress 7.2
 
 = 7.9.3 =
 

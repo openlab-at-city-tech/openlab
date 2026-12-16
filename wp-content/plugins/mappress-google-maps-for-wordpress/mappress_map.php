@@ -26,9 +26,11 @@ class Mappress_Map extends Mappress_Obj {
 		$queryToken,
 		$radius,
 		$search,
+		$sort,
 		$source,			
 		$status,
 		$style, 
+		$submit,
 		$title,
 		$units,
 		$width,
@@ -322,8 +324,8 @@ class Mappress_Map extends Mappress_Obj {
 			
 			unset($args['title']);  // Not needed in frontend
 			
-			// Query or mapid - no POIs in iframe URL
-			if ($this->query || $this->mapid) {
+			// Query, mapid or the location form (which has no POIs) - no POIs in iframe URL
+			if ($this->query || $this->mapid || $this->submit) {
 				unset($args['pois']);
 				if ($this->queryToken)
 					unset($args['query']);
@@ -575,7 +577,7 @@ class Mappress_Map extends Mappress_Obj {
 		if ($this->otype == 'post')
 			$this->autoicons();
 
-		if (!Mappress::$options->sort && !isset($this->query['orderby']))
+		if (!$this->sort && !Mappress::$options->sort && !isset($this->query['orderby']))
 			do_action('mappress_sort_pois', $this);
 	}
 

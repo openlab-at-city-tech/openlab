@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-03T17:40:51+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:03+0000\n"
+"PO-Revision-Date: 2026-12-14 18:25+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider\n"
 "Language: yor\n"
@@ -642,8 +642,10 @@ msgstr "Fidio ko le jẹ wọle."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "Jọwọ mu %s ṣiṣẹ ni akọkọ."
@@ -704,24 +706,28 @@ msgid "This slideshow is no longer available."
 msgstr "Slideshow yìí kò sí níbẹ̀ mọ́."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2
 msgid "Smartphone"
 msgstr "Foonu alagbeka"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2
 msgid "Tablet"
 msgstr "Tabulẹti"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "Kọǹpútà alágbèéká"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -735,8 +741,8 @@ msgstr "Beere ti ko tọ. Eyi kii ṣe iṣafihan aworan."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -745,9 +751,12 @@ msgstr "Beere ti ko tọ. Eyi kii ṣe iṣafihan aworan."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "Iwọle ti kọ"
 
@@ -788,6 +797,40 @@ msgstr "Mu Galleria MetaSlider ṣiṣẹ lati yi slideshow yii pada si galleria
 #: admin/lib/helpers.php:905
 msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr "Fi Galleria MetaSlider sori ẹrọ lati yi slideshow yii pada si galleria."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Sáfà rẹ kò ṣe àtìlẹ́yìn fáìlì ZIP, nítorí náà a kò lè sọ slideshow yìí di "
+"ìgbàsílẹ̀ fáìlì. Bẹ̀rẹ̀ sí í lo àfikún PHP Zip lọ́dọ̀ olùgbàlejò rẹ."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Ṣe imudojuiwọn MetaSlider Downloads láti sọ slideshow yìí di ìgbàsílẹ̀ "
+"fáìlì."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "Ṣe imudojuiwọn MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "Mu MetaSlider Downloads ṣiṣẹ́ láti sọ slideshow yìí di ìgbàsílẹ̀ fáìlì."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "Mu MetaSlider Downloads ṣiṣẹ́"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "Fi MetaSlider Downloads sí ẹ̀rọ láti sọ slideshow yìí di ìgbàsílẹ̀ fáìlì."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "Fi MetaSlider Downloads sí ẹ̀rọ"
 
 #: admin/Notices.php:111
 msgid ""
@@ -871,13 +914,13 @@ msgstr "Ka siwaju"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -897,13 +940,13 @@ msgstr "Iṣayẹwo aabo kuna. Jọwọ tun ṣe oju-iwe naa ki o si gbiyanju l�
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "Iwọle ti dina. Ẹ ṣọra, o ko ni ẹtọ lati pari iṣẹ yii."
 
@@ -918,13 +961,13 @@ msgstr "Iwọle ti dina. Ẹ ṣọra, o ko ni ẹtọ lati pari iṣẹ yii."
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -933,8 +976,10 @@ msgstr "Iwọle ti dina. Ẹ ṣọra, o ko ni ẹtọ lati pari iṣẹ yii."
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "Beere ti ko dara"
 
@@ -1162,12 +1207,14 @@ msgid "Clear search"
 msgstr "Nu wiwa"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "Pa"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1200,9 +1247,9 @@ msgid "Link Text"
 msgstr "Ọrọ Asopọ"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "Ko ri."
 
@@ -1290,38 +1337,42 @@ msgstr "Tẹ́lẹ̀"
 msgid "Next"
 msgstr "Tẹ̀síwájú"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "Fáìlì wọlé jẹ́ aláìtọ́."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "A kò lè wọlé fídíò láti URL: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "A kò lè wọlé ọ̀rọ̀ àkọsílẹ̀ láti URL: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "Kò ṣaṣeyọri lati gbe aworan wọle lati URL: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "Títẹ kò ṣiṣẹ́ nínú àwòyẹ"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "Awọn URL http/https nikan ni a gba laaye."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "URL ko tọka si iru faili ti a gba laaye."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "URL n tọka si adirẹsi ti a ko gba laaye."
 
@@ -1404,18 +1455,18 @@ msgstr "Ti tẹ̀ jáde"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "Ibi idalẹnu"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "Tun pada"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "Pa Pẹlú"
@@ -1425,7 +1476,7 @@ msgid "Select all slideshows"
 msgstr "Yan gbogbo awọn iṣafihan aworan"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "Iṣafihan"
@@ -1464,7 +1515,7 @@ msgstr "Ilo"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "Aworan"
 
@@ -1487,133 +1538,133 @@ msgstr "Fidio Livid"
 msgid "Local Video"
 msgstr " fidio agbegbe "
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "Aworan Ita"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr " fidio ti ita "
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr " HTML adani "
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 #, fuzzy
 msgid "Layer"
 msgstr " Ipele iyipo "
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr " Ife ifiweranṣẹ "
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "Awọn Aworan Ifiweranṣẹ"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 #, fuzzy
 msgid "Folder"
 msgstr "Fọ"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "Àwọ̀ àdàpọ̀"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "Yan %s"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "Ṣatunkọ"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "Tẹ lati daakọ shortcode."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "Wo Iṣe"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "Akoonu Tí ń Lo Slideshow Yìí"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "Iṣeto Akori"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "Aṣayan"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 #, fuzzy
 msgid "Empty Trash"
 msgstr "Ibi idalẹnu"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "Gbogbo Awọn Akori"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(Ko si Akori)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 #, fuzzy
 msgid "All Slide Types"
 msgstr "Iru Sáílò"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 #, fuzzy
 msgid "All Usage"
 msgstr "Ilo"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "Ó ń lò"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 #, fuzzy
 msgid "Not In Use"
 msgstr "Báwo Lati Lo"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "Fifọ"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 #, fuzzy
 msgid "Clear filters"
 msgstr "Nu wiwa"
@@ -1625,7 +1676,7 @@ msgid "(%s Weeks)"
 msgstr "( %s Ọsẹ)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Slideshows"
 msgstr "Slideshows"
@@ -1665,6 +1716,7 @@ msgid "Filter slideshows list"
 msgstr "Ṣe àyípadà slideshows‎"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "Wa"
@@ -1692,7 +1744,12 @@ msgstr ""
 "MetaSlider Slideshow. Tẹ “Gbe wọle” lati da iṣafihan ifaworanhan kan ati "
 "awọn aworan rẹ kọ sinu MetaSlider Slideshow. A ko ni fi ọwọ kan atilẹba naa."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "Àwọn àfikún tó ní àtìlẹ́yìn: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1702,7 +1759,7 @@ msgstr ""
 "Layer. Ọrọ, awọn bọtini ati awọn aworan duro si ipo wọn, a si ba awọn ere "
 "idaraya wọn mu bi o ti ṣee ṣe. A ko gbe awọn fidio abẹlẹ wọle."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1711,7 +1768,7 @@ msgstr ""
 "ifaworanhan ti o ni awọn fẹlẹfẹlẹ nilo MetaSlider Slideshow Pro. A ko gbe "
 "awọn fidio abẹlẹ wọle."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1720,8 +1777,8 @@ msgstr ""
 "awọn aworan duro si ipo wọn pẹlu awọn ere idaraya wọn, o si le ṣatunkọ wọn "
 "ninu olootu fẹlẹfẹlẹ."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1732,11 +1789,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "Ṣe imudojuiwọn bayi"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "Ṣe iṣoro kan wa pẹlu gbigbe wọle?"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 #, fuzzy
 msgid "Contact support"
 msgstr "kan si atilẹyin"
@@ -2208,6 +2265,7 @@ msgstr "Flip"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770
 msgid "Random"
 msgstr "Aiyé"
@@ -2544,6 +2602,7 @@ msgid "Standard"
 msgstr "Iwọn Didara"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "Ti a Dena"
@@ -2958,7 +3017,7 @@ msgid "Toggle Shortcode"
 msgstr "Tan shortcode"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "Awọn Slide ti a ti pa"
 
@@ -2970,73 +3029,69 @@ msgstr "Tan Awọn Slides ti a pa"
 msgid "View trashed slides"
 msgstr "Wo awọn slide ti a ti pa"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "Yi pada si Galleria"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "Yí padà sí..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "Yi slideshow yii pada si Galleria MetaSlider"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "Àkójọpọ̀ àwòrán"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(ó ṣí sí taabu tuntun)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "Ìgbàsílẹ̀ fáìlì"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "Fi slide tuntun kun"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "Fi Slide Kun"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "Fipamọ & ṣii iwoye"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "Fi slideshow tuntun kun"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "Titun"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "Tun ṣe slideshow yii"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "Tun ṣe"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
 msgstr "Fifi CSS aṣa kun jẹ ẹya MetaSlider Slideshow Pro. Tẹ lati kọ ẹkọ diẹ sii."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "Fi CSS Kun"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "Fipamọ slideshow"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "Fipamọ"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "Pada si Awọn Slide ti a tẹjade"
 
@@ -3060,7 +3115,7 @@ msgstr "Ile-iṣẹ Iranlọwọ"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "Gbigbe wọle"
@@ -3084,7 +3139,7 @@ msgid "Redirecting..."
 msgstr "N tọka si..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "Ibẹrẹ Rọrun"
 
@@ -3122,20 +3177,20 @@ msgstr "Iru Slide"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr " WooCommerce "
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "Awọ Abẹlẹ"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr " Ipele iyipo "
 
@@ -3229,6 +3284,8 @@ msgid "Create %s slideshow?"
 msgstr "Ṣẹda %s slideshow?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3279,7 +3336,7 @@ msgstr "Ṣii Ile-ikawe Media"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "Ẹrọ Akori"
 
@@ -3322,8 +3379,8 @@ msgid "Comparison Chart"
 msgstr "Tabili Afiwe"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "Ofo"
 
@@ -4125,12 +4182,14 @@ msgstr "Fidio dojukọ"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "Tọju slide lori:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4143,6 +4202,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4160,11 +4220,13 @@ msgid "Hide slide on %s"
 msgstr "Pa slidẹ lori %s"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "Tọju akọle lori:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4176,6 +4238,7 @@ msgstr ""
 "dọgba tabi ti o tobi ju %spx"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4273,6 +4336,60 @@ msgstr "Mú un ṣiṣẹ́ yìí láti gba àkótán àwòrán"
 #: admin/views/slides/tabs/seo.php:48
 msgid "Use the image alt text"
 msgstr "Lo àkótán àwòrán"
+
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "Àyẹ̀wò ààbò kùnà."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "O kò ní àṣẹ láti ṣe èyí."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "A kò rí àkójọpọ̀ àwòrán."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "Kò sí àwòrán tàbí fídíò nínú àkójọpọ̀ àwòrán yìí láti yí padà."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "A kò lè ṣẹ̀dá slideshow náà."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "Àkójọpọ̀ àwòrán tí kò ní àkọlé"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr ""
+"Kò sí ọ̀kan lára àwọn ohun tó wà nínú àkójọpọ̀ àwòrán yìí tó lè lò nínú "
+"slideshow."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr ""
+"A ṣẹ̀dá slideshow yìí láti inú àkójọpọ̀ àwòrán rẹ. A kò yí àkójọpọ̀ àwòrán "
+"náà padà."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "Ohun kan %d kò lè fi kún slideshow náà."
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] "Ohun YouTube, Vimeo tàbí WooCommerce kan, %d, nílò MetaSlider Slideshow Pro."
+"Àwọn ohun YouTube, Vimeo tàbí WooCommerce, %d, nílò MetaSlider Slideshow "
+"Pro."
 
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
@@ -4375,8 +4492,8 @@ msgid "No slideshows found."
 msgstr "Kò sí ìkàwé àfihàn tí a rí."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24, fuzzy
 msgid "Slideshow"
 msgstr "Slideshow"
@@ -4706,7 +4823,7 @@ msgid "TikTok Carousel"
 msgstr "TikTok Carousel"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4756,7 +4873,7 @@ msgid "Select Slider:"
 msgstr "Yan Slayida:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "Kò sí àfihàn slayida tí a rí"
@@ -4848,6 +4965,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "Ẹrọ"
@@ -4877,9 +4995,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "Tẹ URL ti fidio Livid kan:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4907,6 +5026,7 @@ msgstr ""
 "gbiyanju."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -4970,7 +5090,7 @@ msgstr ""
 "%2$s. MetaSlider Slideshow ti wa ni pipa titi di igba ti PHP yoo ti ni "
 "imudojuiwọn."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -4980,84 +5100,84 @@ msgstr ""
 "MetaSlider Slideshow Pro ti fi sori ẹrọ ṣugbọn ko ni imudojuiwọn. O le ṣe "
 "imudojuiwọn rẹ %shere%s. Kọ ẹkọ diẹ sii nipa ikilọ yii %shere%s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "Awọn Eto & Iranlọwọ"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "Gbadun si Pro"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "Gbe wọle lati Awọn Afikun Miiran"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "Gbogbo Awọn Slideshow"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "Ṣẹda Slideshow"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "Folda Aworan"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "A ti bọsipọ slide naa ni aṣeyọri"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "Igbiyanju lati bọsipọ slide naa kuna."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "A ti sọ slide naa di asan ni aṣeyọri"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "O le yi to awọn ifaworanhan %s pada lẹẹkan naa."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 #, fuzzy
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "Beere ti ko tọ. Eyi kii ṣe iṣafihan aworan."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 #, fuzzy
 msgid "Bad request. This slide is not in the trash."
 msgstr "Beere ti ko tọ. Eyi kii ṣe iṣafihan aworan."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 #, fuzzy
 msgid "Some slides could not be changed."
 msgstr "Fidio ko le jẹ wọle."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 #, fuzzy
 msgid "The slides were changed"
 msgstr "Yipada panẹli atunṣe slide"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "A ti paarẹ slide naa patapata"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5069,19 +5189,19 @@ msgstr ""
 "awọn ẹya tuntun ti MetaSlider Slideshow si aṣayan yii. <a href=\"%s\">Kọ "
 "ẹkọ diẹ sii</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "Slide ti paarẹ patapata."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "Slide ti bọsipọ."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "Yipada panẹli atunṣe slide"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5089,33 +5209,33 @@ msgid ""
 "deleted in %s days."
 msgstr "O n wo awọn slides ti a ti pa, eyiti yoo paarẹ laifọwọyi ni %s ọjọ."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "Gbe slideshow si ikoko"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "Fikun slideshow"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "Yan slideshow"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "Fi slideshow kun"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr "Ṣẹda awọn slides nipa fifi ọrọ, awọn fidio ati diẹ sii si awọn aworan rẹ"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
 msgstr "Pẹlu Layer slides, o le ṣẹda awọn ipele ẹwa, aṣa ti awọn eroja oriṣiriṣi."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5123,33 +5243,33 @@ msgstr ""
 "O bẹrẹ pẹlu aworan kan ati lẹhinna o le fi ọrọ, fidio, awọn awọ, awọn "
 "ifamọra, awọn aworan diẹ sii, ati paapaa awọn koodu kukuru kun."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "Mọ diẹ sii nipa MetaSlider Slideshow Pro"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "Ṣẹda awọn slideshows pẹlu awọn fidio Vimeo rẹ"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
 msgstr "Pẹlu Vimeo slides, o le kọ awọn slideshows ẹwa pẹlu awọn fidio Vimeo rẹ."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5157,17 +5277,17 @@ msgstr ""
 "Vimeo slides yoo han awọn fidio rẹ pẹlu ṣiṣere laifọwọyi, idakọ, agbara "
 "lati pa awọn iṣakoso, ati pupọ diẹ sii."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "Ṣẹda awọn slideshows pẹlu awọn fidio YouTube rẹ"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
 msgstr "Pẹlu YouTube slides, o le kọ awọn slideshows ẹwa pẹlu awọn fidio YouTube rẹ."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5175,11 +5295,11 @@ msgstr ""
 "YouTube slides yoo han awọn fidio rẹ pẹlu ṣiṣere laifọwọyi, idakọ, ikojọpọ "
 "laisiyonu, agbara lati pa awọn iṣakoso, ati pupọ diẹ sii."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "Ṣẹda awọn slideshows pẹlu awọn ifiweranṣẹ rẹ"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5187,7 +5307,7 @@ msgstr ""
 "Pẹlu Post Feed slides, o le kọ awọn slideshows pẹlu awọn ifiweranṣẹ tuntun "
 "rẹ, awọn iṣẹlẹ, tabi awọn ọja WooCommerce."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5195,11 +5315,11 @@ msgstr ""
 "Post Feed slides yoo han laifọwọyi awọn ifiweranṣẹ rẹ pẹlu awọn aworan, "
 "ọrọ, awọn aaye aṣa, ati pupọ diẹ sii."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "Ṣẹda awọn slideshows pẹlu awọn aworan ti a fipamọ ni ita WordPress"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5207,7 +5327,7 @@ msgstr ""
 "Pẹlu awọn slidẹs URL ita, o le gba awọn aworan taara lati awọn orisun ti "
 "kii ṣe WordPress gẹgẹbi CDNs tabi awọn alejo aworan."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5215,11 +5335,11 @@ msgstr ""
 "Awọn slidẹs URL ita fun ọ ni gbogbo agbara ti MetaSlider Slideshow, nipa "
 "lilo awọn aworan ti a fipamọ nibikibi ti o fẹ."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "Ṣẹda awọn slidẹs pẹlu awọn fidio ti a fipamọ ni ita WordPress"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5227,7 +5347,7 @@ msgstr ""
 "Pẹlu awọn slidẹs fidio ita, o le ṣafikun awọn fidio taara lati awọn orisun "
 "ti kii ṣe WordPress."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5237,11 +5357,11 @@ msgstr ""
 "ẹya ara ẹrọ pẹlu awọn akọsilẹ ọrọ, awọn aworan bo, ṣiṣan laifọwọyi, pa, "
 "gbigbe laiyara, agbara lati pa awọn iṣakoso, ati pupọ diẹ sii."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "Ṣẹda awọn slidẹs pẹlu HTML aṣa"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5249,11 +5369,11 @@ msgstr ""
 "Pẹlu awọn slidẹs HTML aṣa, o le ṣe apẹrẹ awọn slidẹs nipa lilo awọn aworan, "
 "HTML ati CSS. Eyi fun ọ ni iṣakoso pipe lori apẹrẹ ati aṣa."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "Ṣẹda awọn slide pẹlu awọn awọ abẹlẹ ati ọrọ"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5263,21 +5383,21 @@ msgstr ""
 "tabi awọ abẹlẹ irọrun. O tọ fun awọn slide ti ọrọ nikan, awọn ipe si iṣe "
 "tabi awọn ifaworanhan yarayara."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "Ṣẹda awọn slidẹs pẹlu awọn fidio Tiktok"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
 msgstr "A TikTok Slide yoo ṣafihan fidio kan ninu slidẹ rẹ taara lati TikTok.com."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "Ṣẹda awọn slidẹs pẹlu awọn aworan lati folda kan"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
@@ -5285,7 +5405,7 @@ msgstr ""
 "Iru slidẹ Aworan Folda n fa awọn aworan lati folda ti a sọtọ ki o si "
 "ṣafihan wọn gẹgẹbi awọn slidẹs."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
@@ -5293,11 +5413,11 @@ msgstr ""
 "Iru slidẹ yii n ṣafihan awọn aworan lati awọn folda ninu Ile-ikawe Media "
 "WordPress rẹ."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "Ṣẹda awọn slidẹs pẹlu Awọn Aworan Ifiweranṣẹ"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
@@ -5305,7 +5425,7 @@ msgstr ""
 "Iru slidẹ Awọn Aworan Ifiweranṣẹ n fa awọn aworan lati ifiweranṣẹ lọwọlọwọ "
 "ki o si ṣafihan wọn gẹgẹ bi awọn slidẹs."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5314,11 +5434,11 @@ msgstr ""
 "ifiweranṣẹ, awọn ile-iṣẹ WooCommerce, awọn aworan aaye Atilẹba, ati awọn "
 "ile-iṣẹ."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "Ṣẹda awọn slidẹs pẹlu awọn ọja WooCommerce rẹ"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
@@ -5326,7 +5446,7 @@ msgstr ""
 "Pẹlu awọn slidẹs WooCommerce, o le kọ awọn slidẹs pẹlu awọn ọja WooCommerce "
 "rẹ."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5334,45 +5454,45 @@ msgstr ""
 "WooCommerce slides yoo ṣe afihan awọn ọja rẹ laifọwọyi pẹlu awọn aworan, "
 "ọrọ, awọn aaye aṣa, ati pupọ diẹ sii."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "Atilẹyin Premium"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "Atilẹyin"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "Iwe aṣẹ"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "Fi atunyẹwo silẹ"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "Àwọn fáìlì tí a gbà láàyè"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "N uploading..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "Ikọwe ti pari"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "Faili ìkọ import ti sọnu"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5417,9 +5537,12 @@ msgstr "Yan atẹle ọrọ rirọpo"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Nonce ti ko tọ"
 
@@ -5644,19 +5767,452 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "Pa slidẹ fidio lori %s"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "Mu %s ṣiṣẹ"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "Fi %s sori ẹrọ"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "Ṣe ìgbàsílẹ̀"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "Fi Àlàyé Fáìlì Sínú"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+#, fuzzy
+msgid "Select Tag"
+msgstr "Yan awọn aworan"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "Tesiwaju"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "Tẹ orukọ custom field tabi bọtini meta kan lati wa"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "Ìṣètò fún %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+#, fuzzy
+msgid "Enable links"
+msgstr "Muu TinyMCE ṣiṣẹ"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+#, fuzzy
+msgid "Please enter a number"
+msgstr "Jọwọ tẹ URL to wulo."
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "Àwọn Ẹ̀ka Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "Ṣe àfihàn gbogbo àwọn ẹ̀ka"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "Nọ́mbà àwọn ẹ̀ka tí a ṣètò fúnra rẹ"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "Tẹ iye tó pọ̀ jù lọ ti àwọn ẹ̀ka láti ṣàfihàn"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "Àwọn Àmì Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "Ṣe àfihàn gbogbo àwọn àmì"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "Nọ́mbà àkànṣe ti àwọn àmì"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "Tẹ iye ààlà àwọn àmì tó pọ̀ jù lọ tí a ó ṣàfihàn"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "Apejuwe"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "Ṣàfihàn gígùn ọ̀rọ̀ àiyipada"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "Gígùn ọ̀rọ̀ àkànṣe"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "Tẹ gígùn ọ̀rọ̀ tó pọ̀ jù lọ tí a ó ṣàfihàn"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "Àpèjúwe pẹ̀lú ìṣètò"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "Ṣàfihàn gígùn àiyipada"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "Gígùn àwọn bulọ́ọ̀kù àkànṣe (ìpínrọ̀, div, àti bẹ́ẹ̀ bẹ́ẹ̀ lọ)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr ""
+"Tẹ gígùn àwọn bulọ́ọ̀kù tó pọ̀ jù lọ tí a ó ṣàfihàn (ìpínrọ̀, div, àti "
+"bẹ́ẹ̀ bẹ́ẹ̀ lọ)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "%s Bọ́tìnì"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "Ìṣètò fún Bọ́tìnì Ìgbàsílẹ̀"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+#, fuzzy
+msgid "Background Color (default)"
+msgstr "Background Color slide"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+#, fuzzy
+msgid "Text Color (default)"
+msgstr "Awọ Ọrọ"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+#, fuzzy
+msgid "Background Color (hover)"
+msgstr "Awọ Abẹlẹ"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+#, fuzzy
+msgid "Text Color (hover)"
+msgstr "Awọ Ọrọ"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s awọn slide"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+#, fuzzy
+msgid "Caption Template"
+msgstr "Iwọn iyara akọle"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "Àwọn Àlẹ̀mọ́ Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+#, fuzzy
+msgid "Display Settings"
+msgstr "Awọn Eto Global"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "Gbogbo fáìlì ni a ó fi kún un àyàfi tí a bá yan àwọn ọ̀rọ̀ pàtó ní ìsàlẹ̀."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "Gbogbo fáìlì ni a ó fi kún un àyàfi tí a bá yan àwọn fáìlì pàtó ní ìsàlẹ̀."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "Yan àwọn fáìlì"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "Àwọn fáìlì orísun"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "Àkọlé Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "Nọ́mbà Ìdánimọ̀ Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "Ọ̀nà ìjápọ̀ sí Ojú-ewé Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "Ọjọ́ Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "Àpèjúwe (pẹ̀lú ìṣètò)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "URL Àwòrán Fáìlì"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "Iwọn Faili"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "Ẹya Faili"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "Iye Awọn Gbigba Lati Ẹ̀rọ Ayelujara"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "URL Gbigba Faili"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "Ọ̀rọ̀ Bọ́tìnì"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+#, fuzzy
+msgid "Custom Fields"
+msgstr "Tema aṣa"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "Ọjọ́ Ìtẹ̀jáde"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "Olùkọ̀wé"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "Slug Faili"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+#, fuzzy
+msgid "Modified Date"
+msgstr "Ṣe ìṣàkóso nipasẹ ọjọ́ ti a yipada"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "Ojú-ìwé Faili"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "Gba Faili Lati Ẹ̀rọ Ayelujara"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "LỌ́WỌ́ SÍ ÌSÀLẸ̀"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "LỌ́WỌ́ SÍ ÒKÈ"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "àwọn àmì-ẹ̀yà"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "Ṣàlẹ̀mọ́ nípasẹ̀ àwọn ẹ̀ka àti àmì"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "Ṣe àlẹ̀mọ́ nípasẹ̀ àwọn fáìlì"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "Ṣẹ̀dá àwọn àkójọpọ̀ àwòrán yíyí pẹ̀lú àwọn fáìlì %s rẹ"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "Yan àwọn fáìlì orísun:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr ""
+"O lè tẹ̀síwájú láti ṣètò àwòrán ìfawé rẹ %s lẹ́yìn tí o bá tẹ “Fi kún "
+"ìfawé”."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s jẹ́ kí o pín àwọn fáìlì láti ojú-òpó WordPress rẹ, kí o sì rí iye ìgbà "
+"tí a gba fáìlì kọ̀ọ̀kan sí ẹ̀rọ."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr ""
+"Pín àwọn fáìlì láti inú Ibi Ìkàwé Àkóónú rẹ, ìjápọ̀ kan, %1$s, %2$s tàbí "
+"%3$s"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "Ka gbogbo ìgbà tí a gba fáìlì sí ẹ̀rọ, kí o sì wo àwọn ìròyìn"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "Dáàbò bo àwọn fáìlì pẹ̀lú ọ̀rọ̀ aṣínà, ìwọlé tàbí àwọn òfin tí a gbọ́dọ̀ gba"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "Ṣètò àwọn fáìlì sí àwọn ẹ̀ka àti àmì"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "Ṣàfihàn àwọn fáìlì pẹ̀lú àwọn ìdènà àti àwọn kóòdù kúkúrú"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+#, fuzzy
+msgid "Slide Link"
+msgstr "Ṣe ẹlẹsẹ ni osi"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "Paṣẹ nipasẹ"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "Ààlà Faili"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "Pa Àwọn Ìlà Tuntun Mọ́"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "Fi àwọn fáìlì tí kò ní àwòrán kún un"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "Àwọn fáìlì tí kò ní àwòrán máa ń fi àkọlé wọn hàn lórí sílíìdì òfo."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "Gígùn Àkọlé Faili"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "Ó kan àmì {title} náà."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+msgstr[0] ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"Àwọn àṣàyàn lọ́wọ́lọ́wọ́ yóò ṣẹ̀dá sílíìdì fáìlì %d. Ṣàtúnṣe àwọn àṣàyàn "
+"nínú àwọn taabu Àlẹ̀mọ́ Faili àti Ètò Ìfihàn láti rí ìfihàn mìíràn."
+msgstr[1] ""
+"Àwọn àṣàyàn lọ́wọ́lọ́wọ́ yóò ṣẹ̀dá àwọn sílíìdì fáìlì %d. Ṣàtúnṣe àwọn "
+"àṣàyàn nínú àwọn taabu Àlẹ̀mọ́ Faili àti Ètò Ìfihàn láti rí ìfihàn mìíràn."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr ""
+"Jọ̀wọ́ tún ojú-ìwé yìí ṣe láti rí iye àwọn sílíìdì fáìlì tí sílíìdì yìí yóò "
+"ṣẹ̀dá"
+
+#: modules/publishpress_cart/helper.php:282
 #, fuzzy
 msgid "Order Now"
 msgstr "Paṣẹ nipasẹ"
@@ -5666,100 +6222,20 @@ msgstr "Paṣẹ nipasẹ"
 msgid "Insert Product Details"
 msgstr "Fi Awọn Alaye Ọja sii"
 
-#: modules/publishpress_cart/slide.php:268
-#, fuzzy
-msgid "Select Tag"
-msgstr "Yan awọn aworan"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "Tesiwaju"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "Tẹ orukọ custom field tabi bọtini meta kan lati wa"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "Ìṣètò fún %s"
-
-#: modules/publishpress_cart/slide.php:275
-#, fuzzy
-msgid "Enable links"
-msgstr "Muu TinyMCE ṣiṣẹ"
-
-#: modules/publishpress_cart/slide.php:276
-#, fuzzy
-msgid "Please enter a number"
-msgstr "Jọwọ tẹ URL to wulo."
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "Ṣe àfihàn gbogbo àwọn ẹ̀ka"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "Nọ́mbà àwọn ẹ̀ka tí a ṣètò fúnra rẹ"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "Tẹ iye tó pọ̀ jù lọ ti àwọn ẹ̀ka láti ṣàfihàn"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 #, fuzzy
 msgid "Product Tags"
 msgstr "Awọn Ẹka Ọja"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "Ṣe àfihàn gbogbo àwọn àmì"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "Nọ́mbà àkànṣe ti àwọn àmì"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "Tẹ iye ààlà àwọn àmì tó pọ̀ jù lọ tí a ó ṣàfihàn"
-
 #: modules/publishpress_cart/slide.php:291
 #, fuzzy
 msgid "Content"
 msgstr "Tesiwaju"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "Ṣàfihàn gígùn ọ̀rọ̀ àiyipada"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "Gígùn ọ̀rọ̀ àkànṣe"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "Tẹ gígùn ọ̀rọ̀ tó pọ̀ jù lọ tí a ó ṣàfihàn"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "Àkóónú pẹ̀lú ìṣètò"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "Ṣàfihàn gígùn àiyipada"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "Gígùn àwọn bulọ́ọ̀kù àkànṣe (ìpínrọ̀, div, àti bẹ́ẹ̀ bẹ́ẹ̀ lọ)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr ""
-"Tẹ gígùn àwọn bulọ́ọ̀kù tó pọ̀ jù lọ tí a ó ṣàfihàn (ìpínrọ̀, div, àti "
-"bẹ́ẹ̀ bẹ́ẹ̀ lọ)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5771,46 +6247,10 @@ msgstr "Bọtini rira %s"
 msgid "Configuration for Buy Button"
 msgstr "Ìṣètò fún Bọ́tìnì Rà"
 
-#: modules/publishpress_cart/slide.php:309
-#, fuzzy
-msgid "Background Color (default)"
-msgstr "Background Color slide"
-
-#: modules/publishpress_cart/slide.php:310
-#, fuzzy
-msgid "Text Color (default)"
-msgstr "Awọ Ọrọ"
-
-#: modules/publishpress_cart/slide.php:311
-#, fuzzy
-msgid "Background Color (hover)"
-msgstr "Awọ Abẹlẹ"
-
-#: modules/publishpress_cart/slide.php:312
-#, fuzzy
-msgid "Text Color (hover)"
-msgstr "Awọ Ọrọ"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s awọn slide"
-
-#: modules/publishpress_cart/slide.php:503
-#, fuzzy
-msgid "Caption Template"
-msgstr "Iwọn iyara akọle"
-
 #: modules/publishpress_cart/slide.php:507
 #, fuzzy
 msgid "Product Filters"
 msgstr "Awọn Ẹka Ọja"
-
-#: modules/publishpress_cart/slide.php:511
-#, fuzzy
-msgid "Display Settings"
-msgstr "Awọn Eto Global"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5908,29 +6348,10 @@ msgstr "Ókè Àtẹ́lẹwọ́"
 msgid "Availability"
 msgstr "Wíwà nílẹ̀"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-#, fuzzy
-msgid "Custom Fields"
-msgstr "Tema aṣa"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "Ọjọ́ Ìtẹ̀jáde"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "Olùkọ̀wé"
-
 #: modules/publishpress_cart/slide.php:768
 #, fuzzy
 msgid "Product Slug"
 msgstr "Àdájọ Ọjà"
-
-#: modules/publishpress_cart/slide.php:769
-#, fuzzy
-msgid "Modified Date"
-msgstr "Ṣe ìṣàkóso nipasẹ ọjọ́ ti a yipada"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -5941,59 +6362,33 @@ msgstr "Iye ọjà tó kù"
 msgid "Product Page"
 msgstr "Àdájọ Ọjà"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "LỌ́WỌ́ SÍ ÌSÀLẸ̀"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "LỌ́WỌ́ SÍ ÒKÈ"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "àwọn àmì-ẹ̀yà"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "Ṣàlẹ̀mọ́ nípasẹ̀ àwọn ẹ̀ka àti àmì"
-
 #: modules/publishpress_cart/slide.php:931
 #, fuzzy
 msgid "Filter by products"
 msgstr "Ṣ lọ nipasẹ iru"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 #, fuzzy
 msgid "Not available"
 msgstr "SD (ti o ba wa)"
 
-#: modules/publishpress_cart/slide.php:1435
+#: modules/publishpress_cart/slide.php:1434
 #, fuzzy
 msgid "Available"
 msgstr "SD (ti o ba wa)"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "Ṣẹ̀dá àwọn àfihàn-slaid pẹ̀lú àwọn ọjà %s rẹ"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "Yan àwọn ọjà orísun:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr ""
-"O lè tẹ̀síwájú láti ṣètò àwòrán ìfawé rẹ %s lẹ́yìn tí o bá tẹ “Fi kún "
-"ìfawé”."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -6004,48 +6399,34 @@ msgstr ""
 "kíláàsì lórí ayélujára, ìdánilẹ́kọ̀ọ́, ẹgbẹ́ ọmọ ẹgbẹ́, àwọn ìṣẹ̀lẹ̀ àti "
 "iṣẹ́."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "Gba ìsanwó pẹ̀lú Stripe àti PayPal"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr ""
 "Ìsanwó ẹ̀ẹ̀kan ṣoṣo, ìsanwó pẹ̀lú ọ̀wọ̀ọ̀wọ́, ìforúkọsílẹ̀ tó ń tún ara rẹ̀ "
 "ṣe àti àkókò ìdánwò ọ̀fẹ́"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr "Títà pẹ̀lú ọjọ́ ìbẹ̀rẹ̀ àti ìparí, àti ààlà iye títà"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr ""
 "Àwọn ojú ìsanwó tí wọ́n ń lo àwòrán àkòrí rẹ, pẹ̀lú bulọ́ọ̀kù àti àwọn "
 "kóòdù kúkúrú"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "Àwọn àṣẹ, àwọn oníbàárà àti àwọn ìròyìn nínú WordPress, láìsí owó oṣooṣù"
-
-#: modules/publishpress_cart/tabs/display.php:10
-#, fuzzy
-msgid "Slide Link"
-msgstr "Ṣe ẹlẹsẹ ni osi"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "Paṣẹ nipasẹ"
 
 #: modules/publishpress_cart/tabs/display.php:21
 #, fuzzy
 msgid "Product Limit"
 msgstr "Àdájọ Ọjà"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "Pa Àwọn Ìlà Tuntun Mọ́"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -6058,10 +6439,6 @@ msgstr "Àkọlé àwọn ọjà tí kò ní àwòrán àfihàn yóò hàn lór�
 #: modules/publishpress_cart/tabs/display.php:41
 msgid "Product Title Length"
 msgstr "Gígùn Àkọlé Ọjà"
-
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "Ó kan àmì {title} náà."
 
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
@@ -6077,8 +6454,8 @@ msgstr[0] ""
 "The current options will generate %d product slides. Adjust the options in "
 "the Product Filters and Display Settings tabs to get a different display."
 msgstr[1] ""
-"Àwọn aṣayan lọwọlọwọ yóò ṣe àgbékalẹ̀ ifaworanhan ọja %d kan. Ṣàtúnṣe àwọn "
-"aṣayan nínú àwọn taabu Àlẹ̀mọ́ Ọjà àti Ètò Ìfihàn láti rí ìfihàn mìíràn."
+"The current options will generate %d product slides. Adjust the options in "
+"the Product Filters and Display Settings tabs to get a different display."
 
 #: modules/publishpress_cart/tabs/template.php:29
 msgid ""
@@ -8957,6 +9334,7 @@ msgstr "Ń ṣètò 1 sáílò..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "Aṣiṣe ti a ko ṣalaye ṣẹlẹ"
@@ -9180,6 +9558,51 @@ msgstr "Ikilọ iyipada gallery ti pa"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"Èyí ṣẹ̀dá àwòrán àkójọpọ̀ tuntun láti inú àkójọpọ̀ àwòrán yíyí tí a ti "
+"fipamọ́. A kò ní yí àkójọpọ̀ àwòrán yíyí náà padà."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "Yi pada si Galleria"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(ó ṣí sí taabu tuntun)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "Ìfitónilétí yíyí àwọn ìgbàsílẹ̀ padà ti ṣí"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "Ìfitónilétí yíyí àwọn ìgbàsílẹ̀ padà ti sé"
+
+#: admin/assets/dist/js/app.js:2, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider Downloads"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"Èyí kó àwọn àwòrán àti fídíò inú àkójọpọ̀ àwòrán yíyí tí a ti fipamọ́ sínú "
+"fáìlì ZIP, ó sì ṣẹ̀dá ìgbàsílẹ̀ fáìlì tuntun fún un. A ó fo àwọn sílíìdì tí "
+"kò ní fáìlì, bí àwọn fídíò YouTube, kọjá. A kò ní yí àkójọpọ̀ àwòrán yíyí "
+"náà padà."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "Yí Padà Sí Ìgbàsílẹ̀ Faili"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9505,10 +9928,6 @@ msgstr "Portfolio"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "Àkọlé Àkóónú"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "Apejuwe"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10505,7 +10924,6 @@ msgid "Advanced Settings"
 msgstr "Awọn Eto to gaju"
 
 #: admin/assets/dist/js/app.js:2
-#, fuzzy
 msgid ""
 "Settings for Post Feed, WooCommerce, the legacy Theme Editor, caching, and "
 "the slide list."
@@ -11041,6 +11459,7 @@ msgstr "galari"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11147,7 +11566,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "Atunwo MetaSlider Slideshow &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
 msgstr "Yan slideshow lati fi sii ninu ifiweranṣẹ"
@@ -11160,7 +11579,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (Lo Alt tabi ⌥ (Aṣayan) + P bọtini)"

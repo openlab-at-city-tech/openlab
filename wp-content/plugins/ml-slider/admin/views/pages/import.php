@@ -18,6 +18,26 @@
             <p>
                 <?php esc_html_e('Bring slideshows from other slider plugins into MetaSlider Slideshow. Click Import to copy a slideshow and its images into MetaSlider Slideshow. The original stays untouched.', 'ml-slider'); ?>
             </p>
+            <?php
+            $ms_import_labels = array();
+            foreach (MetaSlider_Import::get_instance()->sources() as $ms_import_source) {
+                if ($ms_import_source instanceof MetaSlider_Import_Source) {
+                    $ms_import_labels[] = $ms_import_source->label();
+                }
+            }
+            ?>
+            <?php if (!empty($ms_import_labels)) : ?>
+                <p class="ms-import-supported">
+                    <?php
+                    // %l joins the names as a localized list, "A, B, and C"
+                    echo esc_html(wp_sprintf(
+                        /* translators: %l is a list of plugin names */
+                        __('Supported plugins: %l.', 'ml-slider'),
+                        $ms_import_labels
+                    ));
+                    ?>
+                </p>
+            <?php endif; ?>
             <p class="ms-import-note">
                 <?php if (MetaSlider_Import_Source::layers_supported()) : ?>
                     <?php esc_html_e('Slides with layers are imported as Layer slides. Text, buttons and images keep their place, and their animations are matched as closely as possible. Background videos are not imported.', 'ml-slider'); ?>
