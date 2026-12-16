@@ -1653,7 +1653,7 @@ function astra_builder_visibility_css( section, selector, default_property = 'fl
  * then make any necessary changes to the page using jQuery.
  *
  * @package Astra
- * @since x.x.x
+ * @since 3.0.0
  */
 
 ( function( $ ) {
@@ -1910,7 +1910,7 @@ function astra_builder_visibility_css( section, selector, default_property = 'fl
  * then make any necessary changes to the page using jQuery.
  *
  * @package Astra
- * @since x.x.x
+ * @since 3.0.0
  */
 
 ( function( $ ) {
@@ -3588,7 +3588,7 @@ function astra_builder_visibility_css( section, selector, default_property = 'fl
  * then make any necessary changes to the page using jQuery.
  *
  * @package Astra
- * @since x.x.x
+ * @since 3.0.0
  */
 
 (function ($) {

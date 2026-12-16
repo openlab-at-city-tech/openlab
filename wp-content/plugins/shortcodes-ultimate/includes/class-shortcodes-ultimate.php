@@ -172,6 +172,7 @@ class Shortcodes_Ultimate {
          * Filters.
          */
         require_once $this->plugin_path . 'includes/filters.php';
+        require_once $this->plugin_path . 'includes/class-shortcodes-ultimate-button-context.php';
         /**
          * Functions.
          */
@@ -296,6 +297,8 @@ class Shortcodes_Ultimate {
          * Disable wptexturize filter for nestable shortcodes.
          */
         add_filter( 'no_texturize_shortcodes', 'su_filter_disable_wptexturize', 10 );
+        // Capture post-authored button handlers before blocks add untrusted content.
+        add_filter( 'the_content', array('Shortcodes_Ultimate_Button_Context', 'prepare'), -PHP_INT_MAX );
         /**
          * Enable shortcodes in text widgets and category descriptions.
          */

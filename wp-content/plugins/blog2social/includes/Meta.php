@@ -200,6 +200,7 @@ class B2S_Meta {
         $image = '';
         $image_alt = '';
         $image_size = array();
+        $image_attachment_id = 0;
         if (!is_home()) {
             if (isset($this->metaData[$type . '_image']) && !empty($this->metaData[$type . '_image'])) {
                 $image = $this->metaData[$type . '_image'];
@@ -207,6 +208,7 @@ class B2S_Meta {
                     $image_alt = $this->metaData[$type . '_image_alt'];
                 } else {
                     if ($id_attachment = attachment_url_to_postid($this->metaData[$type . '_image'])) {
+                        $image_attachment_id = $id_attachment;
                         $image_alt = get_post_meta($id_attachment, '_wp_attachment_image_alt', true);
                     }
                 }
@@ -214,6 +216,7 @@ class B2S_Meta {
                 //is set featured image
                 if (isset($this->post->ID)) {
                     if ($id_attachment = get_post_thumbnail_id($this->post->ID)) {
+                        $image_attachment_id = $id_attachment;
                         $image = wp_get_attachment_url($id_attachment, false);
                         $imageMetaData = wp_get_attachment_metadata($id_attachment);
                         $image_alt = get_post_meta($id_attachment, '_wp_attachment_image_alt', true);
@@ -245,7 +248,20 @@ class B2S_Meta {
                 if ($type == 'og') {
                     $size = "";
                     if (!isset($this->options['og_imagedata_active']) || (isset($this->options['og_imagedata_active']) && (int) $this->options['og_imagedata_active'] == 1)) {
-                        if (empty($image_size)) {
+                        if (!$image_attachment_id) {
+                            $image_attachment_id = attachment_url_to_postid($image);
+                        }
+                        if ($image_attachment_id) {
+                            $imageMetaData = wp_get_attachment_metadata($image_attachment_id);
+                            if (empty($image_size) && is_array($imageMetaData) && isset($imageMetaData['width']) && isset($imageMetaData['height'])) {
+                                $image_size = array($imageMetaData['width'], $imageMetaData['height']);
+                            }
+                            $image_mime = get_post_mime_type($image_attachment_id);
+                            if (!empty($image_mime)) {
+                                $image_size['mime'] = $image_mime;
+                            }
+                        }
+                        if (empty($image_size) || !isset($image_size[0]) || !isset($image_size[1])) {
                             if (ini_get('allow_url_fopen') && function_exists('getimagesize')) {
                                 $image_size = @getimagesize(esc_url(apply_filters('b2s_og_meta_image', $image)));
                             }

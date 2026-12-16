@@ -177,12 +177,12 @@ body #ms-toolbar .container {
     color: #646970;
 }
 
-.ms-import-col-count {
+.ms-import-table .ms-import-col-count {
     width: 70px;
     text-align: center;
 }
 
-.ms-import-col-action {
+.ms-import-table .ms-import-col-action {
     width: 260px;
     text-align: right;
     white-space: nowrap;

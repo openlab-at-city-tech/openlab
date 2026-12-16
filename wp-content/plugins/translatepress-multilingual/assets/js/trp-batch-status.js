@@ -36,14 +36,23 @@
             message += ' <a href="' + data.retry_url + '">' + trpBatchStatus.retry_text + '</a>';
         }
 
-        message += '<button type="button" class="notice-dismiss"><span class="screen-reader-text">' + trpBatchStatus.dismiss_text + '</span></button></p>';
+        if ( data.status === 'failed' && data.restart_url ) {
+            message += ' | <a href="' + data.restart_url + '">' + trpBatchStatus.restart_text + '</a>';
+        }
+
+        if ( data.dismiss_url ) {
+            // saves the dismissal, same as the notice printed on page load
+            message += '<a style="text-decoration: none;z-index:100;" href="' + data.dismiss_url + '" class="notice-dismiss"><span class="screen-reader-text">' + trpBatchStatus.dismiss_text + '</span></a></p>';
+        } else {
+            message += '<button type="button" class="notice-dismiss"><span class="screen-reader-text">' + trpBatchStatus.dismiss_text + '</span></button></p>';
+        }
 
         $notice
             .removeClass( 'notice-info notice-success notice-error' )
             .addClass( noticeClass + ' is-dismissible' )
             .html( message );
 
-        $notice.find( '.notice-dismiss' ).on( 'click', function() {
+        $notice.find( 'button.notice-dismiss' ).on( 'click', function() {
             $notice.remove();
         } );
 

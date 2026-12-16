@@ -2357,7 +2357,7 @@ td .dot.available {
     font-weight: bold;
 }
 
-.media-frame-menu > .media-menu > button.media-menu-item:not(#menu-item-insert):not(#menu-item-iframe\:livid):not(#menu-item-insert-local-video):not(#menu-item-iframe\:ppcart):after {
+.media-frame-menu > .media-menu > button.media-menu-item:not(#menu-item-insert):not(#menu-item-iframe\:livid):not(#menu-item-insert-local-video):not(#menu-item-iframe\:ppcart):not(#menu-item-iframe\:msdownloads):after {
     background: #feb123;
     color: #333;
     content: "Pro";
@@ -2370,7 +2370,8 @@ td .dot.available {
 }
 
 /* Kept while Pro is active too (Pro clears the other labels with !important), to promote this slide type */
-.media-frame-menu > .media-menu > button.media-menu-item#menu-item-iframe\:ppcart::after {
+.media-frame-menu > .media-menu > button.media-menu-item#menu-item-iframe\:ppcart::after,
+.media-frame-menu > .media-menu > button.media-menu-item#menu-item-iframe\:msdownloads::after {
     background: #d63638 !important;
     color: #fff;
     content: "New" !important;
@@ -2649,6 +2650,30 @@ td .dot.available {
 	background: #29375b;
 	text-decoration: none;
 	border: none;
+}
+
+/* Outline version of .ms-ad-button for a secondary action such as Cancel */
+.ms-ad-button--secondary,
+.ms-ad-button.ms-ad-button--secondary {
+	color: #dd6923;
+	background: #fff;
+	padding: 7px 14px;
+	border: 1px solid #dd6923;
+	cursor: pointer;
+	font: inherit;
+	line-height: inherit;
+}
+.ms-ad-button.ms-ad-button--secondary:focus {
+	color: #dd6923;
+	background: #fff;
+	border: 1px solid #dd6923;
+}
+.ms-ad-button.ms-ad-button--secondary:hover,
+.ms-ad-button.ms-ad-button--secondary:focus-visible,
+.ms-ad-button.ms-ad-button--secondary:active {
+	color: #fff;
+	background: #29375b;
+	border: 1px solid #29375b;
 }
 
 /* Quickstart */
@@ -2994,7 +3019,8 @@ td .dot.available {
 }
 .metaslider .ms-editor-pending textarea.wysiwyg,
 .metaslider .ms-editor-pending textarea.wysiwyg-local-video,
-.metaslider .ms-editor-pending textarea.wysiwyg-ppcart {
+.metaslider .ms-editor-pending textarea.wysiwyg-ppcart,
+.metaslider .ms-editor-pending textarea.wysiwyg-msdownloads {
     position: absolute;
     opacity: 0;
     pointer-events: none;

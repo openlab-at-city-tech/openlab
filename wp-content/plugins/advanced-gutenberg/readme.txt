@@ -2,9 +2,9 @@
 Contributors: publishpress, stevejburge, htmgarcia, olatechpro
 Tags: conditional blocks, gutenberg blocks, block editor, block visibility, block permissions
 Requires at least: 5.5
-Tested up to: 7.1
-Stable tag: 3.7.8
-Requires PHP: 7.2.5
+Tested up to: 7.2
+Stable tag: 3.7.9
+Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,12 +261,11 @@ Yes, we use the phrase "publishpress-advg-install" to share install links. You w
 8. Email and Contact Form Blocks: You can create Contact form and also Newsletter sign-up blocks.
 9. Gutenberg Accordion Block: You can display content in an accordion layout. The content of each accordion can be visually edited.
 10. Gutenberg Info Box and Icon Blocks: The Info Box blocks allows you to show information with an icon, title and text with custom styles.
-11. Google Maps: With the Map block you can display a Google Map with a custom icon, tooltip and description.
-12. Count up blocks: The Count Up block is perfect for showcasing numbers in Gutenberg. You can use it to show how many clients you have, how much money you have raised etc.
-13. Testimonial Blocks: The Testimonial Block allows you to add clients testimonials to Gutenberg.
-14. Login & Register Gutenberg Block: This block allows you to load a WordPress login or registration form inside Gutenberg.
-15. Gallery Enhancements: PublishPress Blocks has major improvements for the default WordPress galleries, including lightbox displays, image captions, and better image navigation.
-16. Block Styles: You create custom CSS styles for blocks and make them available to end users.
+11. Count up blocks: The Count Up block is perfect for showcasing numbers in Gutenberg. You can use it to show how many clients you have, how much money you have raised etc.
+12. Testimonial Blocks: The Testimonial Block allows you to add clients testimonials to Gutenberg.
+13. Login & Register Gutenberg Block: This block allows you to load a WordPress login or registration form inside Gutenberg.
+14. Gallery Enhancements: PublishPress Blocks has major improvements for the default WordPress galleries, including lightbox displays, image captions, and better image navigation.
+15. Block Styles: You create custom CSS styles for blocks and make them available to end users.
 
 == Changelog ==
 

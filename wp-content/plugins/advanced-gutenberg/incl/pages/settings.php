@@ -6,26 +6,21 @@ defined('ABSPATH') || die;
  *
  * Top-level tabs: Extra Blocks, Block Features, Post Notes, License.
  * The "Extra Blocks" tab groups these sub-tabs:
- *   General, Images, Maps, Email & Forms, reCAPTCHA, Data Export.
+ *   General, Images, Email & Forms, reCAPTCHA, Data Export.
  *
- * Legacy deep-links (e.g. ?tab=maps, used by some blocks) are mapped to the
+ * Legacy deep-links (e.g. ?tab=forms, used by some blocks) are mapped to the
  * matching Extra Blocks sub-tab so they keep working.
  */
 
 // Sub-tabs that live under "Extra Blocks".
-// Maps / Email & Forms / reCAPTCHA / Data Export depend on their legacy block
+// Email & Forms / reCAPTCHA / Data Export depend on their legacy block
 // being enabled (Settings > Legacy), so they're hidden otherwise.
 // The Extra Blocks tab lands on the "general" content (Blocks icon color);
-// it is not listed as a sub-tab. Maps / Forms / reCAPTCHA / Data Export are
+// it is not listed as a sub-tab. Forms / reCAPTCHA / Data Export are
 // the only sub-tabs, shown when their legacy block is enabled.
 $extra_blocks_subtabs = [];
 if ($this->settingIsEnabled('enable_advgb_blocks')) {
     $legacy_state = AdvancedGutenbergMain::getLegacyBlocksState();
-
-    // Map block -> Maps tab
-    if (! empty($legacy_state['map'])) {
-        $extra_blocks_subtabs[] = 'maps';
-    }
 
     // Contact Form block -> Email & Forms, reCAPTCHA, Data Export tabs
     if (! empty($legacy_state['contact-form'])) {
@@ -129,7 +124,6 @@ if (in_array($requested_tab, $extra_blocks_subtabs, true)) {
         if ($current_tab === 'extra-blocks') {
             // Sub-tab navigation for Extra Blocks
             $subtabs_titles = [
-                'maps'      => esc_html__('Maps', 'advanced-gutenberg'),
                 'forms'     => esc_html__('Email & Forms', 'advanced-gutenberg'),
                 'recaptcha' => esc_html__('reCAPTCHA', 'advanced-gutenberg'),
                 'data'      => esc_html__('Data Export', 'advanced-gutenberg'),

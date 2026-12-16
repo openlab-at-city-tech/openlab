@@ -73,7 +73,7 @@ var astraTriggerEvent = function astraTriggerEvent( el, typeArg ) {
 /**
  * Scroll to ID/Top with smooth scroll behavior.
  *
- * @since x.x.x
+ * @since 4.0.0
  *
  * @param {Event} e Event which is been fired.
  * @param {String} top offset from top.
@@ -90,7 +90,7 @@ var astraTriggerEvent = function astraTriggerEvent( el, typeArg ) {
 /**
  * Scroll to Top trigger visibility adjustments.
  *
- * @since x.x.x
+ * @since 4.0.0
  *
  * @param {Node} masthead Page header.
  * @param {Node} astScrollTop Scroll to Top selector.
@@ -580,7 +580,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	/**
 	 * Scroll to specific hash link.
 	 *
-	 * @since x.x.x
+	 * @since 4.0.0
 	 */
 	if ( astra.is_scroll_to_id ) {
 		// Calculate the offset top of an element, accounting for nested elements.
@@ -710,7 +710,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	/**
 	 * Scroll to top.
 	 *
-	 * @since x.x.x
+	 * @since 4.0.0
 	 */
 	if ( astra.is_scroll_to_top ) {
 		var masthead     = document.querySelector( '#page header' );

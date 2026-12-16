@@ -1,6 +1,6 @@
 # User Switching
 
-Stable tag: 1.13.0
+Stable tag: 1.13.1
 Tested up to: 7.2
 License: GPL v2 or later
 Tags: users, user switching, fast user switching, multisite, woocommerce
@@ -357,6 +357,12 @@ Do not report security issues on the WordPress.org support forums or via email. 
 [I am accepting sponsorships via the GitHub Sponsors program](https://github.com/sponsors/johnbillion) and any support you can give will help me maintain this plugin and keep it free for everyone.
 ## Changelog ##
 
+### 1.13.1 (15 December 2026) ###
+
+* Prevents page caching of front-end pages while a user is switched off
+* Fixes a fatal error when another plugin defines a `WC()` function that doesn't return the WooCommerce object
+
+
 ### 1.13.0 (8 December 2026) ###
 
 * Confirms support for WordPress 7.2
@@ -408,11 +414,6 @@ Do not report security issues on the WordPress.org support forums or via email. 
 
 * When the user is switched, display all of User Switching's messages in the language of the original user
 
-
-### 1.9.2 (16 April 2025) ###
-
-* Confirms support for WordPress 6.8
-* Minor code quality improvements
 
 ### Earlier versions ###
 

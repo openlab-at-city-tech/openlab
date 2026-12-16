@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-03T17:40:51+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:02+0000\n"
+"PO-Revision-Date: 2026-12-14 18:22+0000\n"
 "X-Generator: Poedit 3.2.2\n"
 "X-Domain: ml-slider\n"
 "% 10 == 0) ? 2 : 3)));\n"
@@ -626,8 +626,10 @@ msgstr "לא ניתן לייבא את הוידאו."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "יש להפעיל תחילה את %s."
@@ -686,24 +688,28 @@ msgid "This slideshow is no longer available."
 msgstr "המצגת הזו כבר אינה זמינה."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2
 msgid "Smartphone"
 msgstr "סמארטפון"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2
 msgid "Tablet"
 msgstr "טאבלט"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "לפטופ"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -717,8 +723,8 @@ msgstr "בקשה רעה. זה לא מצגת."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -727,9 +733,12 @@ msgstr "בקשה רעה. זה לא מצגת."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "גישה נדחתה"
 
@@ -771,6 +780,38 @@ msgstr "הפעל את גלריית MetaSlider כדי להמיר את המצגת 
 #: admin/lib/helpers.php:905
 msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr "התקן את גלריית MetaSlider כדי להמיר את המצגת הזו לגלריה."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"השרת שלך אינו תומך בקובצי ZIP, ולכן אי אפשר להפוך את המצגת הזו להורדת קובץ. "
+"בקש מספק האחסון שלך להפעיל את הרחבת PHP Zip."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "עדכן את MetaSlider Downloads כדי להפוך את המצגת הזו להורדת קובץ."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "עדכון MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "הפעל את MetaSlider Downloads כדי להפוך את המצגת הזו להורדת קובץ."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "הפעלת MetaSlider Downloads"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "התקן את MetaSlider Downloads כדי להפוך את המצגת הזו להורדת קובץ."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "התקנת MetaSlider Downloads"
 
 #: admin/Notices.php:111
 msgid ""
@@ -853,13 +894,13 @@ msgstr "קרא עוד"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -879,13 +920,13 @@ msgstr "בדיקת האבטחה נכשלה. אנא רענן את הדף ונסה
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "גישה נדחתה. סליחה, אין לך הרשאה להשלים משימה זו."
 
@@ -900,13 +941,13 @@ msgstr "גישה נדחתה. סליחה, אין לך הרשאה להשלים מ�
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -915,8 +956,10 @@ msgstr "גישה נדחתה. סליחה, אין לך הרשאה להשלים מ�
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "בקשה לא תקפה"
 
@@ -1142,12 +1185,14 @@ msgid "Clear search"
 msgstr "נקה חיפוש"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "סגור"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1180,9 +1225,9 @@ msgid "Link Text"
 msgstr "טקסט קישור"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "לא נמצא."
 
@@ -1269,38 +1314,42 @@ msgstr "קודם"
 msgid "Next"
 msgstr "הבא"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "קובץ הייבוא אינו חוקי."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "נכשל בייבוא וידאו מ-URL: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "נכשל בייבוא מסלול טקסט מ-URL: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "נכשל בייבוא תמונה מ-URL: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "לחיצה מושבתת בתצוגה המקדימה"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "רק כתובות URL של http/https מותרות."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "כתובת ה-URL אינה מפנה לסוג קובץ מותר."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "כתובת ה-URL פותרת לכתובת שאינה מורשית."
 
@@ -1383,18 +1432,18 @@ msgstr "פורסם"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "זבל"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "שחזור"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "מחק לצמיתות"
@@ -1404,7 +1453,7 @@ msgid "Select all slideshows"
 msgstr "בחר את כל המצגות"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "תצוגה מקדימה"
@@ -1443,7 +1492,7 @@ msgstr "שימוש"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "תמונה"
 
@@ -1466,133 +1515,133 @@ msgstr "וידאו ליווויד"
 msgid "Local Video"
 msgstr "וידאו מקומי"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "תמונה חיצונית"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "וידאו חיצוני"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr "HTML מותאם אישית"
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 #, fuzzy
 msgid "Layer"
 msgstr "שקופית שכבה"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr "פיד פוסטים"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "תמונות פוסט"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 #, fuzzy
 msgid "Folder"
 msgstr "קפל"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "מעבר צבע"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "בחר %s"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "ערוך"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "לחץ כדי להעתיק shortcode."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "צפה בשימוש"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "תוכן המשתמש במצגת זו"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "הגדרות נושא"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "אפשרות"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 #, fuzzy
 msgid "Empty Trash"
 msgstr "זבל"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "כל הנושאים"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(אין נושא)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 #, fuzzy
 msgid "All Slide Types"
 msgstr "סוגי שקפים"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 #, fuzzy
 msgid "All Usage"
 msgstr "שימוש"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "בשימוש"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 #, fuzzy
 msgid "Not In Use"
 msgstr "איך להשתמש"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "סנן"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 #, fuzzy
 msgid "Clear filters"
 msgstr "נקה חיפוש"
@@ -1604,7 +1653,7 @@ msgid "(%s Weeks)"
 msgstr "(שבועות %s)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "מצגות"
@@ -1653,6 +1702,7 @@ msgid "Filter slideshows list"
 msgstr "סנן מצגות‎"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "חפש"
@@ -1680,7 +1730,12 @@ msgstr ""
 "ללחוץ על ייבוא כדי להעתיק מצגת שקופיות ואת התמונות שלה אל MetaSlider "
 "Slideshow. המקור יישאר ללא שינוי."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "תוספים נתמכים: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1689,7 +1744,7 @@ msgstr ""
 "שקופיות עם שכבות מיובאות כשקופיות שכבה. הטקסט, הכפתורים והתמונות נשארים "
 "במקומם, והאנימציות שלהם מותאמות ככל האפשר. סרטוני רקע אינם מיובאים."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1697,7 +1752,7 @@ msgstr ""
 "השקופיות מיובאות כשקופיות תמונה. מצגות שקופיות עם שכבות דורשות את "
 "MetaSlider Slideshow Pro. סרטוני רקע אינם מיובאים."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1705,8 +1760,8 @@ msgstr ""
 "MetaSlider Slideshow Pro מייבא גם שכבות. הטקסט, הכפתורים והתמונות נשארים "
 "במקומם, וכך גם האנימציות שלהם, ואפשר לערוך אותם בעורך השכבות."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1717,11 +1772,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "שדרגו עכשיו"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "נתקלת בבעיה בייבוא?"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 #, fuzzy
 msgid "Contact support"
 msgstr "צור קשר עם תמיכה"
@@ -2174,6 +2229,7 @@ msgstr "הפיכה"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770
 msgid "Random"
 msgstr "אקראי"
@@ -2504,6 +2560,7 @@ msgid "Standard"
 msgstr "סטנדרטי"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "מושבת"
@@ -2908,7 +2965,7 @@ msgid "Toggle Shortcode"
 msgstr "הפעל/כבוי Shortcode"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "שקפים שנמחקו"
 
@@ -2920,73 +2977,69 @@ msgstr "הפעל/כבוי שקפים שנמחקו"
 msgid "View trashed slides"
 msgstr "צפה בשקפים שנמחקו"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "המרה לגלריה"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "המרה ל..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "המר את המצגת הזו לגלריית MetaSlider"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "גלריה"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(נפתח בכרטיסייה חדשה)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "הורדת קובץ"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "הוסף שקף חדש"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "הוספת תמונה"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "שמור & פתח את התצוגה המקדימה"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "הוסף מצגת חדשה"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "חדש"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "שכפל את המצגת הזו"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "שכפל"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
 msgstr "הוספת CSS מותאם אישית היא תכונה של MetaSlider Pro. לחץ כדי ללמוד עוד."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "הוסף CSS"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "שמור מצגת"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "שמור"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "חזור לשקפים שפורסמו"
 
@@ -3010,7 +3063,7 @@ msgstr "מרכז העזרה"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "ייבוא"
@@ -3034,7 +3087,7 @@ msgid "Redirecting..."
 msgstr "מופנה מחדש..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "התחלה מהירה"
 
@@ -3072,20 +3125,20 @@ msgstr "סוג שקופית"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "צבע רקע"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr "שקופית שכבה"
 
@@ -3179,6 +3232,8 @@ msgid "Create %s slideshow?"
 msgstr "ליצור מצגת %s?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3230,7 +3285,7 @@ msgstr "פתח את ספריית המדיה"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "עורך תבניות"
 
@@ -3269,8 +3324,8 @@ msgid "Comparison Chart"
 msgstr "טבלת השוואה"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "חינם"
 
@@ -4070,12 +4125,14 @@ msgstr "לולאת וידאו"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "הסתיר שקף ב:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4088,6 +4145,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4103,11 +4161,13 @@ msgid "Hide slide on %s"
 msgstr "הסתר שקף על %s"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "הסתיר כותרת ב:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4119,6 +4179,7 @@ msgstr ""
 "מ-%spx"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4215,6 +4276,65 @@ msgstr "אפשר זאת כדי להוריש את טקסט החלופי של הת
 #: admin/views/slides/tabs/seo.php:48
 msgid "Use the image alt text"
 msgstr "השתמש בטקסט החלופי של התמונה"
+
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "בדיקת האבטחה נכשלה."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "אין לך הרשאה לבצע פעולה זו."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "הגלריה לא נמצאה."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "בגלריה הזו אין תמונות או סרטונים להמרה."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "לא ניתן ליצור את המצגת."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "גלריה ללא כותרת"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "אי אפשר להשתמש באף אחד מהפריטים בגלריה הזו במצגת."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "המצגת הזו נוצרה מהגלריה שלך. הגלריה לא שונתה."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "לא ניתן להוסיף %d פריט למצגת."
+msgstr[1] "לא ניתן להוסיף %d פריטים למצגת."
+msgstr[2] ""
+msgstr[3] ""
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+"%d פריט מ-YouTube, מ-Vimeo או מ-WooCommerce דורש את MetaSlider Slideshow "
+"Pro."
+msgstr[1] ""
+"%d פריטים מ-YouTube, מ-Vimeo או מ-WooCommerce דורשים את MetaSlider "
+"Slideshow Pro."
 
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
@@ -4315,8 +4435,8 @@ msgid "No slideshows found."
 msgstr "לא נמצאו מצגות."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24
 msgid "Slideshow"
 msgstr "מצגת שקפים"
@@ -4644,7 +4764,7 @@ msgid "TikTok Carousel"
 msgstr "קרוסלת TikTok"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4694,7 +4814,7 @@ msgid "Select Slider:"
 msgstr "בחירת מצגת:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "לא נמצאו מצגות"
@@ -4786,6 +4906,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "מכשיר"
@@ -4815,9 +4936,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "הכנס את כתובת ה-URL של וידאו ליווויד:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4843,6 +4965,7 @@ msgid ""
 msgstr "לא הצלחנו לעדכן את הוידאו ליווויד. אנא בדוק את הקישור ונסה שוב."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -4905,7 +5028,7 @@ msgstr ""
 "MetaSlider Slideshow זקוק ל-PHP %1$s או גרסה גבוהה יותר, אך האתר הזה רץ על "
 "PHP %2$s. MetaSlider Slideshow מושבת עד ש-PHP יתעדכן."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -4915,84 +5038,84 @@ msgstr ""
 "MetaSlider Pro מותקן אך אינו מעודכן. אתה יכול לעדכן אותו %shere%s. למד עוד "
 "על הודעה זו %shere%s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "הגדרות & עזרה"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "שדרג ל-Pro"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "ייבוא מתוספים אחרים"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "כל מצגות השקופיות"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "צור מצגת שקופיות"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "תיקיית תמונות"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "השקף שוחזר בהצלחה"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "הניסיון לשחזר את השקף נכשל."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "השקף הושלך בהצלחה"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "אפשר לשנות עד %s שקופיות בבת אחת."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 #, fuzzy
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "בקשה רעה. זה לא מצגת."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 #, fuzzy
 msgid "Bad request. This slide is not in the trash."
 msgstr "בקשה רעה. זה לא מצגת."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 #, fuzzy
 msgid "Some slides could not be changed."
 msgstr "לא ניתן לייבא את הוידאו."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 #, fuzzy
 msgid "The slides were changed"
 msgstr "הפעל/כבה את לוח סדר השקפים"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "השקף נמחק לצמיתות"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5003,19 +5126,19 @@ msgstr ""
 "אנא שקול להעביר את השקפים שלך ל<b>FlexSlider</b>. אנו מוסיפים את כל תכונות "
 "ה-MetaSlider החדשות לאפשרות זו. <a href=\"%s\">לגלות עוד</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "השקף נמחק לצמיתות."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "השקף שוחזר."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "הפעל/כבה את לוח סדר השקפים"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5023,33 +5146,33 @@ msgid ""
 "deleted in %s days."
 msgstr "אתה צופה בשקפים שהושלכו, אשר יימחקו אוטומטית בעוד %s ימים."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "העבר את מצגת השקפים לפח"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "הוסף מצגת שקפים"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "בחר מצגת"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "הכנס מצגת שקפים"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr "צור שקפים על ידי הוספת טקסט, סרטונים ועוד לתמונות שלך"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
 msgstr "עם שכבות השקפים, אתה יכול ליצור שכבות יפות ואלגנטיות של אלמנטים שונים."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5057,34 +5180,34 @@ msgstr ""
 "אתה מתחיל עם תמונה ואז יכול להוסיף טקסט, וידאו, צבעים, אנימציות, תמונות "
 "נוספות ואפילו קודים קצרים."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 #, fuzzy
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "גלו עוד על MetaSlider Pro"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "צור מצגות שקפים עם סרטוני Vimeo שלך"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
 msgstr "עם שקפי Vimeo, אתה יכול לבנות מצגות שקפים יפות עם סרטוני Vimeo שלך."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5092,17 +5215,17 @@ msgstr ""
 "שקפי Vimeo יציגו את הסרטונים שלך עם הפעלה אוטומטית, השתקה, היכולת להסתיר "
 "פקדים, ועוד הרבה יותר."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "צור מצגות שקפים עם סרטוני YouTube שלך"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
 msgstr "עם שקופיות YouTube, אתה יכול לבנות מצגות יפות עם סרטוני YouTube שלך."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5110,11 +5233,11 @@ msgstr ""
 "שקופיות YouTube יציגו את הסרטונים שלך עם הפעלה אוטומטית, השתקה, טעינה עצלה, "
 "היכולת להסתיר פקדים, והרבה יותר."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "צור מצגות עם הפוסטים שלך"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5122,7 +5245,7 @@ msgstr ""
 "עם שקופיות פיד פוסטים, אתה יכול לבנות מצגות עם הפוסטים, האירועים או המוצרים "
 "האחרונים שלך מ-WooCommerce."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5130,11 +5253,11 @@ msgstr ""
 "שקופיות פיד פוסטים יציגו באופן אוטומטי את הפוסטים שלך עם תמונות, טקסט, שדות "
 "מותאמים אישית, והרבה יותר."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "צור מצגות עם תמונות המאוחסנות מחוץ ל-WordPress"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5142,7 +5265,7 @@ msgstr ""
 "עם שקופיות URL חיצוני, אתה יכול לטעון תמונות ישירות ממקורות שאינם WordPress "
 "כמו CDNs או מארחי תמונות."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5150,11 +5273,11 @@ msgstr ""
 "שקופיות URL חיצוני נותנות לך את כל הכוח של MetaSlider, באמצעות תמונות "
 "המאוחסנות בכל מקום שתרצה."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "צור מצגות עם סרטונים המאוחסנים מחוץ ל-WordPress"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5162,7 +5285,7 @@ msgstr ""
 "עם שקופיות סרטון חיצוני, אתה יכול להוסיף סרטונים ישירות ממקורות שאינם "
 "WordPress."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5172,11 +5295,11 @@ msgstr ""
 "כתוביות טקסט, תמונות כיסוי, הפעלה אוטומטית, השתקה, טעינה עצלה, היכולת "
 "להסתיר פקדים, והרבה יותר."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "צור מצגות עם HTML מותאם אישית"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5184,11 +5307,11 @@ msgstr ""
 "עם שקופיות HTML מותאם אישית, אתה יכול לעצב שקופיות באמצעות תמונות, HTML "
 "ו-CSS. זה נותן לך שליטה מלאה על העיצוב והסגנון."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "צור שקפים עם צבעי רקע וטקסט"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5197,43 +5320,43 @@ msgstr ""
 "עם שקפים בצבע רקע, תוכל ליצור שקפים תוך שימוש בצבע רקע אחיד או צבע רקע "
 "גרדיאנט. מושלם לשקפים עם טקסט בלבד, קריאות לפעולה או באנרים מהירים."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "צור מצגות עם סרטוני TikTok"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
 msgstr "שקופית TikTok תציג סרטון במצגת שלך ישירות מ-TikTok.com."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "צור מצגות עם תמונות מקובץ"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
 msgstr "סוג שקופית תיק תמונה שולף תמונות מקובץ ספציפי ומציג אותן כשקופיות."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
 msgstr "סוג שקף זה מציג תמונות מתוך תיקיות בספריית המדיה של WordPress שלך."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "צור מצגות עם תמונות פוסט"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
 msgstr "סוג שקף תמונות הפוסט שואב תמונות מהפוסט הנוכחי ומציג אותן כשקפים."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5241,17 +5364,17 @@ msgstr ""
 "סוג שקף זה תומך בתמונות מוצגות, תמונות תוכן פוסט, גלריות WooCommerce, "
 "תמונות וגלריות של שדות מותאמים אישית."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "צור מצגות עם מוצרי WooCommerce שלך"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
 msgstr "עם שקפי WooCommerce, תוכל לבנות מצגות עם מוצרי WooCommerce שלך."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5259,46 +5382,46 @@ msgstr ""
 "שקפי WooCommerce יציגו אוטומטית את המוצרים שלך עם תמונות, טקסט, שדות "
 "מותאמים אישית ועוד הרבה יותר."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "תמיכה פרימיום"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 #, fuzzy
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "תמיכה"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "תיעוד"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "השאר ביקורת"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "קבצים מותרים"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "מעלה..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "העלאה הושלמה"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "קובץ הייבוא חסר"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5343,9 +5466,12 @@ msgstr "בחר מסלול טקסט חלופי"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "נונס לא חוקי"
 
@@ -5565,19 +5691,445 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "הסתר שקף וידאו על %s"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "הפעל את %s"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "התקן את %s"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "הורדה"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "הוספת פרטי קובץ"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+#, fuzzy
+msgid "Select Tag"
+msgstr "בחר תמונות"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "להמשיך"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "יש להקליד את שם ה-custom field או מפתח המטא לחיפוש"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "הגדרות עבור %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+#, fuzzy
+msgid "Enable links"
+msgstr "אפשר TinyMCE"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+#, fuzzy
+msgid "Please enter a number"
+msgstr "אנא הכנס כתובת URL תקפה."
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "קטגוריות קובץ"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "הצגת כל הקטגוריות"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "מספר מותאם אישית של קטגוריות"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "יש להקליד את המספר המרבי של הקטגוריות להצגה"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "תגיות קובץ"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "הצגת כל התגיות"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "מספר תגיות מותאם אישית"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "יש להזין את המספר המרבי של התגיות להצגה"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "תיאור"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "הצגת אורך מילים ברירת מחדל"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "אורך מילים מותאם אישית"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "יש להזין את אורך המילים המרבי להצגה"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "תיאור עם עיצוב"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "הצגת אורך ברירת מחדל"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "אורך בלוקים מותאם אישית (פסקה, div וכו׳)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr "יש להזין את האורך המרבי של הבלוקים להצגה (פסקה, div וכו׳)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "כפתור %s"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "הגדרות כפתור ההורדה"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+#, fuzzy
+msgid "Background Color (default)"
+msgstr "שקף צבע רקע"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+#, fuzzy
+msgid "Text Color (default)"
+msgstr "צבע הטקסט"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+#, fuzzy
+msgid "Background Color (hover)"
+msgstr "צבע רקע"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+#, fuzzy
+msgid "Text Color (hover)"
+msgstr "צבע הטקסט"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s שקפים"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+#, fuzzy
+msgid "Caption Template"
+msgstr "מהירות כותרת"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "מסנני קבצים"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+#, fuzzy
+msgid "Display Settings"
+msgstr "הגדרות גלובליות"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "כל הקבצים ייכללו, אלא אם ייבחרו מונחים מסוימים למטה."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "כל הקבצים ייכללו, אלא אם ייבחרו קבצים מסוימים למטה."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "בחירת קבצים"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "קובצי מקור"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "כותרת הקובץ"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "מזהה הקובץ"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "קישור לעמוד הקובץ"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "תאריך הקובץ"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "תיאור (עם עיצוב)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "כתובת URL של תמונת הקובץ"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "גודל הקובץ"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "גרסת הקובץ"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "מספר ההורדות"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "כתובת URL להורדת הקובץ"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "טקסט הכפתור"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+#, fuzzy
+msgid "Custom Fields"
+msgstr "נושא מותאם אישית"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "תאריך פרסום"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "מחבר"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "מזהה הקובץ"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+#, fuzzy
+msgid "Modified Date"
+msgstr "מיין לפי תאריך עדכון"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "עמוד הקובץ"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "הורדת הקובץ"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "סדר יורד"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "סדר עולה"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "תווים"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "סינון לפי קטגוריות ותגיות"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "סינון לפי קבצים"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "יצירת מצגות שקופיות עם קובצי %s"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "בחרו את קובצי המקור:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr "אפשר להמשיך להגדיר את השקופית של %s לאחר לחיצה על „הוספה למצגת השקופיות”."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr "%s מאפשר לכם לשתף קבצים מאתר ה-WordPress שלכם ולראות כמה פעמים כל קובץ הורד."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr "שתפו קבצים מספריית המדיה שלכם, מקישור, מ-%1$s, מ-%2$s או מ-%3$s"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "עקבו אחר כל הורדה וצפו בדוחות"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "הגנו על קבצים באמצעות סיסמה, התחברות או תנאים שיש לאשר"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "מיינו קבצים לקטגוריות ולתגיות"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "הציגו קבצים באמצעות בלוקים וקודים קצרים"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+#, fuzzy
+msgid "Slide Link"
+msgstr "שקף משמאל"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "סדר לפי"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "מגבלת קבצים"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "שמירת ירידות שורה"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "הכללת קבצים ללא תמונה"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "קבצים ללא תמונה מציגים את הכיתוב שלהם בשקופית ריקה."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "אורך כותרת הקובץ"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "חל על התג {title}."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"האפשרויות הנוכחיות ייצרו %d שקופית של קובץ. כדי לקבל תצוגה אחרת, שנו את "
+"האפשרויות בכרטיסיות „מסנני קבצים” ו„הגדרות תצוגה”."
+msgstr[1] ""
+"האפשרויות הנוכחיות ייצרו %d שקופיות של קבצים. כדי לקבל תצוגה אחרת, שנו את "
+"האפשרויות בכרטיסיות „מסנני קבצים” ו„הגדרות תצוגה”."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr "רעננו את הדף כדי לראות כמה שקופיות של קבצים השקופית הזו תיצור"
+
+#: modules/publishpress_cart/helper.php:282
 #, fuzzy
 msgid "Order Now"
 msgstr "סדר לפי"
@@ -5587,98 +6139,20 @@ msgstr "סדר לפי"
 msgid "Insert Product Details"
 msgstr "הוספת פרטי מוצר"
 
-#: modules/publishpress_cart/slide.php:268
-#, fuzzy
-msgid "Select Tag"
-msgstr "בחר תמונות"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "להמשיך"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "יש להקליד את שם ה-custom field או מפתח המטא לחיפוש"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "הגדרות עבור %s"
-
-#: modules/publishpress_cart/slide.php:275
-#, fuzzy
-msgid "Enable links"
-msgstr "אפשר TinyMCE"
-
-#: modules/publishpress_cart/slide.php:276
-#, fuzzy
-msgid "Please enter a number"
-msgstr "אנא הכנס כתובת URL תקפה."
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "הצגת כל הקטגוריות"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "מספר מותאם אישית של קטגוריות"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "יש להקליד את המספר המרבי של הקטגוריות להצגה"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 #, fuzzy
 msgid "Product Tags"
 msgstr "קטגוריות מוצרים"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "הצגת כל התגיות"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "מספר תגיות מותאם אישית"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "יש להזין את המספר המרבי של התגיות להצגה"
-
 #: modules/publishpress_cart/slide.php:291
 #, fuzzy
 msgid "Content"
 msgstr "להמשיך"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "הצגת אורך מילים ברירת מחדל"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "אורך מילים מותאם אישית"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "יש להזין את אורך המילים המרבי להצגה"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "תוכן עם עיצוב"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "הצגת אורך ברירת מחדל"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "אורך בלוקים מותאם אישית (פסקה, div וכו׳)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr "יש להזין את האורך המרבי של הבלוקים להצגה (פסקה, div וכו׳)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5690,46 +6164,10 @@ msgstr "כפתור הקנייה של %s"
 msgid "Configuration for Buy Button"
 msgstr "הגדרות של כפתור הקנייה"
 
-#: modules/publishpress_cart/slide.php:309
-#, fuzzy
-msgid "Background Color (default)"
-msgstr "שקף צבע רקע"
-
-#: modules/publishpress_cart/slide.php:310
-#, fuzzy
-msgid "Text Color (default)"
-msgstr "צבע הטקסט"
-
-#: modules/publishpress_cart/slide.php:311
-#, fuzzy
-msgid "Background Color (hover)"
-msgstr "צבע רקע"
-
-#: modules/publishpress_cart/slide.php:312
-#, fuzzy
-msgid "Text Color (hover)"
-msgstr "צבע הטקסט"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s שקפים"
-
-#: modules/publishpress_cart/slide.php:503
-#, fuzzy
-msgid "Caption Template"
-msgstr "מהירות כותרת"
-
 #: modules/publishpress_cart/slide.php:507
 #, fuzzy
 msgid "Product Filters"
 msgstr "קטגוריות מוצרים"
-
-#: modules/publishpress_cart/slide.php:511
-#, fuzzy
-msgid "Display Settings"
-msgstr "הגדרות גלובליות"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5827,29 +6265,10 @@ msgstr "עליון שמאל"
 msgid "Availability"
 msgstr "זמינות"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-#, fuzzy
-msgid "Custom Fields"
-msgstr "נושא מותאם אישית"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "תאריך פרסום"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "מחבר"
-
 #: modules/publishpress_cart/slide.php:768
 #, fuzzy
 msgid "Product Slug"
 msgstr "הדגמת מוצר"
-
-#: modules/publishpress_cart/slide.php:769
-#, fuzzy
-msgid "Modified Date"
-msgstr "מיין לפי תאריך עדכון"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -5860,57 +6279,33 @@ msgstr "כמות במלאי"
 msgid "Product Page"
 msgstr "הדגמת מוצר"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "סדר יורד"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "סדר עולה"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "תווים"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "סינון לפי קטגוריות ותגיות"
-
 #: modules/publishpress_cart/slide.php:931
 #, fuzzy
 msgid "Filter by products"
 msgstr "סנן לפי סוג"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 #, fuzzy
 msgid "Not available"
 msgstr "SD (אם זמין)"
 
-#: modules/publishpress_cart/slide.php:1435
+#: modules/publishpress_cart/slide.php:1434
 #, fuzzy
 msgid "Available"
 msgstr "SD (אם זמין)"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "צור מצגות עם מוצרי %s שלך"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "בחרו את מוצרי המקור:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr "אפשר להמשיך להגדיר את השקופית של %s לאחר לחיצה על „הוספה למצגת השקופיות”."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -5920,44 +6315,30 @@ msgstr ""
 "%s הופך את אתר ה-WordPress שלכם למערכת תשלום מלאה למוצרים דיגיטליים, קורסים "
 "מקוונים, אימון אישי, מועדוני חברים, אירועים ושירותים."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "קבלת תשלומים באמצעות Stripe ו-PayPal"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr "תשלומים חד-פעמיים, תשלומים בתשלומים, מנויים ותקופות ניסיון בחינם"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr "מכירות עם תאריכי התחלה וסיום ומגבלות על מספר המכירות"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr "עמודי תשלום המשתמשים בעיצוב של ערכת העיצוב שלכם, עם בלוק וקודים מקוצרים"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "הזמנות, לקוחות ודוחות בתוך WordPress, ללא תשלום חודשי"
-
-#: modules/publishpress_cart/tabs/display.php:10
-#, fuzzy
-msgid "Slide Link"
-msgstr "שקף משמאל"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "סדר לפי"
 
 #: modules/publishpress_cart/tabs/display.php:21
 #, fuzzy
 msgid "Product Limit"
 msgstr "הדגמת מוצר"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "שמירת ירידות שורה"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -5970,10 +6351,6 @@ msgstr "הכיתוב של מוצרים ללא תמונה ראשית יוצג ב�
 #: modules/publishpress_cart/tabs/display.php:41
 msgid "Product Title Length"
 msgstr "אורך כותרת המוצר"
-
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "חל על התג {title}."
 
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
@@ -5989,11 +6366,11 @@ msgstr[3] ""
 "The current options will generate %d product slides. Adjust the options in "
 "the Product Filters and Display Settings tabs to get a different display."
 msgstr[0] ""
-"האפשרויות הנוכחיות ייצרו %d שקופית מוצר. אפשר להתאים את האפשרויות בכרטיסיות "
-"מסנני מוצרים והגדרות תצוגה כדי לקבל תצוגה אחרת."
+"האפשרויות הנוכחיות ייצרו %d שקופית של מוצר. כדי לקבל תצוגה אחרת, שנו את "
+"האפשרויות בכרטיסיות „מסנני מוצרים” ו„הגדרות תצוגה”."
 msgstr[1] ""
-"האפשרויות הנוכחיות ייצרו %d שקופיות מוצר. אפשר להתאים את האפשרויות "
-"בכרטיסיות מסנני מוצרים והגדרות תצוגה כדי לקבל תצוגה אחרת."
+"האפשרויות הנוכחיות ייצרו %d שקופיות של מוצרים. כדי לקבל תצוגה אחרת, שנו את "
+"האפשרויות בכרטיסיות „מסנני מוצרים” ו„הגדרות תצוגה”."
 
 #: modules/publishpress_cart/tabs/template.php:29
 msgid ""
@@ -8842,6 +9219,7 @@ msgstr "מתכונן לשקף 1..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "שגיאה לא מוגדרת התרחשה"
@@ -9057,6 +9435,48 @@ msgstr "הודעת המרה של הגלריה נסגרה"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr "פעולה זו יוצרת גלריה חדשה ממצגת השקופיות השמורה. מצגת השקופיות לא משתנה."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "המרה לגלריה"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(נפתח בכרטיסייה חדשה)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "הודעת ההמרה של ההורדות נפתחה"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "הודעת ההמרה של ההורדות נסגרה"
+
+#: admin/assets/dist/js/app.js:2
+msgid "MetaSlider Downloads"
+msgstr "הורדות MetaSlider"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"פעולה זו מכניסה את התמונות והסרטונים של מצגת השקופיות השמורה לקובץ ZIP "
+"ויוצרת עבורו הורדת קובץ חדשה. שקופיות ללא קובץ, כמו סרטוני YouTube, יידלגו. "
+"מצגת השקופיות לא משתנה."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "המרה להורדת קובץ"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9402,10 +9822,6 @@ msgstr "פורטפוליו"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "טקסט חלופי"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "תיאור"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10386,7 +10802,6 @@ msgid "Advanced Settings"
 msgstr "הגדרות מתקדמות"
 
 #: admin/assets/dist/js/app.js:2
-#, fuzzy
 msgid ""
 "Settings for Post Feed, WooCommerce, the legacy Theme Editor, caching, and "
 "the slide list."
@@ -10907,6 +11322,7 @@ msgstr "גלריה"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11005,7 +11421,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "סקור את MetaSlider &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 #, fuzzy
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
@@ -11019,7 +11435,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (השתמש במקשים Alt או ⌥ (Option) + P)"

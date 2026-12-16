@@ -9,10 +9,10 @@
  * Text Domain: shortcodes-ultimate
  * Domain Path: /languages
  * License: GPLv3
- * Version: 7.9.3
+ * Version: 7.9.4
  * Requires PHP: 7.0
  * Requires at least: 6.0
- * Tested up to: 7.1
+ * Tested up to: 7.2
  *
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -65,6 +65,6 @@ if ( function_exists( 'su_fs' ) ) {
         }
     }
     define( 'SU_PLUGIN_FILE', __FILE__ );
-    define( 'SU_PLUGIN_VERSION', '7.9.3' );
+    define( 'SU_PLUGIN_VERSION', '7.9.4' );
     require_once dirname( __FILE__ ) . '/plugin.php';
 }

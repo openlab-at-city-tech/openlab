@@ -3,9 +3,9 @@ Contributors: cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
 Donate link: https://www.translatepress.com/
 Tags: translate, translation, multilingual, automatic translation, ai translation, front-end translation, google translate, language
 Requires at least: 3.1.0
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.2
+Stable tag: 3.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,20 +171,11 @@ Please report security bugs found in the source code of the TranslatePress plugi
 
 
 == Changelog ==
-= 3.4.2 =
-* Fixed security issue regarding unauthenticated shortcode execution in Elementor Pro. Thanks to Luise Eldridge and the Patchstack team
-* Fixed XSS issue on the trp_get_translations_domchanges endpoint. Thanks to Centre for Cybersecurity Belgium
-* Fixed double translation by always checking if strings are in the database the same way we save them after sanitization
-* Allow glossary items to be sent as placeholders and fixes for certain glossary replacement failures
-* Strip gettext markers from wp_date() formats
-* The import accepts re-zipped and hand-made exports
-* WPResidence: rewrite cached property and agent links to the current language
-* Show Media Library thumbnails the first time it is opened from the Translation Editor
-* Improved compatibility with Formidable Forms payments regarding sending the language subdirectory to the connect server
-* Keep the current language on JetMenu Custom Links
-* Keep the language on Travel Booking Tour permalinks
-* Keep Gutenberg block language restrictions working after a language is renamed
-* Recommended Plugins now installs the latest WP Webhooks instead of the outdated 3.3.1
+= 3.4.3 =
+* Improved how regular strings table handle potential duplicates. Database upgrade step needed to take effect
+* Improved gettext performance, especially on default language pages and WooCommerce stores
+* Accept plural-form translations whose placeholders match msgid
+* Translate WooCommerce emails sent during a wc-api callback
 
 = Older versions =
 [Click Here](https://translatepress.com/docs/translatepress-free-changelog/?utm_source=wp.org&utm_medium=tp-description-page&utm_campaign=TPFree) to view the full changelog, or you can find it in the changelog.txt file in the plugin folder.

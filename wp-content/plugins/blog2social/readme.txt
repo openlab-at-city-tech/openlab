@@ -6,7 +6,7 @@ Donate link: https://paypal.me/adenion
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 9.2.0
+Stable tag: 9.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,8 @@ No. Default WordPress plugin permissions (755) are sufficient.
 
 
 == Changelog ==
+= 9.2.1 =
+Usability Optimization
 = 9.2.0 =
 AI Image Generation in post preview, image style and size selection, automatic saving to the WordPress media library, and sharing up to ten images on Facebook Pages and supported LinkedIn accounts.
 = 9.1.7 =
@@ -276,6 +278,8 @@ Usability Optimization
 Integration AI Text Assistent Assistini
 
 == Upgrade Notice ==
+= 9.2.1 =
+Usability Optimization
 = 9.2.0 =
 Create AI images in the Blog2Social post preview and share up to ten images in one post on supported Facebook Pages and LinkedIn accounts.
 = 9.1.7 =

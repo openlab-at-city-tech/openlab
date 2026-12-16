@@ -364,24 +364,9 @@ function su_shortcode_button($atts = null, $content = null)
 		$content = '<strong>' . $content . '</strong>';
 	}
 
-	// Prepare onclick action
-	if ($atts['onclick'] && !su_is_unsafe_features_enabled()) {
-
-		return su_error_message(
-			'Button',
-			sprintf(
-				'%s.<br><a href="https://getshortcodes.com/docs/unsafe-features/" target="_blank">%s</a>',
-				// translators: do not translate the <b>onclick</b> part, the <b>Unsafe features</b> must be translated
-				__('The <b>onclick</b> attribute cannot be used while <b>Unsafe features</b> option is turned off', 'shortcodes-ultimate'),
-				__('Learn more', 'shortcodes-ultimate')
-			)
-		);
-
-	}
-
-	if ($atts['onclick']) {
-		$atts['onclick'] = ' onClick="' . esc_attr($atts['onclick']) . '"';
-	}
+	// Only handlers prepared from trusted post content may reach the output.
+	$onclick = Shortcodes_Ultimate_Button_Context::resolve($atts['onclick']);
+	$atts['onclick'] = '' !== $onclick ? ' onClick="' . esc_attr($onclick) . '"' : '';
 
 	if ('blank' === $atts['target'] && '' === $atts['rel']) {
 		$atts['rel'] = 'noopener noreferrer';

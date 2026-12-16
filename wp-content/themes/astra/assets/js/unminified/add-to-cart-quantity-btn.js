@@ -1,7 +1,7 @@
 /**
  * WooCommerce quantity buttons.
  *
- * @since x.x.x
+ * @since 3.9.2
  */
 
 window.addEventListener( "load", function(e) {
@@ -32,7 +32,11 @@ astraminiCarttargetNodes.forEach(function(astraminiCarttargetNode) {
  * hence the need to use jQuery
 */
 jQuery( function( $ ) {
-    $( document.body ).on( 'wc_fragments_refreshed woosq_loaded', function() {
+    /**
+     * 'wc-composite-component-loaded' - WooCommerce Composite Products re-renders a component's product
+     * markup (including the quantity placeholders) from its cache without an AJAX request, so re-init here.
+     */
+    $( document.body ).on( 'wc_fragments_refreshed woosq_loaded wc-composite-component-loaded', function() {
         astrawpWooQuantityButtons();
         quantityInput();
     });

@@ -5,7 +5,7 @@
  * then make any necessary changes to the page using jQuery.
  *
  * @package Astra
- * @since x.x.x
+ * @since 4.0.0
  */
 
 function astra_dynamic_build_css( addon, control, css_property, selector, unitSupport = false ) {

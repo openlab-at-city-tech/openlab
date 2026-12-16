@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T17:40:51+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:03+0000\n"
+"POT-Creation-Date: 2026-12-07T17:01:16+00:00\n"
+"PO-Revision-Date: 2026-12-14 18:24+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -211,7 +211,7 @@ msgstr ""
 #: admin/abilities/Abilities.php:297
 #, fuzzy
 msgid "Preview a slideshow"
-msgstr "Förhandsgranska slideshow"
+msgstr "Förhandsgranska ett bildspel"
 
 #: admin/abilities/Abilities.php:298
 msgid ""
@@ -646,8 +646,10 @@ msgstr "Videon kunde inte importeras."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "Aktivera %s först."
@@ -706,24 +708,28 @@ msgid "This slideshow is no longer available."
 msgstr "Detta bildspel är inte längre tillgängligt."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2, fuzzy
 msgid "Smartphone"
 msgstr "Smartphone"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2
 msgid "Tablet"
 msgstr "Läsplatta"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "Bärbar dator"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -737,8 +743,8 @@ msgstr "Felaktig begäran. Detta är inte en bildspel."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -747,9 +753,12 @@ msgstr "Felaktig begäran. Detta är inte en bildspel."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "Åtkomst nekad"
 
@@ -797,6 +806,44 @@ msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr ""
 "Installera MetaSlider Galleri för att konvertera detta bildspel till ett "
 "galleri."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Servern stöder inte zip-filer, så det går inte att skapa en filnedladdning "
+"av det här bildspelet. Be ditt webbhotell att aktivera PHP-tillägget Zip."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Uppdatera MetaSlider Downloads för att skapa en filnedladdning av det här "
+"bildspelet."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "Uppdatera MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Aktivera MetaSlider Downloads för att skapa en filnedladdning av det här "
+"bildspelet."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "Aktivera MetaSlider Downloads"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Installera MetaSlider Downloads för att skapa en filnedladdning av det här "
+"bildspelet."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "Installera MetaSlider Downloads"
 
 #: admin/Notices.php:111
 msgid ""
@@ -879,13 +926,13 @@ msgstr "Läs mer"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -905,13 +952,13 @@ msgstr "Säkerhetskontrollen misslyckades. Uppdatera sidan och försök igen."
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "Åtkomst nekad. Du har inte behörighet att slutföra denna uppgift."
 
@@ -926,13 +973,13 @@ msgstr "Åtkomst nekad. Du har inte behörighet att slutföra denna uppgift."
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -941,8 +988,10 @@ msgstr "Åtkomst nekad. Du har inte behörighet att slutföra denna uppgift."
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "Felaktig begäran"
 
@@ -1045,7 +1094,7 @@ msgstr ""
 #: admin/Pages.php:166
 #: admin/assets/dist/js/app.js:2
 msgid "Shortcode copied"
-msgstr "Shortcode kopierad"
+msgstr "Kortkod kopierad"
 
 #: admin/Pages.php:168
 #. translators: %d: number of demos
@@ -1172,12 +1221,14 @@ msgid "Clear search"
 msgstr "Rensa sök"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "Stäng"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1210,9 +1261,9 @@ msgid "Link Text"
 msgstr "Länktext"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "Hittades inte."
 
@@ -1299,38 +1350,42 @@ msgstr "Föregående"
 msgid "Next"
 msgstr "Nästa"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "Importfil är ogiltig."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "Misslyckades med att importera video från URL: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "Misslyckades med att importera textspår från URL: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "Misslyckades med att importera bild från URL: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "Klicka är inaktiverat i förhandsgranskningen"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "Endast http/https-URL:er är tillåtet."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "URL:en pekar inte på en tillåten filtyp."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "URL:en löses till en otillåten adress."
 
@@ -1415,18 +1470,18 @@ msgstr "Publicerad"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "Papperskorg"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "Återställ"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "Ta bort permanent"
@@ -1436,7 +1491,7 @@ msgid "Select all slideshows"
 msgstr "Välj alla bildspel"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "Förhandsgranska"
@@ -1475,7 +1530,7 @@ msgstr "Användning"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "Bild"
 
@@ -1498,133 +1553,133 @@ msgstr "Livid Video"
 msgid "Local Video"
 msgstr "Lokal video"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "Extern bild"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "Extern video"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr "Anpassad HTML"
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 #, fuzzy
 msgid "Layer"
 msgstr "Bild med skikt"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr "Inläggsflöde"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "Inläggsbilder"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 #, fuzzy
 msgid "Folder"
 msgstr "Vik samman"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "Övertoning"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "Välj %s"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "Redigera"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "Klicka för att kopiera kortkod."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "Visa användning"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "Innehåll som använder detta bildspel"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "Temainställningar"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "Alternativ"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 #, fuzzy
 msgid "Empty Trash"
 msgstr "Töm papperskorgen"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "Alla teman"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(Inget tema)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 #, fuzzy
 msgid "All Slide Types"
 msgstr "Bildtyper"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 #, fuzzy
 msgid "All Usage"
 msgstr "Användning"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "Används"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 #, fuzzy
 msgid "Not In Use"
 msgstr "Hur man använder"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388, fuzzy
 msgid "Filter"
 msgstr "Filter"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 #, fuzzy
 msgid "Clear filters"
 msgstr "Rensa sök"
@@ -1636,7 +1691,7 @@ msgid "(%s Weeks)"
 msgstr "(%s veckor)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "Bildspel"
@@ -1679,6 +1734,7 @@ msgid "Filter slideshows list"
 msgstr "Filtrera bildspel‎"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "Sök"
@@ -1706,7 +1762,12 @@ msgstr ""
 "Klicka på Importera för att kopiera ett bildspel och dess bilder till "
 "MetaSlider Slideshow. Originalet lämnas orört."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "Webbplatser med stöd för: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1716,7 +1777,7 @@ msgstr ""
 "behåller sina positioner, och deras animeringar matchas så nära som "
 "möjligt. Bakgrundsvideor importeras inte."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1724,7 +1785,7 @@ msgstr ""
 "Bilder importeras som bildbilder. Bildspel med lager kräver MetaSlider "
 "Slideshow Pro. Bakgrundsvideor importeras inte."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1733,8 +1794,8 @@ msgstr ""
 "behåller sina positioner och animeringar, och du kan redigera dem i "
 "lagerredigeraren."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1745,11 +1806,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "Uppgradera nu"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "Problem med en import?"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 #, fuzzy
 msgid "Contact support"
 msgstr "kontakta support"
@@ -2224,6 +2285,7 @@ msgstr "Vänd"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770
 msgid "Random"
 msgstr "Slumpat"
@@ -2560,6 +2622,7 @@ msgid "Standard"
 msgstr "Standard"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "Inaktiverad"
@@ -2979,7 +3042,7 @@ msgid "Toggle Shortcode"
 msgstr "Växla shortcode"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "Bilder i papperskorgen"
 
@@ -2991,53 +3054,49 @@ msgstr "Växla borttagna bilder"
 msgid "View trashed slides"
 msgstr "Visa bilder i papperskorgen"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "Konvertera till galleri"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "Konvertera till..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "Konvertera detta bildspel till ett MetaSlider Galleri"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "Galleri"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(öppnas i en ny flik)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "Filnedladdning"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "Lägg till en ny bild"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "Lägg till bild"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "Spara och öppna förhandsgranskningen"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "Lägg till ett nytt bildspel"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "Nytt"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "Duplicera detta bildspel"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "Duplicera"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
@@ -3045,21 +3104,21 @@ msgstr ""
 "Att lägga till anpassad CSS är en MetaSlider Pro-funktion. Klicka för att "
 "lära dig mer."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "Lägg till CSS"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "Spara bildspel"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "Spara"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "Återgå till publicerade bilder"
 
@@ -3083,7 +3142,7 @@ msgstr "Hjälpcenter"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "Importera"
@@ -3107,7 +3166,7 @@ msgid "Redirecting..."
 msgstr "Omdirigerar …"
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "Snabbstart"
 
@@ -3145,20 +3204,20 @@ msgstr "Bildtyp"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "Bakgrundsfärg"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr "Bild med skikt"
 
@@ -3252,6 +3311,8 @@ msgid "Create %s slideshow?"
 msgstr "Skapa %s bildspel?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3303,7 +3364,7 @@ msgstr "Öppna mediabibliotek"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "Temaredigerare"
 
@@ -3347,8 +3408,8 @@ msgid "Comparison Chart"
 msgstr "Jämförelsediagram"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "Gratis"
 
@@ -4166,12 +4227,14 @@ msgstr "Loopa video"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "Dölj slide på:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4184,6 +4247,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4201,11 +4265,13 @@ msgid "Hide slide on %s"
 msgstr "Dölj bild på %s"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "Dölj bildtext på:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4217,6 +4283,7 @@ msgstr ""
 "skärmstorlekar lika med eller större än %spx"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4315,6 +4382,60 @@ msgstr "Aktivera detta för att ärva bildens alt-text"
 #: admin/views/slides/tabs/seo.php:48
 msgid "Use the image alt text"
 msgstr "Använd bildens alt-text"
+
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "Säkerhetskontrollen misslyckades."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "Du har inte behörighet att göra detta."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "Galleriet hittades inte."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "Det här galleriet innehåller inga bilder eller videor att konvertera."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "Det gick inte att skapa bildspelet."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "Namnlöst galleri"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "Inget av objekten i det här galleriet kan användas i ett bildspel."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "Det här bildspelet skapades från ditt galleri. Galleriet har inte ändrats."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "%d objekt kunde inte läggas till i bildspelet."
+msgstr[1] "%d objekt gick inte att lägga till i bildspelet."
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] ""
+"%d YouTube-, Vimeo- eller WooCommerce-objekt kräver MetaSlider Slideshow "
+"Pro."
+msgstr[1] ""
+"%d objekt från YouTube, Vimeo eller WooCommerce kräver MetaSlider Slideshow "
+"Pro."
 
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
@@ -4415,8 +4536,8 @@ msgid "No slideshows found."
 msgstr "Inga bildspel hittades."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24
 msgid "Slideshow"
 msgstr "Bildspel"
@@ -4429,7 +4550,7 @@ msgstr "Bild"
 #: inc/import/class-ms-import.php:481
 #, fuzzy
 msgid "Action"
-msgstr "Alternativ"
+msgstr "Åtgärd"
 
 #: inc/import/class-ms-import.php:487
 #, fuzzy
@@ -4453,7 +4574,7 @@ msgstr "MetaSlider Slideshow Pro"
 #: inc/import/class-ms-import.php:510
 #, fuzzy
 msgid "Upgrade"
-msgstr "Uppgradera nu"
+msgstr "Uppgradera"
 
 #: inc/import/sources/class-ms-import-depicter.php:27, fuzzy
 msgid "Depicter"
@@ -4746,7 +4867,7 @@ msgid "TikTok Carousel"
 msgstr "TikTok-karusell"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4797,7 +4918,7 @@ msgid "Select Slider:"
 msgstr "Välj bildspel:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "Inga bildspel hittade"
@@ -4889,6 +5010,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "Enhet"
@@ -4918,9 +5040,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "Ange URL:en till en Livid-video:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4948,6 +5071,7 @@ msgstr ""
 "försök igen."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -4980,7 +5104,7 @@ msgstr "Spela videoklipp"
 #: inc/slider/metaslider.class.php:502
 #, fuzzy
 msgid "carousel"
-msgstr "Karusell"
+msgstr "karusell"
 
 #: inc/slider/metaslider.class.php:517
 msgid "Edit Slideshow"
@@ -5010,7 +5134,7 @@ msgstr ""
 "MetaSlider Slideshow behöver PHP %1$s eller högre, men denna webbplats kör "
 "PHP %2$s. MetaSlider Slideshow är avstängt tills PHP har uppdaterats."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -5020,84 +5144,84 @@ msgstr ""
 "MetaSlider Pro är installerad men är föråldrad. Du kan uppdatera den "
 "%shär%s. Lär dig mer om denna avisering %shär%s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "Inställningar och hjälp"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "Uppgradera till Pro"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "Importera från andra pluginer"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "Alla bildspel"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "Skapa bildspel"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "Bildmapp"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "Bilden har återskapats"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "Försöket att återställa bilden misslyckades."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "Bilden har lagts i papperskorgen"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "Du kan ändra upp till %s bilder åt gången."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 #, fuzzy
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "Felaktig begäran. Detta är inte en bildspel."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 #, fuzzy
 msgid "Bad request. This slide is not in the trash."
 msgstr "Felaktig begäran. Detta är inte en bildspel."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 #, fuzzy
 msgid "Some slides could not be changed."
 msgstr "Videon kunde inte importeras."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 #, fuzzy
 msgid "The slides were changed"
 msgstr "Växla panel för ordning av bilder"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "Bildspelet raderades permanent"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5109,19 +5233,19 @@ msgstr ""
 "till alla nya MetaSlider-funktioner till detta alternativ. <a "
 "href=\"%s\">Läs mer</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "Bildspelet raderades permanent."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "Bild återställt."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "Växla panel för ordning av bilder"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5131,35 +5255,35 @@ msgstr ""
 "Du ser bilder som har slängts, vilka automatiskt kommer att raderas om %s "
 "dagar."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "Flytta bildspel till papperskorg"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "Lägg till bildspel"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "Välj bildspel"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "Infoga bildspel"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr ""
 "Skapa bildspel genom att lägga till text, videoklipp och mer till dina "
 "bilder"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
 msgstr "Med lagerbilder kan du skapa vackra, stiliga lager av olika element."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5167,34 +5291,34 @@ msgstr ""
 "Du börjar med en bild och kan sedan lägga till text, video, färger, "
 "animationer, fler bilder och till och med kortkoder."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 #, fuzzy
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "Ta reda på mer om MetaSlider Pro"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "Skapa bildspel med dina Vimeo-videoklipp"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
 msgstr "Med Vimeo-bilder kan du bygga vackra bildspel med dina Vimeo-videoklipp."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5202,17 +5326,17 @@ msgstr ""
 "Vimeo-bilder visar dina videor med automatisk uppspelning, ljud av, "
 "möjligheten att dölja kontroller och mycket mer."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "Skapa bildspel med dina YouTube-videoklipp"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
 msgstr "Med YouTube-bilder kan du bygga vackra bildspel med dina YouTube-videoklipp."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5220,11 +5344,11 @@ msgstr ""
 "YouTube-bilder visar dina videor med automatisk uppspelning, ljud av, lat "
 "laddning, möjligheten att dölja kontroller och mycket mer."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "Skapa bildspel med dina inlägg"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5232,7 +5356,7 @@ msgstr ""
 "Med Post Feed-bilder kan du bygga bildspel med dina senaste inlägg, "
 "evenemang eller WooCommerce-produkter."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5240,11 +5364,11 @@ msgstr ""
 "Post Feed-bilder visar automatiskt dina inlägg med bilder, text, anpassade "
 "fält och mycket mer."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "Skapa bildspel med bilder lagrade utanför WordPress"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5252,7 +5376,7 @@ msgstr ""
 "Med externa URL-bilder kan du ladda bilder direkt från "
 "icke-WordPress-källor som CDN:er eller bildvärdar."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5260,11 +5384,11 @@ msgstr ""
 "Externa URL-bilder ger dig all kraft av MetaSlider, med bilder lagrade var "
 "som helst du vill."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "Skapa bildspel med videoklipp lagrade utanför WordPress"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5272,7 +5396,7 @@ msgstr ""
 "Med externa videobilder kan du lägga till videor direkt från "
 "icke-WordPress-källor."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5283,11 +5407,11 @@ msgstr ""
 "ljudavstängning, lat laddning, möjlighet att dölja kontroller och mycket "
 "mer."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "Skapa bildspel med anpassad HTML"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5295,11 +5419,11 @@ msgstr ""
 "Med anpassade HTML-bilder kan du designa bilder med bilder, HTML och CSS. "
 "Detta ger dig fullständig kontroll över layouten och stilen."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "Skapa slides med bakgrundsfärger och text"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5309,11 +5433,11 @@ msgstr ""
 "bakgrundsfärg. Perfekt för textbaserade slides, uppmaningar till handling "
 "eller snabba banners."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "Skapa bildspel med TikTok-videoklipp"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
@@ -5321,11 +5445,11 @@ msgstr ""
 "En TikTok-bild kommer att visa en video i ditt bildspel direkt från "
 "TikTok.com."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "Skapa bildspel med bilder från en mapp"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
@@ -5333,17 +5457,17 @@ msgstr ""
 "Bildmappens bildtyp extraherar bilder från en angiven mapp och visar dem "
 "som bilder."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
 msgstr "Denna bildtyp visar bilder från mappar i ditt WordPress-mediebibliotek."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "Skapa bildspel med inläggsbilder"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
@@ -5351,7 +5475,7 @@ msgstr ""
 "Bildtypen för inläggsbilder extraherar bilder från det aktuella inlägget "
 "och visar dem som bilder."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5359,17 +5483,17 @@ msgstr ""
 "Denna bildtyp stöder utvalda bilder, bilder från inläggsinnehåll, "
 "WooCommerce-gallerier, bilder och gallerier från avancerade anpassade fält."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "Skapa bildspel med dina WooCommerce-produkter"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
 msgstr "Med WooCommerce-bilder kan du skapa bildspel med dina WooCommerce-produkter."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5377,46 +5501,46 @@ msgstr ""
 "WooCommerce-bilder visar automatiskt dina produkter med bilder, text, "
 "anpassade fält och mycket mer."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "Premiumsupport"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 #, fuzzy
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021, fuzzy
+#: ml-slider.php:3026, fuzzy
 msgid "Support"
 msgstr "Support"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "Lämna en recension"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "Tillåtna filer"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "Laddar upp …"
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "Uppladdning slutförd"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "Importfil saknas"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5463,9 +5587,12 @@ msgstr "Välj ersättningstextspår"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Ogiltig engångskod"
 
@@ -5689,120 +5816,471 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "Dölj videobild på %s"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "Aktivera %s"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "Installera %s"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "Ladda ner"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "Infoga fildetaljer"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+#, fuzzy
+msgid "Select Tag"
+msgstr "Välj etikett"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "Fortsätt"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "Ange namnet på ett anpassat fält eller en metanyckel att söka efter"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "Konfiguration för %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+#, fuzzy
+msgid "Enable links"
+msgstr "Aktivera länkar"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+#, fuzzy
+msgid "Please enter a number"
+msgstr "Ange en giltig URL."
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "Filkategorier"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "Visa alla kategorier"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "Anpassat antal kategorier"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "Ange det maximala antalet kategorier som ska visas"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "Filtaggar"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "Visa alla etiketter"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "Anpassat antal etiketter"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "Ange det maximala antalet etiketter som ska visas"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "Beskrivning"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "Visa standardlängd för ord"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "Anpassad ordlängd"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "Ange den maximala ordlängden som ska visas"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "Beskrivning med formatering"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "Standardlängd för visning"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "Anpassad blocklängd (stycke, div osv.)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr "Ange den maximala blocklängden som ska visas (stycke, div osv.)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "%s-knapp"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "Konfiguration av nedladdningsknapp"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+#, fuzzy
+msgid "Background Color (default)"
+msgstr "Bakgrundsfärg bildspel"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+#, fuzzy
+msgid "Text Color (default)"
+msgstr "Textfärg"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+#, fuzzy
+msgid "Background Color (hover)"
+msgstr "Bakgrundsfärg"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+#, fuzzy
+msgid "Text Color (hover)"
+msgstr "Textfärg"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s bilder"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+#, fuzzy
+msgid "Caption Template"
+msgstr "Hastighet för bildtexter"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "Filfilter"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+#, fuzzy
+msgid "Display Settings"
+msgstr "Globala inställningar"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "Alla filer inkluderas om du inte väljer specifika villkor nedan."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "Alla filer inkluderas om du inte väljer specifika filer nedan."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "Välj filer"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "Källfiler"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "Filtitel"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "Fil-ID"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "Fillänk"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "Fildatum"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "Beskrivning (med formatering)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "URL till filbild"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "Filstorlek"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "Filversion"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "Nedladdningar"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "Nedladdningsadress"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "Knapptext"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+#, fuzzy
+msgid "Custom Fields"
+msgstr "Anpassade fält"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "Publiceringsdatum"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "Författare"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "Filslug"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+#, fuzzy
+msgid "Modified Date"
+msgstr "Ändringsdatum"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "Filsida"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "Ladda ner fil"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "Fallande"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "Stigande"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "tecken"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "Filtrera efter kategorier och etiketter"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "Filtrera efter filer"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "Skapa bildspel med dina %s-filer"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "Välj källfiler:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr ""
+"Du kan fortsätta konfigurera din %s-bild efter att du har klickat på ”Lägg "
+"till i bildspelet”."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s låter dig dela filer från din WordPress-webbplats och se hur många "
+"gånger varje fil laddas ner."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr "Dela filer från ditt mediebibliotek, en länk, %1$s, %2$s eller %3$s"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "Räkna varje nedladdning och se rapporter"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "Skydda filer med ett lösenord, inloggning eller villkor som måste godkännas"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "Sortera filer i kategorier och taggar"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "Visa filer med block och kortkoder"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+#, fuzzy
+msgid "Slide Link"
+msgstr "Glid in vänster"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "Sortera efter"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "Filgräns"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "Bevara radbrytningar"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "Inkludera filer utan bild"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "Filer utan bild visar sin bildtext på en tom bild."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "Fillängd för titel"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "Gäller taggen {title}."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"De aktuella alternativen genererar %d bild med en fil. Justera alternativen "
+"på flikarna Filfilter och Visningsinställningar för att ändra visningen."
+msgstr[1] ""
+"De aktuella alternativen genererar %d bilder med filer. Justera "
+"alternativen på flikarna Filfilter och Visningsinställningar för att ändra "
+"visningen."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr ""
+"Uppdatera sidan för att se hur många bilder med filer det här bildspelet "
+"genererar"
+
+#: modules/publishpress_cart/helper.php:282
 #, fuzzy
 msgid "Order Now"
-msgstr "Ordna efter"
+msgstr "Beställ nu"
 
 #: modules/publishpress_cart/slide.php:266
 #: modules/publishpress_cart/slide.php:734
 msgid "Insert Product Details"
 msgstr "Infoga produktuppgifter"
 
-#: modules/publishpress_cart/slide.php:268
-#, fuzzy
-msgid "Select Tag"
-msgstr "Välj bilder"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "Fortsätt"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "Ange namnet på ett anpassat fält eller en metanyckel att söka efter"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "Konfiguration för %s"
-
-#: modules/publishpress_cart/slide.php:275
-#, fuzzy
-msgid "Enable links"
-msgstr "Aktivera TinyMCE"
-
-#: modules/publishpress_cart/slide.php:276
-#, fuzzy
-msgid "Please enter a number"
-msgstr "Ange en giltig URL."
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "Visa alla kategorier"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "Anpassat antal kategorier"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "Ange det maximala antalet kategorier som ska visas"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 #, fuzzy
 msgid "Product Tags"
-msgstr "Produktkategorier"
-
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "Visa alla etiketter"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "Anpassat antal etiketter"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "Ange det maximala antalet etiketter som ska visas"
+msgstr "Produktetiketter"
 
 #: modules/publishpress_cart/slide.php:291
 #, fuzzy
 msgid "Content"
-msgstr "Fortsätt"
-
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "Visa standardlängd för ord"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "Anpassad ordlängd"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "Ange den maximala ordlängden som ska visas"
+msgstr "Innehåll"
 
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "Formaterat innehåll"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "Standardlängd för visning"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "Anpassad blocklängd (stycke, div osv.)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr "Ange den maximala blocklängden som ska visas (stycke, div osv.)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5814,46 +6292,10 @@ msgstr "Köpknapp för %s"
 msgid "Configuration for Buy Button"
 msgstr "Konfiguration för köpknappen"
 
-#: modules/publishpress_cart/slide.php:309
-#, fuzzy
-msgid "Background Color (default)"
-msgstr "Bakgrundsfärg bildspel"
-
-#: modules/publishpress_cart/slide.php:310
-#, fuzzy
-msgid "Text Color (default)"
-msgstr "Textfärg"
-
-#: modules/publishpress_cart/slide.php:311
-#, fuzzy
-msgid "Background Color (hover)"
-msgstr "Bakgrundsfärg"
-
-#: modules/publishpress_cart/slide.php:312
-#, fuzzy
-msgid "Text Color (hover)"
-msgstr "Textfärg"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s bilder"
-
-#: modules/publishpress_cart/slide.php:503
-#, fuzzy
-msgid "Caption Template"
-msgstr "Hastighet för bildtexter"
-
 #: modules/publishpress_cart/slide.php:507
 #, fuzzy
 msgid "Product Filters"
-msgstr "Produktkategorier"
-
-#: modules/publishpress_cart/slide.php:511
-#, fuzzy
-msgid "Display Settings"
-msgstr "Globala inställningar"
+msgstr "Produktfilter"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5879,7 +6321,7 @@ msgstr "Valfria produktfilter."
 #: modules/publishpress_cart/slide.php:645
 #, fuzzy
 msgid "Stock Status"
-msgstr "Snabbstart"
+msgstr "Lagerstatus"
 
 #: modules/publishpress_cart/slide.php:646
 msgid "Products that don't limit sales count as in stock."
@@ -5890,7 +6332,7 @@ msgstr ""
 #: modules/publishpress_cart/slide.php:664
 #, fuzzy
 msgid "Select an option"
-msgstr "Välj ett tema"
+msgstr "Välj ett alternativ"
 
 #: modules/publishpress_cart/slide.php:665
 msgid "In stock"
@@ -5904,28 +6346,28 @@ msgstr "Slut i lager"
 #: modules/publishpress_cart/slide.php:767
 #, fuzzy
 msgid "Product Title"
-msgstr "Produktdemo"
+msgstr "Produktrubrik"
 
 #: modules/publishpress_cart/slide.php:708
 #: modules/publishpress_cart/slide.php:765
 #, fuzzy
 msgid "Product ID"
-msgstr "Produktdemo"
+msgstr "Produkt-ID"
 
 #: modules/publishpress_cart/slide.php:709
 #, fuzzy
 msgid "Product Link"
-msgstr "Produktdemo"
+msgstr "Produktlänk"
 
 #: modules/publishpress_cart/slide.php:710
 #, fuzzy
 msgid "Product Date"
-msgstr "Produktdemo"
+msgstr "Produktdatum"
 
 #: modules/publishpress_cart/slide.php:711
 #, fuzzy
 msgid "Product Content"
-msgstr "Produktkategorier"
+msgstr "Produktinnehåll"
 
 #: modules/publishpress_cart/slide.php:712
 msgid "Product Content (with formatting)"
@@ -5934,15 +6376,15 @@ msgstr "Produktinnehåll (med formatering)"
 #: modules/publishpress_cart/slide.php:713
 #, fuzzy
 msgid "Product Image URL"
-msgstr "Inläggsbilder"
+msgstr "Produktbildens URL"
 
 #: modules/publishpress_cart/slide.php:717
 msgid "Payment Plans"
-msgstr "Betalningsplaner"
+msgstr "Betalningspaket"
 
 #: modules/publishpress_cart/slide.php:718
 msgid "Buy URL"
-msgstr "Köplänk"
+msgstr "Köp-URL"
 
 #: modules/publishpress_cart/slide.php:719
 #, fuzzy
@@ -5953,92 +6395,47 @@ msgstr "Uppe till vänster"
 msgid "Availability"
 msgstr "Tillgänglighet"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-#, fuzzy
-msgid "Custom Fields"
-msgstr "Eget tema"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "Publiceringsdatum"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "Författare"
-
 #: modules/publishpress_cart/slide.php:768
 #, fuzzy
 msgid "Product Slug"
-msgstr "Produktdemo"
-
-#: modules/publishpress_cart/slide.php:769
-#, fuzzy
-msgid "Modified Date"
-msgstr "Sortera efter ändrad datum"
+msgstr "Slug för produkt"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
-msgstr "Lagersaldo"
+msgstr "Lagerantal"
 
 #: modules/publishpress_cart/slide.php:842
 #, fuzzy
 msgid "Product Page"
-msgstr "Produktdemo"
-
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "Fallande"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "Stigande"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "tecken"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "Filtrera efter kategorier och taggar"
+msgstr "Produktsida"
 
 #: modules/publishpress_cart/slide.php:931
 #, fuzzy
 msgid "Filter by products"
-msgstr "Filtrera efter typ"
+msgstr "Filtrera efter produkt"
+
+#: modules/publishpress_cart/slide.php:1433
+#, fuzzy
+msgid "Not available"
+msgstr "Inte tillgängligt"
 
 #: modules/publishpress_cart/slide.php:1434
 #, fuzzy
-msgid "Not available"
-msgstr "SD (om tillgängligt)"
-
-#: modules/publishpress_cart/slide.php:1435
-#, fuzzy
 msgid "Available"
-msgstr "SD (om tillgängligt)"
+msgstr "Tillgängligt"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "Skapa bildspel med dina %s-produkter"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "Välj källprodukter:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr ""
-"Du kan fortsätta konfigurera din %s-bild efter att du har klickat på ”Lägg "
-"till i bildspelet”."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -6049,48 +6446,34 @@ msgstr ""
 "digitala produkter, onlinekurser, coachning, medlemskap, evenemang och "
 "tjänster."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "Ta emot betalningar med Stripe och PayPal"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr ""
 "Engångsbetalningar, delbetalningar, prenumerationer och kostnadsfria "
 "provperioder"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr ""
 "Försäljning med start- och slutdatum samt begränsningar av antalet "
 "försäljningar"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr "Kassasidor som använder ditt temas design, med ett block och kortkoder"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "Beställningar, kunder och rapporter i WordPress, utan månadsavgift"
-
-#: modules/publishpress_cart/tabs/display.php:10
-#, fuzzy
-msgid "Slide Link"
-msgstr "Glid in vänster"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "Ordna efter"
 
 #: modules/publishpress_cart/tabs/display.php:21
 #, fuzzy
 msgid "Product Limit"
-msgstr "Produktdemo"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "Bevara radbrytningar"
+msgstr "Produktbegränsning"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -6103,10 +6486,6 @@ msgstr "Produkter utan en utvald bild visar sin bildtext på en tom bild."
 #: modules/publishpress_cart/tabs/display.php:41
 msgid "Product Title Length"
 msgstr "Produktnamnets längd"
-
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "Gäller taggen {title}."
 
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
@@ -9014,6 +9393,7 @@ msgstr "Förbereder 1 bild..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "Odefinierat fel inträffade"
@@ -9241,6 +9621,50 @@ msgstr "Meddelande om gallerikonvertering stängt"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"Detta skapar ett nytt galleri från det sparade bildspelet. Bildspelet "
+"ändras inte."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "Konvertera till galleri"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(öppnas i en ny flik)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "Meddelandet om konvertering av nedladdningar öppnades"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "Meddelandet om konvertering av nedladdningar stängdes"
+
+#: admin/assets/dist/js/app.js:2, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider Downloads"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"Detta samlar bilderna och videorna från det sparade bildspelet i en zip-fil "
+"och skapar en ny filnedladdning för den. Bildrutor utan en fil, till "
+"exempel YouTube-videor, hoppas över. Bildspelet ändras inte."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "Konvertera till filnedladdning"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9574,10 +9998,6 @@ msgstr "Portfölj"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "Alt-text"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "Beskrivning"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10578,7 +10998,6 @@ msgid "Advanced Settings"
 msgstr "Avancerade inställningar"
 
 #: admin/assets/dist/js/app.js:2
-#, fuzzy
 msgid ""
 "Settings for Post Feed, WooCommerce, the legacy Theme Editor, caching, and "
 "the slide list."
@@ -11120,6 +11539,7 @@ msgstr "galleri"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11226,7 +11646,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "Recensera MetaSlider Slideshow &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 #, fuzzy
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
@@ -11240,7 +11660,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (Använd Alt eller ⌥ (Alternativ) + P tangenter)"

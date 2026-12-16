@@ -17,7 +17,6 @@ function openlab_get_hidden_plugins() {
 		'achievements/achievements.php',
 		'admin-commenters-comments-count/admin-commenters-comments-count.php', // #3483
 		'advanced-excerpt/advanced-excerpt.php', // #3623
-		'ajax-thumbnail-rebuild/ajax-thumbnail-rebuild.php',
 		'ambrosite-nextprevious-post-link-plus/ambrosite-post-link-plus.php',
 		'an-gradebook/GradeBook.php',
 		'ari-fancy-lightbox/ari-fancy-lightbox.php',
@@ -59,7 +58,6 @@ function openlab_get_hidden_plugins() {
 		'enable-jquery-migrate-helper/enable-jquery-migrate-helper.php',
 		'enhanced-tooltipglossary/enhanced-tooltipglossary.php', // #3301
 		'enigma/enigma.php',
-		'ewww-image-optimizer/ewww-image-optimizer.php',
 		'featured-content-gallery/content-gallery.php',
 		'fix-simplepie-errors/_fix-simplepie-errors.php',
 		'google-document-embedder/gviewer.php',
@@ -90,7 +88,6 @@ function openlab_get_hidden_plugins() {
 		'publication-checklist/plugin.php', // #3594
 		'query-monitor/query-monitor.php',
 		'quiz-maker/quiz-maker.php',
-		'rederly.php',
 		'redux-framework/redux-framework.php', // #3526
 		'setmore-plus/setmore-plus.php', // #3438
 		'share-this/sharethis.php', // #3438
@@ -158,11 +155,9 @@ function openlab_hide_plugins( $plugins ) {
 	if ( ! is_network_admin() ) {
 		$network_admin_only = array(
 			'achievements/loader.php',
-			'bp-groupblog/loader.php',
 			'buddypress-group-documents/index.php',
 			'bp-include-non-member-comments/bp-include-non-member-comments.php',
 			'bp-mpo-activity-filter/bp-mpo-activity-filter.php',
-			'bp-system-report/bp-system-report.php',
 			'buddypress/bp-loader.php',
 			'buddypress-docs/loader.php',
 			'buddypress-docs-in-group/loader.php',
@@ -179,9 +174,7 @@ function openlab_hide_plugins( $plugins ) {
 			'more-privacy-options/ds_wp3_private_blog.php',
 			'ol-portfolio/ol-portfolio.php',
 			'openlab-badges/openlab-badges.php',
-			'openlab-grade-comments/openlab-grade-comments.php',
 			'u-buddypress-forum-attachment/u-bp-forum-attachment.php',
-			'wds-buddypress-docs/loader.php',
 			'wds-citytech/wds-citytech.php',
 		);
 
@@ -199,9 +192,6 @@ function openlab_hide_plugins( $plugins ) {
 		'elementskit-lite/elementskit-lite.php' => [
 			8100, // bmi - http://redmine.citytech.cuny.edu/issues/3100
 		],
-		'fixed-toc/fixed-toc.php'         => array(
-			12249, // openlabguide - https://redmine.citytech.cuny.edu/issues/2562
-		),
 		'h5p/h5p.php'                     => array(
 			11188, // bio-oer - https://redmine.citytech.cuny.edu/issues/2088
 			11261, // openstax-bio - https://redmine.citytech.cuny.edu/issues/2088
@@ -308,6 +298,13 @@ function openlab_tablepress_stylesheet( $atts ) {
 }
 add_filter( 'tablepress_shortcode_table_default_shortcode_atts', 'openlab_tablepress_stylesheet' );
 
+/*
+ * Hide Enable Media Replace's Bulk Enhance page, its Media Library filter, and its notice.
+ *
+ * Its queue table and cron job are created only from that page.
+ */
+add_filter( 'emr/feature/bulk', '__return_false' );
+
 /** Jetpack **/
 
 /**
@@ -329,6 +326,13 @@ function openlab_jetpack_module_management( $modules ) {
 	return $modules;
 }
 add_filter( 'jetpack_get_available_modules', 'openlab_jetpack_module_management' );
+
+/*
+ * Keep Jetpack's abilities for AI agents unregistered.
+ *
+ * Jetpack Forms registers its abilities without this check.
+ */
+add_filter( 'jetpack_wp_abilities_enabled', '__return_false' );
 
 /**
  * Remove Jetpack adminbar hooks that cause styling and functionality conflicts

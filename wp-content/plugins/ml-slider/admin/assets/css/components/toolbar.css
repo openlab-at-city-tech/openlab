@@ -17,3 +17,50 @@
   		line-height: 1rem;
 	}
 }
+
+.ms-convert-menu {
+	position: relative;
+	height: 100%;
+}
+.ms-convert-menu-list {
+	position: absolute;
+	top: 100%;
+	inset-inline-start: 0;
+	z-index: 1000;
+	min-width: 12rem;
+	padding: 0.25rem 0;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.ms-convert-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	min-height: 44px;
+	padding: 0.5rem 1rem;
+	font-size: 14px;
+	line-height: 1.4;
+	color: #1d2327;
+	text-align: start;
+	white-space: nowrap;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	&:hover {
+		background: #f0f0f1;
+	}
+	&:focus-visible {
+		outline: none;
+		background: #f0f0f1;
+		box-shadow: inset 0 0 0 2px #2271b1;
+	}
+	svg {
+		flex-shrink: 0;
+		width: 20px;
+		height: 20px;
+		color: #50575e;
+	}
+}

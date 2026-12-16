@@ -258,6 +258,7 @@ class TRP_Woocommerce_Emails{
             }
         }
         self::$email_contexts[] = $context;
+        $this->reset_gettext_filter_caches();
         $index = count( self::$email_contexts ) - 1;
         self::$email_contexts[ $index ]['switched_locale'] = trp_switch_language( $language );
 
@@ -395,6 +396,7 @@ class TRP_Woocommerce_Emails{
             return $bool;
         }
         array_pop( self::$email_contexts );
+        $this->reset_gettext_filter_caches();
 
         foreach ( $context['filters'] as $filter ) {
             remove_filter( $filter[0], $filter[1], $filter[2] );
@@ -413,6 +415,18 @@ class TRP_Woocommerce_Emails{
 
         return false;
 
+    }
+
+    /**
+     * Gettext filter results memoized before an email context do not apply inside it, and the
+     * other way around (e.g. the wc-api rule skips gettext only outside emails).
+     */
+    private function reset_gettext_filter_caches() {
+        $gettext_manager = TRP_Translate_Press::get_trp_instance()->get_component( 'gettext_manager' );
+        $process_gettext = $gettext_manager ? $gettext_manager->get_gettext_component( 'process_gettext' ) : null;
+        if ( $process_gettext && method_exists( $process_gettext, 'reset_filter_result_caches' ) ) {
+            $process_gettext->reset_filter_result_caches();
+        }
     }
 
     /** Whether WooCommerce is currently building a localized email. */

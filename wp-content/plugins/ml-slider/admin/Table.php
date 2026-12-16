@@ -335,6 +335,7 @@ class MetaSlider_Admin_Table extends WP_List_table
             'livid' => __('Livid.com Video', 'ml-slider'),
             'local_video' => __('Local Video', 'ml-slider'),
             'ppcart' => 'PublishPress Cart',
+            'msdownloads' => 'MetaSlider Downloads',
             'external' => __('External Image', 'ml-slider'),
             'external_video' => __('External Video', 'ml-slider'),
             'youtube' => 'YouTube',
@@ -455,7 +456,7 @@ class MetaSlider_Admin_Table extends WP_List_table
 
     public function column_slideshow_theme($item)
     {
-        return $item['slideshow_theme'];
+        return esc_html($item['slideshow_theme']);
     }
 
     public function column_post_date($item)

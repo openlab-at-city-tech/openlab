@@ -1611,7 +1611,6 @@ class B2S_Tools {
             'user_prompt' => sanitize_textarea_field($prompt),
             'context_title' => sanitize_text_field($contextTitle),
             'context_text' => sanitize_textarea_field($contextText),
-            'model' => 'gemini-2.5-flash-image',
             'size' => $size,
             'style_id' => sanitize_key($artStyle),
             'outputs' => $validatedOutputs

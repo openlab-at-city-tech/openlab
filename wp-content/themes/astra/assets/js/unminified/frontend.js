@@ -73,7 +73,7 @@ var astraTriggerEvent = function astraTriggerEvent( el, typeArg ) {
 /**
  * Scroll to ID/Top with smooth scroll behavior.
  *
- * @since x.x.x
+ * @since 4.0.0
  *
  * @param {Event} e Event which is been fired.
  * @param {String} top offset from top.
@@ -90,7 +90,7 @@ astraSmoothScroll = function astraSmoothScroll( e, top ) {
 /**
  * Scroll to Top trigger visibility adjustments.
  *
- * @since x.x.x
+ * @since 4.0.0
  *
  * @param {Node} masthead Page header.
  * @param {Node} astScrollTop Scroll to Top selector.
@@ -1329,7 +1329,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	/**
 	 * Scroll to specific hash link.
 	 *
-	 * @since x.x.x
+	 * @since 4.0.0
 	 */
 	if ( astra.is_scroll_to_id ) {
 		// Calculate the offset top of an element, accounting for nested elements.
@@ -1464,7 +1464,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	/**
 	 * Scroll to top.
 	 *
-	 * @since x.x.x
+	 * @since 4.0.0
 	 */
 	if ( astra.is_scroll_to_top ) {
 		var masthead     = document.querySelector( '#page header' );
@@ -1497,7 +1497,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	 * To remove the blank space when the store notice gets dismissed.
 	 * To adjust the height of the store notice when hanged over top.
 	 *
-	 * @since x.x.x
+	 * @since 4.6.12
 	 */
 	window.addEventListener('DOMContentLoaded', (event) => {
 		const isHangOverTopNotice = document.querySelector('.ast-woocommerce-store-notice-hanged');

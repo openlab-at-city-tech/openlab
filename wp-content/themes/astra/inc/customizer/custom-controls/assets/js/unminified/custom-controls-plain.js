@@ -64,7 +64,7 @@
 		 *
 		 * Values match what PHP used to emit: `'Font Name', category`.
 		 *
-		 * @since x.x.x
+		 * @since 4.14.4
 		 * @return {String} optgroup HTML, or '' while the list has not loaded yet.
 		 */
 		_getGoogleFontOptions: function()
@@ -88,7 +88,7 @@
 		 * Full option list for a font family select: default + system fonts + hook output from PHP,
 		 * followed by the Google fonts built client-side.
 		 *
-		 * @since x.x.x
+		 * @since 4.14.4
 		 * @return {String}
 		 */
 		_fontOptionsHtml: function()
@@ -100,7 +100,7 @@
 		/**
 		 * Append the Google optgroup to font selects that were rendered before the font list loaded.
 		 *
-		 * @since x.x.x
+		 * @since 4.14.4
 		 */
 		_appendGoogleFontsToSelects: function()
 		{

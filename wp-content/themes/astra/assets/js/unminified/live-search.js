@@ -2,7 +2,7 @@
  * Astra's Live Search
  *
  * @package Astra
- * @since x.x.x
+ * @since 4.4.0
  */
 
 (function () {

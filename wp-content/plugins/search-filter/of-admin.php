@@ -33,6 +33,149 @@ function searchandfilter_menu_pages() {
 	add_menu_page( $page_title, $menu_title, $capability, $menu_slug, $function, $icon );
 }
 
+/*
+* The post types visitors can search
+*/
+
+add_action( 'admin_init', 'searchandfilter_save_post_types' );
+add_action( 'admin_notices', 'searchandfilter_post_types_notice' );
+
+/**
+ * Save the post types an admin ticked, or dismiss the post types notice.
+ *
+ * @since 1.2.19
+ */
+function searchandfilter_save_post_types() {
+	global $searchandfilterorg;
+	if ( ! $searchandfilterorg instanceof SearchAndFilter || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	if ( isset( $_POST['searchandfilter_post_types_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['searchandfilter_post_types_nonce'] ), 'searchandfilter_post_types' ) ) {
+		$ticked = isset( $_POST['searchandfilter_post_types'] ) && is_array( $_POST['searchandfilter_post_types'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['searchandfilter_post_types'] ) ) : array();
+		$searchandfilterorg->save_post_types_settings( $ticked );
+		wp_safe_redirect( admin_url( 'admin.php?page=searchandfilter-settings&searchandfilter_saved=1' ) );
+		exit;
+	}
+	if ( isset( $_GET['searchandfilter_dismiss'], $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'searchandfilter_dismiss' ) ) {
+		$searchandfilterorg->dismiss_post_types_notice();
+		wp_safe_redirect( remove_query_arg( array( 'searchandfilter_dismiss', '_wpnonce' ), wp_get_referer() ? wp_get_referer() : admin_url() ) );
+		exit;
+	}
+}
+
+/**
+ * Get a post type's label and name, for the list and the notice.
+ *
+ * @since 1.2.19
+ *
+ * @param string $post_type The post type name.
+ * @return string The label, with the name when it differs.
+ */
+function searchandfilter_post_type_label( $post_type ) {
+	$object = get_post_type_object( $post_type );
+	$label  = $object && isset( $object->labels->name ) && is_string( $object->labels->name ) && $object->labels->name !== '' ? $object->labels->name : $post_type;
+	return $label === $post_type ? $post_type : $label . ' (' . $post_type . ')';
+}
+
+/**
+ * Tell admins when a search form names a post type that visitors can't search yet.
+ *
+ * @since 1.2.19
+ */
+function searchandfilter_post_types_notice() {
+	global $searchandfilterorg;
+	if ( ! $searchandfilterorg instanceof SearchAndFilter || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	// The list itself shows them.
+	if ( isset( $_GET['page'] ) && 'searchandfilter-settings' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only compares the page.
+		return;
+	}
+	$post_types = $searchandfilterorg->get_notice_post_types();
+	if ( empty( $post_types ) ) {
+		return;
+	}
+	$labels  = implode( ', ', array_map( 'searchandfilter_post_type_label', $post_types ) );
+	$message = sprintf(
+		/* translators: %s: A list of post type names. */
+		_n( 'Search & Filter: a search form uses the post type %s, which isn\'t included in searches yet.', 'Search & Filter: a search form uses the post types %s, which aren\'t included in searches yet.', count( $post_types ), 'search-filter' ),
+		$labels
+	);
+	echo '<div class="notice notice-info"><p>' . esc_html( $message ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=searchandfilter-settings#searchandfilter-post-types' ) ) . '">' . esc_html__( 'Review', 'search-filter' ) . '</a> | <a href="' . esc_url( wp_nonce_url( add_query_arg( 'searchandfilter_dismiss', '1' ), 'searchandfilter_dismiss' ) ) . '">' . esc_html__( 'Dismiss', 'search-filter' ) . '</a></p></div>';
+}
+
+/**
+ * Get a link to the Widgets screen, for a user who can open it.
+ *
+ * @since 1.2.19
+ *
+ * @return string The escaped HTML, or an empty string.
+ */
+function searchandfilter_widgets_link() {
+	if ( ! current_theme_supports( 'widgets' ) || ! current_user_can( 'edit_theme_options' ) ) {
+		return '';
+	}
+	return ' <a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">' . esc_html__( 'Open Widgets', 'search-filter' ) . '</a>';
+}
+
+/**
+ * Show the list of post types visitors can search.
+ *
+ * @since 1.2.19
+ */
+function searchandfilter_post_types_section() {
+	global $searchandfilterorg;
+	if ( ! $searchandfilterorg instanceof SearchAndFilter ) {
+		return;
+	}
+	$hidden     = $searchandfilterorg->get_hidden_post_types();
+	$searchable = $searchandfilterorg->get_searchable_hidden_post_types();
+	$seen       = $searchandfilterorg->get_seen_post_types();
+	$post_types = array();
+	foreach ( get_post_types( array(), 'objects' ) as $post_type_object ) {
+		// WordPress's own hidden post types, such as revisions and patterns, are never searchable.
+		if ( in_array( $post_type_object->name, $hidden, true ) || $post_type_object->public || $post_type_object->publicly_queryable || ! $post_type_object->exclude_from_search ) {
+			$post_types[] = $post_type_object->name;
+		}
+	}
+	sort( $post_types );
+
+	echo '<h3 id="searchandfilter-post-types">' . esc_html__( 'Post types in searches', 'search-filter' ) . '</h3>';
+	if ( isset( $_GET['searchandfilter_saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only shows a message.
+		echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Post types saved.', 'search-filter' ) . '</p></div>';
+	}
+	echo '<div class="of-caption">' . esc_html__( 'Search forms can search the ticked post types. Public post types are always included. Tick another post type only if you want visitors to find its posts.', 'search-filter' ) . '</div>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin.php?page=searchandfilter-settings' ) ) . '">';
+	wp_nonce_field( 'searchandfilter_post_types', 'searchandfilter_post_types_nonce' );
+	echo '<table class="widefat striped" style="max-width:900px;margin:1em 0"><thead><tr><th style="width:2em"></th><th>' . esc_html__( 'Post type', 'search-filter' ) . '</th><th>' . esc_html__( 'Notes', 'search-filter' ) . '</th></tr></thead><tbody>';
+	foreach ( $post_types as $post_type ) {
+		$is_hidden = in_array( $post_type, $hidden, true );
+		$note      = '';
+		if ( ! $is_hidden ) {
+			$note = esc_html__( 'Public', 'search-filter' );
+		} elseif ( isset( $seen['learned'][ $post_type ] ) && in_array( $post_type, $searchable, true ) ) {
+			$note = esc_html__( 'Included automatically: a search form already used it.', 'search-filter' );
+			if ( isset( $seen['learned'][ $post_type ]['place'] ) && 'widget' === $seen['learned'][ $post_type ]['place'] ) {
+				$note = esc_html__( 'Included automatically: a search form in a widget already used it.', 'search-filter' ) . searchandfilter_widgets_link();
+			} elseif ( ! empty( $seen['learned'][ $post_type ]['url'] ) ) {
+				$note .= ' <a href="' . esc_url( $seen['learned'][ $post_type ]['url'] ) . '">' . esc_html__( 'First seen here', 'search-filter' ) . '</a>';
+			}
+		} elseif ( isset( $seen['requested'][ $post_type ] ) ) {
+			$note = isset( $seen['requested'][ $post_type ]['source'] ) && 'link' === $seen['requested'][ $post_type ]['source'] ? esc_html__( 'A search link names this post type.', 'search-filter' ) : esc_html__( 'A search form names this post type.', 'search-filter' );
+			if ( isset( $seen['requested'][ $post_type ]['place'] ) && 'widget' === $seen['requested'][ $post_type ]['place'] ) {
+				$note = esc_html__( 'A search form in a widget names this post type.', 'search-filter' ) . searchandfilter_widgets_link();
+			} elseif ( ! empty( $seen['requested'][ $post_type ]['url'] ) ) {
+				$note .= ' <a href="' . esc_url( $seen['requested'][ $post_type ]['url'] ) . '">' . esc_html__( 'Seen here', 'search-filter' ) . '</a>';
+			}
+		}
+		echo '<tr><td><input type="checkbox" name="searchandfilter_post_types[]" id="searchandfilter-post-type-' . esc_attr( $post_type ) . '" value="' . esc_attr( $post_type ) . '"' . checked( ! $is_hidden || in_array( $post_type, $searchable, true ), true, false ) . disabled( ! $is_hidden, true, false ) . ' /></td>';
+		echo '<td><label for="searchandfilter-post-type-' . esc_attr( $post_type ) . '">' . esc_html( searchandfilter_post_type_label( $post_type ) ) . '</label></td><td>' . $note . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+	}
+	echo '</tbody></table>';
+	submit_button( __( 'Save post types', 'search-filter' ), 'primary', 'submit', false );
+	echo '</form>';
+}
+
 function searchandfilter_settings() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( 'You do not have sufficient permissions to access this page.' );
@@ -51,6 +194,7 @@ function searchandfilter_settings() {
 		<?php
 		echo '<div class="wrap"><div id="icon-plugins" class="icon32"></div>';
 		echo '<h2>Search &amp; Filter</h2>';
+		searchandfilter_post_types_section();
 		echo '<h3>About</h3>';
 		echo '<div class="of-caption">
                 Search &amp; Filter is a simple search and filtering plugin for WordPress brought to you by <a href="https://codeamp.com" target="_blank">Code Amp</a> (formerly known as Designs &amp; Code).<br /><br />

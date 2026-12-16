@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-26 05:01+0000\n"
+"PO-Revision-Date: 2026-12-04 08:25+0000\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -640,3 +640,338 @@ msgstr "MapPress hat %d mit WP Go Maps erstellte Karte(n) gefunden.  Importiere 
 #: mappress.php
 msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
 msgstr "Besucher können diese Karte nicht sehen, weil sie an einen nicht öffentlichen Beitrag angehängt ist: %s.  Mache den Beitrag öffentlich oder trenne die Karte vom Beitrag."
+
+#: pro/mappress_user_location.php
+msgid "A new location was submitted and is waiting for approval."
+msgstr "Ein neuer Standort wurde eingereicht und wartet auf Freigabe."
+
+#: pro/mappress_user_location.php
+msgid "A new location was submitted and published."
+msgstr "Ein neuer Standort wurde eingereicht und veröffentlicht."
+
+#: pro/mappress_user_location.php
+msgid "Add User Location"
+msgstr "Benutzerstandort hinzufügen"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Application password"
+msgstr "Anwendungspasswort"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Copy Maps from Another Site"
+msgstr "Karten von einer anderen Website kopieren"
+
+#: pro/mappress_copy.php
+msgid "Copy all maps from another WordPress site that runs MapPress 2.98.3 or later.  Move the posts and pages first (Tools > Export and Import), so that each map can be attached to its post."
+msgstr "Kopiere alle Karten von einer anderen WordPress-Website, auf der MapPress 2.98.3 oder neuer läuft.  Übertrage zuerst die Beiträge und Seiten (Werkzeuge > Daten exportieren und Daten importieren), damit jede Karte ihrem Beitrag zugeordnet werden kann."
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Copy maps"
+msgstr "Karten kopieren"
+
+#: pro/mappress_copy.php
+msgid "Could not connect to the other site: %s"
+msgstr "Verbindung zur anderen Website fehlgeschlagen: %s"
+
+#: mappress.php
+msgid "Create maps and locations in bulk from a CSV file or a Google Sheet."
+msgstr "Erstelle Karten und Standorte in großer Zahl aus einer CSV-Datei oder einem Google Sheet."
+
+#: pro/mappress_copy.php
+msgid "Create one on the other site under Users > Profile > Application Passwords.  WordPress offers them only on sites that use https.  It is used once and is not saved."
+msgstr "Erstelle eines auf der anderen Website unter Benutzer > Profil > Anwendungspasswörter.  WordPress bietet sie nur auf Websites mit https an.  Es wird einmal verwendet und nicht gespeichert."
+
+#: pro/mappress_user_location.php
+msgid "Date"
+msgstr "Datum"
+
+#: pro/mappress_user_location.php
+msgid "Edit User Location"
+msgstr "Benutzerstandort bearbeiten"
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Email"
+msgstr "E-Mail"
+
+#: mappress.php
+msgid "Import from a File or Google Sheets"
+msgstr "Aus einer Datei oder Google Sheets importieren"
+
+#: mappress_settings.php
+msgid "Leaflet will be retired soon.  If something does not look right you can switch back for now - and please %s."
+msgstr "Leaflet wird bald eingestellt.  Wenn etwas nicht richtig aussieht, kannst du vorerst zurückwechseln – und bitte %s."
+
+#: mappress_settings.php
+msgid "Leaflet, and Mapbox maps drawn with Leaflet, will be retired soon."
+msgstr "Leaflet und mit Leaflet gezeichnete Mapbox-Karten werden bald eingestellt."
+
+#: pro/mappress_user_location.php
+msgid "Location Categories"
+msgstr "Standortkategorien"
+
+#: pro/mappress_user_location.php
+msgid "Location Category"
+msgstr "Standortkategorie"
+
+#: pro/mappress_user_location.php
+msgid "Locations you added to the map"
+msgstr "Standorte, die du zur Karte hinzugefügt hast"
+
+#: mappress_settings.php
+msgid "MapLibre GL is replacing Leaflet, which will be retired soon."
+msgstr "MapLibre GL ersetzt Leaflet, das bald eingestellt wird."
+
+#: mappress_settings.php
+msgid "MapPress can now draw your Mapbox maps with Mapbox GL, with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers, map styles and settings stay as they are, your Mapbox access token is used as before, and you can switch back at any time in the MapPress settings."
+msgstr "MapPress kann deine Mapbox-Karten jetzt mit Mapbox GL zeichnen, mit stufenlosem Zoom und Karten, die in jeder Zoomstufe scharf bleiben.  Deine Karten, Marker, Kartenstile und Einstellungen bleiben, wie sie sind, dein Mapbox-Zugriffstoken wird wie bisher verwendet, und du kannst in den MapPress-Einstellungen jederzeit zurückwechseln."
+
+#: mappress_settings.php
+msgid "MapPress is now using %s.  You can change this at any time in the MapPress settings, under Mapping API."
+msgstr "MapPress verwendet jetzt %s.  Du kannst das jederzeit in den MapPress-Einstellungen unter Karten-API ändern."
+
+#: mappress_settings.php
+msgid "MapPress is using Leaflet again.  Leaflet will be retired soon; you can change the engine at any time in the MapPress settings, under Mapping API."
+msgstr "MapPress verwendet wieder Leaflet.  Leaflet wird bald eingestellt; du kannst die Engine jederzeit in den MapPress-Einstellungen unter Karten-API ändern."
+
+#: mappress_settings.php
+msgid "MapPress now includes MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings stay as they are, no API key is needed, and you can switch back at any time in the MapPress settings."
+msgstr "MapPress enthält jetzt MapLibre GL, eine neuere Art, Karten zu zeichnen, mit stufenlosem Zoom und Karten, die in jeder Zoomstufe scharf bleiben.  Deine Karten, Marker und Einstellungen bleiben, wie sie sind, es wird kein API-Schlüssel benötigt, und du kannst in den MapPress-Einstellungen jederzeit zurückwechseln."
+
+#: pro/mappress_user_location.php
+msgid "MapPress user locations"
+msgstr "MapPress-Benutzerstandorte"
+
+#: mappress_settings.php
+msgid "Mapbox counts usage for Mapbox GL by map loads instead of by map tiles, so please check the usage in your Mapbox account after switching."
+msgstr "Mapbox rechnet die Nutzung bei Mapbox GL nach Kartenaufrufen statt nach Kartenkacheln ab; prüfe deshalb nach dem Wechsel die Nutzung in deinem Mapbox-Konto."
+
+#: pro/mappress_copy.php
+msgid "Maps copied: %1$d, updated: %2$d.  Attached to a post or user: %3$d, not attached: %4$d."
+msgstr "Kopierte Karten: %1$d, aktualisiert: %2$d.  Einem Beitrag oder Benutzer zugeordnet: %3$d, nicht zugeordnet: %4$d."
+
+#: mappress.php
+msgid "Moving to a new site?  Copy all your maps from another WordPress site that runs MapPress, and attach each one to its post."
+msgstr "Du ziehst auf eine neue Website um?  Kopiere alle deine Karten von einer anderen WordPress-Website mit MapPress und ordne jede ihrem Beitrag zu."
+
+#: pro/mappress_copy.php
+msgid "New ID"
+msgstr "Neue ID"
+
+#: pro/mappress_user_location.php
+msgid "No locations found"
+msgstr "Keine Standorte gefunden"
+
+#: pro/mappress_copy.php
+msgid "Old ID"
+msgstr "Alte ID"
+
+#: mappress_settings.php
+msgid "Or switch to MapLibre GL, which is free and needs no access token.  It uses OpenFreeMap maps, so maps that use a Mapbox style, including satellite and custom styles, will show the default OpenFreeMap style."
+msgstr "Oder wechsle zu MapLibre GL, das kostenlos ist und kein Zugriffstoken benötigt.  Es verwendet OpenFreeMap-Karten; Karten mit einem Mapbox-Stil, einschließlich Satelliten- und individueller Stile, zeigen dann den Standardstil von OpenFreeMap."
+
+#: pro/mappress_user_location.php
+msgid "Please choose a JPG, PNG, GIF or WebP image."
+msgstr "Bitte wähle ein JPG-, PNG-, GIF- oder WebP-Bild."
+
+#: pro/mappress_user_location.php
+msgid "Please choose a place on the map."
+msgstr "Bitte wähle einen Ort auf der Karte."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Please enter a title."
+msgstr "Bitte gib einen Titel ein."
+
+#: pro/mappress_user_location.php
+msgid "Please enter a valid email address."
+msgstr "Bitte gib eine gültige E-Mail-Adresse ein."
+
+#: pro/mappress_copy.php
+msgid "Please enter the site address, the username and the application password."
+msgstr "Bitte gib die Website-Adresse, den Benutzernamen und das Anwendungspasswort ein."
+
+#: pro/mappress_user_location.php
+msgid "Please log in to add a location."
+msgstr "Bitte melde dich an, um einen Standort hinzuzufügen."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Please tick the consent box."
+msgstr "Bitte setze das Häkchen bei der Einwilligung."
+
+#: pro/mappress_user_location.php
+msgid "Review it here:"
+msgstr "Hier prüfen:"
+
+#: pro/mappress_user_location.php
+msgid "Search User Locations"
+msgstr "Benutzerstandorte durchsuchen"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Site address"
+msgstr "Website-Adresse"
+
+#: pro/mappress_copy.php
+msgid "Skipped: %d."
+msgstr "Übersprungen: %d."
+
+#: mappress.php
+msgid "Standard Dark"
+msgstr "Standard Dunkel"
+
+#: mappress.php
+msgid "Standard Light"
+msgstr "Standard Hell"
+
+#: mappress.php
+msgid "Standard Muted"
+msgstr "Standard Gedämpft"
+
+#: mappress.php
+msgid "Standard Satellite"
+msgstr "Standard Satellit"
+
+#: pro/mappress_user_location.php
+msgid "Submissions are closed."
+msgstr "Einreichungen sind geschlossen."
+
+#: pro/mappress_user_location.php
+msgid "Submitted by"
+msgstr "Eingereicht von"
+
+#: mappress_settings.php
+msgid "Switch back to Leaflet"
+msgstr "Zurück zu Leaflet wechseln"
+
+#: mappress_settings.php
+msgid "Switch to MapLibre GL"
+msgstr "Zu MapLibre GL wechseln"
+
+#: mappress_settings.php
+msgid "Switch to Mapbox GL"
+msgstr "Zu Mapbox GL wechseln"
+
+#: mappress_settings.php
+msgid "Switch your maps to MapLibre GL"
+msgstr "Stelle deine Karten auf MapLibre GL um"
+
+#: mappress_settings.php
+msgid "Switch your maps to Mapbox GL"
+msgstr "Stelle deine Karten auf Mapbox GL um"
+
+#: pro/mappress_copy.php
+msgid "That is the address of this site."
+msgstr "Das ist die Adresse dieser Website."
+
+#: pro/mappress_copy.php
+msgid "That user is not allowed to edit maps on the other site."
+msgstr "Dieser Benutzer darf auf der anderen Website keine Karten bearbeiten."
+
+#: pro/mappress_user_location.php
+msgid "The email address was removed from the locations this person added. The locations themselves were kept."
+msgstr "Die E-Mail-Adresse wurde aus den Standorten entfernt, die diese Person hinzugefügt hat. Die Standorte selbst wurden behalten."
+
+#: pro/mappress_user_location.php
+msgid "The form has expired. Please reload the page and try again."
+msgstr "Das Formular ist abgelaufen. Bitte lade die Seite neu und versuche es noch einmal."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "The image is too large. The limit is %d MB."
+msgstr "Das Bild ist zu groß. Die Grenze liegt bei %d MB."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "The location could not be saved. Please try again."
+msgstr "Der Standort konnte nicht gespeichert werden. Bitte versuche es noch einmal."
+
+#: pro/mappress_copy.php
+msgid "The other site did not accept the username and application password."
+msgstr "Die andere Website hat den Benutzernamen und das Anwendungspasswort nicht akzeptiert."
+
+#: pro/mappress_copy.php
+msgid "The other site did not answer as expected (code %s)."
+msgstr "Die andere Website hat nicht wie erwartet geantwortet (Code %s)."
+
+#: pro/mappress_copy.php
+msgid "The other site must run MapPress 2.98.3 or later."
+msgstr "Auf der anderen Website muss MapPress 2.98.3 oder neuer laufen."
+
+#: pro/mappress_copy.php
+msgid "This site already had maps, so the copied maps have new IDs.  Shortcodes and blocks that use the old IDs must be changed:"
+msgstr "Diese Website hatte bereits Karten, deshalb haben die kopierten Karten neue IDs.  Shortcodes und Blöcke mit den alten IDs müssen geändert werden:"
+
+#: mappress_settings.php
+msgid "This update switched MapPress from Leaflet to MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings are unchanged, and no API key is needed."
+msgstr "Dieses Update hat MapPress von Leaflet auf MapLibre GL umgestellt, eine neuere Art, Karten zu zeichnen, mit stufenlosem Zoom und Karten, die in jeder Zoomstufe scharf bleiben.  Deine Karten, Marker und Einstellungen sind unverändert, und es wird kein API-Schlüssel benötigt."
+
+#: pro/mappress_user_location.php
+msgid "Too many submissions. Please try again later."
+msgstr "Zu viele Einreichungen. Bitte versuche es später noch einmal."
+
+#: pro/mappress_user_location.php
+msgid "User"
+msgstr "Benutzer"
+
+#: pro/mappress_user_location.php
+msgid "User Location"
+msgstr "Benutzerstandort"
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "User Locations"
+msgstr "Benutzerstandorte"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Username"
+msgstr "Benutzername"
+
+#: pro/mappress_user_location.php
+msgid "Visitor (not logged in)"
+msgstr "Besucher (nicht angemeldet)"
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Website"
+msgstr "Website"
+
+#: pro/mappress_user_location.php
+msgid "Your location \"%1$s\" is now on the map at %2$s."
+msgstr "Dein Standort „%1$s“ ist jetzt auf der Karte unter %2$s."
+
+#: mappress_settings.php
+msgid "Your maps now use MapLibre GL"
+msgstr "Deine Karten verwenden jetzt MapLibre GL"
+
+#: pro/mappress_user_location.php
+msgid "[%s] New location submitted: %s"
+msgstr "[%s] Neuer Standort eingereicht: %s"
+
+#: pro/mappress_user_location.php
+msgid "[%s] Your location was approved"
+msgstr "[%s] Dein Standort wurde freigegeben"
+
+#: mappress_settings.php
+msgid "tell us what went wrong"
+msgstr "sag uns, was nicht funktioniert hat"
+
+#: pro/mappress_copy.php
+msgid "Photos and custom icons are not copied."
+msgstr "Fotos und individuelle Icons werden nicht kopiert."
+
+#: pro/mappress_copy.php
+msgid "The site address must start with https://"
+msgstr "Die Website-Adresse muss mit https:// beginnen"

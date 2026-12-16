@@ -10,14 +10,18 @@ jQuery(document).ready(function($){
         }
 
         $.each(clean_slideshow_ids, function(index, item) {
-            var slideshow_id = this.split('-');
-            var id = slideshow_id[2];
-            if (typeof id == 'undefined') {
+            // Page content can set any id, so only accept real slideshow ids and never build HTML from them
+            var match = /^metaslider-id-(\d+)$/.exec(item);
+            if (!match) {
                 return true;
             }
-            var title = $('<div>').text($('#' + item).attr('aria-label')).html();
-            var html = '<li id="wp-admin-bar-all-slideshows-list" class="ms_admin_menu_item"><a class="ab-item" href="' +  ms_clean_base_url(wpData.baseUrl)  + '/wp-admin/admin.php?page=metaslider&id=' + id + '" target="_blank">Edit ' + title + '</a></li>';
-            $('#wp-admin-bar-ms-main-menu-default').append(html);
+            var id = match[1];
+            var link = $('<a class="ab-item" target="_blank"></a>')
+                .attr('href', ms_clean_base_url(wpData.baseUrl) + '/wp-admin/admin.php?page=metaslider&id=' + id)
+                .text('Edit ' + ($(document.getElementById(item)).attr('aria-label') || ''));
+            $('<li id="wp-admin-bar-all-slideshows-list" class="ms_admin_menu_item"></li>')
+                .append(link)
+                .appendTo('#wp-admin-bar-ms-main-menu-default');
         });
     }
 

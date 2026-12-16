@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-26 05:01+0000\n"
+"PO-Revision-Date: 2026-12-04 08:25+0000\n"
 "Language: cs_CZ\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -640,3 +640,338 @@ msgstr "MapPress našel mapy vytvořené ve WP Go Maps (počet: %d).  Importujte
 #: mappress.php
 msgid "Visitors cannot see this map because it is attached to a post that is not public: %s.  Make the post public, or detach the map from it."
 msgstr "Návštěvníci tuto mapu nevidí, protože je připojena k příspěvku, který není veřejný: %s.  Zveřejněte příspěvek, nebo od něj mapu odpojte."
+
+#: pro/mappress_user_location.php
+msgid "A new location was submitted and is waiting for approval."
+msgstr "Bylo odesláno nové místo a čeká na schválení."
+
+#: pro/mappress_user_location.php
+msgid "A new location was submitted and published."
+msgstr "Bylo odesláno a zveřejněno nové místo."
+
+#: pro/mappress_user_location.php
+msgid "Add User Location"
+msgstr "Přidat místo uživatele"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Application password"
+msgstr "Heslo aplikace"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Copy Maps from Another Site"
+msgstr "Kopírovat mapy z jiného webu"
+
+#: pro/mappress_copy.php
+msgid "Copy all maps from another WordPress site that runs MapPress 2.98.3 or later.  Move the posts and pages first (Tools > Export and Import), so that each map can be attached to its post."
+msgstr "Zkopírujte všechny mapy z jiného webu WordPress, na kterém běží MapPress 2.98.3 nebo novější.  Nejdřív přeneste příspěvky a stránky (Nástroje > Export a Import), aby bylo možné každou mapu připojit k jejímu příspěvku."
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Copy maps"
+msgstr "Kopírovat mapy"
+
+#: pro/mappress_copy.php
+msgid "Could not connect to the other site: %s"
+msgstr "Nepodařilo se připojit k druhému webu: %s"
+
+#: mappress.php
+msgid "Create maps and locations in bulk from a CSV file or a Google Sheet."
+msgstr "Vytvářejte mapy a místa hromadně ze souboru CSV nebo z tabulky Google Sheets."
+
+#: pro/mappress_copy.php
+msgid "Create one on the other site under Users > Profile > Application Passwords.  WordPress offers them only on sites that use https.  It is used once and is not saved."
+msgstr "Vytvořte ho na druhém webu v nabídce Uživatelé > Profil > Hesla aplikací.  WordPress je nabízí jen na webech, které používají https.  Použije se jednou a neukládá se."
+
+#: pro/mappress_user_location.php
+msgid "Date"
+msgstr "Datum"
+
+#: pro/mappress_user_location.php
+msgid "Edit User Location"
+msgstr "Upravit místo uživatele"
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Email"
+msgstr "E-mail"
+
+#: mappress.php
+msgid "Import from a File or Google Sheets"
+msgstr "Import ze souboru nebo z Google Sheets"
+
+#: mappress_settings.php
+msgid "Leaflet will be retired soon.  If something does not look right you can switch back for now - and please %s."
+msgstr "Leaflet bude brzy vyřazen.  Pokud něco nevypadá správně, můžete se zatím přepnout zpět – a prosím %s."
+
+#: mappress_settings.php
+msgid "Leaflet, and Mapbox maps drawn with Leaflet, will be retired soon."
+msgstr "Leaflet a mapy Mapbox vykreslované pomocí Leafletu budou brzy vyřazeny."
+
+#: pro/mappress_user_location.php
+msgid "Location Categories"
+msgstr "Kategorie míst"
+
+#: pro/mappress_user_location.php
+msgid "Location Category"
+msgstr "Kategorie místa"
+
+#: pro/mappress_user_location.php
+msgid "Locations you added to the map"
+msgstr "Místa, která jste přidali na mapu"
+
+#: mappress_settings.php
+msgid "MapLibre GL is replacing Leaflet, which will be retired soon."
+msgstr "MapLibre GL nahrazuje Leaflet, který bude brzy vyřazen."
+
+#: mappress_settings.php
+msgid "MapPress can now draw your Mapbox maps with Mapbox GL, with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers, map styles and settings stay as they are, your Mapbox access token is used as before, and you can switch back at any time in the MapPress settings."
+msgstr "MapPress nyní umí vykreslovat vaše mapy Mapbox pomocí Mapbox GL, s plynulým přibližováním a mapami, které zůstávají ostré při každém přiblížení.  Vaše mapy, značky, styly map a nastavení zůstávají beze změny, přístupový token Mapbox se používá jako dosud a v nastavení MapPress se můžete kdykoli přepnout zpět."
+
+#: mappress_settings.php
+msgid "MapPress is now using %s.  You can change this at any time in the MapPress settings, under Mapping API."
+msgstr "MapPress nyní používá %s.  Můžete to kdykoli změnit v nastavení MapPress v části Mapové API."
+
+#: mappress_settings.php
+msgid "MapPress is using Leaflet again.  Leaflet will be retired soon; you can change the engine at any time in the MapPress settings, under Mapping API."
+msgstr "MapPress opět používá Leaflet.  Leaflet bude brzy vyřazen; engine můžete kdykoli změnit v nastavení MapPress v části Mapové API."
+
+#: mappress_settings.php
+msgid "MapPress now includes MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings stay as they are, no API key is needed, and you can switch back at any time in the MapPress settings."
+msgstr "MapPress nyní obsahuje MapLibre GL, novější způsob vykreslování map s plynulým přibližováním a mapami, které zůstávají ostré při každém přiblížení.  Vaše mapy, značky a nastavení zůstávají beze změny, není potřeba žádný klíč API a v nastavení MapPress se můžete kdykoli přepnout zpět."
+
+#: pro/mappress_user_location.php
+msgid "MapPress user locations"
+msgstr "Místa uživatelů MapPress"
+
+#: mappress_settings.php
+msgid "Mapbox counts usage for Mapbox GL by map loads instead of by map tiles, so please check the usage in your Mapbox account after switching."
+msgstr "Mapbox počítá využití Mapbox GL podle načtení mapy místo podle mapových dlaždic, proto po přepnutí zkontrolujte využití ve svém účtu Mapbox."
+
+#: pro/mappress_copy.php
+msgid "Maps copied: %1$d, updated: %2$d.  Attached to a post or user: %3$d, not attached: %4$d."
+msgstr "Zkopírované mapy: %1$d, aktualizované: %2$d.  Připojené k příspěvku nebo uživateli: %3$d, nepřipojené: %4$d."
+
+#: mappress.php
+msgid "Moving to a new site?  Copy all your maps from another WordPress site that runs MapPress, and attach each one to its post."
+msgstr "Stěhujete se na nový web?  Zkopírujte všechny své mapy z jiného webu WordPress s MapPress a každou připojte k jejímu příspěvku."
+
+#: pro/mappress_copy.php
+msgid "New ID"
+msgstr "Nové ID"
+
+#: pro/mappress_user_location.php
+msgid "No locations found"
+msgstr "Nebyla nalezena žádná místa"
+
+#: pro/mappress_copy.php
+msgid "Old ID"
+msgstr "Staré ID"
+
+#: mappress_settings.php
+msgid "Or switch to MapLibre GL, which is free and needs no access token.  It uses OpenFreeMap maps, so maps that use a Mapbox style, including satellite and custom styles, will show the default OpenFreeMap style."
+msgstr "Nebo přepněte na MapLibre GL, který je zdarma a nepotřebuje přístupový token.  Používá mapy OpenFreeMap, takže mapy se stylem Mapbox, včetně satelitních a vlastních stylů, zobrazí výchozí styl OpenFreeMap."
+
+#: pro/mappress_user_location.php
+msgid "Please choose a JPG, PNG, GIF or WebP image."
+msgstr "Vyberte prosím obrázek JPG, PNG, GIF nebo WebP."
+
+#: pro/mappress_user_location.php
+msgid "Please choose a place on the map."
+msgstr "Vyberte prosím místo na mapě."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Please enter a title."
+msgstr "Zadejte prosím název."
+
+#: pro/mappress_user_location.php
+msgid "Please enter a valid email address."
+msgstr "Zadejte prosím platnou e-mailovou adresu."
+
+#: pro/mappress_copy.php
+msgid "Please enter the site address, the username and the application password."
+msgstr "Zadejte prosím adresu webu, uživatelské jméno a heslo aplikace."
+
+#: pro/mappress_user_location.php
+msgid "Please log in to add a location."
+msgstr "Pro přidání místa se prosím přihlaste."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Please tick the consent box."
+msgstr "Zaškrtněte prosím políčko souhlasu."
+
+#: pro/mappress_user_location.php
+msgid "Review it here:"
+msgstr "Zkontrolujte ho zde:"
+
+#: pro/mappress_user_location.php
+msgid "Search User Locations"
+msgstr "Hledat místa uživatelů"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Site address"
+msgstr "Adresa webu"
+
+#: pro/mappress_copy.php
+msgid "Skipped: %d."
+msgstr "Přeskočeno: %d."
+
+#: mappress.php
+msgid "Standard Dark"
+msgstr "Standard tmavý"
+
+#: mappress.php
+msgid "Standard Light"
+msgstr "Standard světlý"
+
+#: mappress.php
+msgid "Standard Muted"
+msgstr "Standard tlumený"
+
+#: mappress.php
+msgid "Standard Satellite"
+msgstr "Standard satelitní"
+
+#: pro/mappress_user_location.php
+msgid "Submissions are closed."
+msgstr "Odesílání je uzavřeno."
+
+#: pro/mappress_user_location.php
+msgid "Submitted by"
+msgstr "Odeslal"
+
+#: mappress_settings.php
+msgid "Switch back to Leaflet"
+msgstr "Přepnout zpět na Leaflet"
+
+#: mappress_settings.php
+msgid "Switch to MapLibre GL"
+msgstr "Přepnout na MapLibre GL"
+
+#: mappress_settings.php
+msgid "Switch to Mapbox GL"
+msgstr "Přepnout na Mapbox GL"
+
+#: mappress_settings.php
+msgid "Switch your maps to MapLibre GL"
+msgstr "Přepněte své mapy na MapLibre GL"
+
+#: mappress_settings.php
+msgid "Switch your maps to Mapbox GL"
+msgstr "Přepněte své mapy na Mapbox GL"
+
+#: pro/mappress_copy.php
+msgid "That is the address of this site."
+msgstr "To je adresa tohoto webu."
+
+#: pro/mappress_copy.php
+msgid "That user is not allowed to edit maps on the other site."
+msgstr "Tento uživatel nemá na druhém webu oprávnění upravovat mapy."
+
+#: pro/mappress_user_location.php
+msgid "The email address was removed from the locations this person added. The locations themselves were kept."
+msgstr "E-mailová adresa byla odstraněna z míst, která tato osoba přidala. Samotná místa byla ponechána."
+
+#: pro/mappress_user_location.php
+msgid "The form has expired. Please reload the page and try again."
+msgstr "Platnost formuláře vypršela. Načtěte prosím stránku znovu a zkuste to ještě jednou."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "The image is too large. The limit is %d MB."
+msgstr "Obrázek je příliš velký. Limit je %d MB."
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "The location could not be saved. Please try again."
+msgstr "Místo se nepodařilo uložit. Zkuste to prosím znovu."
+
+#: pro/mappress_copy.php
+msgid "The other site did not accept the username and application password."
+msgstr "Druhý web nepřijal uživatelské jméno a heslo aplikace."
+
+#: pro/mappress_copy.php
+msgid "The other site did not answer as expected (code %s)."
+msgstr "Druhý web neodpověděl podle očekávání (kód %s)."
+
+#: pro/mappress_copy.php
+msgid "The other site must run MapPress 2.98.3 or later."
+msgstr "Na druhém webu musí běžet MapPress 2.98.3 nebo novější."
+
+#: pro/mappress_copy.php
+msgid "This site already had maps, so the copied maps have new IDs.  Shortcodes and blocks that use the old IDs must be changed:"
+msgstr "Tento web už mapy měl, proto mají zkopírované mapy nová ID.  Shortcody a bloky, které používají stará ID, je třeba změnit:"
+
+#: mappress_settings.php
+msgid "This update switched MapPress from Leaflet to MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings are unchanged, and no API key is needed."
+msgstr "Tato aktualizace přepnula MapPress z Leafletu na MapLibre GL, novější způsob vykreslování map s plynulým přibližováním a mapami, které zůstávají ostré při každém přiblížení.  Vaše mapy, značky a nastavení se nezměnily a není potřeba žádný klíč API."
+
+#: pro/mappress_user_location.php
+msgid "Too many submissions. Please try again later."
+msgstr "Příliš mnoho odeslání. Zkuste to prosím později."
+
+#: pro/mappress_user_location.php
+msgid "User"
+msgstr "Uživatel"
+
+#: pro/mappress_user_location.php
+msgid "User Location"
+msgstr "Místo uživatele"
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "User Locations"
+msgstr "Místa uživatelů"
+
+#: mappress.php
+#: pro/mappress_copy.php
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+#: pro/mappress_user_location.php
+msgid "Visitor (not logged in)"
+msgstr "Návštěvník (nepřihlášený)"
+
+#: pro/mappress_user_location.php
+#: build/index_mappress.js
+#: build/index_mappress_admin.js
+msgid "Website"
+msgstr "Web"
+
+#: pro/mappress_user_location.php
+msgid "Your location \"%1$s\" is now on the map at %2$s."
+msgstr "Vaše místo „%1$s“ je nyní na mapě na %2$s."
+
+#: mappress_settings.php
+msgid "Your maps now use MapLibre GL"
+msgstr "Vaše mapy nyní používají MapLibre GL"
+
+#: pro/mappress_user_location.php
+msgid "[%s] New location submitted: %s"
+msgstr "[%s] Odesláno nové místo: %s"
+
+#: pro/mappress_user_location.php
+msgid "[%s] Your location was approved"
+msgstr "[%s] Vaše místo bylo schváleno"
+
+#: mappress_settings.php
+msgid "tell us what went wrong"
+msgstr "dejte nám vědět, co se pokazilo"
+
+#: pro/mappress_copy.php
+msgid "Photos and custom icons are not copied."
+msgstr "Fotky a vlastní ikony se nekopírují."
+
+#: pro/mappress_copy.php
+msgid "The site address must start with https://"
+msgstr "Adresa webu musí začínat na https://"

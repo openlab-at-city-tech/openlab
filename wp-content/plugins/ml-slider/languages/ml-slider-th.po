@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-03T17:40:51+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:03+0000\n"
+"PO-Revision-Date: 2026-12-14 18:24+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider\n"
 "Language: th\n"
@@ -629,8 +629,10 @@ msgstr "ไม่สามารถนำเข้าวิดีโอได้
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "โปรดเปิดใช้งาน %s ก่อน"
@@ -691,24 +693,28 @@ msgid "This slideshow is no longer available."
 msgstr "สไลด์โชว์นี้ไม่สามารถใช้งานได้อีกต่อไป"
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2
 msgid "Smartphone"
 msgstr "สมาร์ทโฟน"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2
 msgid "Tablet"
 msgstr "แท็บเล็ต"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "แล็ปท็อป"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -722,8 +728,8 @@ msgstr "คำขอไม่ถูกต้อง นี่不是幻灯片。"
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -732,9 +738,12 @@ msgstr "คำขอไม่ถูกต้อง นี่不是幻灯片。"
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "การเข้าถึงถูกปฏิเสธ"
 
@@ -776,6 +785,39 @@ msgstr "เปิดใช้งานแกลเลอรี MetaSlider เพ
 #: admin/lib/helpers.php:905
 msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr "ติดตั้งแกลเลอรี MetaSlider เพื่อแปลงสไลด์โชว์นี้เป็นแกลเลอรี。"
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"เซิร์ฟเวอร์ของคุณไม่รองรับไฟล์ zip "
+"จึงไม่สามารถแปลงสไลด์โชว์นี้เป็นไฟล์ดาวน์โหลดได้ "
+"โปรดขอให้ผู้ให้บริการโฮสต์เปิดใช้ส่วนขยาย PHP Zip"
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "อัปเดต MetaSlider Downloads เพื่อแปลงสไลด์โชว์นี้เป็นไฟล์ดาวน์โหลด"
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "อัปเดต MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "เปิดใช้งาน MetaSlider Downloads เพื่อแปลงสไลด์โชว์นี้เป็นไฟล์ดาวน์โหลด"
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "เปิดใช้งาน MetaSlider Downloads"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr "ติดตั้ง MetaSlider Downloads เพื่อแปลงสไลด์โชว์นี้เป็นไฟล์ดาวน์โหลด"
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "ติดตั้ง MetaSlider Downloads"
 
 #: admin/Notices.php:111
 msgid ""
@@ -860,13 +902,13 @@ msgstr "อ่านเพิ่มเติม"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -886,13 +928,13 @@ msgstr "การตรวจสอบความปลอดภัยล้ม
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr "เข้าถึงถูกปฏิเสธ ขอโทษ, คุณไม่มีสิทธิ์ในการทำงานนี้."
 
@@ -907,13 +949,13 @@ msgstr "เข้าถึงถูกปฏิเสธ ขอโทษ, คุ
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -922,8 +964,10 @@ msgstr "เข้าถึงถูกปฏิเสธ ขอโทษ, คุ
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "คำขอไม่ถูกต้อง"
 
@@ -1151,12 +1195,14 @@ msgid "Clear search"
 msgstr "ล้างการค้นหา"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "ปิด"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1189,9 +1235,9 @@ msgid "Link Text"
 msgstr "ข้อความลิงก์"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "ไม่พบ."
 
@@ -1278,38 +1324,42 @@ msgstr "ก่อนหน้า"
 msgid "Next"
 msgstr "ถัดไป"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "แฟ้มการนำเข้านั้นไม่ถูกต้อง"
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "นำเข้าวิดีโอจาก URL: %s ล้มเหลว"
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "นำเข้าช่องข้อความจาก URL: %s ล้มเหลว"
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "ไม่สามารถนำเข้าภาพจาก URL: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "คลิกถูกปิดใช้งานในหน้าตัวอย่าง"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "อนุญาตเฉพาะ URL http/https เท่านั้น。"
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "URL ไม่ชี้ไปยังประเภทไฟล์ที่อนุญาต。"
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "URL ชี้ไปที่ที่อยู่ที่ไม่อนุญาต。"
 
@@ -1392,18 +1442,18 @@ msgstr "เผยแพร่แล้ว"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "ถังขยะ"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "กู้คืน"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "ลบอย่างถาวร"
@@ -1413,7 +1463,7 @@ msgid "Select all slideshows"
 msgstr "เลือกทุก幻灯片"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "ดูตัวอย่าง"
@@ -1452,7 +1502,7 @@ msgstr "การใช้งาน"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "ภาพ"
 
@@ -1475,133 +1525,133 @@ msgstr "วิดีโอ Livid"
 msgid "Local Video"
 msgstr "วิดีโอท้องถิ่น"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "ภาพภายนอก"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "วิดีโอภายนอก"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr "HTML ที่กำหนดเอง"
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 #, fuzzy
 msgid "Layer"
 msgstr "สไลด์เลเยอร์"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr "ฟีดโพสต์"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "รูปภาพในโพสต์"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 #, fuzzy
 msgid "Folder"
 msgstr "พับ"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "ไล่ระดับสี"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "เลือก %s"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "แก้ไข"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "คลิกเพื่อคัดลอก shortcode."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "ดูการใช้งาน"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "เนื้อหาที่ใช้สไลด์โชว์นี้"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "การตั้งค่าธีม"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "ตัวเลือก"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 #, fuzzy
 msgid "Empty Trash"
 msgstr "ถังขยะ"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "ธีมทั้งหมด"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(ไม่มีธีม)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 #, fuzzy
 msgid "All Slide Types"
 msgstr "ประเภทสไลด์"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 #, fuzzy
 msgid "All Usage"
 msgstr "การใช้งาน"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "กำลังใช้งาน"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 #, fuzzy
 msgid "Not In Use"
 msgstr "วิธีใช้งาน"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "ตัวกรอง"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 #, fuzzy
 msgid "Clear filters"
 msgstr "ล้างการค้นหา"
@@ -1613,7 +1663,7 @@ msgid "(%s Weeks)"
 msgstr "(ซ่อน %s สัปดาห์)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "สไลด์โชว์"
@@ -1653,6 +1703,7 @@ msgid "Filter slideshows list"
 msgstr "กรองสไลด์โชว์‎"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "ค้นหา"
@@ -1680,7 +1731,12 @@ msgstr ""
 "คลิกนำเข้าเพื่อคัดลอกสไลด์โชว์และรูปภาพมายัง MetaSlider Slideshow "
 "โดยจะไม่แก้ไขต้นฉบับ"
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "ปลั๊กอินที่รองรับ: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1690,7 +1746,7 @@ msgstr ""
 "และรูปภาพจะคงตำแหน่งเดิมไว้ และระบบจะจับคู่ภาพเคลื่อนไหวให้ใกล้เคียงที่สุด "
 "วิดีโอพื้นหลังจะไม่ถูกนำเข้า"
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1698,7 +1754,7 @@ msgstr ""
 "สไลด์จะถูกนำเข้าเป็นสไลด์รูปภาพ สไลด์โชว์ที่มีเลเยอร์ต้องใช้ MetaSlider "
 "Slideshow Pro วิดีโอพื้นหลังจะไม่ถูกนำเข้า"
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1707,8 +1763,8 @@ msgstr ""
 "และรูปภาพจะคงตำแหน่งและภาพเคลื่อนไหวเดิมไว้ "
 "และคุณสามารถแก้ไขได้ในเครื่องมือแก้ไขเลเยอร์"
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1719,11 +1775,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "อัปเกรดตอนนี้"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "พบปัญหาในการนำเข้าหรือไม่"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 #, fuzzy
 msgid "Contact support"
 msgstr "ติดต่อฝ่ายสนับสนุน"
@@ -2191,6 +2247,7 @@ msgstr "การพลิก"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770
 msgid "Random"
 msgstr "แบบสุ่ม"
@@ -2526,6 +2583,7 @@ msgid "Standard"
 msgstr "มาตรฐาน"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "ปิดใช้งาน"
@@ -2938,7 +2996,7 @@ msgid "Toggle Shortcode"
 msgstr "สลับ shortcode"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "สไลด์ที่ถูกลบ"
 
@@ -2950,53 +3008,49 @@ msgstr "สลับ幻灯片ที่ถูกทิ้ง"
 msgid "View trashed slides"
 msgstr "ดูสไลด์ที่ถูกลบ"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "แปลงเป็นแกลเลอรี"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "แปลงเป็น..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "แปลงสไลด์โชว์นี้เป็นแกลเลอรี MetaSlider"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "แกลเลอรี"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(เปิดในแท็บใหม่)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "ดาวน์โหลดไฟล์"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "เพิ่มสไลด์ใหม่"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "เพิ่มสไลด์"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "บันทึก & เปิดตัวอย่าง"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "เพิ่มสไลด์โชว์ใหม่"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "ใหม่"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "ทำสำเนาสไลด์โชว์นี้"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "ทำสำเนา"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
@@ -3004,21 +3058,21 @@ msgstr ""
 "การเพิ่ม CSS แบบกำหนดเองเป็นฟีเจอร์ของ MetaSlider Pro "
 "คลิกเพื่อเรียนรู้เพิ่มเติม"
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "เพิ่ม CSS"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "บันทึกสไลด์โชว์"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "บันทึก"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "กลับไปยังสไลด์ที่เผยแพร่"
 
@@ -3042,7 +3096,7 @@ msgstr "ศูนย์ช่วยเหลือ"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "นำเข้า"
@@ -3066,7 +3120,7 @@ msgid "Redirecting..."
 msgstr "กำลังเปลี่ยนเส้นทาง..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "เริ่มต้นอย่างรวดเร็ว"
 
@@ -3104,20 +3158,20 @@ msgstr "ประเภทสไลด์"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "สีพื้นหลัง"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr "สไลด์เลเยอร์"
 
@@ -3211,6 +3265,8 @@ msgid "Create %s slideshow?"
 msgstr "สร้างสไลด์โชว์ %s?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3262,7 +3318,7 @@ msgstr "เปิดคลังสื่อ"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "ตัวแก้ไขธีม"
 
@@ -3306,8 +3362,8 @@ msgid "Comparison Chart"
 msgstr "แผนภูมิเปรียบเทียบ"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "ฟรี"
 
@@ -4111,12 +4167,14 @@ msgstr "เล่นวิดีโอซ้ำ"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "ซ่อนสไลด์ที่:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4129,6 +4187,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4146,11 +4205,13 @@ msgid "Hide slide on %s"
 msgstr "ซ่อน幻灯片บน %s"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "ซ่อนคำบรรยายที่:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4162,6 +4223,7 @@ msgstr ""
 "การตั้งค่านี้จะซ่อนคำบรรยายบนความกว้างของหน้าจอที่เท่ากับหรือมากกว่า %spx"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4260,6 +4322,56 @@ msgstr "เปิดใช้งานนี้เพื่อสืบทอด
 #: admin/views/slides/tabs/seo.php:48
 msgid "Use the image alt text"
 msgstr "ใช้ข้อความ Alt ของภาพ"
+
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "การตรวจสอบความปลอดภัยล้มเหลว"
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "คุณไม่มีสิทธิ์ดำเนินการนี้"
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "ไม่พบแกลเลอรี"
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "แกลเลอรีนี้ไม่มีรูปภาพหรือวิดีโอให้แปลง"
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "ไม่สามารถสร้างสไลด์โชว์ได้"
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "แกลเลอรีไม่มีชื่อ"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "ไม่มีรายการใดในแกลเลอรีนี้ที่ใช้ในสไลด์โชว์ได้"
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "สร้างสไลด์โชว์นี้จากแกลเลอรีของคุณ โดยไม่มีการเปลี่ยนแปลงแกลเลอรี"
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "เพิ่ม %d รายการลงในสไลด์โชว์ไม่ได้"
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] ""
+"รายการ YouTube, Vimeo หรือ WooCommerce จำนวน %d รายการต้องใช้ MetaSlider "
+"Slideshow Pro"
 
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
@@ -4362,8 +4474,8 @@ msgid "No slideshows found."
 msgstr "ไม่พบสไลด์โชว์"
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24
 msgid "Slideshow"
 msgstr "สไลด์โชว์"
@@ -4691,7 +4803,7 @@ msgid "TikTok Carousel"
 msgstr "TikTok Carousel"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4741,7 +4853,7 @@ msgid "Select Slider:"
 msgstr "เลือกสไลเดอร์:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "ไม่พบสไลด์โชว์"
@@ -4833,6 +4945,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "อุปกรณ์"
@@ -4862,9 +4975,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "กรุณาใส่ URL ของวิดีโอ Livid:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4890,6 +5004,7 @@ msgid ""
 msgstr "เราไม่สามารถอัปเดตวิดีโอ Livid ได้ กรุณาตรวจสอบลิงก์และลองอีกครั้ง"
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -4952,7 +5067,7 @@ msgstr ""
 "MetaSlider Slideshow ต้องการ PHP %1$s หรือสูงกว่า แต่เว็บไซต์นี้ใช้ PHP "
 "%2$s. MetaSlider Slideshow ถูกปิดใช้งานจนกว่า PHP จะถูกอัปเดต."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -4962,84 +5077,84 @@ msgstr ""
 "MetaSlider Pro ถูกติดตั้งแล้ว แต่หมดอายุ คุณสามารถอัปเดตได้ %shere%s "
 "เรียนรู้เพิ่มเติมเกี่ยวกับการแจ้งเตือนนี้ %shere%s"
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "การตั้งค่า & ความช่วยเหลือ"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "อัปเกรดเป็น Pro"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "นำเข้าจากปลั๊กอินอื่น"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "สไลด์โชว์ทั้งหมด"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "สร้างสไลด์โชว์"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "โฟลเดอร์รูปภาพ"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "สไลด์ถูกกู้คืนสำเร็จ"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "การพยายามกู้คืนสไลด์ล้มเหลว"
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "สไลด์ถูกทิ้งลงถังขยะสำเร็จ"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "คุณสามารถเปลี่ยนสไลด์ได้สูงสุด %s รายการในครั้งเดียว"
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 #, fuzzy
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "คำขอไม่ถูกต้อง นี่不是幻灯片。"
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 #, fuzzy
 msgid "Bad request. This slide is not in the trash."
 msgstr "คำขอไม่ถูกต้อง นี่不是幻灯片。"
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 #, fuzzy
 msgid "Some slides could not be changed."
 msgstr "ไม่สามารถนำเข้าวิดีโอได้."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 #, fuzzy
 msgid "The slides were changed"
 msgstr "สลับแผงจัดเรียงสไลด์"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "สไลด์ถูกลบถาวร"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5051,19 +5166,19 @@ msgstr ""
 "เรากำลังเพิ่มฟีเจอร์ใหม่ทั้งหมดของ MetaSlider ไปยังตัวเลือกนี้ <a "
 "href=\"%s\">หาข้อมูลเพิ่มเติม</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "สไลด์ถูกลบถาวร"
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "สไลด์ถูกกู้คืน"
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "สลับแผงจัดเรียงสไลด์"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5071,27 +5186,27 @@ msgid ""
 "deleted in %s days."
 msgstr "คุณกำลังดูสไลด์ที่ถูกทิ้งลงถังขยะ ซึ่งจะถูกลบโดยอัตโนมัติใน %s วัน"
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "ย้ายสไลด์โชว์ไปยังถังขยะ"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "เพิ่มสไลด์โชว์"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "เลือกสไลด์โชว์"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "แทรกสไลด์โชว์"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr "สร้างสไลด์โดยการเพิ่มข้อความ วิดีโอ และอื่น ๆ ลงในภาพของคุณ"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
@@ -5099,7 +5214,7 @@ msgstr ""
 "ด้วยเลเยอร์สไลด์ "
 "คุณสามารถสร้างเลเยอร์ที่สวยงามและมีสไตล์จากองค์ประกอบที่แตกต่างกัน"
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5107,28 +5222,28 @@ msgstr ""
 "คุณเริ่มต้นด้วยภาพหนึ่งภาพและสามารถเพิ่มข้อความ วิดีโอ สี การเคลื่อนไหว "
 "ภาพเพิ่มเติม และแม้แต่โค้ดสั้น"
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 #, fuzzy
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "ค้นหาข้อมูลเพิ่มเติมเกี่ยวกับ MetaSlider Pro"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "สร้างสไลด์โชว์ด้วยวิดีโอจาก Vimeo ของคุณ"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
@@ -5136,7 +5251,7 @@ msgstr ""
 "ด้วยสไลด์จาก Vimeo คุณสามารถสร้างสไลด์โชว์ที่สวยงามด้วยวิดีโอจาก Vimeo "
 "ของคุณ"
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5144,11 +5259,11 @@ msgstr ""
 "สไลด์จาก Vimeo จะแสดงวิดีโอของคุณด้วยการเล่นอัตโนมัติ ปิดเสียง "
 "ความสามารถในการซ่อนการควบคุม และอีกมากมาย"
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "สร้างสไลด์โชว์ด้วยวิดีโอจาก YouTube ของคุณ"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
@@ -5156,7 +5271,7 @@ msgstr ""
 "ด้วยสไลด์จาก YouTube คุณสามารถสร้างสไลด์โชว์ที่สวยงามด้วยวิดีโอจาก YouTube "
 "ของคุณ"
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5164,11 +5279,11 @@ msgstr ""
 "สไลด์จาก YouTube จะแสดงวิดีโอของคุณด้วยการเล่นอัตโนมัติ ปิดเสียง "
 "โหลดแบบล่าช้า ความสามารถในการซ่อนการควบคุม และอีกมากมาย"
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "สร้างสไลด์โชว์ด้วยโพสต์ของคุณ"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5176,7 +5291,7 @@ msgstr ""
 "ด้วยสไลด์จากโพสต์ฟีด คุณสามารถสร้างสไลด์โชว์ด้วยโพสต์ล่าสุด เหตุการณ์ "
 "หรือผลิตภัณฑ์ WooCommerce ของคุณ"
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5184,11 +5299,11 @@ msgstr ""
 "สไลด์จากโพสต์ฟีดจะแสดงโพสต์ของคุณโดยอัตโนมัติพร้อมกับภาพ ข้อความ "
 "ฟิลด์ที่กำหนดเอง และอีกมากมาย"
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "สร้างสไลด์โชว์ด้วยภาพที่เก็บไว้ภายนอก WordPress"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5196,7 +5311,7 @@ msgstr ""
 "ด้วยสไลด์จาก URL ภายนอก คุณสามารถโหลดภาพโดยตรงจากแหล่งที่ไม่ใช่ WordPress "
 "เช่น CDN หรือโฮสต์ภาพ"
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5204,17 +5319,17 @@ msgstr ""
 "สไลด์จาก URL ภายนอกมอบพลังทั้งหมดของ MetaSlider "
 "โดยใช้ภาพที่เก็บไว้ที่ใดก็ได้ที่คุณต้องการ"
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "สร้างสไลด์โชว์ด้วยวิดีโอที่เก็บอยู่นอก WordPress"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
 msgstr "ด้วยสไลด์วิดีโอภายนอก คุณสามารถเพิ่มวิดีโอโดยตรงจากแหล่งที่ไม่ใช่ WordPress."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5224,11 +5339,11 @@ msgstr ""
 "ฟีเจอร์รวมถึงคำบรรยายข้อความ, ภาพปก, เล่นอัตโนมัติ, ปิดเสียง, โหลดช้า, "
 "ความสามารถในการซ่อนการควบคุม, และอื่น ๆ อีกมากมาย."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "สร้างสไลด์โชว์ด้วย HTML แบบกำหนดเอง"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5236,11 +5351,11 @@ msgstr ""
 "ด้วยสไลด์ HTML แบบกำหนดเอง คุณสามารถออกแบบสไลด์โดยใช้ภาพ, HTML และ CSS "
 "ซึ่งให้คุณควบคุมการจัดวางและสไตล์ได้อย่างสมบูรณ์."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "สร้างสไลด์ด้วยสีพื้นหลังและข้อความ"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5251,43 +5366,43 @@ msgstr ""
 "เหมาะสำหรับสไลด์ที่มีข้อความเพียงอย่างเดียว การเรียกร้องให้ดำเนินการ "
 "หรือแบนเนอร์ด่วน"
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "สร้างสไลด์โชว์ด้วยวิดีโอ TikTok"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
 msgstr "สไลด์ TikTok จะแสดงวิดีโอในสไลด์โชว์ของคุณโดยตรงจาก TikTok.com."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "สร้างสไลด์โชว์ด้วยภาพจากโฟลเดอร์"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
 msgstr "ประเภทสไลด์โฟลเดอร์ภาพจะดึงภาพจากโฟลเดอร์ที่กำหนดและแสดงเป็นสไลด์."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
 msgstr "ประเภทสไลด์นี้จะแสดงภาพจากโฟลเดอร์ในคลังสื่อ WordPress ของคุณ."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "สร้างสไลด์โชว์ด้วยภาพโพสต์"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
 msgstr "ประเภทสไลด์ภาพโพสต์จะดึงภาพจากโพสต์ปัจจุบันและแสดงเป็นสไลด์."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5295,11 +5410,11 @@ msgstr ""
 "ประเภทสไลด์นี้รองรับภาพที่โดดเด่น, ภาพเนื้อหาโพสต์, แกลเลอรี WooCommerce, "
 "และภาพและแกลเลอรีจาก Advanced Custom Fields."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "สร้างสไลด์โชว์ด้วยผลิตภัณฑ์ WooCommerce ของคุณ"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
@@ -5307,7 +5422,7 @@ msgstr ""
 "ด้วยสไลด์ WooCommerce คุณสามารถสร้างสไลด์โชว์ด้วยผลิตภัณฑ์ WooCommerce "
 "ของคุณ."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5315,46 +5430,46 @@ msgstr ""
 "สไลด์ WooCommerce จะแสดงผลิตภัณฑ์ของคุณโดยอัตโนมัติพร้อมภาพ, ข้อความ, "
 "ฟิลด์ที่กำหนดเอง, และอื่น ๆ อีกมากมาย."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "การสนับสนุนระดับพรีเมียม"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 #, fuzzy
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "การสนับสนุน"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "เอกสาร"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "ฝากความคิดเห็น"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "ไฟล์ที่อนุญาต"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "กำลังอัปโหลด..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "การอัปโหลดเสร็จสมบูรณ์"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "ไฟล์นำเขาหายไป"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5399,9 +5514,12 @@ msgstr "เลือกแทร็กข้อความแทนที่"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Nonce ไม่ถูกต้อง"
 
@@ -5624,19 +5742,442 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "ซ่อน幻灯片วิดีโอบน %s"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "เปิดใช้งาน %s"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "ติดตั้ง %s"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "แทรกรายละเอียดไฟล์"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+#, fuzzy
+msgid "Select Tag"
+msgstr "เลือกภาพ"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "พิมพ์ชื่อฟิลด์ที่กำหนดเองหรือคีย์เมตาเพื่อค้นหา"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "การกำหนดค่าสำหรับ %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+#, fuzzy
+msgid "Enable links"
+msgstr "เปิดใช้งาน TinyMCE"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+#, fuzzy
+msgid "Please enter a number"
+msgstr "กรุณาใส่ URL ที่ถูกต้อง"
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "หมวดหมู่ไฟล์"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "แสดงหมวดหมู่ทั้งหมด"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "กำหนดจำนวนหมวดหมู่เอง"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "พิมพ์จำนวนหมวดหมู่สูงสุดที่ต้องการแสดง"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "แท็กไฟล์"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "แสดงแท็กทั้งหมด"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "จำนวนแท็กที่กำหนดเอง"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "ระบุจำนวนแท็กสูงสุดที่จะแสดง"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "คำอธิบาย"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "แสดงความยาวคำเริ่มต้น"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "ความยาวคำที่กำหนดเอง"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "ระบุความยาวคำสูงสุดที่จะแสดง"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "คำอธิบายพร้อมการจัดรูปแบบ"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "แสดงความยาวเริ่มต้น"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "ความยาวบล็อกที่กำหนดเอง (ย่อหน้า, div ฯลฯ)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr "ระบุความยาวบล็อกสูงสุดที่จะแสดง (ย่อหน้า, div ฯลฯ)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "%s ปุ่ม"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "การกำหนดค่าปุ่มดาวน์โหลด"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+#, fuzzy
+msgid "Background Color (default)"
+msgstr "สไลด์สีพื้นหลัง"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+#, fuzzy
+msgid "Text Color (default)"
+msgstr "สีของข้อความ"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+#, fuzzy
+msgid "Background Color (hover)"
+msgstr "สีพื้นหลัง"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+#, fuzzy
+msgid "Text Color (hover)"
+msgstr "สีของข้อความ"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s สไลด์"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+#, fuzzy
+msgid "Caption Template"
+msgstr "ความเร็วคำบรรยาย"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "ตัวกรองไฟล์"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+#, fuzzy
+msgid "Display Settings"
+msgstr "การตั้งค่าทั่วไป"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "รวมไฟล์ทั้งหมด เว้นแต่จะเลือกคำเฉพาะด้านล่าง"
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "รวมไฟล์ทั้งหมด เว้นแต่จะเลือกไฟล์เฉพาะด้านล่าง"
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "เลือกไฟล์"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "ไฟล์ต้นฉบับ"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "ชื่อไฟล์"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "รหัสไฟล์"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "ลิงก์หน้าไฟล์"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "วันที่ของไฟล์"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "คำอธิบาย (พร้อมการจัดรูปแบบ)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "URL รูปภาพไฟล์"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "ขนาดไฟล์"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "เวอร์ชันไฟล์"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "จำนวนครั้งที่ดาวน์โหลด"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "URL ดาวน์โหลด"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "ข้อความบนปุ่ม"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+#, fuzzy
+msgid "Custom Fields"
+msgstr "ธีมที่กำหนดเอง"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "วันที่เผยแพร่"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "ผู้เขียน"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "ชื่อย่อไฟล์"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+#, fuzzy
+msgid "Modified Date"
+msgstr "เรียงตามวันที่แก้ไข"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "หน้าไฟล์"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "ดาวน์โหลดไฟล์"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "เรียงจากมากไปน้อย"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "เรียงจากน้อยไปมาก"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "อักขระ"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "กรองตามหมวดหมู่และแท็ก"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "กรองตามไฟล์"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "สร้างสไลด์โชว์ด้วยไฟล์ %s ของคุณ"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "เลือกไฟล์ต้นทาง:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr "คุณสามารถกำหนดค่าสไลด์ %s ต่อได้หลังจากคลิก \"เพิ่มลงในสไลด์โชว์\""
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s ช่วยให้คุณแชร์ไฟล์จากเว็บไซต์ WordPress "
+"และดูจำนวนครั้งที่ดาวน์โหลดไฟล์แต่ละไฟล์ได้"
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr "แชร์ไฟล์จากคลังสื่อของคุณ ลิงก์ %1$s, %2$s หรือ %3$s"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "นับทุกการดาวน์โหลดและดูรายงาน"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "ปกป้องไฟล์ด้วยรหัสผ่าน การเข้าสู่ระบบ หรือข้อกำหนดที่ต้องยอมรับ"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "จัดเรียงไฟล์เป็นหมวดหมู่และแท็ก"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "แสดงไฟล์ด้วยบล็อกและรหัสย่อ"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+#, fuzzy
+msgid "Slide Link"
+msgstr "เลื่อนเข้าจากซ้าย"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "จัดเรียงตาม"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "จำนวนไฟล์สูงสุด"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "คงการขึ้นบรรทัดใหม่ไว้"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "รวมไฟล์ที่ไม่มีรูปภาพ"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "ไฟล์ที่ไม่มีรูปภาพจะแสดงคำบรรยายบนสไลด์เปล่า"
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "ความยาวชื่อไฟล์"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "ใช้กับแท็ก {title}"
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+msgstr[0] ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"ตัวเลือกปัจจุบันจะสร้างสไลด์ไฟล์ %d สไลด์ "
+"ปรับตัวเลือกในแท็บตัวกรองไฟล์และการตั้งค่าการแสดงผลเพื่อให้ได้การแสดงผลแบบอื"
+"่น"
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr "โปรดรีเฟรชหน้านี้เพื่อดูว่าสไลด์นี้จะสร้างสไลด์ไฟล์กี่สไลด์"
+
+#: modules/publishpress_cart/helper.php:282
 #, fuzzy
 msgid "Order Now"
 msgstr "จัดเรียงตาม"
@@ -5646,98 +6187,20 @@ msgstr "จัดเรียงตาม"
 msgid "Insert Product Details"
 msgstr "แทรกรายละเอียดผลิตภัณฑ์"
 
-#: modules/publishpress_cart/slide.php:268
-#, fuzzy
-msgid "Select Tag"
-msgstr "เลือกภาพ"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "ดำเนินการต่อ"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "พิมพ์ชื่อฟิลด์ที่กำหนดเองหรือคีย์เมตาเพื่อค้นหา"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "การกำหนดค่าสำหรับ %s"
-
-#: modules/publishpress_cart/slide.php:275
-#, fuzzy
-msgid "Enable links"
-msgstr "เปิดใช้งาน TinyMCE"
-
-#: modules/publishpress_cart/slide.php:276
-#, fuzzy
-msgid "Please enter a number"
-msgstr "กรุณาใส่ URL ที่ถูกต้อง"
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "แสดงหมวดหมู่ทั้งหมด"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "กำหนดจำนวนหมวดหมู่เอง"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "พิมพ์จำนวนหมวดหมู่สูงสุดที่ต้องการแสดง"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 #, fuzzy
 msgid "Product Tags"
 msgstr "หมวดหมู่ผลิตภัณฑ์"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "แสดงแท็กทั้งหมด"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "จำนวนแท็กที่กำหนดเอง"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "ระบุจำนวนแท็กสูงสุดที่จะแสดง"
-
 #: modules/publishpress_cart/slide.php:291
 #, fuzzy
 msgid "Content"
 msgstr "ดำเนินการต่อ"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "แสดงความยาวคำเริ่มต้น"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "ความยาวคำที่กำหนดเอง"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "ระบุความยาวคำสูงสุดที่จะแสดง"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "เนื้อหาพร้อมการจัดรูปแบบ"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "แสดงความยาวเริ่มต้น"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "ความยาวบล็อกที่กำหนดเอง (ย่อหน้า, div ฯลฯ)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr "ระบุความยาวบล็อกสูงสุดที่จะแสดง (ย่อหน้า, div ฯลฯ)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5749,46 +6212,10 @@ msgstr "ปุ่มซื้อ %s"
 msgid "Configuration for Buy Button"
 msgstr "การกำหนดค่าปุ่มซื้อ"
 
-#: modules/publishpress_cart/slide.php:309
-#, fuzzy
-msgid "Background Color (default)"
-msgstr "สไลด์สีพื้นหลัง"
-
-#: modules/publishpress_cart/slide.php:310
-#, fuzzy
-msgid "Text Color (default)"
-msgstr "สีของข้อความ"
-
-#: modules/publishpress_cart/slide.php:311
-#, fuzzy
-msgid "Background Color (hover)"
-msgstr "สีพื้นหลัง"
-
-#: modules/publishpress_cart/slide.php:312
-#, fuzzy
-msgid "Text Color (hover)"
-msgstr "สีของข้อความ"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s สไลด์"
-
-#: modules/publishpress_cart/slide.php:503
-#, fuzzy
-msgid "Caption Template"
-msgstr "ความเร็วคำบรรยาย"
-
 #: modules/publishpress_cart/slide.php:507
 #, fuzzy
 msgid "Product Filters"
 msgstr "หมวดหมู่ผลิตภัณฑ์"
-
-#: modules/publishpress_cart/slide.php:511
-#, fuzzy
-msgid "Display Settings"
-msgstr "การตั้งค่าทั่วไป"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5886,29 +6313,10 @@ msgstr "มุมซ้ายบน"
 msgid "Availability"
 msgstr "สถานะพร้อมจำหน่าย"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-#, fuzzy
-msgid "Custom Fields"
-msgstr "ธีมที่กำหนดเอง"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "วันที่เผยแพร่"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "ผู้เขียน"
-
 #: modules/publishpress_cart/slide.php:768
 #, fuzzy
 msgid "Product Slug"
 msgstr "สาธิตสินค้า"
-
-#: modules/publishpress_cart/slide.php:769
-#, fuzzy
-msgid "Modified Date"
-msgstr "เรียงตามวันที่แก้ไข"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -5919,57 +6327,33 @@ msgstr "จำนวนสินค้าในสต็อก"
 msgid "Product Page"
 msgstr "สาธิตสินค้า"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "เรียงจากมากไปน้อย"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "เรียงจากน้อยไปมาก"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "อักขระ"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "กรองตามหมวดหมู่และแท็ก"
-
 #: modules/publishpress_cart/slide.php:931
 #, fuzzy
 msgid "Filter by products"
 msgstr "กรองตามประเภท"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 #, fuzzy
 msgid "Not available"
 msgstr "SD (ถ้ามี)"
 
-#: modules/publishpress_cart/slide.php:1435
+#: modules/publishpress_cart/slide.php:1434
 #, fuzzy
 msgid "Available"
 msgstr "SD (ถ้ามี)"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "สร้างสไลด์โชว์ด้วยสินค้า %s ของคุณ"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "เลือกสินค้าต้นทาง:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr "คุณสามารถกำหนดค่าสไลด์ %s ต่อได้หลังจากคลิก \"เพิ่มลงในสไลด์โชว์\""
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -5980,44 +6364,30 @@ msgstr ""
 "ของคุณให้เป็นระบบชำระเงินที่ครบวงจรสำหรับสินค้าดิจิทัล หลักสูตรออนไลน์ "
 "การโค้ช สมาชิก กิจกรรม และบริการ"
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "รับชำระเงินผ่าน Stripe และ PayPal"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr "การชำระเงินครั้งเดียว การผ่อนชำระ การสมัครสมาชิก และช่วงทดลองใช้ฟรี"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr "การขายที่มีวันที่เริ่มต้นและสิ้นสุด พร้อมจำกัดจำนวนการขาย"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr "หน้าชำระเงินที่ใช้ดีไซน์ของธีม พร้อมบล็อกและรหัสย่อ"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "จัดการคำสั่งซื้อ ลูกค้า และรายงานภายใน WordPress โดยไม่มีค่าบริการรายเดือน"
-
-#: modules/publishpress_cart/tabs/display.php:10
-#, fuzzy
-msgid "Slide Link"
-msgstr "เลื่อนเข้าจากซ้าย"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "จัดเรียงตาม"
 
 #: modules/publishpress_cart/tabs/display.php:21
 #, fuzzy
 msgid "Product Limit"
 msgstr "สาธิตสินค้า"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "คงการขึ้นบรรทัดใหม่ไว้"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -6030,10 +6400,6 @@ msgstr "สินค้าที่ไม่มีรูปภาพเด่น
 #: modules/publishpress_cart/tabs/display.php:41
 msgid "Product Title Length"
 msgstr "ความยาวชื่อสินค้า"
-
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "ใช้กับแท็ก {title}"
 
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
@@ -8911,6 +9277,7 @@ msgstr "กำลังเตรียมสไลด์ 1..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "เกิดข้อผิดพลาดที่ไม่ระบุ"
@@ -9130,6 +9497,50 @@ msgstr "การแจ้งเตือนการแปลง Gallery ปิ
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"การดำเนินการนี้จะสร้างแกลเลอรีใหม่จากสไลด์โชว์ที่บันทึกไว้ "
+"โดยไม่เปลี่ยนแปลงสไลด์โชว์"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "แปลงเป็นแกลเลอรี"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(เปิดในแท็บใหม่)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "เปิดประกาศการแปลง Downloads แล้ว"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "ปิดประกาศการแปลง Downloads แล้ว"
+
+#: admin/assets/dist/js/app.js:2, fuzzy
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider Downloads"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"การดำเนินการนี้จะรวมรูปภาพและวิดีโอจากสไลด์โชว์ที่บันทึกไว้ไว้ในไฟล์ zip "
+"และสร้างไฟล์ดาวน์โหลดใหม่ สไลด์ที่ไม่มีไฟล์ เช่น วิดีโอ YouTube จะถูกข้าม "
+"โดยไม่เปลี่ยนแปลงสไลด์โชว์"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "แปลงเป็นไฟล์ดาวน์โหลด"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9453,10 +9864,6 @@ msgstr "ผลงาน"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "ข้อความแทน"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "คำอธิบาย"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10451,7 +10858,6 @@ msgid "Advanced Settings"
 msgstr "การตั้งค่าขั้นสูง"
 
 #: admin/assets/dist/js/app.js:2
-#, fuzzy
 msgid ""
 "Settings for Post Feed, WooCommerce, the legacy Theme Editor, caching, and "
 "the slide list."
@@ -10983,6 +11389,7 @@ msgstr "แกลเลอรี"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11083,7 +11490,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "รีวิว MetaSlider &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 #, fuzzy
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
@@ -11097,7 +11504,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (ใช้ปุ่ม Alt หรือ ⌥ (Option) + P)"

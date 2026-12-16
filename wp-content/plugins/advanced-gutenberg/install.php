@@ -70,7 +70,6 @@ if ($saved_settings === false && get_option('advgb_legacy_blocks') === false) {
         'image'         => 0,
         'images-slider' => 0,
         'login-form'    => 0,
-        'map'           => 0,
         'newsletter'    => 0,
         'search-bar'    => 0,
         'social-links'  => 0,

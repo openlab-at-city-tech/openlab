@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Astra 4.14.4\n"
+"Project-Id-Version: Astra 4.14.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/astra\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T12:03:44+00:00\n"
+"POT-Creation-Date: 2026-12-14T08:00:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: astra\n"
@@ -468,7 +468,7 @@ msgstr ""
 #: admin/includes/class-astra-menu.php:479
 #: admin/includes/class-astra-menu.php:645
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:317
-#: inc/customizer/class-astra-customizer.php:1902
+#: inc/customizer/class-astra-customizer.php:2009
 #: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:335
 #: inc/customizer/configurations/buttons/class-astra-existing-button-configs.php:194
 #: inc/customizer/configurations/layout/class-astra-site-identity-configs.php:576
@@ -531,12 +531,13 @@ msgstr ""
 #: admin/includes/class-astra-menu.php:743
 #: admin/includes/class-astra-menu.php:756
 #: admin/includes/class-astra-menu.php:771
-#: admin/includes/class-astra-menu.php:786
-#: admin/includes/class-astra-menu.php:800
-#: admin/includes/class-astra-menu.php:814
-#: admin/includes/class-astra-menu.php:829
-#: admin/includes/class-astra-menu.php:843
+#: admin/includes/class-astra-menu.php:784
+#: admin/includes/class-astra-menu.php:799
+#: admin/includes/class-astra-menu.php:813
+#: admin/includes/class-astra-menu.php:827
+#: admin/includes/class-astra-menu.php:842
 #: admin/includes/class-astra-menu.php:856
+#: admin/includes/class-astra-menu.php:869
 msgid "Documentation"
 msgstr ""
 
@@ -606,117 +607,124 @@ msgid "Add content conditionally in the various hook areas of the theme."
 msgstr ""
 
 #: admin/includes/class-astra-menu.php:777
+#: inc/core/builder/class-astra-builder-helper.php:783
+#: inc/core/builder/class-astra-builder-helper.php:963
+#: inc/customizer/class-astra-customizer-register-sections-panels.php:265
+msgid "Accessibility"
+msgstr ""
+
+#: admin/includes/class-astra-menu.php:790
 msgid "Page Headers"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:778
+#: admin/includes/class-astra-menu.php:791
 msgid "Make your header layouts look more appealing and sexy!"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:822
+#: admin/includes/class-astra-menu.php:835
 msgid "Supercharge your LearnDash website with amazing design features."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:849
+#: admin/includes/class-astra-menu.php:862
 #: admin/assets/build/dashboard-app.js:13
 #: admin/assets/build/dashboard-app.js:16
 msgid "White Label"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:878
+#: admin/includes/class-astra-menu.php:891
 msgid "#1 Sales Funnel WordPress Builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:878
+#: admin/includes/class-astra-menu.php:891
 msgid "Build high-converting E-Commerce stores with CartFlows, the ultimate checkout and funnel builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:894
+#: admin/includes/class-astra-menu.php:907
 msgid "Modern Cart: A smarter way to sell"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:894
+#: admin/includes/class-astra-menu.php:907
 msgid "Say goodbye to slow checkouts – boost sales with a smooth, hassle-free experience."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:909
+#: admin/includes/class-astra-menu.php:922
 msgid "Recover lost revenue automatically."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:909
+#: admin/includes/class-astra-menu.php:922
 msgid "Capture emails at checkout and send follow-up emails to recover lost revenue."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:924
+#: admin/includes/class-astra-menu.php:937
 msgid "Turn variation dropdowns into swatches."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:924
+#: admin/includes/class-astra-menu.php:937
 msgid "Convert WooCommerce variation dropdown attributes into attractive swatches instantly."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:976
+#: admin/includes/class-astra-menu.php:989
 msgid "Extend Elementor with premium widgets."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:992
+#: admin/includes/class-astra-menu.php:1005
 msgid "Extend Beaver Builder with premium modules."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1014
+#: admin/includes/class-astra-menu.php:1027
 msgid "Free WordPress Page Builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1029
+#: admin/includes/class-astra-menu.php:1042
 msgid "A versatile form builder plugin."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1043
+#: admin/includes/class-astra-menu.php:1056
 msgid "Lightweight SEO to rank higher."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1057
+#: admin/includes/class-astra-menu.php:1070
 msgid "Reliable email delivery via SMTP."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1071
+#: admin/includes/class-astra-menu.php:1084
 msgid "Cookie consent & compliance made simple."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1085
+#: admin/includes/class-astra-menu.php:1098
 msgid "Email marketing, automation & CRM."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1101
+#: admin/includes/class-astra-menu.php:1114
 msgid "Sell products, services, subscriptions & more."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1116
+#: admin/includes/class-astra-menu.php:1129
 msgid "Automate your WordPress setup."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1130
+#: admin/includes/class-astra-menu.php:1143
 msgid "Membership & content restriction."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1144
+#: admin/includes/class-astra-menu.php:1157
 msgid "Collect donations & run fundraisers."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1158
+#: admin/includes/class-astra-menu.php:1171
 msgid "Ultimate video player for WordPress."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1172
+#: admin/includes/class-astra-menu.php:1185
 msgid "A/B testing & revenue tracking."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1244
+#: admin/includes/class-astra-menu.php:1257
 msgid "Thank you for using"
 msgstr ""
 
 #. translators: 1: Astra, 2: Theme rating link
-#: admin/includes/class-astra-menu.php:1248
+#: admin/includes/class-astra-menu.php:1261
 #, php-format
 msgid "Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!"
 msgstr ""
@@ -4068,7 +4076,7 @@ msgid "Head Side Virus"
 msgstr ""
 
 #: assets/svg/logo-svg-icons/icons-v6-1.php:5534
-#: inc/customizer/class-astra-customizer.php:1792
+#: inc/customizer/class-astra-customizer.php:1899
 #: inc/modules/posts-structures/customizer/class-astra-posts-special-archive-structures-configs.php:64
 msgid "Heading"
 msgstr ""
@@ -10525,12 +10533,12 @@ msgstr ""
 msgid "Use different mobile logo."
 msgstr ""
 
-#: inc/abilities/customizer/siteidentity/class-astra-update-site-title-logo.php:286
+#: inc/abilities/customizer/siteidentity/class-astra-update-site-title-logo.php:305
 msgid "No valid parameters provided to update."
 msgstr ""
 
 #. translators: %s: comma-separated list of updated fields
-#: inc/abilities/customizer/siteidentity/class-astra-update-site-title-logo.php:292
+#: inc/abilities/customizer/siteidentity/class-astra-update-site-title-logo.php:311
 #, php-format
 msgid "Site title and logo updated successfully: %s"
 msgstr ""
@@ -10632,7 +10640,7 @@ msgstr ""
 #: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-color-configs.php:49
 #: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-color-configs.php:197
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:276
-#: inc/customizer/class-astra-customizer.php:1885
+#: inc/customizer/class-astra-customizer.php:1992
 #: inc/customizer/configurations/buttons/class-astra-customizer-button-configs.php:659
 #: inc/customizer/configurations/buttons/class-astra-existing-button-configs.php:72
 #: inc/customizer/configurations/layout/class-astra-site-identity-configs.php:393
@@ -11666,7 +11674,7 @@ msgstr ""
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:949
 #: inc/class-astra-global-palette.php:297
 #: inc/compatibility/woocommerce/customizer/sections/class-astra-woo-store-notice-configs.php:68
-#: inc/customizer/class-astra-customizer.php:1796
+#: inc/customizer/class-astra-customizer.php:1903
 #: inc/customizer/configurations/builder/base/class-astra-button-component-configs.php:93
 #: inc/customizer/configurations/builder/header/configs/account.php:143
 #: inc/customizer/configurations/builder/header/configs/account.php:201
@@ -11726,7 +11734,7 @@ msgstr ""
 
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:826
 #: inc/core/builder/class-astra-builder-helper.php:699
-#: inc/core/builder/class-astra-builder-helper.php:895
+#: inc/core/builder/class-astra-builder-helper.php:901
 #: inc/customizer/configurations/builder/header/configs/account.php:95
 msgid "Account"
 msgstr ""
@@ -11736,7 +11744,7 @@ msgid "Toggle Color"
 msgstr ""
 
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:926
-#: inc/customizer/class-astra-customizer.php:1808
+#: inc/customizer/class-astra-customizer.php:1915
 #: inc/customizer/class-astra-extended-base-configuration.php:136
 #: inc/customizer/configurations/buttons/class-astra-customizer-button-configs.php:680
 #: inc/customizer/configurations/buttons/class-astra-existing-button-configs.php:98
@@ -11811,7 +11819,7 @@ msgstr ""
 
 #: inc/admin-functions.php:42
 #: inc/core/builder/class-astra-builder-helper.php:741
-#: inc/core/builder/class-astra-builder-helper.php:890
+#: inc/core/builder/class-astra-builder-helper.php:896
 #: inc/customizer/configurations/builder/header/configs/mobile-menu.php:41
 msgid "Off-Canvas Menu"
 msgstr ""
@@ -12025,7 +12033,7 @@ msgid "Theme %s"
 msgstr ""
 
 #: inc/class-astra-global-palette.php:294
-#: inc/customizer/class-astra-customizer.php:1784
+#: inc/customizer/class-astra-customizer.php:1891
 msgid "Brand"
 msgstr ""
 
@@ -12035,7 +12043,7 @@ msgstr ""
 
 #: inc/class-astra-global-palette.php:296
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:348
-#: inc/customizer/class-astra-customizer.php:1906
+#: inc/customizer/class-astra-customizer.php:2013
 msgid "Headings"
 msgstr ""
 
@@ -12102,7 +12110,7 @@ msgstr ""
 #. translators: %d: custom color number.
 #: inc/class-astra-global-palette.php:478
 #: inc/customizer/class-astra-customizer-sanitizes.php:1230
-#: inc/customizer/class-astra-customizer.php:1831
+#: inc/customizer/class-astra-customizer.php:1938
 #: inc/customizer/extend-custom-controls/build/index.js:2
 #: inc/customizer/extend-custom-controls/build/index.js:4
 #, php-format,js-format
@@ -12321,16 +12329,16 @@ msgstr ""
 
 #: inc/compatibility/class-astra-starter-content.php:279
 #: inc/compatibility/class-astra-starter-content.php:283
-#: inc/customizer/class-astra-customizer.php:1800
-#: inc/customizer/class-astra-customizer.php:1873
+#: inc/customizer/class-astra-customizer.php:1907
+#: inc/customizer/class-astra-customizer.php:1980
 msgid "Primary"
 msgstr ""
 
 #: inc/compatibility/edd/class-astra-edd.php:101
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:576
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:577
 #: inc/compatibility/woocommerce/customizer/class-astra-customizer-register-woo-section.php:57
-#: inc/core/builder/class-astra-builder-helper.php:852
-#: inc/core/builder/class-astra-builder-helper.php:862
+#: inc/core/builder/class-astra-builder-helper.php:858
+#: inc/core/builder/class-astra-builder-helper.php:868
 #: inc/customizer/configurations/builder/header/configs/woo-cart.php:66
 msgid "Cart"
 msgstr ""
@@ -12362,8 +12370,8 @@ msgid "Easy Digital Downloads Sidebar"
 msgstr ""
 
 #: inc/compatibility/edd/class-astra-edd.php:921
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:368
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1219
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:369
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1220
 msgid "This sidebar will be used on Product archive, Cart, Checkout and My Account pages."
 msgstr ""
 
@@ -12592,7 +12600,7 @@ msgstr ""
 
 #: inc/compatibility/edd/customizer/sections/layout/class-astra-edd-archive-layout-configs.php:113
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:361
-#: inc/customizer/class-astra-customizer.php:1869
+#: inc/customizer/class-astra-customizer.php:1976
 msgid "Buttons"
 msgstr ""
 
@@ -12893,38 +12901,38 @@ msgstr ""
 msgid "SureCart"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:302
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:303
 msgid "Sale!"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:366
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1217
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:367
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1218
 msgid "WooCommerce Sidebar"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:415
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:416
 msgctxt "WooCommerce Single Product: Shipping Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:476
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:477
 msgid "This is a demo store for testing purposes &mdash; no orders shall be fulfilled."
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:603
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:604
 msgctxt "Header Builder: Cart Widget - Cart Label"
 msgid "%astra%"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:711
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:712
 msgid " review"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:712
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:713
 msgid " reviews"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:715
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:716
 #, php-format
 msgid "<span class=\"count\">%1$s</span>"
 msgid_plural "<span class=\"count\">%1$s</span>"
@@ -12932,7 +12940,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:876
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:877
 #, php-format
 msgctxt "product categories"
 msgid "%1$s Product"
@@ -12940,73 +12948,73 @@ msgid_plural "%1$s Products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:948
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:949
 msgid "& Free Shipping"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:953
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:954
 msgid "Proceed to checkout"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:993
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:994
 msgid "Guaranteed Safe Checkout"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1003
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1004
 #: inc/theme-update/astra-update-functions.php:366
 msgid "Visa"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1011
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1012
 #: inc/theme-update/astra-update-functions.php:378
 msgid "Mastercard"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1019
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1020
 #: inc/theme-update/astra-update-functions.php:390
 msgid "Amex"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1027
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1028
 #: inc/theme-update/astra-update-functions.php:402
 msgid "Discover"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1231
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1232
 msgid "Product Sidebar"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1233
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:1234
 msgid "This sidebar will be used on Single Product page."
 msgstr ""
 
 #. translators: %d: number of items in the cart.
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3520
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3552
 #, php-format
 msgid "View Shopping Cart, %d item"
 msgid_plural "View Shopping Cart, %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3521
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3553
 msgid "View Shopping Cart, empty"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3591
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3623
 msgid "No products in the cart."
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3595
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3627
 msgid "Continue Shopping"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3610
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3630
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3642
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3662
 msgctxt "WooCommerce Cart: Cart Button Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3728
+#: inc/compatibility/woocommerce/class-astra-woocommerce.php:3760
 msgctxt "WooCommerce Single Product: Payments - Payment Title."
 msgid "%astra%"
 msgstr ""
@@ -13423,13 +13431,13 @@ msgid "Single Row"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:687
-#: inc/core/builder/class-astra-builder-helper.php:875
-#: inc/customizer/class-astra-customizer.php:1853
+#: inc/core/builder/class-astra-builder-helper.php:881
+#: inc/customizer/class-astra-customizer.php:1960
 msgid "Site Title & Logo"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:693
-#: inc/core/builder/class-astra-builder-helper.php:880
+#: inc/core/builder/class-astra-builder-helper.php:886
 #: inc/customizer/configurations/builder/header/configs/search.php:32
 #: inc/customizer/configurations/layout/class-astra-header-layout-configs.php:147
 #: inc/markup-extras.php:877
@@ -13441,288 +13449,288 @@ msgid "Search"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:711
-#: inc/core/builder/class-astra-builder-helper.php:810
-#: inc/core/builder/class-astra-builder-helper.php:906
+#: inc/core/builder/class-astra-builder-helper.php:816
+#: inc/core/builder/class-astra-builder-helper.php:912
 msgid "Divider 1"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:717
-#: inc/core/builder/class-astra-builder-helper.php:815
-#: inc/core/builder/class-astra-builder-helper.php:911
+#: inc/core/builder/class-astra-builder-helper.php:821
+#: inc/core/builder/class-astra-builder-helper.php:917
 msgid "Divider 2"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:723
-#: inc/core/builder/class-astra-builder-helper.php:820
-#: inc/core/builder/class-astra-builder-helper.php:916
+#: inc/core/builder/class-astra-builder-helper.php:826
+#: inc/core/builder/class-astra-builder-helper.php:922
 msgid "Divider 3"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:729
-#: inc/core/builder/class-astra-builder-helper.php:921
+#: inc/core/builder/class-astra-builder-helper.php:927
 msgid "Language Switcher"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:735
-#: inc/core/builder/class-astra-builder-helper.php:885
+#: inc/core/builder/class-astra-builder-helper.php:891
 #: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:32
 msgid "Toggle Button"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:747
-#: inc/core/builder/class-astra-builder-helper.php:840
-#: inc/core/builder/class-astra-builder-helper.php:926
+#: inc/core/builder/class-astra-builder-helper.php:846
+#: inc/core/builder/class-astra-builder-helper.php:932
 msgid "Button 2"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:753
-#: inc/core/builder/class-astra-builder-helper.php:931
+#: inc/core/builder/class-astra-builder-helper.php:937
 msgid "HTML 3"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:759
-#: inc/core/builder/class-astra-builder-helper.php:936
+#: inc/core/builder/class-astra-builder-helper.php:942
 msgid "Widget 3"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:765
-#: inc/core/builder/class-astra-builder-helper.php:941
+#: inc/core/builder/class-astra-builder-helper.php:947
 msgid "Widget 4"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:771
-#: inc/core/builder/class-astra-builder-helper.php:946
+#: inc/core/builder/class-astra-builder-helper.php:952
 #: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:70
 msgid "Menu 3"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:777
-#: inc/core/builder/class-astra-builder-helper.php:951
+#: inc/core/builder/class-astra-builder-helper.php:957
 msgid "Color Switcher"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:825
+#: inc/core/builder/class-astra-builder-helper.php:831
 msgid "Widget 5"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:830
+#: inc/core/builder/class-astra-builder-helper.php:836
 msgid "Widget 6"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:835
+#: inc/core/builder/class-astra-builder-helper.php:841
 msgid "Button 1"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:852
+#: inc/core/builder/class-astra-builder-helper.php:858
 msgid "Woo Cart"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:862
+#: inc/core/builder/class-astra-builder-helper.php:868
 #: inc/customizer/configurations/builder/header/configs/edd-cart.php:36
 msgid "EDD Cart"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1387
+#: inc/core/builder/class-astra-builder-helper.php:1399
 msgctxt "Builder: Header Button 1 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1388
+#: inc/core/builder/class-astra-builder-helper.php:1400
 msgctxt "Builder: Header Button 2 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1389
+#: inc/core/builder/class-astra-builder-helper.php:1401
 msgctxt "Builder: Header Button 3 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1390
+#: inc/core/builder/class-astra-builder-helper.php:1402
 msgctxt "Builder: Header Button 4 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1391
+#: inc/core/builder/class-astra-builder-helper.php:1403
 msgctxt "Builder: Header Button 5 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1392
+#: inc/core/builder/class-astra-builder-helper.php:1404
 msgctxt "Builder: Header Button 6 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1393
+#: inc/core/builder/class-astra-builder-helper.php:1405
 msgctxt "Builder: Header Button 7 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1394
+#: inc/core/builder/class-astra-builder-helper.php:1406
 msgctxt "Builder: Header Button 8 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1395
+#: inc/core/builder/class-astra-builder-helper.php:1407
 msgctxt "Builder: Header Button 9 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1396
+#: inc/core/builder/class-astra-builder-helper.php:1408
 msgctxt "Builder: Header Button 10 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1398
+#: inc/core/builder/class-astra-builder-helper.php:1410
 msgctxt "Builder: Footer Button 1 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1399
+#: inc/core/builder/class-astra-builder-helper.php:1411
 msgctxt "Builder: Footer Button 2 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1400
+#: inc/core/builder/class-astra-builder-helper.php:1412
 msgctxt "Builder: Footer Button 3 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1401
+#: inc/core/builder/class-astra-builder-helper.php:1413
 msgctxt "Builder: Footer Button 4 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1402
+#: inc/core/builder/class-astra-builder-helper.php:1414
 msgctxt "Builder: Footer Button 5 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1403
+#: inc/core/builder/class-astra-builder-helper.php:1415
 msgctxt "Builder: Footer Button 6 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1404
+#: inc/core/builder/class-astra-builder-helper.php:1416
 msgctxt "Builder: Footer Button 7 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1405
+#: inc/core/builder/class-astra-builder-helper.php:1417
 msgctxt "Builder: Footer Button 8 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1406
+#: inc/core/builder/class-astra-builder-helper.php:1418
 msgctxt "Builder: Footer Button 9 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1407
+#: inc/core/builder/class-astra-builder-helper.php:1419
 msgctxt "Builder: Footer Button 10 Text"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1409
+#: inc/core/builder/class-astra-builder-helper.php:1421
 msgctxt "Builder: Header HTML 1"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1410
+#: inc/core/builder/class-astra-builder-helper.php:1422
 msgctxt "Builder: Header HTML 2"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1411
+#: inc/core/builder/class-astra-builder-helper.php:1423
 msgctxt "Builder: Header HTML 3"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1412
+#: inc/core/builder/class-astra-builder-helper.php:1424
 msgctxt "Builder: Header HTML 4"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1413
+#: inc/core/builder/class-astra-builder-helper.php:1425
 msgctxt "Builder: Header HTML 5"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1414
+#: inc/core/builder/class-astra-builder-helper.php:1426
 msgctxt "Builder: Header HTML 6"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1415
+#: inc/core/builder/class-astra-builder-helper.php:1427
 msgctxt "Builder: Header HTML 7"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1416
+#: inc/core/builder/class-astra-builder-helper.php:1428
 msgctxt "Builder: Header HTML 8"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1417
+#: inc/core/builder/class-astra-builder-helper.php:1429
 msgctxt "Builder: Header HTML 9"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1418
+#: inc/core/builder/class-astra-builder-helper.php:1430
 msgctxt "Builder: Header HTML 10"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1420
+#: inc/core/builder/class-astra-builder-helper.php:1432
 msgctxt "Builder: Footer HTML 1"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1421
+#: inc/core/builder/class-astra-builder-helper.php:1433
 msgctxt "Builder: Footer HTML 2"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1422
+#: inc/core/builder/class-astra-builder-helper.php:1434
 msgctxt "Builder: Footer HTML 3"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1423
+#: inc/core/builder/class-astra-builder-helper.php:1435
 msgctxt "Builder: Footer HTML 4"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1424
+#: inc/core/builder/class-astra-builder-helper.php:1436
 msgctxt "Builder: Footer HTML 5"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1425
+#: inc/core/builder/class-astra-builder-helper.php:1437
 msgctxt "Builder: Footer HTML 6"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1426
+#: inc/core/builder/class-astra-builder-helper.php:1438
 msgctxt "Builder: Footer HTML 7"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1427
+#: inc/core/builder/class-astra-builder-helper.php:1439
 msgctxt "Builder: Footer HTML 8"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1428
+#: inc/core/builder/class-astra-builder-helper.php:1440
 msgctxt "Builder: Footer HTML 9"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1429
+#: inc/core/builder/class-astra-builder-helper.php:1441
 msgctxt "Builder: Footer HTML 10"
 msgid "%astra%"
 msgstr ""
 
-#: inc/core/builder/class-astra-builder-helper.php:1433
+#: inc/core/builder/class-astra-builder-helper.php:1445
 msgctxt "Button text for last item in Primary Menu"
 msgid "%astra%"
 msgstr ""
@@ -13759,6 +13767,7 @@ msgstr ""
 #: inc/core/class-astra-admin-settings.php:166
 #: inc/customizer/configurations/builder/header/configs/menu.php:663
 #: admin/assets/build/dashboard-app.js:15
+#: inc/customizer/extend-custom-controls/build/index.js:1
 msgid "Learn more"
 msgstr ""
 
@@ -14168,10 +14177,6 @@ msgstr ""
 msgid "Sidebar Overview"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer-register-sections-panels.php:265
-msgid "Accessibility"
-msgstr ""
-
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:283
 msgid "Colors & Background Overview"
 msgstr ""
@@ -14364,108 +14369,108 @@ msgstr ""
 msgid "Customizing ▸ %s"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1290
+#: inc/customizer/class-astra-customizer.php:1397
 msgid "You’re one step away — activate your license to access premium features."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1291
+#: inc/customizer/class-astra-customizer.php:1398
 msgid "Get your license now"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1580
-#: inc/customizer/class-astra-customizer.php:1861
+#: inc/customizer/class-astra-customizer.php:1687
+#: inc/customizer/class-astra-customizer.php:1968
 #: inc/customizer/configurations/layout/class-astra-site-identity-configs.php:557
 msgid "Site Icon"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1670
+#: inc/customizer/class-astra-customizer.php:1777
 msgid "Style Guide"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1788
+#: inc/customizer/class-astra-customizer.php:1895
 msgid "Alt Brand"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1804
-#: inc/customizer/class-astra-customizer.php:1877
+#: inc/customizer/class-astra-customizer.php:1911
+#: inc/customizer/class-astra-customizer.php:1984
 msgid "Secondary"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1812
+#: inc/customizer/class-astra-customizer.php:1919
 msgid "Subtle BG"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1816
+#: inc/customizer/class-astra-customizer.php:1923
 msgid "Extra"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1846
+#: inc/customizer/class-astra-customizer.php:1953
 #: inc/customizer/extend-custom-controls/build/index.js:5
 msgid "Close"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1911
+#: inc/customizer/class-astra-customizer.php:2018
 msgid "Here's how the body text will look like on your website. You can customize the typography to match your brand personality. Whether you aim for a modern and sleek appearance or a more traditional and elegant feel, the right typography sets the tone for your content."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1918
+#: inc/customizer/class-astra-customizer.php:2025
 msgid "Heading 1"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1924
+#: inc/customizer/class-astra-customizer.php:2031
 msgid "Heading 2"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1930
+#: inc/customizer/class-astra-customizer.php:2037
 msgid "Heading 3"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1936
+#: inc/customizer/class-astra-customizer.php:2043
 msgid "Heading 4"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1942
+#: inc/customizer/class-astra-customizer.php:2049
 msgid "Heading 5"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1948
+#: inc/customizer/class-astra-customizer.php:2055
 msgid "Heading 6"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1954
+#: inc/customizer/class-astra-customizer.php:2061
 msgid "Explore different font families, sizes, weights, and styles to find the perfect combination that encapsulates the essence of your brand. With each adjustment, see how your message transforms, becoming a powerful reflection of your identity and vision."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1956
+#: inc/customizer/class-astra-customizer.php:2063
 msgid "Quote"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1958
+#: inc/customizer/class-astra-customizer.php:2065
 msgid "The future will belongs to those who believe in the beauty of their dreams."
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1964
+#: inc/customizer/class-astra-customizer.php:2071
 msgid "Unordered List"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1966
+#: inc/customizer/class-astra-customizer.php:2073
 msgid "List Item 1"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1967
+#: inc/customizer/class-astra-customizer.php:2074
 msgid "List Item 2"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:1968
+#: inc/customizer/class-astra-customizer.php:2075
 msgid "List Item 3"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:2021
+#: inc/customizer/class-astra-customizer.php:2128
 #: inc/customizer/configurations/typography/class-astra-body-typo-configs.php:72
 msgid "Default System Font"
 msgstr ""
 
-#: inc/customizer/class-astra-customizer.php:2023
+#: inc/customizer/class-astra-customizer.php:2130
 msgid "Other System Fonts"
 msgstr ""
 
@@ -14577,6 +14582,30 @@ msgstr ""
 #: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:108
 #: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:439
 msgid "Disable"
+msgstr ""
+
+#: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:160
+msgid "Floating accessibility widget"
+msgstr ""
+
+#: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:163
+msgid "Text size, spacing & line height"
+msgstr ""
+
+#: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:166
+msgid "Contrast & dark mode"
+msgstr ""
+
+#: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:169
+msgid "Reading guide & reading mask"
+msgstr ""
+
+#: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:172
+msgid "Readable & dyslexia-friendly fonts"
+msgstr ""
+
+#: inc/customizer/configurations/accessibility/class-astra-accessibility-configs.php:178
+msgid "Make your website comfortable for every visitor"
 msgstr ""
 
 #: inc/customizer/configurations/block-editor/class-astra-block-editor-configs.php:29

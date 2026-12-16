@@ -200,10 +200,14 @@
 <?php __("Open the language switcher shortcode by clicking on it instead of hovering.<br> Close it by clicking on it, anywhere else on the screen or by pressing the escape key. This will affect only the shortcode language switcher.", "translatepress-multilingual"); ?>
 <?php __("Show opposite language in the language switcher", "translatepress-multilingual"); ?>
 <?php __("Transforms the language switcher into a button showing the other available language, not the current one.<br> Only works when there are exactly two languages, the default one and a translation one.<br>This will affect the shortcode language switcher and floating language switcher as well.<br> To achieve this in menu language switcher go to Appearance->Menus->Language Switcher and select Opposite Language.", "translatepress-multilingual"); ?>
-<?php __("TranslatePress gettext database optimization failed.", "translatepress-multilingual"); ?>
-<?php __("Retry", "translatepress-multilingual"); ?>
-<?php __("TranslatePress needs to optimize its gettext database tables. Back up the database, then <a href=\"%s\">start the optimization</a>.", "translatepress-multilingual"); ?>
 <?php __("Pending gettext database optimization", "translatepress-multilingual"); ?>
+<?php __("TranslatePress gettext database optimization failed.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress needs to optimize its gettext database tables. Back up the database, then <a href=\"%s\">start the optimization</a>.", "translatepress-multilingual"); ?>
+<?php __("Pending dictionary database optimization", "translatepress-multilingual"); ?>
+<?php __("TranslatePress dictionary database optimization failed.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress needs to remove duplicate strings from its dictionary database tables. Back up the database, then <a href=\"%s\">start the optimization</a>.", "translatepress-multilingual"); ?>
+<?php __("Retry", "translatepress-multilingual"); ?>
+<?php __("Start over", "translatepress-multilingual"); ?>
 <?php __("Optimize TranslatePress database tables", "translatepress-multilingual"); ?>
 <?php __("<a href=\"%s\">Click here</a> to access the database optimization tool.", "translatepress-multilingual"); ?>
 <?php __("It helps remove possible duplicate translations, clear unnecessary data and repair possible metadata issues.", "translatepress-multilingual"); ?>
@@ -574,14 +578,18 @@
 <?php __("Cleaning gettext original strings table for language %s...", "translatepress-multilingual"); ?>
 <?php __("Updating gettext original string ids for language %s...", "translatepress-multilingual"); ?>
 <?php __("Starting gettext database optimization in the background...", "translatepress-multilingual"); ?>
+<?php __("Starting dictionary database optimization in the background...", "translatepress-multilingual"); ?>
 <?php __("Migrating taxonomy and post type base slugs to new table structure...", "translatepress-multilingual"); ?>
 <?php __("Migrating post slugs to new table structure for language %s...", "translatepress-multilingual"); ?>
 <?php __("Migrating term slugs to new table structure for language %s...", "translatepress-multilingual"); ?>
 <?php __("Finishing up...", "translatepress-multilingual"); ?>
-<?php __("TranslatePress needs to optimize gettext database tables. Translations continue to work while this runs in the background.", "translatepress-multilingual"); ?>
 <?php __("Before starting, we strongly recommend creating a database backup.", "translatepress-multilingual"); ?>
 <?php __("Start optimization", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Could not schedule gettext database optimization.", "translatepress-multilingual"); ?>
+<?php __("Update aborted! Could not schedule dictionary database optimization.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress needs to optimize gettext database tables. Translations continue to work while this runs in the background.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress needs to remove duplicate strings from its dictionary database tables. Translations continue to work while this runs in the background.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress needs to optimize its gettext database tables and remove duplicate strings from its dictionary database tables. Translations continue to work while this runs in the background.", "translatepress-multilingual"); ?>
 <?php __("Database optimization did not complete successfully. We recommend restoring the original database or <a href=\"%s\" >trying again.</a>", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Your user account doesn't have the capability to perform database updates.", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Invalid nonce.", "translatepress-multilingual"); ?>
@@ -590,7 +598,7 @@
 <?php __("Updating database to version %s+", "translatepress-multilingual"); ?>
 <?php __("Processing table for language %s...", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Incorrect action.", "translatepress-multilingual"); ?>
-<?php __("Update aborted! Start the gettext database optimization separately from the Advanced settings page.", "translatepress-multilingual"); ?>
+<?php __("Update aborted! Start this database optimization separately from the Advanced settings page.", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Incorrect language code.", "translatepress-multilingual"); ?>
 <?php __(" done.", "translatepress-multilingual"); ?>
 <?php __("Update aborted while %1$s. SQL error: %2$s", "translatepress-multilingual"); ?>
@@ -1023,10 +1031,13 @@
 <?php __("You do not have permission to view this task status.", "translatepress-multilingual"); ?>
 <?php __("Invalid batch task.", "translatepress-multilingual"); ?>
 <?php __("TranslatePress is processing a background task.", "translatepress-multilingual"); ?>
+<?php __("This site cannot run background requests. Keep this page open until the process completes.", "translatepress-multilingual"); ?>
 <?php __("TranslatePress background processing completed successfully.", "translatepress-multilingual"); ?>
 <?php __("Processing %s...", "translatepress-multilingual"); ?>
 <?php __("%s is optimizing gettext database tables in the background. Translations continue to work while this runs.", "translatepress-multilingual"); ?>
 <?php __("TranslatePress gettext database optimization completed successfully.", "translatepress-multilingual"); ?>
+<?php __("%s is removing duplicate strings from the dictionary database tables in the background. Translations continue to work while this runs.", "translatepress-multilingual"); ?>
+<?php __("TranslatePress dictionary database optimization completed successfully.", "translatepress-multilingual"); ?>
 <?php __("TranslatePress has detected and cleaned up some failed translation entries in your database following %s. No further action is required.", "translatepress-multilingual"); ?>
 <?php __("an isolated incident", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Unknown gettext lookup hash migration phase: %s.", "translatepress-multilingual"); ?>
@@ -1034,6 +1045,23 @@
 <?php __("Update aborted! Gettext lookup hash migration cannot process invalid ID %1$d in table %2$s. Repair the table ID schema and retry.", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Table %1$s still references %2$d duplicate gettext original ids.", "translatepress-multilingual"); ?>
 <?php __("Update aborted! Gettext original meta still references %d duplicate original ids.", "translatepress-multilingual"); ?>
+<?php __("Waiting for the database to be less busy...", "translatepress-multilingual"); ?>
+<?php __("Optimizing dictionary tables...", "translatepress-multilingual"); ?>
+<?php __("Finishing dictionary database optimization...", "translatepress-multilingual"); ?>
+<?php __("Rechecking table %s...", "translatepress-multilingual"); ?>
+<?php __("Dictionary database optimization completed.", "translatepress-multilingual"); ?>
+<?php __("Skipped tables that TranslatePress does not use: %s.", "translatepress-multilingual"); ?>
+<?php __("Some strings are stored with characters the database connection cannot read; they were kept separate with their translations (%s). Check that DB_CHARSET in wp-config.php matches the database tables (usually utf8mb4).", "translatepress-multilingual"); ?>
+<?php __("Preparing table %s...", "translatepress-multilingual"); ?>
+<?php __("Repairing original ids in %s...", "translatepress-multilingual"); ?>
+<?php __("Removing duplicate strings from %s...", "translatepress-multilingual"); ?>
+<?php __("Computing string hashes for %s...", "translatepress-multilingual"); ?>
+<?php __("Verifying table %s...", "translatepress-multilingual"); ?>
+<?php __("Merging %d duplicate originals...", "translatepress-multilingual"); ?>
+<?php __("Indexing original ids in %s...", "translatepress-multilingual"); ?>
+<?php __("Merging duplicate originals (%s)...", "translatepress-multilingual"); ?>
+<?php __("Adding the unique index to %s...", "translatepress-multilingual"); ?>
+<?php __("Finished table %s.", "translatepress-multilingual"); ?>
 <?php __("Gettext database optimization completed.", "translatepress-multilingual"); ?>
 <?php __("Deduplicating gettext translation tables...", "translatepress-multilingual"); ?>
 <?php __("Migrating gettext original lookup hashes...", "translatepress-multilingual"); ?>

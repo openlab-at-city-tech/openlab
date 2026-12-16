@@ -5,7 +5,8 @@ Plugin URI: https://free.searchandfilter.com/
 Description: Search and Filtering system for Pages, Posts, Categories, Tags and Taxonomies
 Author: Code Amp
 Author URI: https://codeamp.com
-Version: 1.2.18
+Version: 1.2.19
+Requires at least: 6.5
 Text Domain: searchandfilter
 License: GPLv2
 */
@@ -14,7 +15,7 @@ License: GPLv2
 * Set up Plugin Globals
 */
 if ( ! defined( 'SEARCHANDFILTER_VERSION_NUM' ) ) {
-	define( 'SEARCHANDFILTER_VERSION_NUM', '1.2.17' );
+	define( 'SEARCHANDFILTER_VERSION_NUM', '1.2.19' );
 }
 
 if ( ! defined( 'SEARCHANDFILTER_THEME_DIR' ) ) {
@@ -66,6 +67,54 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 		private $frmqreserved    = array();
 		private $taxonomylist    = array();
 
+		/**
+		 * The option with the hidden post types an admin ticked, unticked and dismissed the notice for.
+		 *
+		 * @since 1.2.19
+		 * @var string
+		 */
+		const POST_TYPES_OPTION = 'searchandfilter_post_types';
+
+		/**
+		 * The option with when the plugin first ran, and the hidden post types forms named since.
+		 *
+		 * @since 1.2.19
+		 * @var string
+		 */
+		const SEEN_POST_TYPES_OPTION = 'searchandfilter_post_types_seen';
+
+		/**
+		 * The meta that marks a post as changed since the plugin first ran.
+		 *
+		 * @since 1.2.19
+		 * @var string
+		 */
+		const CHANGED_META_KEY = '_searchandfilter_changed';
+
+		/**
+		 * How many days after the plugin first ran a form rendered from PHP counts as an existing one.
+		 *
+		 * @since 1.2.19
+		 * @var int
+		 */
+		const LEARNING_DAYS = 30;
+
+		/**
+		 * The filters WordPress runs on a widget's text.
+		 *
+		 * @since 1.2.19
+		 * @var string[]
+		 */
+		private static $widget_filters = array( 'widget_text', 'widget_text_content', 'widget_custom_html_content', 'widget_block_content' );
+
+		/**
+		 * The stored text of the widgets being rendered, innermost last. Null for text that isn't a widget's.
+		 *
+		 * @since 1.2.19
+		 * @var array
+		 */
+		private $widget_texts = array();
+
 		public function __construct() {
 			// Set up reserved fields.
 			$this->frmreserved  = array( SF_FPRE . 'category', SF_FPRE . 'search', SF_FPRE . 'post_tag', SF_FPRE . 'submitted', SF_FPRE . 'post_date', SF_FPRE . 'post_types' );
@@ -82,6 +131,17 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 			add_shortcode( 'searchandfilter', array( $this, 'shortcode' ) );
 			add_filter( 'widget_text', 'do_shortcode' );
 
+			// Visitors can search the hidden post types an admin ticked, and those that shortcodes named before the plugin
+			// first ran with this list. A hidden post type a new or changed shortcode names needs an admin's tick.
+			$this->get_seen_post_types();
+			add_action( 'pre_post_update', array( $this, 'learn_before_post_change' ) );
+			add_action( 'add_post_meta', array( $this, 'learn_before_meta_add' ), 10, 3 );
+			add_action( 'update_post_meta', array( $this, 'learn_before_meta_update' ), 10, 4 );
+			foreach ( self::$widget_filters as $widget_filter ) {
+				add_filter( $widget_filter, array( $this, 'open_widget_text' ), 0, 3 );
+				add_filter( $widget_filter, array( $this, 'close_widget_text' ), PHP_INT_MAX );
+			}
+
 			// Check the header to see if the form has been submitted.
 			add_action( 'template_redirect', array( $this, 'check_posts' ) );
 
@@ -92,7 +152,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 		}
 
 		public function of_enqueue_styles() {
-			wp_enqueue_style( 'searchandfilter', SEARCHANDFILTER_PLUGIN_URL . '/style.css', false, 1.0, 'all' );
+			wp_enqueue_style( 'searchandfilter', SEARCHANDFILTER_PLUGIN_URL . '/style.css', false, '1.1', 'all' );
 		}
 		public function of_enqueue_admin_ss( $hook ) {
 			if ( 'toplevel_page_searchandfilter-settings' == $hook ) {
@@ -160,6 +220,9 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 			// Init `post_types`.
 			if ( $post_types !== '' ) {
 				$post_types = explode( ',', $post_types );
+				if ( in_array( 'post_types', $fields, true ) ) {
+					$post_types = $this->get_form_post_types( $post_types );
+				}
 			} else {
 				if ( in_array( 'post_types', $fields, true ) ) {
 					$post_types = array( 'all' );
@@ -313,7 +376,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 			global $wp_query;
 
 			if ( ( $query->is_main_query() ) && ( ! is_admin() ) ) {
-				if ( isset( $wp_query->query['post_types'] ) ) {
+				if ( isset( $wp_query->query['post_types'] ) && is_string( $wp_query->query['post_types'] ) ) {
 					$search_all = false;
 
 					$post_types = explode( ',', esc_attr( $wp_query->query['post_types'] ) );
@@ -324,11 +387,20 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 							}
 						}
 					}
+					$listable_post_types = $this->get_listable_post_types();
 					if ( $search_all ) {
-						$post_types = get_post_types( '', 'names' );
+						$post_types = $listable_post_types;
 						$query->set( 'post_type', $post_types ); // Set the post types that we want WP to search.
 					} else {
-						$query->set( 'post_type', $post_types );
+						// Registered post type names are lowercase, and the `post_type` column compares case-insensitively.
+						$post_types = $this->normalize_post_types( $post_types );
+						// Hidden post types have to be on the site's list.
+						$allowed_post_types = array_merge( $listable_post_types, $this->get_searchable_hidden_post_types() );
+						$this->record_post_types( 'requested', array_diff( $post_types, $allowed_post_types ), $this->get_request_url(), 'link' );
+						$post_types = array_values( array_intersect( $post_types, $allowed_post_types ) );
+						if ( ! empty( $post_types ) ) {
+							$query->set( 'post_type', $post_types );
+						}
 					}
 				}
 			}
@@ -346,6 +418,11 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 				$date_query = array();
 				$from_date  = DateTime::createFromFormat( 'Y-m-d', $post_date[0] );
 				$to_date    = DateTime::createFromFormat( 'Y-m-d', $post_date[1] );
+
+				// Non date values bail early.
+				if ( ! $from_date || ! $to_date ) {
+					return $where;
+				}
 
 				if ( ! empty( $post_date[0] ) ) {
 					$date_query['after'] = $from_date->format( 'Y-m-d 00:00:00' );
@@ -373,14 +450,15 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 		public function filter_query_post_date( $query ) {
 			global $wp_query;
 			if ( ( $query->is_main_query() ) && ( ! is_admin() ) ) {
-				if ( isset( $wp_query->query['post_date'] ) ) {
+				if ( isset( $wp_query->query['post_date'] ) && is_string( $wp_query->query['post_date'] ) ) {
 					// Get post dates into array
 					$post_date = explode( '+', esc_attr( str_replace( ' ', '+', $wp_query->query['post_date'] ) ) );
 
 					if ( ! empty( $post_date ) ) {
 						// If there is more than 1 post date and the dates are not the same.
 						if ( count( $post_date ) > 1 && $post_date[0] !== $post_date[1] ) {
-							if ( ( ! empty( $post_date[0] ) ) && ( ! empty( $post_date[1] ) ) ) {
+							// Skip the range filter for non date values.
+							if ( DateTime::createFromFormat( 'Y-m-d', $post_date[0] ) && DateTime::createFromFormat( 'Y-m-d', $post_date[1] ) ) {
 								// Attach hook to filter WHERE clause.
 								add_filter( 'posts_where', array( $this, 'limit_date_range_query' ) );
 								// Remove the filter after it is executed.
@@ -390,9 +468,12 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 							// Else we are dealing with one date or both dates are the same (so need to find posts for a single day).
 							if ( ! empty( $post_date[0] ) ) {
 								$post_time = DateTime::createFromFormat( 'Y-m-d', $post_date[0] );
-								$query->set( 'year', $post_time->format( 'Y' ) );
-								$query->set( 'monthnum', $post_time->format( 'm' ) );
-								$query->set( 'day', $post_time->format( 'd' ) );
+								// Skip non date values.
+								if ( $post_time ) {
+									$query->set( 'year', $post_time->format( 'Y' ) );
+									$query->set( 'monthnum', $post_time->format( 'm' ) );
+									$query->set( 'day', $post_time->format( 'd' ) );
+								}
 							}
 						}
 					}
@@ -467,7 +548,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 				}
 			}
 			$post_date = array( '', '' );
-			if ( isset( $wp_query->query['post_date'] ) ) {
+			if ( isset( $wp_query->query['post_date'] ) && is_string( $wp_query->query['post_date'] ) ) {
 				$post_date = explode( '+', esc_attr( str_replace( ' ', '+', $wp_query->query['post_date'] ) ) );
 				if ( count( $post_date ) === 1 ) {
 					$post_date[1] = '';
@@ -476,7 +557,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 			$this->defaults[ SF_FPRE . 'post_date' ] = $post_date;
 
 			$post_types = array();
-			if ( isset( $wp_query->query['post_types'] ) ) {
+			if ( isset( $wp_query->query['post_types'] ) && is_string( $wp_query->query['post_types'] ) ) {
 				$post_types = explode( ',', esc_attr( $wp_query->query['post_types'] ) );
 			}
 			$this->defaults[ SF_FPRE . 'post_types' ] = $post_types;
@@ -487,14 +568,9 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 		 * check to see if form has been submitted and handle vars
 		*/
 		public function check_posts() {
-			if ( ! isset( $_POST['_searchandfilter_nonce'] ) || ! wp_verify_nonce( $_POST['_searchandfilter_nonce'], 'searchandfilter_form' ) ) {
-				return; // Exit early if nonce verification fails
-			}
-			
+			// phpcs:disable WordPress.Security.NonceVerification.Missing -- The form only redirects to a search URL, and page caches keep its HTML longer than a nonce is valid.
 			if ( isset( $_POST[ SF_FPRE . 'submitted' ] ) ) {
 				if ( $_POST[ SF_FPRE . 'submitted' ] === '1' ) {
-					// Verify nonce for CSRF protection
-					
 					// Set var to confirm the form was posted.
 					$this->has_form_posted = true;
 				}
@@ -528,7 +604,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 					$operator = '+'; // Default behaviour.
 
 					// check to see if an operator has been specified - only applies with fields that use multiple selects such as checkboxes or multi selects
-					if ( isset( $_POST[ SF_FPRE . 'category_operator' ] ) ) {
+					if ( isset( $_POST[ SF_FPRE . 'category_operator' ] ) && is_string( $_POST[ SF_FPRE . 'category_operator' ] ) ) {
 						$post_cat_operator = wp_unslash( $_POST[ SF_FPRE . 'category_operator' ] );
 						if ( strtolower( $post_cat_operator ) === 'and' ) {
 							$operator = '+';
@@ -586,7 +662,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 					$operator = '+'; // Default behaviour.
 
 					// Check to see if an operator has been specified - only applies with fields that use multiple selects such as checkboxes or multi selects
-					if ( isset( $_POST[ SF_FPRE . 'post_tag_operator' ] ) ) {
+					if ( isset( $_POST[ SF_FPRE . 'post_tag_operator' ] ) && is_string( $_POST[ SF_FPRE . 'post_tag_operator' ] ) ) {
 						$post_tag_operator = wp_unslash( $_POST[ SF_FPRE . 'post_tag_operator' ] );
 						if ( strtolower( $post_tag_operator ) === 'and' ) {
 							$operator = '+';
@@ -654,7 +730,7 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 
 							// Check to see if an operator has been specified - only applies with fields that use multiple
 							// selects such as checkboxes or multi selects.
-							if ( isset( $_POST[ SF_FPRE . $key . '_operator' ] ) ) {
+							if ( isset( $_POST[ SF_FPRE . $key . '_operator' ] ) && is_string( $_POST[ SF_FPRE . $key . '_operator' ] ) ) {
 								if ( strtolower( $_POST[ SF_FPRE . $key . '_operator' ] ) === 'and' ) {
 									$operator = '+';
 								} elseif ( strtolower( $_POST[ SF_FPRE . $key . '_operator' ] ) === 'or' ) {
@@ -753,7 +829,6 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 						$this->urlparams .= '&';
 					}
 					$this->urlparams .= 'post_types=' . $post_types;
-
 				}
 			}
 
@@ -822,9 +897,16 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 				if ( $this->urlparams == '/?s=' ) {
 					// If a blank search was submitted - need to check for this string here in case `add_search_param`
 					// has already added a "?s=" to the url.
-					if ( isset( $_POST[ SF_FPRE . 'empty_search_url' ] ) ) {
-						// Redirect to the provided empty search url.
-						wp_redirect( esc_url( sanitize_text_field( wp_unslash( $_POST[ SF_FPRE . 'empty_search_url' ] ) ) ) );
+					$empty_search_url = isset( $_POST[ SF_FPRE . 'empty_search_url' ] ) && is_string( $_POST[ SF_FPRE . 'empty_search_url' ] ) ? esc_url_raw( wp_unslash( $_POST[ SF_FPRE . 'empty_search_url' ] ) ) : '';
+					if ( $empty_search_url !== '' ) {
+						$signature = isset( $_POST[ SF_FPRE . 'empty_search_url_signature' ] ) && is_string( $_POST[ SF_FPRE . 'empty_search_url_signature' ] ) ? sanitize_text_field( wp_unslash( $_POST[ SF_FPRE . 'empty_search_url_signature' ] ) ) : '';
+						if ( hash_equals( $this->sign_empty_search_url( $empty_search_url ), $signature ) ) {
+							// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- The form signed this URL from its shortcode's attribute, so it may be off-site.
+							wp_redirect( $empty_search_url );
+							exit;
+						}
+						// Unsigned URLs go through `wp_validate_redirect()`, which allows this site and `allowed_redirect_hosts`.
+						wp_safe_redirect( wp_validate_redirect( $empty_search_url, home_url() . $this->urlparams ) );
 						exit;
 					}
 				}
@@ -832,6 +914,578 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 				exit;
 			}
 			// phpcs:enable WordPress.Security.NonceVerification.Missing
+		}
+
+		/**
+		 * Sign empty search URLs to prevent redirects to arbitrary URLs.
+		 *
+		 * Hashes the URL and blog ID with no user or time data, to stay valid in cached pages.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string $url The URL, through `esc_url_raw()`.
+		 * @return string The signature.
+		 */
+		private function sign_empty_search_url( $url ) {
+			return $this->sign( 'searchandfilter_empty_search_url|' . get_current_blog_id() . '|' . $url );
+		}
+
+		/**
+		 * Get the SHA-256 HMAC of a value, keyed with the site's nonce salt.
+		 *
+		 * The same as `wp_hash( $data, 'nonce', 'sha256' )`, whose `$algo` parameter needs WordPress 6.8.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string $data The value.
+		 * @return string The signature: 64 hexadecimal characters.
+		 */
+		private function sign( $data ) {
+			return hash_hmac( 'sha256', $data, wp_salt( 'nonce' ) );
+		}
+
+		/**
+		 * Get public, publicly queryable and searchable post types.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return string[] The post type names.
+		 */
+		private function get_listable_post_types() {
+			return get_post_types(
+				array(
+					'public'              => true,
+					'publicly_queryable'  => true,
+					'exclude_from_search' => false,
+				),
+				'names',
+				'or'
+			);
+		}
+
+		/**
+		 * Trim and lowercase post type names.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string[] $post_types The post type names.
+		 * @return string[] The normalized names.
+		 */
+		private function normalize_post_types( $post_types ) {
+			return array_map( 'strtolower', array_map( 'trim', $post_types ) );
+		}
+
+		/**
+		 * Get the hidden post types an admin can allow: the registered post types outside `get_listable_post_types()`,
+		 * except WordPress's own, such as revisions, patterns and templates, which are never searchable.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return string[] The post type names.
+		 */
+		public function get_hidden_post_types() {
+			return array_values( array_diff( get_post_types( array( '_builtin' => false ), 'names' ), $this->get_listable_post_types() ) );
+		}
+
+		/**
+		 * Get the post type settings an admin saved.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return array {
+		 *     @type string[] $allowed   The hidden post types an admin ticked.
+		 *     @type string[] $denied    The hidden post types an admin unticked, which are never learned.
+		 *     @type string[] $dismissed The requested post types the notice has mentioned.
+		 * }
+		 */
+		public function get_post_types_settings() {
+			$settings = get_option( self::POST_TYPES_OPTION );
+			$settings = is_array( $settings ) ? $settings : array();
+			foreach ( array( 'allowed', 'denied', 'dismissed' ) as $key ) {
+				$settings[ $key ] = isset( $settings[ $key ] ) && is_array( $settings[ $key ] ) ? array_values( array_filter( $settings[ $key ], 'is_string' ) ) : array();
+			}
+			return $settings;
+		}
+
+		/**
+		 * Get what the plugin recorded about post types: when it first ran, and the hidden post types forms named.
+		 *
+		 * The first request of any kind creates the option. Posts above `max_id`, and posts modified from `since`,
+		 * have changed since then.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return array {
+		 *     @type int   $since     The GMT timestamp of the first request.
+		 *     @type int   $max_id    The highest post ID at that time.
+		 *     @type array $learned   The hidden post types found in existing shortcodes, as type => array( url, time ).
+		 *     @type array $requested The hidden post types forms and search links named that aren't searchable,
+		 *                            as type => array( url, time, source ).
+		 * }
+		 */
+		public function get_seen_post_types() {
+			$seen = get_option( self::SEEN_POST_TYPES_OPTION );
+			if ( ! is_array( $seen ) || ! isset( $seen['since'], $seen['max_id'] ) ) {
+				global $wpdb;
+				$seen = array(
+					'since'     => time(),
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A single read, when the option is created.
+					'max_id'    => (int) $wpdb->get_var( "SELECT MAX(ID) FROM {$wpdb->posts}" ),
+					'learned'   => array(),
+					'requested' => array(),
+				);
+				add_option( self::SEEN_POST_TYPES_OPTION, $seen );
+				// Another request may have created it first.
+				$stored = get_option( self::SEEN_POST_TYPES_OPTION );
+				$seen   = is_array( $stored ) && isset( $stored['since'], $stored['max_id'] ) ? $stored : $seen;
+			}
+			foreach ( array( 'learned', 'requested' ) as $key ) {
+				$seen[ $key ] = isset( $seen[ $key ] ) && is_array( $seen[ $key ] ) ? $seen[ $key ] : array();
+			}
+			return $seen;
+		}
+
+		/**
+		 * Get the hidden post types visitors can search: those an admin ticked and those found in existing shortcodes,
+		 * except those an admin unticked.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return string[] The post type names.
+		 */
+		public function get_searchable_hidden_post_types() {
+			$settings = $this->get_post_types_settings();
+			$seen     = $this->get_seen_post_types();
+			$types    = array_diff( array_merge( $settings['allowed'], array_map( 'strval', array_keys( $seen['learned'] ) ) ), $settings['denied'] );
+			return array_values( array_intersect( array_unique( $types ), $this->get_hidden_post_types() ) );
+		}
+
+		/**
+		 * Check whether a post has changed since the plugin first ran with the allowed post types.
+		 *
+		 * A new post's dates can be set by its author, so its ID decides. A missing post counts as changed.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param WP_Post|null $post The post.
+		 * @return bool
+		 */
+		private function is_post_changed( $post ) {
+			if ( ! $post instanceof WP_Post ) {
+				return true;
+			}
+			$seen = $this->get_seen_post_types();
+			if ( $post->ID > (int) $seen['max_id'] || (int) strtotime( $post->post_modified_gmt . ' GMT' ) >= (int) $seen['since'] ) {
+				return true;
+			}
+			return metadata_exists( 'post', $post->ID, self::CHANGED_META_KEY );
+		}
+
+		/**
+		 * Get the post types named by the `[searchandfilter]` shortcodes in a value.
+		 *
+		 * Reads strings, and the strings in arrays, objects and JSON. Escaped shortcodes (`[[searchandfilter]]`) don't count.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param mixed $content The value.
+		 * @return string[] The post type names, through `normalize_post_types()`.
+		 */
+		private function get_shortcode_post_types( $content ) {
+			$post_types = array();
+			if ( is_object( $content ) ) {
+				$content = get_object_vars( $content );
+			}
+			if ( is_array( $content ) ) {
+				foreach ( $content as $item ) {
+					$post_types = array_merge( $post_types, $this->get_shortcode_post_types( $item ) );
+				}
+				return array_values( array_unique( $post_types ) );
+			}
+			if ( ! is_string( $content ) || strpos( $content, '[searchandfilter' ) === false ) {
+				return $post_types;
+			}
+			$decoded = json_decode( $content, true );
+			if ( is_array( $decoded ) ) {
+				return $this->get_shortcode_post_types( $decoded );
+			}
+			preg_match_all( '/' . get_shortcode_regex( array( 'searchandfilter' ) ) . '/', $content, $shortcodes, PREG_SET_ORDER );
+			foreach ( $shortcodes as $shortcode ) {
+				if ( $shortcode[1] === '[' && $shortcode[6] === ']' ) {
+					continue;
+				}
+				$atts = shortcode_parse_atts( $shortcode[3] );
+				if ( is_array( $atts ) && isset( $atts['post_types'] ) && is_string( $atts['post_types'] ) ) {
+					$post_types = array_merge( $post_types, $this->normalize_post_types( explode( ',', $atts['post_types'] ) ) );
+				}
+			}
+			return array_values( array_unique( $post_types ) );
+		}
+
+		/**
+		 * Get the post types named by the shortcodes a post has stored: in its content, excerpt and meta, and in the
+		 * unchanged, published synced patterns it shows.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param WP_Post $post  The post.
+		 * @param int     $depth How many synced patterns deep this post is.
+		 * @return string[] The post type names.
+		 */
+		private function get_stored_post_types( $post, $depth = 0 ) {
+			$post_types = $this->get_shortcode_post_types( array( $post->post_content, $post->post_excerpt ) );
+			foreach ( (array) get_post_meta( $post->ID ) as $meta_key => $meta_values ) {
+				// oEmbed caches hold other sites' HTML.
+				if ( self::CHANGED_META_KEY === (string) $meta_key || strpos( (string) $meta_key, '_oembed_' ) === 0 ) {
+					continue;
+				}
+				foreach ( (array) $meta_values as $meta_value ) {
+					if ( is_string( $meta_value ) && strpos( $meta_value, '[searchandfilter' ) !== false ) {
+						$post_types = array_merge( $post_types, $this->get_shortcode_post_types( maybe_unserialize( $meta_value ) ) );
+					}
+				}
+			}
+			if ( $depth < 3 && preg_match_all( '/<!--\s+wp:block\s+(\{.*?\})\s+\/?-->/s', $post->post_content, $blocks ) ) {
+				foreach ( $blocks[1] as $attributes ) {
+					$attributes = json_decode( $attributes, true );
+					$pattern    = is_array( $attributes ) && isset( $attributes['ref'] ) && is_numeric( $attributes['ref'] ) ? get_post( (int) $attributes['ref'] ) : null;
+					if ( $pattern instanceof WP_Post && $pattern->post_type === 'wp_block' && $pattern->post_status === 'publish' && ! $this->is_post_changed( $pattern ) ) {
+						$post_types = array_merge( $post_types, $this->get_stored_post_types( $pattern, $depth + 1 ) );
+					}
+				}
+			}
+			return array_values( array_unique( $post_types ) );
+		}
+
+		/**
+		 * Check whether a widget is rendering the form: one of the widget text filters is running on a widget's text.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return bool
+		 */
+		private function is_widget_form() {
+			return ! empty( $this->widget_texts ) && is_string( end( $this->widget_texts ) ) && in_array( current_filter(), self::$widget_filters, true );
+		}
+
+		/**
+		 * Get the URL to show an admin for a form that named a post type: the post's permalink when the form is in a
+		 * post's content, or when the request isn't a page view (the editor renders a post as it saves it). Otherwise
+		 * the URL of the page being viewed.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return string The URL, or an empty string.
+		 */
+		private function get_form_url() {
+			$post         = get_post();
+			$is_page_view = ! ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) );
+			if ( $post instanceof WP_Post && ( doing_filter( 'the_content' ) || ! $is_page_view ) ) {
+				return (string) get_permalink( $post );
+			}
+			return $is_page_view ? $this->get_request_url() : '';
+		}
+
+		/**
+		 * Get the URL of the current request, to show an admin where a form named a post type.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return string The URL, or an empty string.
+		 */
+		private function get_request_url() {
+			if ( ! isset( $_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI'] ) || ! is_string( $_SERVER['HTTP_HOST'] ) || ! is_string( $_SERVER['REQUEST_URI'] ) ) {
+				return '';
+			}
+			return substr( esc_url_raw( ( is_ssl() ? 'https://' : 'http://' ) . wp_unslash( $_SERVER['HTTP_HOST'] ) . wp_unslash( $_SERVER['REQUEST_URI'] ) ), 0, 300 );
+		}
+
+		/**
+		 * Record hidden post types as learned (found in existing shortcodes, so searchable) or requested (named by a
+		 * form or a search link, and not searchable until an admin ticks them).
+		 *
+		 * Writes the option only for a post type it doesn't hold yet. Skips post types an admin unticked.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string   $group       `learned` or `requested`.
+		 * @param string[] $post_types The post type names.
+		 * @param string   $url        Where they were seen.
+		 * @param string   $source     For requested post types: `form` or `link`.
+		 * @param string   $place      `widget` when a widget's form named them, or an empty string.
+		 */
+		private function record_post_types( $group, $post_types, $url, $source = 'form', $place = '' ) {
+			$settings   = $this->get_post_types_settings();
+			$seen       = $this->get_seen_post_types();
+			$post_types = array_diff( array_intersect( $post_types, $this->get_hidden_post_types() ), $settings['denied'], array_map( 'strval', array_keys( $seen['learned'] ) ) );
+			if ( 'requested' === $group ) {
+				$post_types = array_diff( $post_types, $settings['allowed'], array_map( 'strval', array_keys( $seen['requested'] ) ) );
+			}
+			if ( empty( $post_types ) ) {
+				return;
+			}
+			foreach ( $post_types as $post_type ) {
+				$seen[ $group ][ $post_type ] = array(
+					'url'  => $url,
+					'time' => time(),
+				);
+				if ( '' !== $place ) {
+					$seen[ $group ][ $post_type ]['place'] = $place;
+				}
+				if ( 'requested' === $group ) {
+					$seen['requested'][ $post_type ]['source'] = $source;
+				} else {
+					unset( $seen['requested'][ $post_type ] );
+				}
+			}
+			update_option( self::SEEN_POST_TYPES_OPTION, $seen );
+		}
+
+		/**
+		 * Check whether the form being rendered is an existing one, so the hidden post type it names can be learned.
+		 *
+		 * The form's text has to come from somewhere a user who can't manage the site couldn't have written since the
+		 * plugin first ran: the stored content of an unchanged, published post, a widget's stored text, or PHP.
+		 * A block, a comment or another post can put a shortcode into a page as it renders: none of those count.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string $post_type The hidden post type name.
+		 * @return bool
+		 */
+		private function is_existing_form( $post_type ) {
+			global $wp_current_filter, $wp_query;
+
+			// A preview shows an autosave as the post's content.
+			if ( is_preview() || is_customize_preview() ) {
+				return false;
+			}
+
+			$post = get_post();
+
+			// In post content: the post has stored the post type, and hasn't changed.
+			if ( doing_filter( 'the_content' ) ) {
+				return $post instanceof WP_Post && $post->post_status === 'publish' && ! $this->is_post_changed( $post ) && in_array( $post_type, $this->get_stored_post_types( $post ), true );
+			}
+
+			$block = class_exists( 'WP_Block_Supports' ) ? WP_Block_Supports::$block_to_render : null;
+
+			// In a widget: the widget's stored text names the post type. A block in the widget may print other text.
+			if ( ! empty( $this->widget_texts ) ) {
+				$widget_text = end( $this->widget_texts );
+				return null === $block && in_array( current_filter(), self::$widget_filters, true ) && is_string( $widget_text ) && in_array( $post_type, $this->get_shortcode_post_types( $widget_text ), true );
+			}
+
+			// From PHP, such as a theme template: for a time after the plugin first ran, on a page view.
+			$seen = $this->get_seen_post_types();
+			if ( time() > (int) $seen['since'] + self::LEARNING_DAYS * DAY_IN_SECONDS ) {
+				return false;
+			}
+			if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+				return false;
+			}
+			// A filter is running on some text, such as a custom field's or an excerpt's.
+			if ( ! function_exists( 'did_filter' ) ) {
+				return false;
+			}
+			foreach ( (array) $wp_current_filter as $hook ) {
+				if ( did_filter( $hook ) > 0 ) {
+					return false;
+				}
+			}
+			// A block is printing text, such as Latest Posts printing other posts' content. A template part runs the
+			// shortcodes in its own stored content before its blocks render.
+			if ( null !== $block && ( ! isset( $block['blockName'] ) || 'core/template-part' !== $block['blockName'] ) ) {
+				return false;
+			}
+			// The post on screen, or in a loop, may hold the text. Before the loop of an archive, the global post is only the first result.
+			$first = $wp_query instanceof WP_Query && $wp_query->post instanceof WP_Post ? $wp_query->post->ID : 0;
+			if ( $post instanceof WP_Post && ( is_singular() || in_the_loop() || $post->ID !== $first ) && $this->is_post_changed( $post ) ) {
+				return false;
+			}
+			return true;
+		}
+
+		/**
+		 * Remove the hidden post types visitors can't search from the post types a form names.
+		 *
+		 * Learns the hidden post types of an existing form first. Records the others for an admin to review.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string[] $post_types The post types the shortcode names.
+		 * @return string[] The post types the form shows.
+		 */
+		private function get_form_post_types( $post_types ) {
+			// Every post type outside the listable ones is removed unless it is searchable: WordPress's own never are.
+			$hidden = array_intersect( array_unique( $this->normalize_post_types( $post_types ) ), array_diff( get_post_types( array(), 'names' ), $this->get_listable_post_types() ) );
+			$hidden = array_diff( $hidden, $this->get_searchable_hidden_post_types() );
+			if ( empty( $hidden ) ) {
+				return $post_types;
+			}
+			$settings = $this->get_post_types_settings();
+			$learned  = array();
+			foreach ( array_intersect( array_diff( $hidden, $settings['denied'] ), $this->get_hidden_post_types() ) as $post_type ) {
+				if ( $this->is_existing_form( $post_type ) ) {
+					$learned[] = $post_type;
+				}
+			}
+			$place = $this->is_widget_form() ? 'widget' : '';
+			$url   = 'widget' === $place ? '' : $this->get_form_url();
+			$this->record_post_types( 'learned', $learned, $url, 'form', $place );
+			$hidden = array_diff( $hidden, $learned );
+			$this->record_post_types( 'requested', $hidden, $url, 'form', $place );
+
+			$shown = array();
+			foreach ( $post_types as $post_type ) {
+				if ( ! in_array( strtolower( trim( $post_type ) ), $hidden, true ) ) {
+					$shown[] = $post_type;
+				}
+			}
+			return empty( $shown ) ? array( 'all' ) : $shown;
+		}
+
+		/**
+		 * Learn the hidden post types an unchanged post's shortcodes name, then mark the post as changed.
+		 *
+		 * Runs before the post's first change since the plugin first ran, while it still holds its existing content.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param int $post_id The post ID.
+		 */
+		public function learn_before_post_change( $post_id ) {
+			$post = get_post( $post_id );
+			if ( ! $post instanceof WP_Post || $post->post_type === 'revision' || $this->is_post_changed( $post ) ) {
+				return;
+			}
+			if ( $post->post_status === 'publish' ) {
+				$this->record_post_types( 'learned', $this->get_stored_post_types( $post ), (string) get_permalink( $post ) );
+			}
+			add_post_meta( $post->ID, self::CHANGED_META_KEY, time(), true );
+		}
+
+		/**
+		 * Before meta is added to a post: learn the post's existing post types if the meta could hold a shortcode.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param int    $post_id    The post ID.
+		 * @param string $meta_key   The meta key.
+		 * @param mixed  $meta_value The meta value.
+		 */
+		public function learn_before_meta_add( $post_id, $meta_key, $meta_value ) {
+			if ( self::CHANGED_META_KEY === $meta_key || ! is_string( $meta_key ) ) {
+				return;
+			}
+			try {
+				$text = is_string( $meta_value ) ? $meta_value : serialize( $meta_value ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Only searched for text.
+			} catch ( Exception $e ) {
+				$text = 'searchandfilter';
+			}
+			if ( stripos( $text, 'searchandfilter' ) !== false ) {
+				$this->learn_before_post_change( $post_id );
+			}
+		}
+
+		/**
+		 * Before a post's meta is updated: learn the post's existing post types if the meta could hold a shortcode.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param int    $meta_id    The meta ID.
+		 * @param int    $post_id    The post ID.
+		 * @param string $meta_key   The meta key.
+		 * @param mixed  $meta_value The meta value.
+		 */
+		public function learn_before_meta_update( $meta_id, $post_id, $meta_key, $meta_value ) {
+			$this->learn_before_meta_add( $post_id, $meta_key, $meta_value );
+		}
+
+		/**
+		 * Keep a widget's stored text while its filters run, to check the shortcodes it renders against.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param mixed $text     The widget's text, before blocks and shortcodes render.
+		 * @param mixed $instance The widget's settings.
+		 * @param mixed $widget   The widget.
+		 * @return mixed The text.
+		 */
+		public function open_widget_text( $text, $instance = null, $widget = null ) {
+			$this->widget_texts[] = $widget instanceof WP_Widget && is_string( $text ) ? $text : null;
+			return $text;
+		}
+
+		/**
+		 * Drop a widget's stored text after its filters ran.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param mixed $text The widget's text.
+		 * @return mixed The text.
+		 */
+		public function close_widget_text( $text ) {
+			array_pop( $this->widget_texts );
+			return $text;
+		}
+
+		/**
+		 * Save the hidden post types an admin ticked.
+		 *
+		 * The unticked ones that forms named are never learned again. Clears the requested post types.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @param string[] $ticked The ticked post type names.
+		 */
+		public function save_post_types_settings( $ticked ) {
+			$hidden   = $this->get_hidden_post_types();
+			$settings = $this->get_post_types_settings();
+			$seen     = $this->get_seen_post_types();
+			$allowed  = array_values( array_intersect( $hidden, array_filter( (array) $ticked, 'is_string' ) ) );
+			$named    = array_merge( $settings['allowed'], $settings['denied'], array_map( 'strval', array_keys( $seen['learned'] ) ), array_map( 'strval', array_keys( $seen['requested'] ) ) );
+			update_option(
+				self::POST_TYPES_OPTION,
+				array(
+					'allowed'   => $allowed,
+					'denied'    => array_values( array_diff( array_unique( $named ), $allowed ) ),
+					'dismissed' => array(),
+				)
+			);
+			$seen['requested'] = array();
+			update_option( self::SEEN_POST_TYPES_OPTION, $seen );
+		}
+
+		/**
+		 * Get the post types the admin notice mentions: those a form named that aren't searchable, and that the notice
+		 * hasn't mentioned before it was dismissed.
+		 *
+		 * @since 1.2.19
+		 *
+		 * @return string[] The post type names.
+		 */
+		public function get_notice_post_types() {
+			$settings   = $this->get_post_types_settings();
+			$seen       = $this->get_seen_post_types();
+			$post_types = array();
+			foreach ( $seen['requested'] as $post_type => $request ) {
+				if ( ! isset( $request['source'] ) || 'form' === $request['source'] ) {
+					$post_types[] = (string) $post_type;
+				}
+			}
+			return array_values( array_intersect( array_diff( $post_types, $settings['dismissed'], $settings['denied'], $settings['allowed'] ), $this->get_hidden_post_types() ) );
+		}
+
+		/**
+		 * Dismiss the admin notice for the post types it mentions now.
+		 *
+		 * @since 1.2.19
+		 */
+		public function dismiss_post_types_notice() {
+			$settings              = $this->get_post_types_settings();
+			$settings['dismissed'] = array_values( array_unique( array_merge( $settings['dismissed'], $this->get_notice_post_types() ) ) );
+			update_option( self::POST_TYPES_OPTION, $settings );
 		}
 
 		public function get_search_filter_form( $submitlabel, $search_placeholder, $fields, $types, $labels, $hierarchical, $hide_empty, $show_count, $post_types, $order_by, $order_dir, $operators, $all_items_labels, $empty_search_url, $add_search_param, $class ) {
@@ -887,11 +1541,12 @@ if ( ! class_exists( 'SearchAndFilter' ) ) {
 			}
 
 			if ( $empty_search_url !== '' ) {
-				$returnvar .= '<input type="hidden" name="' . esc_attr( SF_FPRE ) . 'empty_search_url" value="' . esc_url( html_entity_decode( $empty_search_url ) ) . '" />';
-			}
+				$empty_search_url_attribute = esc_url( html_entity_decode( $empty_search_url ) );
 
-			// Add nonce field for CSRF protection
-			$returnvar .= wp_nonce_field( 'searchandfilter_form', '_searchandfilter_nonce', true, false );
+				$returnvar .= '<input type="hidden" name="' . esc_attr( SF_FPRE ) . 'empty_search_url" value="' . $empty_search_url_attribute . '" />';
+				// Sign the attribute as decoded by a browser and passed through `esc_url_raw()` by the form handler.
+				$returnvar .= '<input type="hidden" name="' . esc_attr( SF_FPRE ) . 'empty_search_url_signature" value="' . esc_attr( $this->sign_empty_search_url( esc_url_raw( html_entity_decode( $empty_search_url_attribute, ENT_QUOTES ) ) ) ) . '" />';
+			}
 
 			$returnvar .= '<input type="hidden" name="' . esc_attr( SF_FPRE ) . 'submitted" value="1"><input type="submit" value="' . esc_attr( $submitlabel ) . '"></li>';
 			$returnvar .= '</ul>';
@@ -1325,8 +1980,13 @@ function searchandfilter_walk_taxonomy( $type = 'checkbox', $args = array() ) {
 }
 
 if ( class_exists( 'SearchAndFilter' ) ) {
-	global $SearchAndFilter;
-	$SearchAndFilter = new SearchAndFilter();
+	// This plugin reads its own instance from `$searchandfilterorg`. `$SearchAndFilter` is kept for code written for
+	// earlier versions, unless something else set it first: Search & Filter Pro 2 uses the same name.
+	global $SearchAndFilter, $searchandfilterorg;
+	$searchandfilterorg = new SearchAndFilter();
+	if ( ! isset( $SearchAndFilter ) ) {
+		$SearchAndFilter = $searchandfilterorg;
+	}
 }
 
 // Classes.

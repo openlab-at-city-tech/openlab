@@ -759,20 +759,20 @@ class B2S_Ship_Save {
 
         foreach ($shipdays as $k => $schedDate) {
             if (isset($data['b2s_id']) && $data['b2s_id'] > 0) {
+                // Keep the existing sched_type when editing;therefore no sched type here
                 $wpdb->update($wpdb->prefix . 'b2s_posts', array(
                     'post_id' => $data['post_id'],
                     'last_edit_blog_user_id' => $data['last_edit_blog_user_id'],
                     'user_timezone' => $schedData['user_timezone'],
                     'publish_date' => "0000-00-00 00:00:00",
                     'sched_details_id' => $schedDate['sched_details_id'],
-                    'sched_type' => $schedData['releaseSelect'],
                     'sched_date' => $schedDate['sched_date'],
                     'sched_date_utc' => $schedDate['sched_date_utc'],
                     'network_details_id' => $networkDetailsId,
                     'post_for_approve' => $shareApprove,
                     'hook_action' => (($shareApprove == 0) ? 5 : 0),
                     'post_format' => (($data['post_format'] !== '') ? (((int) $data['post_format'] > 0) ? (int) $data['post_format'] : 0) : null)
-                        ), array("id" => $data['b2s_id']), array('%d', '%d', '%s', '%s', '%d', '%d', '%s', '%s', '%d', '%d', '%d'));
+                        ), array("id" => $data['b2s_id']), array('%d', '%d', '%s', '%s', '%d', '%s', '%s', '%d', '%d', '%d', '%d'));
                       
             } else {
                 $schedInsertData = array(

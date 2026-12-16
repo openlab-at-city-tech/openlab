@@ -3,14 +3,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: MetaSlider Slideshow 3.109.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/metaslider\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-16T17:25:49+00:00\n"
-"PO-Revision-Date: 2026-12-07 17:02+0000\n"
+"POT-Creation-Date: 2026-12-07T17:01:16+00:00\n"
+"PO-Revision-Date: 2026-12-14 18:21+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ml-slider\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -611,8 +611,10 @@ msgstr "Dian luominen epäonnistui."
 
 #: admin/abilities/Slides.php:321
 #: admin/abilities/Slides.php:553
+#: modules/metaslider_downloads/slide.php:386
 #: modules/publishpress_cart/slide.php:400
 #. translators: %s: PublishPress Cart, the plugin name
+#. translators: %s: MetaSlider Downloads, the plugin name
 #, php-format
 msgid "Please activate %s first."
 msgstr "Aktivoi ensin %s."
@@ -668,24 +670,28 @@ msgid "This slideshow is no longer available."
 msgstr "Tämä diaesitys ei ole enää saatavilla."
 
 #: admin/lib/helpers.php:119
+#: modules/metaslider_downloads/slide.php:841
 #: modules/publishpress_cart/slide.php:896
 #: admin/assets/dist/js/app.js:2
 msgid "Smartphone"
 msgstr "Älypuhelin"
 
 #: admin/lib/helpers.php:120
+#: modules/metaslider_downloads/slide.php:842
 #: modules/publishpress_cart/slide.php:897
 #: admin/assets/dist/js/app.js:2
 msgid "Tablet"
 msgstr "Tabletti"
 
 #: admin/lib/helpers.php:121
+#: modules/metaslider_downloads/slide.php:843
 #: modules/publishpress_cart/slide.php:898
 #: admin/assets/dist/js/app.js:2
 msgid "Laptop"
 msgstr "Kannettava tietokone"
 
 #: admin/lib/helpers.php:122
+#: modules/metaslider_downloads/slide.php:844
 #: modules/publishpress_cart/slide.php:899
 #: admin/assets/dist/js/app.js:2
 msgid "Desktop"
@@ -699,8 +705,8 @@ msgstr "Virheellinen pyyntö. Tämä ei ole diaesitys."
 #: admin/lib/helpers.php:363
 #: inc/slide/metaslide.image.class.php:420
 #: inc/slide/metaslide.livid.class.php:828
-#: ml-slider.php:1180
-#: ml-slider.php:1351
+#: ml-slider.php:1185
+#: ml-slider.php:1356
 #: modules/local_video/slide.php:205
 #: modules/local_video/slide.php:908
 #: modules/local_video/slide.php:973
@@ -709,9 +715,12 @@ msgstr "Virheellinen pyyntö. Tämä ei ole diaesitys."
 #: modules/local_video/slide.php:1328
 #: modules/local_video/slide.php:1449
 #: modules/local_video/slide.php:2144
+#: modules/metaslider_downloads/slide.php:378
+#: modules/metaslider_downloads/slide.php:1836
+#: modules/metaslider_downloads/slide.php:1864
 #: modules/publishpress_cart/slide.php:392
-#: modules/publishpress_cart/slide.php:1991
-#: modules/publishpress_cart/slide.php:2019
+#: modules/publishpress_cart/slide.php:1990
+#: modules/publishpress_cart/slide.php:2018
 msgid "Access denied"
 msgstr "Pääsy kielletty"
 
@@ -753,6 +762,45 @@ msgstr "Aktivoi MetaSlider Galleria muuttaaksesi tämän esityksen galleriksi."
 #: admin/lib/helpers.php:905
 msgid "Install MetaSlider Gallery to convert this slideshow into a gallery."
 msgstr "Asenna MetaSlider Galleria muuttaaksesi tämän esityksen galleriksi."
+
+#: admin/lib/helpers.php:956
+msgid ""
+"Your server does not support zip files, so this slideshow can't be turned "
+"into a file download. Ask your host to turn on the PHP Zip extension."
+msgstr ""
+"Palvelimesi ei tue zip-tiedostoja, joten tätä diaesitystä ei voi muuntaa "
+"ladattavaksi tiedostoksi. Pyydä palveluntarjoajaasi ottamaan PHP:n "
+"Zip-laajennus käyttöön."
+
+#: admin/lib/helpers.php:966
+msgid "Update MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Päivitä MetaSlider Downloads, jotta voit muuntaa tämän diaesityksen "
+"ladattavaksi tiedostoksi."
+
+#: admin/lib/helpers.php:967
+msgid "Update MetaSlider Downloads"
+msgstr "Päivitä MetaSlider Downloads"
+
+#: admin/lib/helpers.php:970
+msgid "Activate MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Ota MetaSlider Downloads käyttöön, jotta voit muuntaa tämän diaesityksen "
+"ladattavaksi tiedostoksi."
+
+#: admin/lib/helpers.php:971
+msgid "Activate MetaSlider Downloads"
+msgstr "Ota MetaSlider Downloads käyttöön"
+
+#: admin/lib/helpers.php:980
+msgid "Install MetaSlider Downloads to turn this slideshow into a file download."
+msgstr ""
+"Asenna MetaSlider Downloads, jotta voit muuntaa tämän diaesityksen "
+"ladattavaksi tiedostoksi."
+
+#: admin/lib/helpers.php:981
+msgid "Install MetaSlider Downloads"
+msgstr "Asenna MetaSlider Downloads"
 
 #: admin/Notices.php:111
 msgid ""
@@ -835,13 +883,13 @@ msgstr "Lue lisää"
 #: inc/slide/metaslide.livid.class.php:424
 #: inc/slide/metaslide.livid.class.php:471
 #: inc/slide/metaslide.livid.class.php:820
-#: ml-slider.php:1150
-#: ml-slider.php:1250
-#: ml-slider.php:1310
-#: ml-slider.php:1482
-#: ml-slider.php:3195
-#: ml-slider.php:3240
-#: ml-slider.php:3315
+#: ml-slider.php:1155
+#: ml-slider.php:1255
+#: ml-slider.php:1315
+#: ml-slider.php:1487
+#: ml-slider.php:3200
+#: ml-slider.php:3245
+#: ml-slider.php:3320
 #: modules/local_video/slide.php:900
 #: modules/local_video/slide.php:965
 #: modules/local_video/slide.php:1076
@@ -861,13 +909,13 @@ msgstr "Turvatarkistus epäonnistui. Päivitä sivu ja yritä uudelleen."
 #: inc/slide/metaslide.livid.class.php:349
 #: inc/slide/metaslide.livid.class.php:432
 #: inc/slide/metaslide.livid.class.php:479
-#: ml-slider.php:1158
-#: ml-slider.php:1258
-#: ml-slider.php:1318
-#: ml-slider.php:1490
-#: ml-slider.php:3203
-#: ml-slider.php:3248
-#: ml-slider.php:3323
+#: ml-slider.php:1163
+#: ml-slider.php:1263
+#: ml-slider.php:1323
+#: ml-slider.php:1495
+#: ml-slider.php:3208
+#: ml-slider.php:3253
+#: ml-slider.php:3328
 msgid "Access denied. Sorry, you do not have permission to complete this task."
 msgstr ""
 "Pääsy evätty. Anteeksi, sinulla ei ole oikeuksia tämän tehtävän "
@@ -884,13 +932,13 @@ msgstr ""
 #: inc/slide/metaslide.livid.class.php:439
 #: inc/slide/metaslide.livid.class.php:486
 #: inc/slide/metaslide.livid.class.php:837
-#: ml-slider.php:1167
-#: ml-slider.php:1267
-#: ml-slider.php:1327
-#: ml-slider.php:1499
-#: ml-slider.php:3212
-#: ml-slider.php:3256
-#: ml-slider.php:3332
+#: ml-slider.php:1172
+#: ml-slider.php:1272
+#: ml-slider.php:1332
+#: ml-slider.php:1504
+#: ml-slider.php:3217
+#: ml-slider.php:3261
+#: ml-slider.php:3337
 #: modules/local_video/slide.php:211
 #: modules/local_video/slide.php:917
 #: modules/local_video/slide.php:982
@@ -899,8 +947,10 @@ msgstr ""
 #: modules/local_video/slide.php:1337
 #: modules/local_video/slide.php:1458
 #: modules/local_video/slide.php:2153
+#: modules/metaslider_downloads/slide.php:382
+#: modules/metaslider_downloads/slide.php:1840
 #: modules/publishpress_cart/slide.php:396
-#: modules/publishpress_cart/slide.php:1995
+#: modules/publishpress_cart/slide.php:1994
 msgid "Bad request"
 msgstr "Virheellinen pyyntö"
 
@@ -1128,12 +1178,14 @@ msgid "Clear search"
 msgstr "Tyhjennä haku"
 
 #: admin/Pages.php:212
-#: admin/Table.php:488
+#: admin/Table.php:489
 #: admin/assets/dist/js/app.js:2
 msgid "Close"
 msgstr "Sulje"
 
 #: admin/Pages.php:213
+#: modules/metaslider_downloads/slide.php:246
+#: modules/metaslider_downloads/slide.php:290
 #: modules/publishpress_cart/slide.php:269
 #: modules/publishpress_cart/slide.php:313
 msgid "Insert"
@@ -1166,9 +1218,9 @@ msgid "Link Text"
 msgstr "Linkkiteksti"
 
 #: admin/routes/api.php:272
-#: admin/Table.php:482
-#: admin/Table.php:495
-#: admin/Table.php:594
+#: admin/Table.php:483
+#: admin/Table.php:496
+#: admin/Table.php:595
 msgid "Not found."
 msgstr "Ei löytynyt."
 
@@ -1255,38 +1307,42 @@ msgstr "Edellinen"
 msgid "Next"
 msgstr "Seuraava"
 
-#: admin/slideshows/Slideshows.php:473
-#: admin/slideshows/Slideshows.php:620
+#: admin/slideshows/Slideshows.php:474
+#: admin/slideshows/Slideshows.php:626
 msgid "Import file is invalid."
 msgstr "Tuontitiedosto on virheellinen."
 
-#: admin/slideshows/Slideshows.php:530
+#: admin/slideshows/Slideshows.php:534
 #. translators: %s: video URL
 #, php-format
 msgid "Failed to import video from URL: %s."
 msgstr "Videon tuonti URL-osoitteesta epäonnistui: %s."
 
-#: admin/slideshows/Slideshows.php:556
+#: admin/slideshows/Slideshows.php:560
 #. translators: %s: text track URL
 #, php-format
 msgid "Failed to import text track from URL: %s."
 msgstr "Tekstiraidan tuonti URL-osoitteesta epäonnistui: %s."
 
-#: admin/slideshows/Slideshows.php:591
+#: admin/slideshows/Slideshows.php:595
 #. translators: %s: image URL
 #, php-format
 msgid "Failed to import image from URL: %s."
 msgstr "Kuvan tuonti URL:stä epäonnistui: %s."
 
-#: admin/slideshows/Slideshows.php:1314
+#: admin/slideshows/Slideshows.php:1233
+msgid "Click disabled in preview"
+msgstr "Napsauttaminen ei ole käytössä esikatselussa"
+
+#: admin/slideshows/Slideshows.php:1405
 msgid "Only http/https URLs are allowed."
 msgstr "Vain http/https-URL-osoitteet ovat sallittuja."
 
-#: admin/slideshows/Slideshows.php:1324
+#: admin/slideshows/Slideshows.php:1415
 msgid "URL does not point to an allowed file type."
 msgstr "URL ei osoita sallittuun tiedostotyyppiin."
 
-#: admin/slideshows/Slideshows.php:1334
+#: admin/slideshows/Slideshows.php:1425
 msgid "URL resolves to a disallowed address."
 msgstr "URL ratkaisee kiellettyyn osoitteeseen."
 
@@ -1371,18 +1427,18 @@ msgstr "Julkaistu"
 
 #: admin/Table.php:174
 #: admin/Table.php:219
-#: admin/Table.php:435
+#: admin/Table.php:436
 msgid "Trash"
 msgstr "Roskakori"
 
 #: admin/Table.php:214
-#: admin/Table.php:420
+#: admin/Table.php:421
 #: inc/slide/metaslide.class.php:447
 msgid "Restore"
 msgstr "Palauta"
 
 #: admin/Table.php:215
-#: admin/Table.php:421
+#: admin/Table.php:422
 #: inc/slide/metaslide.class.php:457
 msgid "Delete Permanently"
 msgstr "Poista pysyvästi"
@@ -1392,7 +1448,7 @@ msgid "Select all slideshows"
 msgstr "Valitse kaikki diaesitykset"
 
 #: admin/Table.php:230
-#: admin/views/pages/parts/toolbar.php:75
+#: admin/views/pages/parts/toolbar.php:90
 #: admin/assets/dist/js/app.js:2
 msgid "Preview"
 msgstr "Esikatselu"
@@ -1431,7 +1487,7 @@ msgstr "Käyttö"
 #: admin/Table.php:334
 #: admin/views/pages/start.php:145
 #: inc/metaslider.quickstart.class.php:786
-#: ml-slider.php:1003
+#: ml-slider.php:1008
 msgid "Image"
 msgstr "Kuva"
 
@@ -1453,127 +1509,127 @@ msgstr "Livid.com-video"
 msgid "Local Video"
 msgstr "Paikallinen video"
 
-#: admin/Table.php:338
+#: admin/Table.php:339
 #: admin/views/pages/start.php:153
 #: inc/metaslider.quickstart.class.php:635
 #: inc/metaslider.quickstart.class.php:798
-#: ml-slider.php:1048
+#: ml-slider.php:1053
 msgid "External Image"
 msgstr "Ulkoinen kuva"
 
-#: admin/Table.php:339
+#: admin/Table.php:340
 #: admin/views/pages/start.php:154
 #: inc/metaslider.quickstart.class.php:647
 #: inc/metaslider.quickstart.class.php:801
-#: ml-slider.php:1049
+#: ml-slider.php:1054
 msgid "External Video"
 msgstr "Ulkoinen video"
 
-#: admin/Table.php:343
+#: admin/Table.php:344
 #: admin/views/pages/start.php:155
 #: inc/metaslider.quickstart.class.php:659
 #: inc/metaslider.quickstart.class.php:813
-#: ml-slider.php:1050
+#: ml-slider.php:1055
 msgid "Custom HTML"
 msgstr "Mukautettu HTML"
 
-#: admin/Table.php:344
+#: admin/Table.php:345
 msgid "Layer"
 msgstr "Taso"
 
-#: admin/Table.php:345
+#: admin/Table.php:346
 #: admin/views/pages/start.php:157
 #: inc/metaslider.quickstart.class.php:623
 #: inc/metaslider.quickstart.class.php:819
-#: ml-slider.php:1054
+#: ml-slider.php:1059
 msgid "Post Feed"
 msgstr "Viesti syöte"
 
-#: admin/Table.php:346
-#: ml-slider.php:1053
+#: admin/Table.php:347
+#: ml-slider.php:1058
 #: admin/assets/dist/js/app.js:2
 msgid "Post Images"
 msgstr "Julkaisukuvat"
 
-#: admin/Table.php:348
+#: admin/Table.php:349
 msgid "Folder"
 msgstr "Kansio"
 
-#: admin/Table.php:349
+#: admin/Table.php:350
 msgid "Gradient"
 msgstr "Liukuväri"
 
-#: admin/Table.php:385
+#: admin/Table.php:386
 #. translators: %s: slideshow title
 #, php-format
 msgid "Select %s"
 msgstr "Valitse %s"
 
-#: admin/Table.php:434
+#: admin/Table.php:435
 #: inc/import/class-ms-import.php:219
 #: inc/import/class-ms-import.php:518
 msgid "Edit"
 msgstr "Muokkaa"
 
-#: admin/Table.php:471
+#: admin/Table.php:472
 #: admin/views/pages/parts/shortcode.php:11
 #: admin/views/pages/parts/shortcode.php:12
 msgid "Click to copy shortcode."
 msgstr "Napsauta kopioidaksesi shortcode."
 
-#: admin/Table.php:484
+#: admin/Table.php:485
 msgid "View Usage"
 msgstr "Näytä käyttö"
 
-#: admin/Table.php:490
+#: admin/Table.php:491
 msgid "Content Using This Slideshow"
 msgstr "Sisältö, joka käyttää tätä diaesitystä"
 
-#: admin/Table.php:571
+#: admin/Table.php:572
 msgid "Theme Setting"
 msgstr "Teeman asetukset"
 
-#: admin/Table.php:585
+#: admin/Table.php:586
 msgid "Option"
 msgstr "Valinta"
 
-#: admin/Table.php:606
+#: admin/Table.php:607
 msgid "Empty Trash"
 msgstr "Tyhjennä roskakori"
 
-#: admin/Table.php:648
+#: admin/Table.php:649
 #: admin/views/pages/start.php:194
 msgid "All Themes"
 msgstr "Kaikki teemat"
 
-#: admin/Table.php:661
+#: admin/Table.php:662
 msgid "(No Theme)"
 msgstr "(Ei teema)"
 
-#: admin/Table.php:668
+#: admin/Table.php:669
 msgid "All Slide Types"
 msgstr "Kaikki diatyypit"
 
-#: admin/Table.php:682
+#: admin/Table.php:683
 msgid "All Usage"
 msgstr "Kaikki käyttötavat"
 
-#: admin/Table.php:683
+#: admin/Table.php:684
 msgid "In Use"
 msgstr "Käytössä"
 
-#: admin/Table.php:684
+#: admin/Table.php:685
 msgid "Not In Use"
 msgstr "Ei käytössä"
 
-#: admin/Table.php:687
+#: admin/Table.php:688
 #: admin/views/slides/tabs/background.php:32
 #: admin/views/slides/tabs/background.php:35
 #: inc/metaslider.imagestyles.class.php:388
 msgid "Filter"
 msgstr "Suodata"
 
-#: admin/Table.php:722
+#: admin/Table.php:723
 msgid "Clear filters"
 msgstr "Tyhjennä suodattimet"
 
@@ -1584,7 +1640,7 @@ msgid "(%s Weeks)"
 msgstr "( %s Viikkoa)"
 
 #: admin/views/pages/dashboard.php:8
-#: ml-slider.php:714
+#: ml-slider.php:719
 #: admin/assets/dist/js/app.js:2
 msgid "Slideshows"
 msgstr "Diaesitykset"
@@ -1626,6 +1682,7 @@ msgid "Filter slideshows list"
 msgstr "Suodata diaesitysluetteloa"
 
 #: admin/views/pages/dashboard.php:41
+#: modules/metaslider_downloads/slide.php:240
 #: modules/publishpress_cart/slide.php:263
 msgid "Search"
 msgstr "Haku"
@@ -1652,7 +1709,12 @@ msgstr ""
 "Kopioi diaesitys ja sen kuvat MetaSlider Slideshow’hun napsauttamalla Tuo. "
 "Alkuperäinen säilyy ennallaan."
 
-#: admin/views/pages/import.php:23
+#: admin/views/pages/import.php:35
+#. translators: %l is a list of plugin names
+msgid "Supported plugins: %l."
+msgstr "Tuetut lisäosat: %l."
+
+#: admin/views/pages/import.php:43
 msgid ""
 "Slides with layers are imported as Layer slides. Text, buttons and images "
 "keep their place, and their animations are matched as closely as possible. "
@@ -1662,7 +1724,7 @@ msgstr ""
 "säilyttävät paikkansa, ja niiden animaatiot mukautetaan mahdollisimman "
 "tarkasti. Taustavideoita ei tuoda."
 
-#: admin/views/pages/import.php:25
+#: admin/views/pages/import.php:45
 msgid ""
 "Slides are imported as image slides. Slideshows with layers need MetaSlider "
 "Slideshow Pro. Background videos are not imported."
@@ -1670,7 +1732,7 @@ msgstr ""
 "Diat tuodaan kuvan dioina. Kerrokselliset diaesitykset vaativat MetaSlider "
 "Slideshow Pro -version. Taustavideoita ei tuoda."
 
-#: admin/views/pages/import.php:31
+#: admin/views/pages/import.php:51
 msgid ""
 "MetaSlider Slideshow Pro imports layers too. Text, buttons and images keep "
 "their place and their animations, and you can edit them in the layer editor."
@@ -1678,8 +1740,8 @@ msgstr ""
 "MetaSlider Slideshow Pro tuo myös tasot. Tekstit, painikkeet ja kuvat "
 "säilyttävät paikkansa ja animaationsa, ja voit muokata niitä tasoeditorissa."
 
-#: admin/views/pages/import.php:33
-#: admin/views/pages/import.php:34
+#: admin/views/pages/import.php:53
+#: admin/views/pages/import.php:54
 #: admin/views/pages/start.php:356
 #: admin/views/pages/start.php:357
 #: admin/views/pages/theme-editor.php:36
@@ -1690,11 +1752,11 @@ msgstr ""
 msgid "Upgrade now"
 msgstr "Päivitä nyt"
 
-#: admin/views/pages/import.php:43
+#: admin/views/pages/import.php:63
 msgid "Problem with an import?"
 msgstr "Ongelma tuonnissa?"
 
-#: admin/views/pages/import.php:45
+#: admin/views/pages/import.php:65
 msgid "Contact support"
 msgstr "Ota yhteyttä tukeen"
 
@@ -2168,6 +2230,7 @@ msgstr "Kääntö"
 
 #: admin/views/pages/parts/slider-settings.php:582
 #: admin/views/pages/parts/slider-settings.php:1360
+#: modules/metaslider_downloads/slide.php:700
 #: modules/publishpress_cart/slide.php:770
 msgid "Random"
 msgstr "Satunnainen"
@@ -2506,6 +2569,7 @@ msgid "Standard"
 msgstr "Vakio"
 
 #: admin/views/pages/parts/slider-settings.php:1109
+#: modules/metaslider_downloads/slide.php:785
 #: modules/publishpress_cart/slide.php:841
 msgid "Disabled"
 msgstr "Pois käytöstä"
@@ -2930,7 +2994,7 @@ msgid "Toggle Shortcode"
 msgstr "Vaihda shortcode"
 
 #: admin/views/pages/parts/slider-settings.php:1732
-#: ml-slider.php:2250
+#: ml-slider.php:2255
 msgid "Trashed Slides"
 msgstr "Poistetut diat"
 
@@ -2942,53 +3006,49 @@ msgstr "Vaihda roskakoriin siirretyt diat"
 msgid "View trashed slides"
 msgstr "Näytä poistetut diat"
 
-#: admin/views/pages/parts/toolbar.php:40
-msgid "Convert to Gallery"
-msgstr "Muuta galleriaksi"
+#: admin/views/pages/parts/toolbar.php:49
+msgid "Convert to..."
+msgstr "Muunna muotoon..."
 
-#: admin/views/pages/parts/toolbar.php:44
-#: admin/views/pages/parts/toolbar.php:50
-msgid "Convert this slideshow into a MetaSlider Gallery"
-msgstr "Muuta tämä esitys MetaSlider Galleriaksi"
+#: admin/views/pages/parts/toolbar.php:57
+msgid "Gallery"
+msgstr "Galleria"
 
-#: admin/views/pages/parts/toolbar.php:46
-#: admin/assets/dist/js/app.js:2
-#: admin/assets/js/gutenberg/components/block-edit.js:81
-#: admin/assets/js/gutenberg/components/block-edit.js:137
-msgid "(opens in a new tab)"
-msgstr "(avautuu uuteen välilehteen)"
+#: admin/views/pages/parts/toolbar.php:64
+msgid "File Download"
+msgstr "Tiedoston lataus"
 
-#: admin/views/pages/parts/toolbar.php:56
+#: admin/views/pages/parts/toolbar.php:71
 msgid "Add a new slide"
 msgstr "Lisää uusi dia"
 
-#: admin/views/pages/parts/toolbar.php:60
+#: admin/views/pages/parts/toolbar.php:75
 #: inc/slider/metaslider.class.php:1155
 msgid "Add Slide"
 msgstr "Lisää dia"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgid "Save & open the preview"
 msgstr "Tallenna & avaa esikatselu"
 
-#: admin/views/pages/parts/toolbar.php:91
+#: admin/views/pages/parts/toolbar.php:106
 msgid "Add a new slideshow"
 msgstr "Lisää uusi diaesitys"
 
-#: admin/views/pages/parts/toolbar.php:95
-#: ml-slider.php:737
+#: admin/views/pages/parts/toolbar.php:110
+#: ml-slider.php:742
 msgid "New"
 msgstr "Uusi"
 
-#: admin/views/pages/parts/toolbar.php:100
+#: admin/views/pages/parts/toolbar.php:115
 msgid "Duplicate this slideshow"
 msgstr "Kopioi tämä diaesitys"
 
-#: admin/views/pages/parts/toolbar.php:112
+#: admin/views/pages/parts/toolbar.php:127
 msgid "Duplicate"
 msgstr "Kopioi"
 
-#: admin/views/pages/parts/toolbar.php:117
+#: admin/views/pages/parts/toolbar.php:132
 msgid ""
 "Adding custom CSS is a MetaSlider Slideshow Pro feature. Click to learn "
 "more."
@@ -2996,21 +3056,21 @@ msgstr ""
 "Mukautetun CSS:n lisääminen on MetaSlider Pro -ominaisuus. Napsauta "
 "oppiaksesi lisää."
 
-#: admin/views/pages/parts/toolbar.php:119
+#: admin/views/pages/parts/toolbar.php:134
 msgid "Add CSS"
 msgstr "Lisää CSS"
 
-#: admin/views/pages/parts/toolbar.php:127
+#: admin/views/pages/parts/toolbar.php:142
 msgid "Save slideshow"
 msgstr "Tallenna diaesitys"
 
-#: admin/views/pages/parts/toolbar.php:142
+#: admin/views/pages/parts/toolbar.php:157
 #: admin/assets/dist/js/app.js:2
 msgid "Save"
 msgstr "Tallenna"
 
-#: admin/views/pages/parts/toolbar.php:153
-#: ml-slider.php:2327
+#: admin/views/pages/parts/toolbar.php:168
+#: ml-slider.php:2332
 msgid "Return to Published Slides"
 msgstr "Paluu julkaistuille dioille"
 
@@ -3033,7 +3093,7 @@ msgstr "Ohje keskus"
 #: admin/views/pages/settings.php:81
 #: inc/import/class-ms-import.php:505
 #: inc/import/class-ms-import.php:522
-#: ml-slider.php:735
+#: ml-slider.php:740
 #: admin/assets/dist/js/app.js:2
 msgid "Import"
 msgstr "Tuoda"
@@ -3057,7 +3117,7 @@ msgid "Redirecting..."
 msgstr "Ohjataan..."
 
 #: admin/views/pages/start.php:106
-#: ml-slider.php:715
+#: ml-slider.php:720
 msgid "Quick Start"
 msgstr "Nopea aloitus"
 
@@ -3094,20 +3154,20 @@ msgstr "Diatyyppi"
 
 #: admin/views/pages/start.php:149
 #: admin/views/pages/start.php:186
-#: ml-slider.php:1044
+#: ml-slider.php:1049
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: admin/views/pages/start.php:156
 #: inc/metaslider.quickstart.class.php:707
 #: inc/metaslider.quickstart.class.php:822
-#: ml-slider.php:1051
+#: ml-slider.php:1056
 msgid "Background Color"
 msgstr "Taustaväri"
 
 #: admin/views/pages/start.php:158
 #: inc/metaslider.quickstart.class.php:816
-#: ml-slider.php:1055
+#: ml-slider.php:1060
 msgid "Layer Slide"
 msgstr "Kerrosdia"
 
@@ -3200,6 +3260,8 @@ msgid "Create %s slideshow?"
 msgstr "Luo %s diaesitys?"
 
 #: admin/views/pages/start.php:336
+#: modules/metaslider_downloads/slide.php:248
+#: modules/metaslider_downloads/slide.php:291
 #: modules/publishpress_cart/slide.php:271
 #: modules/publishpress_cart/slide.php:314
 #: admin/assets/dist/js/app.js:2
@@ -3250,7 +3312,7 @@ msgstr "Avaa Media kirjasto"
 
 #: admin/views/pages/theme-editor.php:7
 #: admin/views/pages/theme-editor.php:19
-#: ml-slider.php:719
+#: ml-slider.php:724
 msgid "Theme Editor"
 msgstr "Teemaeditori"
 
@@ -3294,8 +3356,8 @@ msgid "Comparison Chart"
 msgstr "Vertailukaavio"
 
 #: admin/views/pages/upgrade.php:20
-#: modules/publishpress_cart/helper.php:202
-#: modules/publishpress_cart/helper.php:242
+#: modules/publishpress_cart/helper.php:215
+#: modules/publishpress_cart/helper.php:255
 msgid "Free"
 msgstr "Ilmainen"
 
@@ -4110,12 +4172,14 @@ msgstr "Silmukoi video"
 
 #: admin/views/slides/tabs/mobile.php:35
 #: modules/local_video/tabs/mobile.php:22
+#: modules/metaslider_downloads/tabs/mobile.php:27
 #: modules/publishpress_cart/tabs/mobile.php:27
 msgid "Hide slide on:"
 msgstr "Piilota dia:"
 
 #: admin/views/slides/tabs/mobile.php:49
 #: modules/local_video/tabs/mobile.php:36
+#: modules/metaslider_downloads/tabs/mobile.php:41
 #: modules/publishpress_cart/tabs/mobile.php:41
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4128,6 +4192,7 @@ msgstr ""
 
 #: admin/views/slides/tabs/mobile.php:60
 #: modules/local_video/tabs/mobile.php:47
+#: modules/metaslider_downloads/tabs/mobile.php:52
 #: modules/publishpress_cart/tabs/mobile.php:52
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4145,11 +4210,13 @@ msgid "Hide slide on %s"
 msgstr "Piilota dia %s:llä"
 
 #: admin/views/slides/tabs/mobile.php:77
+#: modules/metaslider_downloads/tabs/mobile.php:68
 #: modules/publishpress_cart/tabs/mobile.php:68
 msgid "Hide caption on:"
 msgstr "Piilota kuvateksti:"
 
 #: admin/views/slides/tabs/mobile.php:91
+#: modules/metaslider_downloads/tabs/mobile.php:82
 #: modules/publishpress_cart/tabs/mobile.php:82
 #. translators: %s: screen width in pixels
 #, php-format
@@ -4161,6 +4228,7 @@ msgstr ""
 "jotka ovat vähintään %spx"
 
 #: admin/views/slides/tabs/mobile.php:102
+#: modules/metaslider_downloads/tabs/mobile.php:93
 #: modules/publishpress_cart/tabs/mobile.php:93
 #. translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels
 #, php-format
@@ -4260,6 +4328,60 @@ msgstr "Ota tämä käyttöön periyttääksesi kuvan alt-tekstin"
 msgid "Use the image alt text"
 msgstr "Käytä kuvan alt-tekstiä"
 
+#: inc/convert/class-ms-convert-gallery.php:73
+msgid "Security check failed."
+msgstr "Tietoturvatarkistus epäonnistui."
+
+#: inc/convert/class-ms-convert-gallery.php:78
+msgid "You do not have permission to do this."
+msgstr "Sinulla ei ole oikeutta tehdä tätä."
+
+#: inc/convert/class-ms-convert-gallery.php:107
+msgid "Gallery not found."
+msgstr "Galleriaa ei löytynyt."
+
+#: inc/convert/class-ms-convert-gallery.php:113
+msgid "This gallery has no images or videos to convert."
+msgstr "Tässä galleriassa ei ole muunnettavia kuvia tai videoita."
+
+#: inc/convert/class-ms-convert-gallery.php:123
+msgid "The slideshow could not be created."
+msgstr "Diaesityksen luominen epäonnistui."
+
+#: inc/convert/class-ms-convert-gallery.php:126
+msgid "Untitled Gallery"
+msgstr "Nimetön galleria"
+
+#: inc/convert/class-ms-convert-gallery.php:143
+msgid "None of the items in this gallery can be used in a slideshow."
+msgstr "Yhtäkään tämän gallerian kohdetta ei voi käyttää diaesityksessä."
+
+#: inc/convert/class-ms-convert-gallery.php:249
+msgid ""
+"This slideshow was created from your gallery. The gallery has not been "
+"changed."
+msgstr "Tämä diaesitys luotiin galleriastasi. Galleriaa ei ole muutettu."
+
+#: inc/convert/class-ms-convert-gallery.php:253
+#. translators: %d: number of gallery items that were not added
+#, php-format
+msgid "%d item could not be added to the slideshow."
+msgid_plural "%d items could not be added to the slideshow."
+msgstr[0] "%d kohdetta ei voitu lisätä diaesitykseen."
+msgstr[1] "%d kohdetta ei voitu lisätä diaesitykseen."
+
+#: inc/convert/class-ms-convert-gallery.php:261
+#. translators: %d: number of YouTube, Vimeo or WooCommerce gallery items
+#, php-format
+msgid "%d YouTube, Vimeo or WooCommerce item needs MetaSlider Slideshow Pro."
+msgid_plural "%d YouTube, Vimeo or WooCommerce items need MetaSlider Slideshow Pro."
+msgstr[0] ""
+"%d YouTube-, Vimeo- tai WooCommerce-kohde vaatii MetaSlider Slideshow Pro "
+"-lisäosan."
+msgstr[1] ""
+"%d YouTube-, Vimeo- tai WooCommerce-kohdetta vaatii MetaSlider Slideshow "
+"Pro -lisäosan."
+
 #: inc/import/class-ms-import-source.php:126
 #. translators: %s: name of another slider plugin, e.g. "Smart Slider 3"
 #, php-format
@@ -4353,8 +4475,8 @@ msgid "No slideshows found."
 msgstr "Esityksiä ei löytynyt."
 
 #: inc/import/class-ms-import.php:479
-#: ml-slider.php:768
-#: ml-slider.php:771
+#: ml-slider.php:773
+#: ml-slider.php:776
 #: themes/customize.php:24
 msgid "Slideshow"
 msgstr "Esitysgalleria"
@@ -4674,7 +4796,7 @@ msgid "TikTok Carousel"
 msgstr "TikTok-karuselli"
 
 #: inc/metaslider.quickstart.class.php:599
-#: ml-slider.php:1045, fuzzy
+#: ml-slider.php:1050, fuzzy
 msgid "Vimeo"
 msgstr "Vimeo"
 
@@ -4724,7 +4846,7 @@ msgid "Select Slider:"
 msgstr "Valitse liukusäädin:"
 
 #: inc/metaslider.widget.class.php:126
-#: ml-slider.php:2456
+#: ml-slider.php:2461
 #: admin/assets/dist/js/app.js:2
 msgid "No slideshows found"
 msgstr "Ei diaesityksiä löydetty"
@@ -4815,6 +4937,7 @@ msgstr "SEO"
 #: inc/slide/metaslide.image.class.php:588
 #: inc/slide/metaslide.livid.class.php:940
 #: modules/local_video/slide.php:441
+#: modules/metaslider_downloads/slide.php:507
 #: modules/publishpress_cart/slide.php:522
 msgid "Device"
 msgstr "Laite"
@@ -4844,9 +4967,10 @@ msgid "Enter the URL of a Livid.com video:"
 msgstr "Anna Livid.com-videon URL-osoite:"
 
 #: inc/slide/metaslide.livid.class.php:293
-#: ml-slider.php:1004
+#: ml-slider.php:1009
 #: modules/local_video/slide.php:112
-#: modules/publishpress_cart/slide.php:1820
+#: modules/metaslider_downloads/slide.php:1671
+#: modules/publishpress_cart/slide.php:1819
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:240
 msgid "Add to slideshow"
@@ -4870,6 +4994,7 @@ msgid ""
 msgstr "Livid.com-videota ei voitu päivittää. Tarkista linkki ja yritä uudelleen."
 
 #: inc/slide/metaslide.livid.class.php:326
+#: modules/metaslider_downloads/slide.php:293
 #: modules/publishpress_cart/slide.php:316
 #: admin/assets/dist/js/admin.js:1
 #: admin/assets/js/admin.js:438
@@ -4930,7 +5055,7 @@ msgstr ""
 "käyttää PHP %2$s. MetaSlider Slideshow on pois käytöstä, kunnes PHP "
 "päivitetään."
 
-#: ml-slider.php:355
+#: ml-slider.php:359
 #. translators: %1$s: opening update link tag, %2$s: closing link tag, %3$s: opening help link tag, %4$s: closing link tag
 #, php-format
 msgid ""
@@ -4940,80 +5065,80 @@ msgstr ""
 "MetaSlider Slideshow Pro on asennettu, mutta se on vanhentunut. Voit "
 "päivittää sen %1$stästä%2$s. Lue lisää tästä ilmoituksesta %3$stäältä%4$s."
 
-#: ml-slider.php:716
+#: ml-slider.php:721
 msgid "Settings & Help"
 msgstr "Asetukset & Apua"
 
-#: ml-slider.php:720
+#: ml-slider.php:725
 msgid "Upgrade to Pro"
 msgstr "Päivitä Pro-versioon"
 
-#: ml-slider.php:739
+#: ml-slider.php:744
 msgid "Import from Other Plugins"
 msgstr "Tuo muista lisäosista"
 
-#: ml-slider.php:777
-#: ml-slider.php:780
+#: ml-slider.php:782
+#: ml-slider.php:785
 msgid "All Slideshows"
 msgstr "Kaikki diaesitykset"
 
-#: ml-slider.php:788
-#: ml-slider.php:791
+#: ml-slider.php:793
+#: ml-slider.php:796
 msgid "Create Slideshow"
 msgstr "Luo diaesitys"
 
-#: ml-slider.php:1046, fuzzy
+#: ml-slider.php:1051, fuzzy
 msgid "YouTube"
 msgstr "YouTube"
 
-#: ml-slider.php:1047, fuzzy
+#: ml-slider.php:1052, fuzzy
 msgid "TikTok"
 msgstr "TikTok"
 
-#: ml-slider.php:1052
+#: ml-slider.php:1057
 msgid "Image Folder"
 msgstr "Kuvakansio"
 
-#: ml-slider.php:1195
+#: ml-slider.php:1200
 msgid "The slide was successfully restored"
 msgstr "Dia palautettiin onnistuneesti"
 
-#: ml-slider.php:1221
+#: ml-slider.php:1226
 msgid "The attempt to restore the slide failed."
 msgstr "Dian palauttamisyritys epäonnistui."
 
-#: ml-slider.php:1287
+#: ml-slider.php:1292
 msgid "The slide was successfully trashed"
 msgstr "Dia siirrettiin onnistuneesti roskakoriin"
 
-#: ml-slider.php:1342
+#: ml-slider.php:1347
 #: admin/assets/dist/js/app.js:2
 #. translators: %s: most slides one bulk action can change
 #, php-format,js-format
 msgid "You can change up to %s slides at once."
 msgstr "Voit muuttaa kerralla enintään %s diaa."
 
-#: ml-slider.php:1357
+#: ml-slider.php:1362
 msgid "Bad request. This slide is not in this slideshow."
 msgstr "Virheellinen pyyntö. Tämä dia ei ole tässä diaesityksessä."
 
-#: ml-slider.php:1363
+#: ml-slider.php:1368
 msgid "Bad request. This slide is not in the trash."
 msgstr "Virheellinen pyyntö. Tämä dia ei ole roskakorissa."
 
-#: ml-slider.php:1390
+#: ml-slider.php:1395
 msgid "Some slides could not be changed."
 msgstr "Joitakin dioja ei voitu muuttaa."
 
-#: ml-slider.php:1396
+#: ml-slider.php:1401
 msgid "The slides were changed"
 msgstr "Diat muutettiin"
 
-#: ml-slider.php:1517
+#: ml-slider.php:1522
 msgid "The slide was permanently deleted"
 msgstr "Dia poistettiin pysyvästi"
 
-#: ml-slider.php:1819
+#: ml-slider.php:1824
 #. translators: %s: help page URL
 #, php-format
 msgid ""
@@ -5024,19 +5149,19 @@ msgstr ""
 "Harkitse diojesi siirtämistä <b>FlexSlider</b>:iin. Lisäämme kaikki uudet "
 "MetaSlider-ominaisuudet tähän vaihtoehtoon. <a href=\"%s\">Löydä lisää</a>."
 
-#: ml-slider.php:2233
+#: ml-slider.php:2238
 msgid "Slide permanently deleted."
 msgstr "Dia poistettu pysyvästi."
 
-#: ml-slider.php:2236
+#: ml-slider.php:2241
 msgid "Slide restored."
 msgstr "Dia palautettu."
 
-#: ml-slider.php:2268
+#: ml-slider.php:2273
 msgid "Toggle slide reorder panel"
 msgstr "Vaihda diojen järjestelypaneeli"
 
-#: ml-slider.php:2317
+#: ml-slider.php:2322
 #. translators: %s: number of days
 #, php-format
 msgid ""
@@ -5046,33 +5171,33 @@ msgstr ""
 "Näet dioja, jotka on siirretty roskakoriin, ja jotka poistetaan "
 "automaattisesti %s päivän kuluttua."
 
-#: ml-slider.php:2350
+#: ml-slider.php:2355
 msgid "Move slideshow to trash"
 msgstr "Siirrä diaesitys roskakoriin"
 
-#: ml-slider.php:2405
+#: ml-slider.php:2410
 msgid "Add slideshow"
 msgstr "Lisää diaesitys"
 
-#: ml-slider.php:2441
+#: ml-slider.php:2446
 msgid "Choose slideshow"
 msgstr "Valitse esitysgalleria"
 
-#: ml-slider.php:2451
+#: ml-slider.php:2456
 msgid "Insert slideshow"
 msgstr "Lisää esitysgalleria"
 
-#: ml-slider.php:2486
+#: ml-slider.php:2491
 msgid "Create slides by adding text, videos and more to your images"
 msgstr "Luo dioja lisäämällä tekstiä, videoita ja muuta kuviisi"
 
-#: ml-slider.php:2490
+#: ml-slider.php:2495
 msgid ""
 "With Layer slides, you can create beautiful, stylish layers of different "
 "elements."
 msgstr "Kerrosdioilla voit luoda kauniita, tyylikkäitä kerroksia eri elementeistä."
 
-#: ml-slider.php:2494
+#: ml-slider.php:2499
 msgid ""
 "You start with an image and then can add text, video, colors, animations, "
 "more images, and even shortcodes."
@@ -5080,34 +5205,34 @@ msgstr ""
 "Aloitat kuvasta ja voit sitten lisätä tekstiä, videoita, värejä, "
 "animaatioita, lisää kuvia ja jopa lyhyitä koodeja."
 
-#: ml-slider.php:2500
-#: ml-slider.php:2541
-#: ml-slider.php:2582
-#: ml-slider.php:2625
-#: ml-slider.php:2668
-#: ml-slider.php:2711
-#: ml-slider.php:2750
-#: ml-slider.php:2793
-#: ml-slider.php:2832
-#: ml-slider.php:2903
-#: ml-slider.php:2938
-#: ml-slider.php:2973
+#: ml-slider.php:2505
+#: ml-slider.php:2546
+#: ml-slider.php:2587
+#: ml-slider.php:2630
+#: ml-slider.php:2673
+#: ml-slider.php:2716
+#: ml-slider.php:2755
+#: ml-slider.php:2798
+#: ml-slider.php:2837
+#: ml-slider.php:2908
+#: ml-slider.php:2943
+#: ml-slider.php:2978
 #: admin/assets/dist/js/app.js:2
 #, fuzzy
 msgid "Find out more about MetaSlider Slideshow Pro"
 msgstr "Lue lisää MetaSlider Pro:sta"
 
-#: ml-slider.php:2529
+#: ml-slider.php:2534
 msgid "Create slideshows with your Vimeo videos"
 msgstr "Luo esitysgallerioita Vimeo-videoillasi"
 
-#: ml-slider.php:2533
+#: ml-slider.php:2538
 msgid ""
 "With Vimeo slides, you can build beautiful slideshows with your Vimeo "
 "videos."
 msgstr "Vimeo-dioilla voit rakentaa kauniita esitysgallerioita Vimeo-videoillasi."
 
-#: ml-slider.php:2537
+#: ml-slider.php:2542
 msgid ""
 "Vimeo slides will display your videos with auto play, mute, the ability to "
 "hide controls, and much more."
@@ -5115,11 +5240,11 @@ msgstr ""
 "Vimeo-diat näyttävät videoita automaattisesti toistaen, mykistettynä, "
 "mahdollisuuden piilottaa ohjaimet ja paljon muuta."
 
-#: ml-slider.php:2570
+#: ml-slider.php:2575
 msgid "Create slideshows with your YouTube videos"
 msgstr "Luo esitysgallerioita YouTube-videoillasi"
 
-#: ml-slider.php:2574
+#: ml-slider.php:2579
 msgid ""
 "With YouTube slides, you can build beautiful slideshows with your YouTube "
 "videos."
@@ -5127,7 +5252,7 @@ msgstr ""
 "YouTube-dioilla voit rakentaa kauniita esitysgallerioita "
 "YouTube-videoillasi."
 
-#: ml-slider.php:2578
+#: ml-slider.php:2583
 msgid ""
 "YouTube slides will display your videos with auto play, mute, lazy load, "
 "the ability to hide controls, and much more."
@@ -5135,11 +5260,11 @@ msgstr ""
 "YouTube-diat näyttävät videoita automaattisesti toistaen, mykistettynä, "
 "laiskasti latautuen, mahdollisuuden piilottaa ohjaimet ja paljon muuta."
 
-#: ml-slider.php:2611
+#: ml-slider.php:2616
 msgid "Create slideshows with your posts"
 msgstr "Luo esitysgallerioita julkaisuillasi"
 
-#: ml-slider.php:2615
+#: ml-slider.php:2620
 msgid ""
 "With Post Feed slides, you can build slideshows with your latest posts, "
 "events, or WooCommerce products."
@@ -5147,7 +5272,7 @@ msgstr ""
 "Julkaisuvirran dioilla voit rakentaa esitysgallerioita uusimmista "
 "julkaisuistasi, tapahtumista tai WooCommerce-tuotteista."
 
-#: ml-slider.php:2619
+#: ml-slider.php:2624
 msgid ""
 "Post Feed slides will automatically display your posts with images, text, "
 "custom fields, and much more."
@@ -5155,11 +5280,11 @@ msgstr ""
 "Julkaisuvirran diat näyttävät automaattisesti julkaisuja kuvilla, "
 "tekstillä, mukautetuilla kentillä ja paljon muuta."
 
-#: ml-slider.php:2654
+#: ml-slider.php:2659
 msgid "Create slideshows with images stored outside of WordPress"
 msgstr "Luo esitysgallerioita kuvista, jotka on tallennettu WordPressin ulkopuolelle"
 
-#: ml-slider.php:2658
+#: ml-slider.php:2663
 msgid ""
 "With External URL slides, you can load images directly from non-WordPress "
 "sources such as CDNs or image hosts."
@@ -5167,7 +5292,7 @@ msgstr ""
 "Ulkopuolisten URL-osoitteiden dioilla voit ladata kuvia suoraan "
 "ei-WordPress-lähteistä, kuten CDN:iltä tai kuvapalvelimilta."
 
-#: ml-slider.php:2662
+#: ml-slider.php:2667
 msgid ""
 "External URL slides give you all the power of MetaSlider Slideshow, using "
 "images stored anywhere you want."
@@ -5175,11 +5300,11 @@ msgstr ""
 "Ulkopuolisten URL-osoitteiden diat antavat sinulle kaiken MetaSliderin "
 "voiman, käyttäen kuvia, jotka on tallennettu mihin tahansa haluat."
 
-#: ml-slider.php:2697
+#: ml-slider.php:2702
 msgid "Create slideshows with videos stored outside of WordPress"
 msgstr "Luo esityksiä videoilla, jotka on tallennettu WordPressin ulkopuolelle"
 
-#: ml-slider.php:2701
+#: ml-slider.php:2706
 msgid ""
 "With External Video slides, you can add videos directly from non-WordPress "
 "sources."
@@ -5187,7 +5312,7 @@ msgstr ""
 "Ulkoisten videoesitysten avulla voit lisätä videoita suoraan "
 "ei-WordPress-lähteistä."
 
-#: ml-slider.php:2705
+#: ml-slider.php:2710
 msgid ""
 "External Video Slides will display your MP4, WebM, and MOV videos. Features "
 "include text captions, cover images, auto play, mute, lazy load, the "
@@ -5197,11 +5322,11 @@ msgstr ""
 "Ominaisuuksiin kuuluu tekstikuvatekstit, kansikuvat, automaattitoisto, "
 "mykistys, laiska lataus, mahdollisuus piilottaa ohjaimet ja paljon muuta."
 
-#: ml-slider.php:2740
+#: ml-slider.php:2745
 msgid "Create slideshows with custom HTML"
 msgstr "Luo esityksiä mukautetulla HTML:llä"
 
-#: ml-slider.php:2744
+#: ml-slider.php:2749
 msgid ""
 "With Custom HTML slides, you can design slides using images, HTML and CSS. "
 "This gives you complete control over the layout and styling."
@@ -5210,11 +5335,11 @@ msgstr ""
 "kuvia, HTML:ää ja CSS:ää. Tämä antaa sinulle täydellisen hallinnan "
 "asettelusta ja tyylittelystä."
 
-#: ml-slider.php:2783
+#: ml-slider.php:2788
 msgid "Create slides with background colors and text"
 msgstr "Luo dioja taustaväreillä ja tekstillä"
 
-#: ml-slider.php:2787
+#: ml-slider.php:2792
 msgid ""
 "With Background Color slides, you can create slides using a solid or "
 "gradient background color. Perfect for text-only slides, calls to action or "
@@ -5224,21 +5349,21 @@ msgstr ""
 "liukuväristä taustaväriä. Erinomainen tekstidioille, toimintakehotuksille "
 "tai nopeille bannereille."
 
-#: ml-slider.php:2822
+#: ml-slider.php:2827
 msgid "Create slideshows with Tiktok Videos"
 msgstr "Luo esityksiä Tiktok-videoilla"
 
-#: ml-slider.php:2826
+#: ml-slider.php:2831
 msgid ""
 "A TikTok Slide will display a video in your slideshow directly from "
 "TikTok.com."
 msgstr "TikTok-esitys näyttää videon esityksessäsi suoraan TikTok.comista."
 
-#: ml-slider.php:2889
+#: ml-slider.php:2894
 msgid "Create slideshows with images from a folder"
 msgstr "Luo esityksiä kansiossa olevilla kuvilla"
 
-#: ml-slider.php:2893
+#: ml-slider.php:2898
 msgid ""
 "The Image Folder slide type extracts images from a specified folder and "
 "displays them as slides."
@@ -5246,17 +5371,17 @@ msgstr ""
 "Kuvakansion esitystyyppi poimii kuvia määritetystä kansiosta ja näyttää ne "
 "esityksinä."
 
-#: ml-slider.php:2897
+#: ml-slider.php:2902
 msgid ""
 "This slide type displays images from folders in your WordPress Media "
 "Library."
 msgstr "Tämä esitystyyppi näyttää kuvia kansioista WordPressin media-arkistossasi."
 
-#: ml-slider.php:2924
+#: ml-slider.php:2929
 msgid "Create slideshows with Post Images"
 msgstr "Luo esityksiä postikuvilla"
 
-#: ml-slider.php:2928
+#: ml-slider.php:2933
 msgid ""
 "The Post Images slide type extracts images from the current post and "
 "displays them as slides."
@@ -5264,7 +5389,7 @@ msgstr ""
 "Postikuvat-esitystyyppi poimii kuvia nykyisestä postista ja näyttää ne "
 "esityksinä."
 
-#: ml-slider.php:2932
+#: ml-slider.php:2937
 msgid ""
 "This slide type supports featured images, post content images, WooCommerce "
 "galleries, Advanced Custom Fields images and galleries."
@@ -5272,11 +5397,11 @@ msgstr ""
 "Tämä esitystyyppi tukee esikatselukuvia, postin sisältökuvia, "
 "WooCommerce-gallerioita, Advanced Custom Fields -kuvia ja gallerioita."
 
-#: ml-slider.php:2959
+#: ml-slider.php:2964
 msgid "Create slideshows with your WooCommerce products"
 msgstr "Luo esityksiä WooCommerce-tuotteillasi"
 
-#: ml-slider.php:2963
+#: ml-slider.php:2968
 msgid ""
 "With WooCommerce slides, you can build slideshows with your WooCommerce "
 "products."
@@ -5284,7 +5409,7 @@ msgstr ""
 "WooCommerce-esitysten avulla voit rakentaa esityksiä "
 "WooCommerce-tuotteillasi."
 
-#: ml-slider.php:2967
+#: ml-slider.php:2972
 msgid ""
 "WooCommerce slides will automatically display your products with images, "
 "text, custom fields, and much more."
@@ -5292,46 +5417,46 @@ msgstr ""
 "WooCommerce-esitykset näyttävät automaattisesti tuotteesi kuvien, tekstin, "
 "mukautettujen kenttien ja paljon muun kanssa."
 
-#: ml-slider.php:3011
+#: ml-slider.php:3016
 msgid "Premium Support"
 msgstr "Premium-tuki"
 
-#: ml-slider.php:3017
+#: ml-slider.php:3022
 #, fuzzy
 msgid "MetaSlider Slideshow Pro"
 msgstr "MetaSlider Slideshow Pro"
 
-#: ml-slider.php:3021
+#: ml-slider.php:3026
 msgid "Support"
 msgstr "Tuki"
 
-#: ml-slider.php:3026
+#: ml-slider.php:3031
 #: modules/local_video/slide.php:542
 msgid "Documentation"
 msgstr "Dokumentaatio"
 
-#: ml-slider.php:3030
-#: ml-slider.php:3033
+#: ml-slider.php:3035
+#: ml-slider.php:3038
 msgid "Leave a review"
 msgstr "Jätä arvio"
 
-#: ml-slider.php:3107
+#: ml-slider.php:3112
 msgid "Allowed Files"
 msgstr "Sallitut tiedostot"
 
-#: ml-slider.php:3152
+#: ml-slider.php:3157
 msgid "Uploading..."
 msgstr "Lähetetään..."
 
-#: ml-slider.php:3159
+#: ml-slider.php:3164
 msgid "Upload Complete"
 msgstr "Lähetys valmis"
 
-#: ml-slider.php:3286
+#: ml-slider.php:3291
 msgid "Import file is missing"
 msgstr "Tuontitiedosto puuttuu"
 
-#: ml-slider.php:3437
+#: ml-slider.php:3442
 msgid ""
 "You attempted to edit a slideshow that does not exist. Perhaps it was moved "
 "to trash?"
@@ -5378,9 +5503,12 @@ msgstr "Valitse korvaava tekstiraita"
 
 #: modules/local_video/slide.php:199
 #: modules/local_video/slide.php:2137
+#: modules/metaslider_downloads/slide.php:373
+#: modules/metaslider_downloads/slide.php:1831
+#: modules/metaslider_downloads/slide.php:1859
 #: modules/publishpress_cart/slide.php:387
-#: modules/publishpress_cart/slide.php:1986
-#: modules/publishpress_cart/slide.php:2014
+#: modules/publishpress_cart/slide.php:1985
+#: modules/publishpress_cart/slide.php:2013
 msgid "Invalid nonce"
 msgstr "Virheellinen nonce"
 
@@ -5607,19 +5735,435 @@ msgstr ""
 msgid "Hide video slide on %s"
 msgstr "Piilota videot dia %s:llä"
 
+#: modules/metaslider_downloads/helper.php:77
 #: modules/publishpress_cart/helper.php:75
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: the plugin name, PublishPress Cart or PublishPress Cart Pro
 #, php-format
 msgid "Activate %s"
 msgstr "Aktivoi %s"
 
+#: modules/metaslider_downloads/helper.php:88
 #: modules/publishpress_cart/helper.php:86
+#. translators: %s: MetaSlider Downloads, the plugin name
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Install %s"
 msgstr "Asenna %s"
 
-#: modules/publishpress_cart/helper.php:269
+#: modules/metaslider_downloads/helper.php:157
+msgid "Download"
+msgstr "Lataa"
+
+#: modules/metaslider_downloads/slide.php:243
+#: modules/metaslider_downloads/slide.php:664
+msgid "Insert File Details"
+msgstr "Lisää tiedoston tiedot"
+
+#: modules/metaslider_downloads/slide.php:245
+#: modules/publishpress_cart/slide.php:268
+msgid "Select Tag"
+msgstr "Valitse tunniste"
+
+#: modules/metaslider_downloads/slide.php:247
+#: modules/publishpress_cart/slide.php:270
+#: admin/assets/dist/js/app.js:2
+msgid "Continue"
+msgstr "Jatka"
+
+#: modules/metaslider_downloads/slide.php:249
+#: modules/publishpress_cart/slide.php:272
+msgid "Type the name of a custom field or meta key to search"
+msgstr "Hae kirjoittamalla custom field -kentän tai meta-avaimen nimi"
+
+#: modules/metaslider_downloads/slide.php:251
+#: modules/publishpress_cart/slide.php:274
+#. translators: %s: a file detail, e.g. File Categories
+#. translators: %s: a product detail, e.g. Product Categories
+#, php-format
+msgid "Configuration for %s"
+msgstr "Määritä: %s"
+
+#: modules/metaslider_downloads/slide.php:252
+#: modules/publishpress_cart/slide.php:275
+msgid "Enable links"
+msgstr "Ota linkit käyttöön"
+
+#: modules/metaslider_downloads/slide.php:253
+#: modules/publishpress_cart/slide.php:276
+msgid "Please enter a number"
+msgstr "Anna numero"
+
+#: modules/metaslider_downloads/slide.php:256
+#: modules/metaslider_downloads/slide.php:644
+msgid "File Categories"
+msgstr "Tiedostoluokat"
+
+#: modules/metaslider_downloads/slide.php:257
+#: modules/publishpress_cart/slide.php:280
+msgid "Display all the categories"
+msgstr "Näytä kaikki kategoriat"
+
+#: modules/metaslider_downloads/slide.php:258
+#: modules/publishpress_cart/slide.php:281
+msgid "Custom number of categories"
+msgstr "Mukautettu kategorioiden määrä"
+
+#: modules/metaslider_downloads/slide.php:259
+#: modules/publishpress_cart/slide.php:282
+msgid "Type the maximum number of categories to display"
+msgstr "Kirjoita näytettävien kategorioiden enimmäismäärä"
+
+#: modules/metaslider_downloads/slide.php:262
+#: modules/metaslider_downloads/slide.php:645
+msgid "File Tags"
+msgstr "Tiedostotunnisteet"
+
+#: modules/metaslider_downloads/slide.php:263
+#: modules/publishpress_cart/slide.php:286
+msgid "Display all the tags"
+msgstr "Näytä kaikki tunnisteet"
+
+#: modules/metaslider_downloads/slide.php:264
+#: modules/publishpress_cart/slide.php:287
+msgid "Custom number of tags"
+msgstr "Mukautettu tunnisteiden määrä"
+
+#: modules/metaslider_downloads/slide.php:265
+#: modules/publishpress_cart/slide.php:288
+msgid "Type the maximum number of tags to display"
+msgstr "Kirjoita näytettävien tunnisteiden enimmäismäärä"
+
+#: modules/metaslider_downloads/slide.php:268
+#: modules/metaslider_downloads/slide.php:641
+#: admin/assets/dist/js/app.js:2
+msgid "Description"
+msgstr "Kuvaus"
+
+#: modules/metaslider_downloads/slide.php:269
+#: modules/publishpress_cart/slide.php:292
+msgid "Display default words length"
+msgstr "Näytä oletussanapituus"
+
+#: modules/metaslider_downloads/slide.php:270
+#: modules/publishpress_cart/slide.php:293
+msgid "Custom words length"
+msgstr "Mukautettu sanamäärä"
+
+#: modules/metaslider_downloads/slide.php:271
+#: modules/publishpress_cart/slide.php:294
+msgid "Type the maximum words length to display"
+msgstr "Kirjoita näytettävän tekstin enimmäissanamäärä"
+
+#: modules/metaslider_downloads/slide.php:274
+msgid "Description with formatting"
+msgstr "Kuvaus muotoiluineen"
+
+#: modules/metaslider_downloads/slide.php:275
+#: modules/publishpress_cart/slide.php:298
+msgid "Display default length"
+msgstr "Näytä oletuspituus"
+
+#: modules/metaslider_downloads/slide.php:276
+#: modules/publishpress_cart/slide.php:299
+msgid "Custom blocks length (paragraph, div, etc.)"
+msgstr "Mukautettujen lohkojen pituus (kappale, div jne.)"
+
+#: modules/metaslider_downloads/slide.php:277
+#: modules/publishpress_cart/slide.php:300
+msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
+msgstr "Kirjoita näytettävien lohkojen enimmäismäärä (kappale, div jne.)"
+
+#: modules/metaslider_downloads/slide.php:282
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "%s Button"
+msgstr "%s-painike"
+
+#: modules/metaslider_downloads/slide.php:285
+msgid "Configuration for Download Button"
+msgstr "Latauspainikkeen asetukset"
+
+#: modules/metaslider_downloads/slide.php:286
+#: modules/publishpress_cart/slide.php:309
+msgid "Background Color (default)"
+msgstr "Taustaväri (oletus)"
+
+#: modules/metaslider_downloads/slide.php:287
+#: modules/publishpress_cart/slide.php:310
+msgid "Text Color (default)"
+msgstr "Tekstin väri (oletus)"
+
+#: modules/metaslider_downloads/slide.php:288
+#: modules/publishpress_cart/slide.php:311
+msgid "Background Color (hover)"
+msgstr "Taustaväri (osoitettaessa)"
+
+#: modules/metaslider_downloads/slide.php:289
+#: modules/publishpress_cart/slide.php:312
+msgid "Text Color (hover)"
+msgstr "Tekstin väri (osoitettaessa)"
+
+#: modules/metaslider_downloads/slide.php:438
+#: modules/publishpress_cart/slide.php:453
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid "%s Slide"
+msgstr "%s dia"
+
+#: modules/metaslider_downloads/slide.php:488
+#: modules/publishpress_cart/slide.php:503
+msgid "Caption Template"
+msgstr "Kuvatekstimalli"
+
+#: modules/metaslider_downloads/slide.php:492
+msgid "File Filters"
+msgstr "Tiedostosuodattimet"
+
+#: modules/metaslider_downloads/slide.php:496
+#: modules/publishpress_cart/slide.php:511
+msgid "Display Settings"
+msgstr "Näyttöasetukset"
+
+#: modules/metaslider_downloads/slide.php:526
+msgid "All files will be included unless specific terms are chosen below."
+msgstr "Kaikki tiedostot sisällytetään, ellei alla valita tiettyjä ehtoja."
+
+#: modules/metaslider_downloads/slide.php:571
+msgid "All files will be included unless specific files are chosen below."
+msgstr "Kaikki tiedostot sisällytetään, ellei alla valita tiettyjä tiedostoja."
+
+#: modules/metaslider_downloads/slide.php:572
+msgid "Select files"
+msgstr "Valitse tiedostot"
+
+#: modules/metaslider_downloads/slide.php:603
+msgid "Source files"
+msgstr "Lähdetiedostot"
+
+#: modules/metaslider_downloads/slide.php:637
+#: modules/metaslider_downloads/slide.php:697
+msgid "File Title"
+msgstr "Tiedoston otsikko"
+
+#: modules/metaslider_downloads/slide.php:638
+#: modules/metaslider_downloads/slide.php:695
+msgid "File ID"
+msgstr "Tiedoston tunnus"
+
+#: modules/metaslider_downloads/slide.php:639
+msgid "File Page Link"
+msgstr "Tiedostosivun linkki"
+
+#: modules/metaslider_downloads/slide.php:640
+msgid "File Date"
+msgstr "Tiedoston päivämäärä"
+
+#: modules/metaslider_downloads/slide.php:642
+msgid "Description (with formatting)"
+msgstr "Kuvaus (muotoiluineen)"
+
+#: modules/metaslider_downloads/slide.php:643
+msgid "File Image URL"
+msgstr "Tiedoston kuvan URL-osoite"
+
+#: modules/metaslider_downloads/slide.php:646
+msgid "File Size"
+msgstr "Tiedoston koko"
+
+#: modules/metaslider_downloads/slide.php:647
+msgid "File Version"
+msgstr "Tiedostoversio"
+
+#: modules/metaslider_downloads/slide.php:648
+msgid "Download Count"
+msgstr "Latauskertojen määrä"
+
+#: modules/metaslider_downloads/slide.php:649
+msgid "Download URL"
+msgstr "Lataus-URL"
+
+#: modules/metaslider_downloads/slide.php:650
+msgid "Button Text"
+msgstr "Painikkeen teksti"
+
+#: modules/metaslider_downloads/slide.php:672
+#: modules/metaslider_downloads/slide.php:797
+#: modules/publishpress_cart/slide.php:742
+#: modules/publishpress_cart/slide.php:852
+msgid "Custom Fields"
+msgstr "Mukautetut kentät"
+
+#: modules/metaslider_downloads/slide.php:694
+#: modules/publishpress_cart/slide.php:764
+msgid "Publish Date"
+msgstr "Julkaisupäivä"
+
+#: modules/metaslider_downloads/slide.php:696
+#: modules/publishpress_cart/slide.php:766
+msgid "Author"
+msgstr "Tekijä"
+
+#: modules/metaslider_downloads/slide.php:698
+msgid "File Slug"
+msgstr "Tiedoston polkutunnus"
+
+#: modules/metaslider_downloads/slide.php:699
+#: modules/publishpress_cart/slide.php:769
+msgid "Modified Date"
+msgstr "Muokkauspäivä"
+
+#: modules/metaslider_downloads/slide.php:786
+msgid "File Page"
+msgstr "Tiedostosivu"
+
+#: modules/metaslider_downloads/slide.php:787
+msgid "Download File"
+msgstr "Lataa tiedosto"
+
+#: modules/metaslider_downloads/slide.php:817
+#: modules/publishpress_cart/slide.php:872
+msgid "DESC"
+msgstr "LASKEVA"
+
+#: modules/metaslider_downloads/slide.php:818
+#: modules/publishpress_cart/slide.php:873
+msgid "ASC"
+msgstr "NOUSEVA"
+
+#: modules/metaslider_downloads/slide.php:857
+#: modules/publishpress_cart/slide.php:912
+msgid "chars"
+msgstr "merkkiä"
+
+#: modules/metaslider_downloads/slide.php:872
+#: modules/publishpress_cart/slide.php:927
+msgid "Filter by categories and tags"
+msgstr "Suodata kategorioiden ja tunnisteiden mukaan"
+
+#: modules/metaslider_downloads/slide.php:876
+msgid "Filter by files"
+msgstr "Suodata tiedostojen mukaan"
+
+#: modules/metaslider_downloads/slide.php:1635
+#: modules/metaslider_downloads/slide.php:1652
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid "Create slideshows with your %s files"
+msgstr "Luo diaesityksiä %s-tiedostoillasi"
+
+#: modules/metaslider_downloads/slide.php:1638
+msgid "Select the source files:"
+msgstr "Valitse lähdetiedostot:"
+
+#: modules/metaslider_downloads/slide.php:1644
+#: modules/publishpress_cart/slide.php:1792
+#. translators: %s: MetaSlider Downloads, the plugin name
+#. translators: %s: PublishPress Cart, the plugin name
+#, php-format
+msgid ""
+"You can continue configuring your %s slide after clicking \"Add to "
+"slideshow\"."
+msgstr ""
+"Voit jatkaa %s-diasi määritysten tekemistä napsautettuasi ”Lisää "
+"diaesitykseen”."
+
+#: modules/metaslider_downloads/slide.php:1653
+#. translators: %s: MetaSlider Downloads, the plugin name
+#, php-format
+msgid ""
+"%s lets you share files from your WordPress site and see how many times "
+"each file is downloaded."
+msgstr ""
+"%s antaa sinun jakaa tiedostoja WordPress-sivustoltasi ja nähdä, kuinka "
+"monta kertaa kukin tiedosto ladataan."
+
+#: modules/metaslider_downloads/slide.php:1655
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+#, php-format
+msgid "Share files from your Media Library, a link, %1$s, %2$s or %3$s"
+msgstr "Jaa tiedostoja mediakirjastostasi, linkistä, palveluista %1$s, %2$s tai %3$s"
+
+#: modules/metaslider_downloads/slide.php:1656
+#. translators: %1$s, %2$s, %3$s: Dropbox, Google Drive and OneDrive, service names
+msgid "Count every download and see reports"
+msgstr "Laske jokainen lataus ja tarkastele raportteja"
+
+#: modules/metaslider_downloads/slide.php:1657
+msgid "Protect files with a password, a login or terms to accept"
+msgstr "Suojaa tiedostoja salasanalla, kirjautumisella tai hyväksyttävillä ehdoilla"
+
+#: modules/metaslider_downloads/slide.php:1658
+msgid "Sort files into categories and tags"
+msgstr "Järjestä tiedostot kategorioihin ja avainsanoihin"
+
+#: modules/metaslider_downloads/slide.php:1659
+msgid "Show files with blocks and shortcodes"
+msgstr "Näytä tiedostot lohkoilla ja lyhytkoodeilla"
+
+#: modules/metaslider_downloads/tabs/display.php:10
+#: modules/publishpress_cart/tabs/display.php:10
+msgid "Slide Link"
+msgstr "Dian linkki"
+
+#: modules/metaslider_downloads/tabs/display.php:14
+#: modules/publishpress_cart/tabs/display.php:14
+#: admin/assets/dist/js/app.js:2
+msgid "Order By"
+msgstr "Järjestä mukaan"
+
+#: modules/metaslider_downloads/tabs/display.php:21
+msgid "File Limit"
+msgstr "Tiedostoraja"
+
+#: modules/metaslider_downloads/tabs/display.php:25
+#: modules/publishpress_cart/tabs/display.php:25
+msgid "Preserve New Lines"
+msgstr "Säilytä rivinvaihdot"
+
+#: modules/metaslider_downloads/tabs/display.php:31
+msgid "Include files with no image"
+msgstr "Sisällytä tiedostot, joissa ei ole kuvaa"
+
+#: modules/metaslider_downloads/tabs/display.php:32
+msgid "Files without an image show their caption on a blank slide."
+msgstr "Tiedostot, joissa ei ole kuvaa, näyttävät kuvatekstinsä tyhjällä dialla."
+
+#: modules/metaslider_downloads/tabs/display.php:41
+msgid "File Title Length"
+msgstr "Tiedoston otsikon pituus"
+
+#: modules/metaslider_downloads/tabs/display.php:42
+#: modules/publishpress_cart/tabs/display.php:42
+msgid "Applies to the {title} tag."
+msgstr "Koskee {title}-tunnistetta."
+
+#: modules/metaslider_downloads/tabs/template.php:20
+#. translators: %d: number of slides
+#, php-format
+msgid ""
+"The current options will generate %d file slide. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgid_plural ""
+"The current options will generate %d file slides. Adjust the options in the "
+"File Filters and Display Settings tabs to get a different display."
+msgstr[0] ""
+"Nykyiset asetukset luovat %d tiedostodian. Muuta asetuksia "
+"Tiedostosuodattimet- ja Näyttöasetukset-välilehdillä saadaksesi erilaisen "
+"näkymän."
+msgstr[1] ""
+"Nykyiset asetukset luovat %d tiedostodiaa. Muuta asetuksia "
+"Tiedostosuodattimet- ja Näyttöasetukset-välilehdillä saadaksesi erilaisen "
+"näkymän."
+
+#: modules/metaslider_downloads/tabs/template.php:29
+msgid ""
+"Please refresh this page to see how many file slides this slide will "
+"generate"
+msgstr "Päivitä tämä sivu nähdäksesi, kuinka monta tiedostodiaa tämä dia luo"
+
+#: modules/publishpress_cart/helper.php:282
 msgid "Order Now"
 msgstr "Tilaa nyt"
 
@@ -5628,93 +6172,18 @@ msgstr "Tilaa nyt"
 msgid "Insert Product Details"
 msgstr "Lisää tuotetiedot"
 
-#: modules/publishpress_cart/slide.php:268
-msgid "Select Tag"
-msgstr "Valitse tunniste"
-
-#: modules/publishpress_cart/slide.php:270
-#: admin/assets/dist/js/app.js:2
-msgid "Continue"
-msgstr "Jatka"
-
-#: modules/publishpress_cart/slide.php:272
-msgid "Type the name of a custom field or meta key to search"
-msgstr "Hae kirjoittamalla custom field -kentän tai meta-avaimen nimi"
-
-#: modules/publishpress_cart/slide.php:274
-#. translators: %s: a product detail, e.g. Product Categories
-#, php-format
-msgid "Configuration for %s"
-msgstr "Määritä: %s"
-
-#: modules/publishpress_cart/slide.php:275
-msgid "Enable links"
-msgstr "Ota linkit käyttöön"
-
-#: modules/publishpress_cart/slide.php:276
-msgid "Please enter a number"
-msgstr "Anna numero"
-
-#: modules/publishpress_cart/slide.php:280
-msgid "Display all the categories"
-msgstr "Näytä kaikki kategoriat"
-
-#: modules/publishpress_cart/slide.php:281
-msgid "Custom number of categories"
-msgstr "Mukautettu kategorioiden määrä"
-
-#: modules/publishpress_cart/slide.php:282
-msgid "Type the maximum number of categories to display"
-msgstr "Kirjoita näytettävien kategorioiden enimmäismäärä"
-
 #: modules/publishpress_cart/slide.php:285
 #: modules/publishpress_cart/slide.php:715
 msgid "Product Tags"
 msgstr "Tuotetunnisteet"
 
-#: modules/publishpress_cart/slide.php:286
-msgid "Display all the tags"
-msgstr "Näytä kaikki tunnisteet"
-
-#: modules/publishpress_cart/slide.php:287
-msgid "Custom number of tags"
-msgstr "Mukautettu tunnisteiden määrä"
-
-#: modules/publishpress_cart/slide.php:288
-msgid "Type the maximum number of tags to display"
-msgstr "Kirjoita näytettävien tunnisteiden enimmäismäärä"
-
 #: modules/publishpress_cart/slide.php:291
 msgid "Content"
 msgstr "Sisältö"
 
-#: modules/publishpress_cart/slide.php:292
-msgid "Display default words length"
-msgstr "Näytä oletussanapituus"
-
-#: modules/publishpress_cart/slide.php:293
-msgid "Custom words length"
-msgstr "Mukautettu sanamäärä"
-
-#: modules/publishpress_cart/slide.php:294
-msgid "Type the maximum words length to display"
-msgstr "Kirjoita näytettävän tekstin enimmäissanamäärä"
-
 #: modules/publishpress_cart/slide.php:297
 msgid "Content with formatting"
 msgstr "Muotoiltu sisältö"
-
-#: modules/publishpress_cart/slide.php:298
-msgid "Display default length"
-msgstr "Näytä oletuspituus"
-
-#: modules/publishpress_cart/slide.php:299
-msgid "Custom blocks length (paragraph, div, etc.)"
-msgstr "Mukautettujen lohkojen pituus (kappale, div jne.)"
-
-#: modules/publishpress_cart/slide.php:300
-msgid "Type the maximum blocks length to display (paragraph, div, etc.)"
-msgstr "Kirjoita näytettävien lohkojen enimmäismäärä (kappale, div jne.)"
 
 #: modules/publishpress_cart/slide.php:305
 #. translators: %s: PublishPress Cart, the plugin name
@@ -5726,39 +6195,9 @@ msgstr "%s-ostopainike"
 msgid "Configuration for Buy Button"
 msgstr "Ostopainikkeen määritys"
 
-#: modules/publishpress_cart/slide.php:309
-msgid "Background Color (default)"
-msgstr "Taustaväri (oletus)"
-
-#: modules/publishpress_cart/slide.php:310
-msgid "Text Color (default)"
-msgstr "Tekstin väri (oletus)"
-
-#: modules/publishpress_cart/slide.php:311
-msgid "Background Color (hover)"
-msgstr "Taustaväri (osoitettaessa)"
-
-#: modules/publishpress_cart/slide.php:312
-msgid "Text Color (hover)"
-msgstr "Tekstin väri (osoitettaessa)"
-
-#: modules/publishpress_cart/slide.php:453
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid "%s Slide"
-msgstr "%s dia"
-
-#: modules/publishpress_cart/slide.php:503
-msgid "Caption Template"
-msgstr "Kuvatekstimalli"
-
 #: modules/publishpress_cart/slide.php:507
 msgid "Product Filters"
 msgstr "Tuotesuodattimet"
-
-#: modules/publishpress_cart/slide.php:511
-msgid "Display Settings"
-msgstr "Näyttöasetukset"
 
 #: modules/publishpress_cart/slide.php:541
 msgid "All products will be included unless specific terms are chosen below."
@@ -5846,26 +6285,9 @@ msgstr "Varastossa jäljellä"
 msgid "Availability"
 msgstr "Saatavuus"
 
-#: modules/publishpress_cart/slide.php:742
-#: modules/publishpress_cart/slide.php:852
-msgid "Custom Fields"
-msgstr "Mukautetut kentät"
-
-#: modules/publishpress_cart/slide.php:764
-msgid "Publish Date"
-msgstr "Julkaisupäivä"
-
-#: modules/publishpress_cart/slide.php:766
-msgid "Author"
-msgstr "Tekijä"
-
 #: modules/publishpress_cart/slide.php:768
 msgid "Product Slug"
 msgstr "Tuotteen polkutunnus"
-
-#: modules/publishpress_cart/slide.php:769
-msgid "Modified Date"
-msgstr "Muokkauspäivä"
 
 #: modules/publishpress_cart/slide.php:772
 msgid "Stock Quantity"
@@ -5875,56 +6297,30 @@ msgstr "Varastomäärä"
 msgid "Product Page"
 msgstr "Tuotesivu"
 
-#: modules/publishpress_cart/slide.php:872
-msgid "DESC"
-msgstr "LASKEVA"
-
-#: modules/publishpress_cart/slide.php:873
-msgid "ASC"
-msgstr "NOUSEVA"
-
-#: modules/publishpress_cart/slide.php:912
-msgid "chars"
-msgstr "merkkiä"
-
-#: modules/publishpress_cart/slide.php:927
-msgid "Filter by categories and tags"
-msgstr "Suodata kategorioiden ja tunnisteiden mukaan"
-
 #: modules/publishpress_cart/slide.php:931
 msgid "Filter by products"
 msgstr "Suodata tuotteiden mukaan"
 
-#: modules/publishpress_cart/slide.php:1434
+#: modules/publishpress_cart/slide.php:1433
 msgid "Not available"
 msgstr "Ei saatavilla"
 
-#: modules/publishpress_cart/slide.php:1435
+#: modules/publishpress_cart/slide.php:1434
 msgid "Available"
 msgstr "Saatavilla"
 
-#: modules/publishpress_cart/slide.php:1784
-#: modules/publishpress_cart/slide.php:1801
+#: modules/publishpress_cart/slide.php:1783
+#: modules/publishpress_cart/slide.php:1800
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid "Create slideshows with your %s products"
 msgstr "Luo diaesityksiä %s-tuotteillasi"
 
-#: modules/publishpress_cart/slide.php:1787
+#: modules/publishpress_cart/slide.php:1786
 msgid "Select the source products:"
 msgstr "Valitse lähdetuotteet:"
 
-#: modules/publishpress_cart/slide.php:1793
-#. translators: %s: PublishPress Cart, the plugin name
-#, php-format
-msgid ""
-"You can continue configuring your %s slide after clicking \"Add to "
-"slideshow\"."
-msgstr ""
-"Voit jatkaa %s-diasi määritysten tekemistä napsautettuasi ”Lisää "
-"diaesitykseen”."
-
-#: modules/publishpress_cart/slide.php:1802
+#: modules/publishpress_cart/slide.php:1801
 #. translators: %s: PublishPress Cart, the plugin name
 #, php-format
 msgid ""
@@ -5935,42 +6331,29 @@ msgstr ""
 "tuotteille, verkkokursseille, valmennuksille, jäsenyyksille, tapahtumille "
 "ja palveluille."
 
-#: modules/publishpress_cart/slide.php:1804
+#: modules/publishpress_cart/slide.php:1803
 msgid "Take payments with Stripe and PayPal"
 msgstr "Vastaanota maksuja Stripen ja PayPalin kautta"
 
-#: modules/publishpress_cart/slide.php:1805
+#: modules/publishpress_cart/slide.php:1804
 msgid "One-time payments, installments, subscriptions and free trials"
 msgstr "Kertamaksut, osamaksut, tilaukset ja ilmaiset kokeilujaksot"
 
-#: modules/publishpress_cart/slide.php:1806
+#: modules/publishpress_cart/slide.php:1805
 msgid "Sales with start and end dates, and limits on the number of sales"
 msgstr "Myynnit, joilla on alkamis- ja päättymispäivä sekä myyntimäärän rajoitukset"
 
-#: modules/publishpress_cart/slide.php:1807
+#: modules/publishpress_cart/slide.php:1806
 msgid "Checkout pages that use your theme design, with a block and shortcodes"
 msgstr "Teemasi ulkoasua käyttävät kassasivut lohkon ja lyhytkoodien avulla"
 
-#: modules/publishpress_cart/slide.php:1808
+#: modules/publishpress_cart/slide.php:1807
 msgid "Orders, customers and reports inside WordPress, with no monthly fee"
 msgstr "Tilaukset, asiakkaat ja raportit WordPressissä ilman kuukausimaksua"
-
-#: modules/publishpress_cart/tabs/display.php:10
-msgid "Slide Link"
-msgstr "Dian linkki"
-
-#: modules/publishpress_cart/tabs/display.php:14
-#: admin/assets/dist/js/app.js:2
-msgid "Order By"
-msgstr "Järjestä mukaan"
 
 #: modules/publishpress_cart/tabs/display.php:21
 msgid "Product Limit"
 msgstr "Tuoterajoitus"
-
-#: modules/publishpress_cart/tabs/display.php:25
-msgid "Preserve New Lines"
-msgstr "Säilytä rivinvaihdot"
 
 #: modules/publishpress_cart/tabs/display.php:31
 msgid "Include products with no image"
@@ -5983,10 +6366,6 @@ msgstr "Tuotteet, joilla ei ole pääkuvaa, näyttävät kuvatekstinsä tyhjäll
 #: modules/publishpress_cart/tabs/display.php:41
 msgid "Product Title Length"
 msgstr "Tuotteen otsikon pituus"
-
-#: modules/publishpress_cart/tabs/display.php:42
-msgid "Applies to the {title} tag."
-msgstr "Koskee {title}-tunnistetta."
 
 #: modules/publishpress_cart/tabs/template.php:20
 #. translators: %d: number of slides
@@ -8904,6 +9283,7 @@ msgstr "Valmistellaan 1 diaa..."
 #: admin/assets/dist/js/app.js:2
 #: admin/assets/js/admin.js:176
 #: admin/assets/js/app/globals.js:129
+#: modules/metaslider_downloads/assets/iframe.js:26
 #: modules/publishpress_cart/assets/iframe.js:26
 msgid "Undefined error occurred"
 msgstr "Määrittelemätön virhe tapahtui"
@@ -9124,6 +9504,50 @@ msgstr "Galleria muunnosilmoitus suljettu"
 #: admin/assets/dist/js/app.js:2
 msgid "MetaSlider Gallery"
 msgstr "MetaSlider Gallery"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This creates a new gallery from the saved slideshow. The slideshow is not "
+"changed."
+msgstr ""
+"Tämä luo tallennetusta diaesityksestä uuden gallerian. Diaesitystä ei "
+"muuteta."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to Gallery"
+msgstr "Muuta galleriaksi"
+
+#: admin/assets/dist/js/app.js:2
+#: admin/assets/js/gutenberg/components/block-edit.js:81
+#: admin/assets/js/gutenberg/components/block-edit.js:137
+msgid "(opens in a new tab)"
+msgstr "(avautuu uuteen välilehteen)"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice opened"
+msgstr "Latausten muunnosilmoitus avattu"
+
+#: admin/assets/dist/js/app.js:2
+msgid "Downloads convert notice closed"
+msgstr "Latausten muunnosilmoitus suljettu"
+
+#: admin/assets/dist/js/app.js:2
+msgid "MetaSlider Downloads"
+msgstr "MetaSlider-lataukset"
+
+#: admin/assets/dist/js/app.js:2
+msgid ""
+"This puts the images and videos of the saved slideshow in a zip file and "
+"creates a new file download for it. Slides without a file, such as YouTube "
+"videos, are skipped. The slideshow is not changed."
+msgstr ""
+"Tämä pakkaa tallennetun diaesityksen kuvat ja videot zip-tiedostoon ja luo "
+"siitä uuden tiedostolatauksen. Diat, joissa ei ole tiedostoa, kuten "
+"YouTube-videot, ohitetaan. Diaesitystä ei muuteta."
+
+#: admin/assets/dist/js/app.js:2
+msgid "Convert to File Download"
+msgstr "Muunna tiedostolataukseksi"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Duplicating..."
@@ -9443,10 +9867,6 @@ msgstr "Portfoliota"
 #: admin/assets/dist/js/app.js:2
 msgid "Alt Text"
 msgstr "Vaihtoehtoinen teksti"
-
-#: admin/assets/dist/js/app.js:2
-msgid "Description"
-msgstr "Kuvaus"
 
 #: admin/assets/dist/js/app.js:2
 msgid "Quality"
@@ -10971,6 +11391,7 @@ msgstr "galleria"
 #: admin/assets/js/livid-iframe.js:142
 #: modules/local_video/assets/local_video.js:46
 #: modules/local_video/assets/local_video.js:163
+#: modules/metaslider_downloads/assets/iframe.js:12
 #: modules/publishpress_cart/assets/iframe.js:12
 #, js-format
 msgid "Preparing %s slide..."
@@ -11073,7 +11494,7 @@ msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Review MetaSlider Slideshow &rarr;"
 msgstr "Arvostele MetaSlider &rarr;"
 
-#: ml-slider.php:2435
+#: ml-slider.php:2440
 #, fuzzy
 msgctxt "Keep the plugin name \"MetaSlider Slideshow\" when possible"
 msgid "Select slideshow to insert into post"
@@ -11087,7 +11508,7 @@ msgctxt "Short for milliseconds"
 msgid "ms"
 msgstr "ms"
 
-#: admin/views/pages/parts/toolbar.php:66
+#: admin/views/pages/parts/toolbar.php:81
 msgctxt "This is a keyboard shortcut."
 msgid " (Use Alt or ⌥ (Option) + P keys)"
 msgstr " (Käytä Alt- tai ⌥ (Vaihtoehto) + P-näppäimiä)"
