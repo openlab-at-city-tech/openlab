@@ -86,7 +86,7 @@ class link_library_plugin_admin {
 		// Add external domains or subdomains without the protocol (no http:// or https://)
 		$hosts[] = 'github.com';
 		$hosts[] = 'ylefebvre.github.io';
-		
+
 		return $hosts;
 	}
 
@@ -187,7 +187,7 @@ class link_library_plugin_admin {
 				'title' => array(),
 				'style' => array(),
 			),
-			'strike' => array(),	  	
+			'strike' => array(),
 		  	'strong' => array(),
 			'table' => array(),
 			'tr' => array(
@@ -246,7 +246,7 @@ class link_library_plugin_admin {
 
 		if ( 'post-new.php' === $hook || 'post.php' == $hook ) {
 			wp_enqueue_script( 'll_open_tags', plugins_url('js/ll_open_tags.js', __FILE__), false, null, true );
-		} 		
+		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		elseif ( 'edit.php' === $hook && isset( $_GET['post_type'] ) && 'link_library_links' === $_GET['post_type'] ) {
 			wp_enqueue_script( 'll_quick_edit', plugins_url('js/ll_admin_edit.js', __FILE__), false, null, true );
@@ -255,7 +255,7 @@ class link_library_plugin_admin {
 		} elseif ( 'link_library_links_page_link-library-stylesheet' === $hook || 'link_library_links_page_link-library-settingssets' === $hook ) {
 			$cm_settings['codeEditor'] = wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
 			wp_localize_script( 'jquery', 'cm_settings', $cm_settings );
-			
+
 			wp_enqueue_script( 'wp-theme-plugin-editor' );
 			wp_enqueue_style( 'wp-codemirror' );
 		}
@@ -487,8 +487,8 @@ class link_library_plugin_admin {
 
 		if ( !$term_id ) {
 			return;
-		}		
-		
+		}
+
 		if ( isset( $_POST['ll_category_url'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			update_term_meta( $term_id, 'linkcaturl', sanitize_url( wp_unslash( $_POST['ll_category_url'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
@@ -577,10 +577,10 @@ class link_library_plugin_admin {
 			wp_safe_redirect( 'https://ylefebvre.github.io/wordpress-plugins/link-library/' );
 			exit();
 		} elseif ( !empty( $_GET['linkurl'] ) && !empty( $_GET['action'] ) ) {
-			$incoming_link_url = esc_url( urldecode( $_GET['linkurl'] ) );			
+			$incoming_link_url = esc_url( urldecode( $_GET['linkurl'] ) );
 			$reg_incoming_link_url = str_replace("https://", "http://", $incoming_link_url );
-			$ssl_incoming_link_url = str_replace("http://", "https://", $incoming_link_url );	
-		
+			$ssl_incoming_link_url = str_replace("http://", "https://", $incoming_link_url );
+
 			$find_post_args = array( 'post_type' => 'link_library_links',
 				'meta_key' => 'link_url',
 				'meta_value' => $reg_incoming_link_url,
@@ -588,7 +588,7 @@ class link_library_plugin_admin {
 				'numberposts' => 1 );
 
 			$reg_posts_same_url_array = get_posts( $find_post_args );
-			
+
 			$find_post_args = array( 'post_type' => 'link_library_links',
 				'meta_key' => 'link_url',
 				'meta_value' => $ssl_incoming_link_url,
@@ -604,7 +604,7 @@ class link_library_plugin_admin {
 				} else if ( !empty( $ssl_posts_same_url_array ) ) {
 					$existing_link_post_id = $ssl_posts_same_url_array[0]->ID;
 				}
-				
+
 				wp_safe_redirect( add_query_arg( array( 'post' => $existing_link_post_id, 'action' => 'edit', 'existinglink' => 'true' ), admin_url( 'post.php') ) );
 			}
 		}
@@ -626,7 +626,7 @@ class link_library_plugin_admin {
 	function ll_admin_notices() {
 
 		global $pagenow;
-		
+
 		$genoptions = get_option( 'LinkLibraryGeneral' );
 		$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
 		extract( $genoptions );
@@ -639,7 +639,7 @@ class link_library_plugin_admin {
 
 			if ( empty( $catnames ) ) {
 				$this->ll_missing_categories();
-			}			
+			}
 
 			if ( !empty( $genoptions ) ) {
 				if ( empty( $numberstylesets ) ) {
@@ -674,7 +674,7 @@ class link_library_plugin_admin {
 					$this->ll70update();
 				}
 			}
-		}		
+		}
 	}
 
 	function ll_add_category_id( $content, $column_name, $term_id ){
@@ -900,15 +900,15 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				$destination = intval( $_GET['settingscopy'] );
 				$source      = intval( $_GET['source'] );
 				$source = link_library_validate_settings_number( $source );
-	
+
 				$sourcesettingsname = 'LinkLibraryPP' . $source;
 				$sourceoptions      = get_option( $sourcesettingsname );
-	
+
 				$destinationsettingsname = 'LinkLibraryPP' . $destination;
 				update_option( $destinationsettingsname, $sourceoptions );
-	
+
 				$settings = $destination;
-			}			
+			}
 		}
 
 		$settings = link_library_validate_settings_number( $settings, true );
@@ -1144,7 +1144,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 					'posts_per_page' => -1,
 					'paged' => ( isset( $_POST['index'] ) ? intval( $_POST['index'] ) : 1 )
 				);
-		
+
 				$the_link_query = new WP_Query( $args );
 				$total_post_count = 0;
 
@@ -1178,14 +1178,14 @@ wp_editor( $post->post_content, 'content', $editor_config );
 							if ( !empty( $link_image ) ) {
 								$total_post_count++;
 							}
-						} 	
+						}
 					}
-				} 
-				
+				}
+
 				if ( $total_post_count > 0 ) { ?>
 
 				<span class="loadingicon"><img src="<?php echo esc_url( plugins_url( 'icons/Ajax-loader.gif', __FILE__ ) ); ?> " /></span><span class="processinglinks"><?php esc_html_e( 'Processing Link', 'link-library' ); ?> <span class="currentlinknumber">0</span> / <span class="totallinknumber">
-				
+
 				<?php echo esc_html( $total_post_count ); } else { ?>
 					<?php esc_html_e( 'No links to check', 'link-library' ); ?>
 				<?php } ?>
@@ -1337,7 +1337,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 									$this->settingssets_linkelement_meta_box( $data );
 									$this->settingssets_subfieldtable_meta_box( $data );
 									$this->settingssets_stylesheet_meta_box( $data );
-									$this->settingssets_linkpopup_meta_box( $data );									
+									$this->settingssets_linkpopup_meta_box( $data );
 									$this->settingssets_rssconfig_meta_box( $data );
 									$this->settingssets_thumbnails_meta_box( $data );
 									$this->settingssets_rssgen_meta_box( $data );
@@ -1489,9 +1489,9 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				<?php if ( $menu_name != 'general' ) { ?>
 					if ( jQuery( '.CodeMirror' ).length == 0 ) {
 						wp.codeEditor.initialize( jQuery('#fancy-textarea'), cm_settings );
-					}	
+					}
 				<?php } ?>
-				
+
 				jQuery('.content-section:not(:eq(<?php echo esc_attr( $currenttab ); ?>))').hide();
 				jQuery('.subsubsub a.ll-tab').click(function(e) {
 
@@ -1510,11 +1510,11 @@ wp_editor( $post->post_content, 'content', $editor_config );
 
 					jQuery('.current-tab').val(toShow);
 
-					<?php if ( $menu_name != 'general' ) { ?>					
+					<?php if ( $menu_name != 'general' ) { ?>
 					if ( jQuery( '.CodeMirror' ).length == 0 ) {
 						wp.codeEditor.initialize( jQuery('#fancy-textarea'), cm_settings );
-					}	
-					<?php } ?>				
+					}
+					<?php } ?>
 
 					return false;
 				});
@@ -1783,7 +1783,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				}
 
 				wp_reset_postdata();
-				
+
 				$link_items = apply_filters( 'link_library_export_all_links', $link_items );
 
 				if ( $link_items ) {
@@ -1802,7 +1802,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 							$datarow[] = $value;
 						}
 						fputcsv( $fh, $datarow, ',', '"' );
-					}					
+					}
 				}
 
 				fclose( $fh );
@@ -1831,7 +1831,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				add_filter( 'get_terms', 'link_library_get_terms_filter_only_publish', 10, 3 );
 
 				$link_categories = get_terms( array( 'taxonomy' => 'link_library_category', 'suppress_filters' => true, 'hide_empty' => true ) );
-				
+
 				fwrite( $fh, '<?xml version="1.0"?' . ">\n" );
 				fwrite(	$fh, '<opml version="1.0">' . "\n" );
 				fwrite( $fh, '<head>' . "\n" );
@@ -1840,10 +1840,10 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				fwrite( $fh, "\t" . '<dateCreated>' . gmdate( 'D, d M Y H:i:s' ) . ' GMT</dateCreated>' . "\n" );
 				fwrite( $fh, '</head>' . "\n" );
 				fwrite( $fh, '<body>' . "\n" );
-				
+
 				foreach ( (array) $link_categories as $link_category ) {
 					fwrite( $fh, "\t" . '<outline type="category" title="' . $link_category->name . '">' . "\n" );
-					
+
 					$link_query_args = array( 'post_type' => 'link_library_links', 'posts_per_page' => -1, 'post_status' => 'publish', 'suppress_filters' => true );
 					$link_query_args['orderby']['title'] = 'ASC';
 
@@ -1854,7 +1854,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 							'terms'    => $link_category->term_id,
 							'include_children' => false
 						);
-	
+
 					$the_link_query = new WP_Query( $link_query_args );
 
 					if ( $the_link_query->have_posts() ) {
@@ -1885,7 +1885,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 					readfile( $myFile );
 					exit;
 				}
-			}		
+			}
 		} elseif ( isset( $_POST['exportallcategories'] ) ) {
 			$upload_dir = wp_upload_dir();
 
@@ -1897,7 +1897,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 
 				if ( !empty( $link_library_categories ) ) {
 					$headerrow = array( 'Category ID', 'Category Name', 'Parent Category Name (Empty if top-level category)' );
-					
+
 					$headerdata = join( ',', $headerrow ) . "\n";
 					fwrite( $fh, $headerdata );
 
@@ -1917,12 +1917,12 @@ wp_editor( $post->post_content, 'content', $editor_config );
 						} else {
 							$datarow[] = '';
 						}
-						
+
 						fputcsv( $fh, $datarow, ',', '"' );
 					}
 				}
 
-				fclose( $fh );				
+				fclose( $fh );
 
 				if ( file_exists( $myFile ) ) {
 					header( 'Content-Description: File Transfer' );
@@ -1985,20 +1985,20 @@ wp_editor( $post->post_content, 'content', $editor_config );
 										$existing_parent_cat_id = array( 'term_id' => 0 );
 									} else {
 										$existing_parent_cat_id = get_term_by( 'name', $parent_category_name, 'link_library_category' );
-									}								
-	
+									}
+
 									if ( false === $existing_parent_cat_id ) {
 										$existing_parent_cat_id = wp_insert_term( $parent_category_name, 'link_library_category', array( 'parent' => 0 ) );
 									}
-	
+
 									$existing_cat_id = wp_insert_term( $category_name, 'link_library_category', array( 'parent' => $existing_parent_cat_id->term_id ) );
 									$successfulimport++;
-								}	
-							}													
+								}
+							}
 						}
 					}
 				}
-			}			
+			}
 
 			$row -= 1;
 
@@ -2016,7 +2016,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				$fh = fopen( $myFile, 'w' ) or die( "can't open file" );
 
 				global $wpdb;
-				
+
 				$all_link_cats = $wpdb->get_results( $wpdb->prepare( 'SELECT distinct t.name, t.term_id, tt.description FROM %1sterms t LEFT JOIN %1sterm_taxonomy tt ON (t.term_id = tt.term_id) LEFT JOIN %1sterm_relationships tr ON (tt.term_taxonomy_id = tr.term_taxonomy_id) WHERE tt.taxonomy = "link_category" ORDER by t.term_id ASC ', $this->db_prefix(), $this->db_prefix(), $this->db_prefix() ) );
 
 				if ( !empty( $all_link_cats ) ) {
@@ -2099,10 +2099,10 @@ wp_editor( $post->post_content, 'content', $editor_config );
 
 				foreach ( $sourceoptions as $key => $option ) {
 					if ( is_array( $option ) ) {
-						$datarow[] = '"' . implode( ",", $option ) . '"';	
+						$datarow[] = '"' . implode( ",", $option ) . '"';
 					} else {
 						$datarow[] = '"' . $option . '"';
-					}					
+					}
 				}
 
 				$data = join( ',', $datarow ) . "\n";
@@ -2190,14 +2190,14 @@ wp_editor( $post->post_content, 'content', $editor_config );
 
 			foreach (
 				array(
-					'single_link_layout', 
+					'single_link_layout',
 				)
 				as $option_name
 			) {
 				if ( isset( $_POST[$option_name] ) ) {
 					$genoptions[$option_name] = wp_kses( $_POST[$option_name], $this->allowed_html_tags() );
 				}
-			}			
+			}
 
 			foreach (
 				array(
@@ -2384,7 +2384,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 				$transients = $wpdb->get_results( $wpdb->prepare( "SELECT `option_name` AS `name`, `option_value` AS `value`
 						FROM %s
 						WHERE `option_name` LIKE %s", $wpdb->options, '%_transient_RSSLibraryLink%' ) );
-				
+
 				if ( !empty( $transients ) ) {
 					foreach ( $transients as $transient ) {
 						$transient_name = str_replace( '_transient_', '', $transient->name );
@@ -2427,7 +2427,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 					'catlistdescpos', 'rsspreviewwidth', 'rsspreviewheight', 'numberofrssitems',
 					'displayweblink', 'sourceweblink', 'showtelephone', 'sourcetelephone', 'showemail', 'sourceimage', 'sourcename', 'popup_width', 'popup_height', 'rssfeedinlinedayspublished', 'tooltipname', 'catlistchildcatdepthlimit', 'childcatdepthlimit', 'showcurrencyplacement', 'tooltipname', 'showupdatedpos', 'datesource', 'taglinks', 'linkcurrencyplacement', 'displaycustomurl1', 'displaycustomurl2', 'displaycustomurl3', 'displaycustomurl4', 'displaycustomurl5', 'displaycustomtext1', 'displaycustomtext2',
 					'displaycustomtext3', 'displaycustomtext4', 'displaycustomtext5', 'displaycustomlist1', 'displaycustomlist2',
-					'displaycustomlist3', 'displaycustomlist4', 'displaycustomlist5', 'catnameformat', 'rsslibraryitemspersite', 'rsslibrarymaxwordsitem', 
+					'displaycustomlist3', 'displaycustomlist4', 'displaycustomlist5', 'catnameformat', 'rsslibraryitemspersite', 'rsslibrarymaxwordsitem',
 					'rsslibrarypaginationnb', 'addlinkformdisplaymode'
 				)
 				as $option_name
@@ -2439,7 +2439,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 
 			foreach (
 				array(
-					'rsslibrarytemplate', 
+					'rsslibrarytemplate',
 				)
 				as $option_name
 			) {
@@ -2486,7 +2486,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 					'linksecondtooltip', 'linktelephonetooltip', 'linkemailtooltip', 'submitternametooltip', 'submitteremailtooltip',
 					'submittercommenttooltip', 'largedesctooltip', 'linktagtooltip', 'linkfilelabel', 'linkfiletooltip', 'showaddlinkfile', 'linkfileallowedtypes', 'labelcustomurl1',  'labelcustomurl2', 'labelcustomurl3', 'labelcustomurl4', 'labelcustomurl5', 'customurl1target', 'customurl2target', 'customurl3target', 'customurl4target', 'customurl5target', 'beforeuservotes', 'afteruservotes', 'uservotelikelabel', 'categoryseparator', 'customqueryarg', 'customqueryargvalue', 'usersubmissiondragndroporder',
 					'showlinkreferencelist', 'linkreferencelabel', 'linkreferencetooltip', 'showcustomurl1', 'showcustomurl2', 'showcustomurl3', 'showcustomurl4',
-					'showcustomurl5', 'customurl1tooltip', 'customurl2tooltip', 'customurl3tooltip', 'customurl4tooltip', 'customurl5tooltip', 'showcustomtext1', 'showcustomtext2', 
+					'showcustomurl5', 'customurl1tooltip', 'customurl2tooltip', 'customurl3tooltip', 'customurl4tooltip', 'customurl5tooltip', 'showcustomtext1', 'showcustomtext2',
 					'showcustomtext3', 'showcustomtext4', 'showcustomtext5', 'customtext1tooltip', 'customtext2tooltip', 'customtext3tooltip', 'customtext4tooltip',
 					'customtext5tooltip', 'showcustomlist1', 'showcustomlist2', 'showcustomlist3', 'showcustomlist4', 'showcustomlist5', 'customlist1tooltip', 'customlist2tooltip',
 					'customlist3tooltip', 'customlist4tooltip', 'customlist5tooltip', 'rss_item_date_source', 'updateddays', 'popupbuttonlabel'
@@ -2842,7 +2842,7 @@ wp_editor( $post->post_content, 'content', $editor_config );
 			$message = 7;
 		} elseif ( isset( $_POST['imagelinkcheck'] ) ) {
 			$message = 8;
-		} 
+		}
 
 		//lets redirect the post request into get request (you may add additional params at the url, if you need to show save results
 		$redirect_url = remove_query_arg( array( 'message' ), $_POST['_wp_http_referer'] );
@@ -3210,7 +3210,7 @@ function general_thumbnail_generation_meta_box( $data ) {
 					<?php $cronschedules = wp_get_schedules();
 						foreach ( $cronschedules as $key => $cronschedule ) {
 							echo '<option value="' . esc_attr( $key ) . '" ' . selected( $genoptions['autothumbgenschedule'], $key ) . '>' . esc_html( $cronschedule['display'] ) . '</option>';
-						} ?></select>							
+						} ?></select>
 			</tr>
 		</table>
 	</div>
@@ -3496,7 +3496,7 @@ function general_custom_fields_meta_box( $data ) {
 	}
 
 	function general_meta_bookmarklet_box( $data ) {
-		/* Unencoded bookmarklet code			
+		/* Unencoded bookmarklet code
 
 		$bookmarkletcode = 'javascript:
 								var code = document.documentElement.outerHTML;
@@ -3538,10 +3538,10 @@ function general_custom_fields_meta_box( $data ) {
 												prompttext += rsscount + ") " + currentfeed + "\n";
 												rssarray.push( currentfeed );
 											}
-										}										
+										}
 									}
-								}								
-								
+								}
+
 								if ( rsscount > 1 ) {
 									selectedrss = prompt( prompttext );
 									if ( selectedrss > rssarray.length ) {
@@ -3550,7 +3550,7 @@ function general_custom_fields_meta_box( $data ) {
 								} else if ( rsscount == 1 ) {
 									selectedrss = 1;
 								} else {
-									selectedrss = 0;	
+									selectedrss = 0;
 								}
 
 								var selectedtext = "";
@@ -3561,11 +3561,11 @@ function general_custom_fields_meta_box( $data ) {
 								}
 
 								popuptargetlink = "siteurl/wp-admin/post-new.php?post_type=link_library_links&action=popup&linkurl=" + escape(location.href) + "&post_title=" + (document.title);
-								
+
 								if ( selectedrss > 0 ) {
 									popuptargetlink = popuptargetlink + "&link_rss=" + rssarray[selectedrss-1];
 								}
-								
+
 								if ( selectedtext.length > 0 ) {
 									popuptargetlink = popuptargetlink + "&link_description=" + selectedtext;
 								}
@@ -3577,15 +3577,15 @@ function general_custom_fields_meta_box( $data ) {
 
 
 			$genoptions = $data['genoptions'];
-			
+
 			$bookmarkletcode = 'javascript:(function()%7Bjavascript%3Avar%20code%20%3D%20document.documentElement.outerHTML%3Bvar%20rssregex%20%3D%20%2F%3Clink%5B%5E%3E%5D%2Btype%3D%5Cs*(%3F%3A%22%7C)(application%5C%2Frss%5C%2Bxml%7Capplication%5C%2Fatom%5C%2Bxml)%5B%5E%3E%5D*%3E%2Fmgi%3Bvar%20matches%20%3D%20code.match(rssregex)%3Bvar%20urlregex%20%3D%20%2F(http(s)%3F)%3F%3A%3F%5C%2F%5C%2F(www%5C.)%3F%5B-a-zA-Z0-9%40%3A%25._%5C%2B~%23%3D%5D%7B2%2C256%7D%5C.%5Ba-z%5D%7B2%2C6%7D%5Cb(%5B-a-zA-Z0-9%40%3A%25_%5C%2B.~%23%3F%26%2F%2F%3D%5D*)%2Fmgi%3Bvar%20nodomainurlregex%20%3D%20%2F(%3F%3Ahref%3D%22%3F)(%5C%2F%3F%5B-a-zA-Z0-9%40%3A%25._%5C%2B~%23%3D%5D%7B2%2C256%7D(%5C.%5Ba-z%5D%7B2%2C6%7D%5Cb(%5B-a-zA-Z0-9%40%3A%25_%5C%2B.~%23%3F%26%2F%2F%3D%5D*))%3F)%2B%2Fmgi%3Bvar%20html%20%3D%20%22%22%3Bvar%20rsscount%20%3D%200%3Bvar%20prompttext%20%3D%20%22Please%20select%20the%20RSS%20feed%20to%20add%20to%20your%20new%20link%5Cn%22%3Bvar%20rssarray%20%3D%20new%20Array()%3Bvar%20selectedrss%3Bif%20(%20matches%20!%3D%20null%20)%20%7Bfor%20(i%3D0%3B%20i%3Cmatches.length%3B%20i%2B%2B)%20%7Bvar%20currentfeed%20%3D%20matches%5Bi%5D.match(urlregex)%3Bif%20(%20currentfeed%20%3D%3D%20null%20)%20%7Bvar%20currentfeed%20%3D%20matches%5Bi%5D.match(nodomainurlregex).toString()%3Bif%20(%20currentfeed%20!%3D%20null%20)%20%7Bcurrentfeed%20%3D%20currentfeed.replace(%22href%3D%5C%22%22%2C%20%22%22%20)%3Bcurrentfeed%20%3D%20currentfeed.replace(%22href%3D%22%2C%20%22%22%20)%3Bif%20(%20currentfeed.charAt(0)%20!%3D%20%22%2F%22%20)%20%7Bcurrentfeed%20%3D%20%22%2F%22%20%2B%20currentfeed%3B%7Dconst%20siteurl%20%3D%20new%20URL(%20location.href%20)%3Bcurrentfeed%20%3D%20siteurl.hostname%20%2B%20currentfeed%3B%7D%7D%20else%20%7Bcurrentfeed%20%3D%20currentfeed.toString()%3Bif%20(%20%22%2F%2F%22%20%3D%3D%20currentfeed.substring(%200%2C%202%20)%20)%20%7Bcurrentfeed%20%3D%20currentfeed.replace(%22%2F%2F%22%2C%20%22%22%20)%3B%7D%7Dif%20(%20currentfeed%20!%3D%20null%20)%20%7Bif%20(%20-1%20%3D%3D%20currentfeed.indexOf(%22comments%22)%20)%20%7Brsscount%2B%2B%3Bprompttext%20%2B%3D%20rsscount%20%2B%20%22)%20%22%20%2B%20currentfeed%20%2B%20%22%5Cn%22%3Brssarray.push(%20currentfeed%20)%3B%7D%7D%7D%7Dif%20(%20rsscount%20%3E%201%20)%20%7Bselectedrss%20%3D%20prompt(%20prompttext%20)%3Bif%20(%20selectedrss%20%3E%20rssarray.length%20)%20%7Bselectedrss%20%3D%201%3B%7D%7D%20else%20if%20(%20rsscount%20%3D%3D%201%20)%20%7Bselectedrss%20%3D%201%3B%7D%20else%20%7Bselectedrss%20%3D%200%3B%7Dvar%20selectedtext%20%3D%20%22%22%3Bif%20(%20window.getSelection%20)%20%7Bselectedtext%20%3D%20window.getSelection().toString()%3B%7D%20else%20if%20(document.selection%20%26%26%20document.selection.type%20!%3D%20%22Control%22)%20%7Bselectedtext%20%3D%20document.selection.createRange().text%3B%7Dpopuptargetlink%20%3D%20%22' . get_bloginfo( 'wpurl' ) . '%2Fwp-admin%2Fpost-new.php%3Fpost_type%3Dlink_library_links%26action%3Dpopup%26link_library_cat%3D' . $genoptions['bookmarklet_default_cat'] . '%26linkurl%3D%22%20%2B%20escape(location.href)%20%2B%20%22%26post_title%3D%22%20%2B%20(document.title)%3Bif%20(%20selectedrss%20%3E%200%20)%20%7Bpopuptargetlink%20%3D%20popuptargetlink%20%2B%20%22%26link_rss%3D%22%20%2B%20rssarray%5Bselectedrss-1%5D%3B%7Dif%20(%20selectedtext.length%20%3E%200%20)%20%7Bpopuptargetlink%20%3D%20popuptargetlink%20%2B%20%22%26link_description%3D%22%20%2B%20selectedtext%3B%7Dlinkmanpopup%3Dwindow.open(popuptargetlink%2C%20%22Link%20Library%22%2C%22scrollbars%3Dyes%2Cwidth%3D900px%2Cheight%3D600px%2Cleft%3D15%2Ctop%3D15%2Cstatus%3Dyes%2Cresizable%3Dyes%22)%3Blinkmanpopup.focus()%3Bwindow.focus()%3Blinkmanpopup.focus()%7D)()';
 
-			
+
 		?>
 		<div style='padding-top:15px' id="ll-bookmarklet" class="content-section">
 		<p><?php esc_html_e( 'Add new links to your site with this bookmarklet.', 'link-library' ); ?></p>
 		<p><?php esc_html_e( 'To use this feature, drag-and-drop the button below to your favorite / bookmark toolbar.', 'link-library' ); ?></p>
-		<a href="<?php echo esc_url( $bookmarkletcode ); ?>" class='button' title="<?php esc_html_e( 'Add to Links', 'link-library' ); ?>"><?php esc_html_e( 'Add to Links', 'link-library' ); ?></a><br /><br />
+		<a href="<?php echo $bookmarkletcode; ?>" class='button' title="<?php esc_html_e( 'Add to Links', 'link-library' ); ?>"><?php esc_html_e( 'Add to Links', 'link-library' ); ?></a><br /><br />
 
 		<?php esc_html_e( 'Default category', 'link-library' ); ?> <?php wp_dropdown_categories( array( 'taxonomy' => 'link_library_category', 'show_option_none' => 'No default', 'name' => 'bookmarklet_default_cat', 'selected' => $genoptions['bookmarklet_default_cat'], 'orderby' => 'name' ) ); ?>
 
@@ -3755,7 +3755,7 @@ function general_custom_fields_meta_box( $data ) {
 						<?php $cronschedules = wp_get_schedules();
 						    foreach ( $cronschedules as $key => $cronschedule ) {
 								echo '<option value="' . esc_attr( $key ) . '" ' . selected( $genoptions['importlinksschedule'], $key ) . '>' . esc_html( $cronschedule['display'] ) . '</option>';
-							} ?></select>							
+							} ?></select>
 				</tr>
 			</table>
 			<hr />
@@ -3775,7 +3775,7 @@ function general_custom_fields_meta_box( $data ) {
 				</tr>
 			</table>
 			<hr />
-			
+
 			<table>
 				<tr>
 					<td style='width: 230px'><?php esc_html_e( 'Import links from site pages', 'link-library' ); ?></td>
@@ -3913,7 +3913,7 @@ function general_custom_fields_meta_box( $data ) {
 
 					if ( !empty( $link_reference ) ) {
 						$referenced_link = get_posts( array( 'post_type' => 'link_library_links', 'include' => array( $link_reference ), 'numberposts' => 1 ) );
-					}					
+					}
 
 					$link_cat_string = '';
 					$link_cat_id_string = '';
@@ -4075,7 +4075,7 @@ function general_custom_fields_meta_box( $data ) {
 		$settings   = $data['settings'];
 		$genoptions = $data['genoptions'];
 		?>
-		
+
 		<div style='padding-top:15px' id="ll-usage" class="content-section">
 			<table class='wp-list-table widefat fixed striped table-view-list'>
 				<thead>
@@ -4637,7 +4637,7 @@ function general_custom_fields_meta_box( $data ) {
 					</td>
 					<td>
 						<input type="checkbox" id="hideemptycats" name="hideemptycats" <?php checked( $options['hideemptycats'] ); ?>/>
-					</td>					
+					</td>
 				</tr>
 				<tr>
 					<td style='width:200px'><?php esc_html_e( 'Display categories with search results', 'link-library' ); ?>    </td>
@@ -5957,7 +5957,7 @@ function general_custom_fields_meta_box( $data ) {
 		</table>
 
 		<h2><?php esc_html_e( 'Inline RSS Preview', 'link-library' ); ?></h2>
-		<table>	
+		<table>
 			<tr>
 				<td>
 					<?php esc_html_e( 'Show RSS Feed Headers in PopUp Preview Link', 'link-library' ); ?>
@@ -5978,7 +5978,7 @@ function general_custom_fields_meta_box( $data ) {
 					<input type="checkbox" id="rssfeedinlinecontent" name="rssfeedinlinecontent" <?php checked( $options['rssfeedinlinecontent'] ); ?>/>
 				</td>
 			</tr>
-			<tr>	
+			<tr>
 				<td>
 					<?php esc_html_e( 'Number of articles shown in RSS Preview Popup', 'link-library' ); ?>
 				</td>
@@ -5991,7 +5991,7 @@ function general_custom_fields_meta_box( $data ) {
 				<td><?php esc_html_e( 'RSS Preview Height', 'link-library' ); ?></td>
 				<td><input type="text" id="rsspreviewheight" name="rsspreviewheight" size="5" value="<?php echo esc_attr( $options['rsspreviewheight'] ); ?>" /></td>
 			</tr>
-			<tr>	
+			<tr>
 				<td>
 					<?php esc_html_e( 'Number of RSS articles shown in Inline Link Library Output', 'link-library' ); ?>
 				</td>
@@ -5999,19 +5999,19 @@ function general_custom_fields_meta_box( $data ) {
 					<input type="text" id="rssfeedinlinecount" name="rssfeedinlinecount" size="2" value="<?php echo esc_attr( $options['rssfeedinlinecount'] ); ?>" />
 				</td>
 			</tr>
-			<tr>				
+			<tr>
 				<td><?php esc_html_e( 'Max number of days since published', 'link-library' ); ?></td>
 				<td><input type="text" id="rssfeedinlinedayspublished" name="rssfeedinlinedayspublished" size="2" value="<?php echo esc_attr( $options['rssfeedinlinedayspublished'] ); ?>" /></td>
 			</tr>
-			<tr>				
+			<tr>
 				<td><?php esc_html_e( 'Skip links with no RSS inline items', 'link-library' ); ?></td>
 				<td><input type="checkbox" id="rssfeedinlineskipempty" name="rssfeedinlineskipempty" <?php checked( $options['rssfeedinlineskipempty'] ); ?>/></td>
 			</tr>
 		</table>
-		
+
 		<h2><?php esc_html_e( 'RSS Library Shortcode', 'link-library' ); ?></h2>
 		<table>
-			<tr>			
+			<tr>
 				<td>
 					<?php esc_html_e( 'Number of RSS items per site', 'link-library' ); ?>
 				</td>
@@ -6570,7 +6570,7 @@ function general_custom_fields_meta_box( $data ) {
 						</tr>
 					<?php break;
 					case 2:  /* -------------------------------- Link Address -------------------------------------------*/
-					?>					
+					?>
 						<tr>
 							<td style="background-color:<?php echo esc_attr( $colorarray[1] ); ?>;color:#fff;">2- <?php esc_html_e( 'Link Address', 'link-library' ); ?></td>
 							<td></td>
@@ -6692,7 +6692,7 @@ function general_custom_fields_meta_box( $data ) {
 						</tr>
 					<?php break;
 					case 8: /* -------------------------------- Large Description -------------------------------------------*/
-					?>	
+					?>
 						<tr>
 							<td style='width:200px;background-color:<?php echo esc_attr( $colorarray[7] ); ?>;color:#fff;'>8- <?php esc_html_e( 'Large Description', 'link-library' ); ?></td>
 							<td><select name="showuserlargedescription" id="showuserlargedescription" style="width:80px;">
@@ -7262,7 +7262,7 @@ function general_custom_fields_meta_box( $data ) {
 	function ll_link_image_info( $link ) {
 		$genoptions = get_option( 'LinkLibraryGeneral' );
 		$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
-		
+
 		$link_image = get_post_meta( $link->ID, 'link_image', true );
 		?>
 		<table>
@@ -7657,18 +7657,18 @@ function general_custom_fields_meta_box( $data ) {
 			<tr>
 				<td><?php esc_html_e( 'Referenced Link', 'link-library' ); ?></td>
 				<td>
-					<?php if (!empty( $link_reference ) ) { 
+					<?php if (!empty( $link_reference ) ) {
 						$referenced_link = get_posts( array( 'post_type' => 'link_library_links', 'include' => array( $link_reference ), 'numberposts' => 1 ) );
 
 						if ( !empty( $referenced_link ) ) {
 							echo esc_html( $referenced_link[0]->post_title ) . ' - ';
-						}							
+						}
 						?>
-						
+
 						<a href="<?php echo esc_url( add_query_arg( array( 'action' => 'edit', 'post' => $link_reference ), admin_url( 'post.php' ) ) ); ?>" target="_blank"><?php esc_html_e( 'Edit', 'link-library' ); ?></a>
 					<?php } ?>
 				</td>
-			</tr>			
+			</tr>
 			<tr>
 				<td><?php esc_html_e( 'Rel Tags', 'link-library' ); ?></td>
 				<td>
@@ -7855,11 +7855,11 @@ function general_custom_fields_meta_box( $data ) {
 		if ( $genoptions['cattaxonomy'] == 'link_library_category' ) {
 			$columns['link_library_categories'] = 'Categories';
 		}
-		
+
 		if ( $genoptions['tagtaxonomy'] == 'link_library_tags' ) {
 			$columns['link_library_tags'] = 'Tags';
 		}
-		
+
 		$columns['link_library_rating'] = 'Rating';
 		$columns['link_library_visits'] = 'Hits';
 		$columns['date'] = 'Publication Date';
@@ -8270,10 +8270,10 @@ function link_library_reciprocal_link_checker() {
 					echo '<div class="nextcheckitem"></div>';
 					wp_reset_postdata();
 					die();
-				} 
+				}
 
 				$old_rss = false;
-				
+
 				if ( 'rss' == $check_type ) {
 					if ( !empty( $link_rss ) ) {
 						$rss = fetch_feed( $link_rss );
@@ -8283,7 +8283,7 @@ function link_library_reciprocal_link_checker() {
 							$current_link_simplepie_objects = $rss->get_items( 0, $maxitems );
 
 							if ( $current_link_simplepie_objects ) {
-								foreach ( $current_link_simplepie_objects as $index => $item ) {								
+								foreach ( $current_link_simplepie_objects as $index => $item ) {
 									$pub_timestamp = strtotime( $item->get_date( 'F j, Y, g:i a' ) );
 
 									$date_diff = time() - $pub_timestamp;
@@ -8298,8 +8298,8 @@ function link_library_reciprocal_link_checker() {
 									}
 								}
 							}
-						} 
-					} 
+						}
+					}
 				}
 
 				echo '<a href="' . esc_url( $link_url ) . '">' . esc_html( get_the_title() ) . '</a>: ';
@@ -8342,7 +8342,7 @@ function link_library_reciprocal_link_checker() {
 				if ( 'reciprocal' == $check_type ) {
 					echo esc_html__( 'There are no links with reciprocal links associated with them', 'link-library' ) . ".<br />";
 				} elseif ( 'broken' == $check_type ) {
-					echo esc_html__( 'There are no links to check', 'link-library' ) . ".<br />"; 
+					echo esc_html__( 'There are no links to check', 'link-library' ) . ".<br />";
 				} elseif ( 'rss' == $check_type ) {
 					echo esc_html__( 'There are no links with RSS feeds associated with them or no errors', 'link-library' ) . ".<br />";
 				}
