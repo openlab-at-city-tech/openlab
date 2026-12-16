@@ -79,6 +79,25 @@ if (! class_exists('AdvancedGutenbergMain')) {
         }
 
         /**
+         * Exclude the retired Map block from block lists cached by older versions.
+         */
+        public function removeRetiredMapFromBlockList($blocks)
+        {
+            if (! is_array($blocks)) {
+                return $blocks;
+            }
+
+            foreach ($blocks as $index => $block) {
+                $block = (array) $block;
+                if (isset($block['name']) && $block['name'] === 'advgb/map') {
+                    unset($blocks[$index]);
+                }
+            }
+
+            return array_values($blocks);
+        }
+
+        /**
          * AdvancedGutenbergMain constructor.
          */
         public function __construct()
@@ -87,6 +106,9 @@ if (! class_exists('AdvancedGutenbergMain')) {
 
             // Lightbox options come from the plugin's scripts, not from attributes in post content
             add_filter('content_save_pre', array( $this, 'removeLightboxDataAttributes' ), 11);
+
+            add_filter('option_advgb_blocks_list', array( $this, 'removeRetiredMapFromBlockList' ));
+            add_filter('render_block_advgb/map', '__return_empty_string');
 
             add_action('init', array( $this, 'registerPostMeta' ));
             /* Must be registered unconditionally (not inside a load-{page} hook): core
@@ -1005,9 +1027,7 @@ if (! class_exists('AdvancedGutenbergMain')) {
                  */
                 function advgbAddScriptAttributes($tag, $handle)
                 {
-                    if ('advgb_map_api' === $handle) {
-                        return str_replace(' src', ' defer src', $tag);
-                    } elseif ('advgb_recaptcha_js' === $handle) {
+                    if ('advgb_recaptcha_js' === $handle) {
                         return str_replace(' src', ' async defer src', $tag);
                     }
 
@@ -1017,7 +1037,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
             add_filter('script_loader_tag', 'advgbAddScriptAttributes', 10, 2);
 
             if (is_admin()) {
-                $this->loadGoogleMapApi();
                 $this->loadRecaptchaApi();
             }
         }
@@ -1418,7 +1437,11 @@ if (! class_exists('AdvancedGutenbergMain')) {
                 'offset' => $offset,
                 'post_status' => 'any',
                 'orderby' => 'ID',
-                'order' => 'ASC'
+                'order' => 'ASC',
+                // Scan all languages, not only the current admin language:
+                // 'lang' is for Polylang, 'suppress_filters' for WPML
+                'lang' => '',
+                'suppress_filters' => true
             ]);
 
             $usage = [];
@@ -2448,7 +2471,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
                 'image'         => __('Image', 'advanced-gutenberg'),
                 'images-slider' => __('Images Slider', 'advanced-gutenberg'),
                 'login-form'    => __('Login and Register', 'advanced-gutenberg'),
-                'map'           => __('Map', 'advanced-gutenberg'),
                 'newsletter'    => __('Newsletter', 'advanced-gutenberg'),
                 'search-bar'    => __('Search Bar', 'advanced-gutenberg'),
                 'social-links'  => __('Social Links', 'advanced-gutenberg'),
@@ -2500,7 +2522,10 @@ if (! class_exists('AdvancedGutenbergMain')) {
             if (
                 $legacy_blocks === false
                 || self::legacyBlocksOptionHasNoKnownBlocks($legacy_blocks)
-                || self::legacyBlocksOptionDisablesAllKnownBlocks($legacy_blocks)
+                || (
+                    empty($legacy_blocks['map'])
+                    && self::legacyBlocksOptionDisablesAllKnownBlocks($legacy_blocks)
+                )
             ) {
                 update_option('advgb_legacy_blocks', self::defaultLegacyBlocksState(true), false);
             } elseif (is_array($legacy_blocks)) {
@@ -3892,27 +3917,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
 
                 if (isset($_REQUEST['_wp_http_referer'])) {
                     wp_safe_redirect(admin_url('admin.php?page=advgb_settings&tab=block-features&save=success'));
-                    exit;
-                }
-            } // Maps settings
-            elseif (isset($_POST['save_settings_maps'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- we check nonce below
-                if (
-                    ! wp_verify_nonce(
-                        sanitize_key($_POST['advgb_settings_maps_nonce_field']),
-                        'advgb_settings_maps_nonce'
-                    )
-                ) {
-                    return false;
-                }
-
-                $advgb_settings = get_option('advgb_settings');
-
-                $advgb_settings['google_api_key'] = sanitize_text_field($_POST['google_api_key']);
-
-                update_option('advgb_settings', $advgb_settings);
-
-                if (isset($_REQUEST['_wp_http_referer'])) {
-                    wp_safe_redirect(admin_url('admin.php?page=advgb_settings&tab=extra-blocks&subtab=maps&save=success'));
                     exit;
                 }
             } // Email & forms settings
@@ -5433,7 +5437,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
                 'container',
                 'count-up',
                 'images-slider',
-                'map',
                 'newsletter',
                 'recent-posts',
                 'social-links',
@@ -6118,22 +6121,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
         }
 
         /**
-         * Load Google Maps script
-         *
-         * @return void
-         */
-        public function loadGoogleMapApi()
-        {
-            $saved_settings = get_option('advgb_settings');
-            if (isset($saved_settings['google_api_key']) && ! empty($saved_settings['google_api_key'])) {
-                wp_enqueue_script(
-                    'advgb_map_api',
-                    'https://maps.googleapis.com/maps/api/js?key=' . $saved_settings['google_api_key']
-                );
-            }
-        }
-
-        /**
          * Add CSS patch when using Twenty Twenty-One in footer with Slick slideshow
          * https://core.trac.wordpress.org/ticket/53649
          * https://github.com/kenwheeler/slick/issues/3415
@@ -6222,7 +6209,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
                 'advgb/summary',
                 'advgb/contact-form',
                 'advgb/images-slider',
-                'advgb/map',
                 'advgb/newsletter',
                 'advgb/testimonial',
                 'advgb/list',
@@ -6483,29 +6469,6 @@ if (! class_exists('AdvancedGutenbergMain')) {
                             ADVANCED_GUTENBERG_VERSION
                         );
                     }
-
-                    break;
-
-                case 'advgb/map':
-                    // Assets
-                    wp_enqueue_script(
-                        'advgb_gmap_js',
-                        ADVANCED_GUTENBERG_PLUGIN_DIR_URL . 'assets/blocks/map/frontend.js',
-                        [],
-                        ADVANCED_GUTENBERG_VERSION
-                    );
-                    wp_localize_script(
-                        'advgb_gmap_js',
-                        'advgbMapL10n',
-                        [
-                            'map'                 => __('Map', 'advanced-gutenberg'),
-                            /* translators: %s: map marker title */
-                            'map_named'           => __('Map: %s', 'advanced-gutenberg'),
-                            'view_on_google_maps' => __('View on Google Maps', 'advanced-gutenberg'),
-                            'new_tab'             => __('(opens in a new tab)', 'advanced-gutenberg'),
-                        ]
-                    );
-                    $this->loadGoogleMapApi();
 
                     break;
 

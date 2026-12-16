@@ -333,37 +333,6 @@ function advgbRegisterBlockLoginForm() {
 }
 
 /**
- * Register Map block
- */
-function advgbRegisterBlockMap() {
-    if (!function_exists('register_block_type')) {
-        return;
-    }
-
-    register_block_type('advgb/map', array(
-        'attributes' => array(
-            'latitude' => array(
-                'type' => 'number',
-                'default' => 40.7128,
-            ),
-            'longitude' => array(
-                'type' => 'number',
-                'default' => -74.0060,
-            ),
-            'zoom' => array(
-                'type' => 'number',
-                'default' => 14,
-            ),
-            'height' => array(
-                'type' => 'string',
-                'default' => '400px',
-            ),
-        ),
-
-    ));
-}
-
-/**
  * Register Newsletter block
  */
 function advgbRegisterBlockNewsletter() {
@@ -733,7 +702,6 @@ function advgbRegisterAllBlocks() {
     $legacy_enabled = array(
         'contact-form' => true,
         'login-form'   => true,
-        'map'          => true,
         'newsletter'   => true,
         'search-bar'   => true,
         'social-links' => true,
@@ -759,9 +727,6 @@ function advgbRegisterAllBlocks() {
     advgbRegisterBlockList();
     if (! empty($legacy_enabled['login-form'])) {
         advgbRegisterBlockLoginForm();
-    }
-    if (! empty($legacy_enabled['map'])) {
-        advgbRegisterBlockMap();
     }
     if (! empty($legacy_enabled['newsletter'])) {
         advgbRegisterBlockNewsletter();
