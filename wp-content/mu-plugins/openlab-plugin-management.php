@@ -158,7 +158,6 @@ function openlab_hide_plugins( $plugins ) {
 			'buddypress-group-documents/index.php',
 			'bp-include-non-member-comments/bp-include-non-member-comments.php',
 			'bp-mpo-activity-filter/bp-mpo-activity-filter.php',
-			'bp-system-report/bp-system-report.php',
 			'buddypress/bp-loader.php',
 			'buddypress-docs/loader.php',
 			'buddypress-docs-in-group/loader.php',
