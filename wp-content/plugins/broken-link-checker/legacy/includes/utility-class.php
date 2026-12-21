@@ -169,14 +169,16 @@ if ( ! class_exists( 'blcUtility' ) ) {
 					@xsi';
 			}
 
+			// Also allow an attribute immediately after a previously matched quoted value.
 			$attribute_pattern =
 				'@
-				(?P<name>\w+)											# attribute name
+				(?:^|\s|\G(?<=["\']))
+					(?P<name>[^\s=/>"\']+)											# attribute name
 				\s*=\s*
 				(
 					(?P<quote>[\"\'])(?P<value_quoted>.*?)(?P=quote)	# a quoted value
 					|							# or
-					(?P<value_unquoted>[^\s"\']+?)(?:\s+|$)				# an unquoted value (terminated by whitespace or EOF)
+					(?P<value_unquoted>[^\s"\']+?)(?=\s|$)				# an unquoted value (terminated by whitespace or EOF)
 				)
 				@xsi';
 

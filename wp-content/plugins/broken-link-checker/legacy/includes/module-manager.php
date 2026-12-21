@@ -313,32 +313,17 @@ class blcModuleManager {
 	/**
 	 * Retrieve a list of active modules.
 	 *
-	 * The list of active modules is stored in the 'active_modules' key of the
-	 * plugin configuration object. If this key is not set, this function will
-	 * create it and populate it using the list of default active modules passed
-	 * to the module manager's constructor.
+	 * Use the saved module list when available, or initialize the configured defaults.
 	 *
 	 * @return array Associative array of module data indexed by module ID.
 	 */
 	function get_active_modules() {
-		if ( ! empty( $this->plugin_conf->options['all_modules'] ) ) {
+		if ( ! empty( $this->plugin_conf->options['active_modules'] ) && ! empty( $this->plugin_conf->options['all_modules'] ) ) {
 			return $this->plugin_conf->options['all_modules'];
 		}
 
-		$active             = array();
-		$modules            = $this->get_modules();
-		$active_modules_ids = $this->get_active_modules_ids();
-
-		foreach ( $active_modules_ids as $module_id ) {
-			if ( array_key_exists( $module_id, $modules ) ) {
-				$active[ $module_id ] = $modules[ $module_id ];
-			}
-		}
-
-		$this->plugin_conf->options['all_modules'] = $active;
-		$this->plugin_conf->save_options();
-
-		return $this->plugin_conf->options['all_modules'];
+		$this->get_active_modules_ids();
+		return $this->refresh_active_module_cache();
 	}
 
 	/**
@@ -354,6 +339,7 @@ class blcModuleManager {
 		$active = $this->get_default_active_module_ids();
 
 		$this->plugin_conf->options['active_modules'] = $active;
+		$this->plugin_conf->options['all_modules']    = array();
 		$this->plugin_conf->save_options();
 
 		return $this->plugin_conf->options['active_modules'];
@@ -670,7 +656,7 @@ class blcModuleManager {
 			}
 
 			//Load it
-			include $filename;
+			include_once $filename;
 			$this->loaded[ $module_id ] = true;
 
 		} else {

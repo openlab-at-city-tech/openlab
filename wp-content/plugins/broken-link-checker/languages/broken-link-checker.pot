@@ -2,19 +2,19 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Broken Link Checker 2.4.15\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/build\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-10T13:05:18+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-15T13:43:10+00:00\n"
+"Project-Id-Version: Broken Link Checker 2.4.15.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/build\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: broken-link-checker.php
+#: broken-link-checker.php:10
 #: app/admin-pages/cloud-page/class-controller.php:108
 #: app/admin-pages/cloud-submenu/class-controller.php:67
 #: app/emails/recipient-activation/class-controller.php:92
@@ -26,24 +26,24 @@ msgid "Broken Link Checker"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: broken-link-checker.php
+#: broken-link-checker.php:11
 msgid "https://wordpress.org/plugins/broken-link-checker/"
 msgstr ""
 
 #. Description of the plugin
-#: broken-link-checker.php
+#: broken-link-checker.php:12
 msgid "Easily find and fix broken links on your entire site with our Local Link checker or the new Cloud Link scanner, absolutely free! Improve user experience and SEO by ensuring all your links are working."
 msgstr ""
 
 #. Author of the plugin
-#: broken-link-checker.php
+#: broken-link-checker.php:16
 #: core/external/plugins-cross-sell-page/assets/js/crosssellpage.js:801
 #: core/external/plugins-cross-sell-page/assets/js/crosssellpage.js:452
 msgid "WPMU DEV"
 msgstr ""
 
 #. Author URI of the plugin
-#: broken-link-checker.php
+#: broken-link-checker.php:17
 msgid "https://wpmudev.com/"
 msgstr ""
 
@@ -1318,7 +1318,7 @@ msgid "Check links using"
 msgstr ""
 
 #: legacy/core/core.php:1532
-#: legacy/includes/links.php:1064
+#: legacy/includes/links.php:1072
 msgid "Timeout"
 msgstr ""
 
@@ -2308,7 +2308,6 @@ msgstr ""
 msgid "Move this item to the Trash"
 msgstr ""
 
-#. translators: %s: post title.
 #: legacy/includes/any-post.php:595
 #: legacy/modules/containers/acf_field.php:258
 #: legacy/modules/containers/custom_field.php:266
@@ -2345,7 +2344,6 @@ msgstr ""
 msgid "View &#8220;%s&#8221;"
 msgstr ""
 
-#. translators: %s: post title.
 #: legacy/includes/any-post.php:625
 #: legacy/modules/containers/acf_field.php:264
 #: legacy/modules/containers/comment.php:181
@@ -2667,8 +2665,8 @@ msgid "Link is valid."
 msgstr ""
 
 #: legacy/includes/links.php:769
-#: legacy/includes/links.php:872
-#: legacy/includes/links.php:906
+#: legacy/includes/links.php:880
+#: legacy/includes/links.php:914
 msgid "Link is not valid"
 msgstr ""
 
@@ -2676,42 +2674,42 @@ msgstr ""
 msgid "This link can not be edited because it is not used anywhere on this site."
 msgstr ""
 
-#: legacy/includes/links.php:812
+#: legacy/includes/links.php:820
 msgid "Failed to create a DB entry for the new URL."
 msgstr ""
 
-#: legacy/includes/links.php:879
+#: legacy/includes/links.php:887
 msgid "This link is not a redirect"
 msgstr ""
 
-#: legacy/includes/links.php:933
-#: legacy/includes/links.php:970
+#: legacy/includes/links.php:941
+#: legacy/includes/links.php:978
 msgid "Couldn't delete the link's database record"
 msgstr ""
 
-#: legacy/includes/links.php:1047
+#: legacy/includes/links.php:1055
 msgctxt "link status"
 msgid "Unknown"
 msgstr ""
 
-#: legacy/includes/links.php:1060
-#: legacy/modules/checkers/http.php:628
-#: legacy/modules/checkers/http.php:632
+#: legacy/includes/links.php:1068
+#: legacy/modules/checkers/http.php:788
+#: legacy/modules/checkers/http.php:792
 #: legacy/modules/extras/mediafire.php:115
 #: legacy/modules/extras/youtube.php:143
 #: legacy/modules/extras/youtube.php:238
 msgid "Unknown Error"
 msgstr ""
 
-#: legacy/includes/links.php:1083
+#: legacy/includes/links.php:1091
 msgid "Not checked"
 msgstr ""
 
-#: legacy/includes/links.php:1086
+#: legacy/includes/links.php:1094
 msgid "False positive"
 msgstr ""
 
-#: legacy/includes/links.php:1089
+#: legacy/includes/links.php:1097
 #: legacy/modules/extras/rapidshare.php:145
 #: legacy/modules/extras/rapidshare.php:151
 #: legacy/modules/extras/rapidshare.php:178
@@ -2737,80 +2735,80 @@ msgstr ""
 msgid "The log file could not be used because the plugin log directory is a symbolic link, or it or the log file is not writable. Logging has been turned off."
 msgstr ""
 
-#: legacy/includes/parsers.php:184
+#: legacy/includes/parsers.php:194
 #, php-format
 msgid "Editing is not implemented in the '%s' parser"
 msgstr ""
 
-#: legacy/includes/parsers.php:199
+#: legacy/includes/parsers.php:209
 #, php-format
 msgid "Unlinking is not implemented in the '%s' parser"
 msgstr ""
 
-#: legacy/includes/utility-class.php:259
+#: legacy/includes/utility-class.php:261
 #, php-format
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:260
+#: legacy/includes/utility-class.php:262
 #, php-format
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:263
+#: legacy/includes/utility-class.php:265
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:264
+#: legacy/includes/utility-class.php:266
 #, php-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:267
+#: legacy/includes/utility-class.php:269
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:268
+#: legacy/includes/utility-class.php:270
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:271
+#: legacy/includes/utility-class.php:273
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:272
+#: legacy/includes/utility-class.php:274
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:275
+#: legacy/includes/utility-class.php:277
 #, php-format
 msgid "%d month"
 msgid_plural "%d months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: legacy/includes/utility-class.php:276
+#: legacy/includes/utility-class.php:278
 #, php-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
@@ -2829,55 +2827,67 @@ msgstr ""
 msgid "Twice a Month"
 msgstr ""
 
-#: legacy/init.php:323
+#: legacy/init.php:325
 msgid "Broken Link Checker installation failed. Try deactivating and then reactivating the plugin."
 msgstr ""
 
-#: legacy/modules/checkers/http.php:449
-#: legacy/modules/checkers/http.php:918
+#: legacy/modules/checkers/http.php:572
+#: legacy/modules/checkers/http.php:1107
 msgid "Invalid URL"
 msgstr ""
 
-#: legacy/modules/checkers/http.php:545
-#: legacy/modules/checkers/http.php:1027
+#: legacy/modules/checkers/http.php:688
+#: legacy/modules/checkers/http.php:1219
 msgid "Unsafe Redirect"
 msgstr ""
 
 #. translators: %s: host name of the redirect target that was refused.
-#: legacy/modules/checkers/http.php:550
-#: legacy/modules/checkers/http.php:1032
+#: legacy/modules/checkers/http.php:693
+#: legacy/modules/checkers/http.php:1224
 #, php-format
 msgid "Refused to follow a redirect to \"%s\" because it resolves to a private, loopback or otherwise reserved address."
 msgstr ""
 
-#: legacy/modules/checkers/http.php:605
+#: legacy/modules/checkers/http.php:751
+#: legacy/modules/checkers/http.php:1509
+msgid "TLS Certificate Could Not Be Verified"
+msgstr ""
+
+#: legacy/modules/checkers/http.php:759
+#: legacy/modules/checkers/http.php:1351
+#: legacy/modules/checkers/http.php:1364
+#: legacy/modules/checkers/http.php:1507
+msgid "Connection Destination Could Not Be Verified"
+msgstr ""
+
+#: legacy/modules/checkers/http.php:765
 msgid "Server Not Found"
 msgstr ""
 
-#: legacy/modules/checkers/http.php:621
+#: legacy/modules/checkers/http.php:781
 msgid "Connection Failed"
 msgstr ""
 
-#: legacy/modules/checkers/http.php:668
-#: legacy/modules/checkers/http.php:1056
+#: legacy/modules/checkers/http.php:834
+#: legacy/modules/checkers/http.php:1248
 #, php-format
 msgid "HTTP code : %d"
 msgstr ""
 
-#: legacy/modules/checkers/http.php:670
-#: legacy/modules/checkers/http.php:1058
+#: legacy/modules/checkers/http.php:836
+#: legacy/modules/checkers/http.php:1250
 msgid "(No response)"
 msgstr ""
 
-#: legacy/modules/checkers/http.php:688
+#: legacy/modules/checkers/http.php:854
 msgid "Most likely the connection timed out or the domain doesn't exist."
 msgstr ""
 
-#: legacy/modules/checkers/http.php:1067
+#: legacy/modules/checkers/http.php:1268
 msgid "Request timed out."
 msgstr ""
 
-#: legacy/modules/checkers/http.php:1074
+#: legacy/modules/checkers/http.php:1273
 msgid "Using WP HTTP"
 msgstr ""
 

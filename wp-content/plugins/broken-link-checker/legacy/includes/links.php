@@ -789,6 +789,14 @@ if ( ! class_exists( 'blcLink' ) ) {
 				);
 			};
 
+			// Use the same destination for the link record and the next scan.
+			foreach ( array_unique( wp_list_pluck( $instances, 'parser_type' ) ) as $parser_type ) {
+				$parser = blcParserHelper::get_parser( $parser_type );
+				if ( $parser ) {
+					$new_url = $parser->normalize_edited_url( $new_url );
+				}
+			}
+
 			//Load or create a link with the URL = $new_url
 			$new_link = new blcLink( $new_url );
 			$was_new  = $new_link->is_new;
