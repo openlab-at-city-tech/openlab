@@ -27,6 +27,18 @@
 	}
 
 	/**
+	 * Warn when the font list never arrives: the dropdowns are built from it since the
+	 * PHP payload only carries the default and system fonts, so Google fonts stay missing.
+	 *
+	 * @param {string} reason Short description of what failed.
+	 */
+	function warnFontsUnavailable( reason ) {
+		if ( typeof console !== 'undefined' && console.warn ) {
+			console.warn( 'Astra Customizer: Google font list could not be loaded (' + reason + '). Font dropdowns will show system fonts only until the Customizer is reloaded.' );
+		}
+	}
+
+	/**
 	 * Load Google Fonts via AJAX
 	 */
 	function loadGoogleFonts() {
@@ -52,6 +64,8 @@
 
 					$(document).trigger('astraGoogleFontsLoaded', [AstFontFamilies]);
 					reinitializeFontWeights();
+				} else {
+					warnFontsUnavailable( 'unexpected response' );
 				}
 			},
 			error: function () {
@@ -74,7 +88,11 @@
 
 						$(document).trigger('astraGoogleFontsLoaded', [AstFontFamilies]);
 						reinitializeFontWeights();
+					} else {
+						warnFontsUnavailable( 'unexpected response on retry' );
 					}
+				}).fail(function (xhr) {
+					warnFontsUnavailable( 'request failed twice, status ' + ( xhr && xhr.status ? xhr.status : 'unknown' ) );
 				});
 			}
 		});

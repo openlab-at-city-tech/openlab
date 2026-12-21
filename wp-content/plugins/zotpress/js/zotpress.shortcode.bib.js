@@ -380,6 +380,15 @@ jQuery(document).ready(function()
 									tempItem += "'>\n";
 								}
 
+								// 7.4.7: Hidden meta data; matched to PHP (shortcode.request.php)
+								tempItem += "<span class='zp-Hidden-Meta zp-Hidden-Author'>"+tempAuthor+"</span>\n";
+								tempItem += "<span class='zp-Hidden-Meta zp-Hidden-Year'>"+tempItemDate+"</span>\n";
+								tempItem +=  "<span class='zp-Hidden-Meta zp-Hidden-Title'>"+item.data.title+"</span>\n";
+								if ( item.data.hasOwnProperty('DOI') )
+									tempItem +=  "<span class='zp-Hidden-Meta zp-Hidden-DOI'>"+item.data.DOI+"</span>\n";
+								if ( item.data.hasOwnProperty('url') )
+									tempItem +=  "<span class='zp-Hidden-Meta zp-Hidden-URL'>"+item.data.url+"</span>\n";
+
 								// Force numbers
 								if ( jQuery("#"+zp_items.instance+" .ZP_FORCENUM").text().length > 0
 										&& jQuery("#"+zp_items.instance+" .ZP_FORCENUM").text() == '1' )

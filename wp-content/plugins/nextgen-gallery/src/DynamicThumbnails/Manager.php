@@ -12,6 +12,13 @@ use Imagely\NGG\Settings\Settings;
 class Manager {
 
 	/**
+	 * Longest file name, in bytes, that common filesystems accept (NAME_MAX).
+	 *
+	 * @var int
+	 */
+	const MAX_FILENAME_BYTES = 255;
+
+	/**
 	 * Instance cache.
 	 *
 	 * @var Manager|null
@@ -261,6 +268,7 @@ class Manager {
 
 		$extension = null;
 		$name      = null;
+		$basename  = null;
 
 		// if $only_size_name is false then we include the file name and image id for the image.
 		if ( ! $only_size_name ) {
@@ -277,8 +285,9 @@ class Manager {
 					$extension = '.' . $extension;
 				}
 
-				$name .= I18N::mb_basename( $image->filename );
-				$name .= '-';
+				$basename = I18N::mb_basename( $image->filename );
+				$name    .= $basename;
+				$name    .= '-';
 
 				if ( $id_in_name ) {
 					$image_id   = strval( $image->pid );
@@ -330,7 +339,45 @@ class Manager {
 
 		$name .= $extension;
 
+		/*
+		 * The cache file is named after the whole original filename plus the suffix above, and
+		 * filesystems refuse a single name longer than 255 bytes (NAME_MAX), so an image with a
+		 * long filename could never get a dynamic size (#62). Only names that could not exist on
+		 * disk are shortened: every other name stays as it was, so existing cache files stay valid.
+		 * get_params_from_name() still parses the result, as it finds the id and size by their
+		 * prefixes from the end of the name.
+		 */
+		if ( null !== $basename && strlen( $name ) > self::MAX_FILENAME_BYTES ) {
+			$suffix = substr( $name, strlen( $basename ) );
+			$name   = $this->shorten_basename( $basename, self::MAX_FILENAME_BYTES - strlen( $suffix ) ) . $suffix;
+		}
+
 		return $name;
+	}
+
+	/**
+	 * Shortens a filename to fit in a number of bytes, keeping it unique and stable.
+	 *
+	 * The result is a prefix of the filename, cut on a UTF-8 character boundary, followed by a
+	 * short hash of the full filename, so two long names that share a prefix still get
+	 * different cache files, and one image always gets the same name.
+	 *
+	 * @param string $basename  Filename to shorten.
+	 * @param int    $max_bytes Maximum length of the result, in bytes.
+	 * @return string
+	 */
+	protected function shorten_basename( $basename, $max_bytes ) {
+		$hash   = '-' . substr( md5( $basename ), 0, 8 );
+		$length = max( 0, $max_bytes - strlen( $hash ) );
+
+		if ( function_exists( 'mb_strcut' ) ) {
+			$prefix = mb_strcut( $basename, 0, $length, 'UTF-8' );
+		} else {
+			// Drop a multibyte character the cut split in two.
+			$prefix = preg_replace( '/[\xC0-\xFF][\x80-\xBF]*$/', '', substr( $basename, 0, $length ) );
+		}
+
+		return $prefix . $hash;
 	}
 
 	/**

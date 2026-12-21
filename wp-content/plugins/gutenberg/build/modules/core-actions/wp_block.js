@@ -8,12 +8,12 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -138,7 +138,7 @@ function paramCase(input, options) {
 var e = (e) => new DataView(new ArrayBuffer(e));
 var n = (e) => new Uint8Array(e.buffer || e);
 var t = (e) => new TextEncoder().encode(String(e));
-var i = (e) => Math.min(4294967295, Number(e));
+var i = (e) => Math.min(0xffffffff, Number(e));
 var r = (e) => Math.min(65535, Number(e));
 function f(e, i) {
 	if (void 0 === i || i instanceof Date || (i = new Date(i)), e instanceof File) return {
@@ -255,7 +255,7 @@ function d(e, n = 1) {
 var l = /* @__PURE__ */ new Uint32Array(256);
 for (let e = 0; e < 256; ++e) {
 	let n = e;
-	for (let e = 0; e < 8; ++e) n = n >>> 1 ^ (1 & n && 3988292384);
+	for (let e = 0; e < 8; ++e) n = n >>> 1 ^ (1 & n && 0xedb88320);
 	l[e] = n;
 }
 function y(e, n = 0) {
@@ -280,7 +280,7 @@ function B({ o: e, l: n }, t) {
 var b = new TextDecoder("utf8", { fatal: 1 });
 function p(t, i = 0) {
 	const r = e(30);
-	return r.setUint32(0, 1347093252), r.setUint32(4, 754976768 | i), w(t.t, r, 10), r.setUint16(26, t.o.length, 1), n(r);
+	return r.setUint32(0, 0x504b0304), r.setUint32(4, 754976768 | i), w(t.t, r, 10), r.setUint16(26, t.o.length, 1), n(r);
 }
 async function* g(e) {
 	let { i: n } = e;
@@ -297,11 +297,11 @@ async function* g(e) {
 }
 function I(t, r) {
 	const f = e(16 + (r ? 8 : 0));
-	return f.setUint32(0, 1347094280), f.setUint32(4, t.isFile ? t.m : 0, 1), r ? (f.setBigUint64(8, t.u, 1), f.setBigUint64(16, t.u, 1)) : (f.setUint32(8, i(t.u), 1), f.setUint32(12, i(t.u), 1)), n(f);
+	return f.setUint32(0, 0x504b0708), f.setUint32(4, t.isFile ? t.m : 0, 1), r ? (f.setBigUint64(8, t.u, 1), f.setBigUint64(16, t.u, 1)) : (f.setUint32(8, i(t.u), 1), f.setUint32(12, i(t.u), 1)), n(f);
 }
 function v(t, r, f = 0, o = 0) {
 	const a = e(46);
-	return a.setUint32(0, 1347092738), a.setUint32(4, 755182848), a.setUint16(8, 2048 | f), w(t.t, a, 12), a.setUint32(16, t.isFile ? t.m : 0, 1), a.setUint32(20, i(t.u), 1), a.setUint32(24, i(t.u), 1), a.setUint16(28, t.o.length, 1), a.setUint16(30, o, 1), a.setUint16(40, t.isFile ? 33204 : 16893, 1), a.setUint32(42, i(r), 1), n(a);
+	return a.setUint32(0, 0x504b0102), a.setUint32(4, 755182848), a.setUint16(8, 2048 | f), w(t.t, a, 12), a.setUint32(16, t.isFile ? t.m : 0, 1), a.setUint32(20, i(t.u), 1), a.setUint32(24, i(t.u), 1), a.setUint16(28, t.o.length, 1), a.setUint16(30, o, 1), a.setUint16(40, t.isFile ? 33204 : 16893, 1), a.setUint32(42, i(r), 1), n(a);
 }
 function h(t, i, r) {
 	const f = e(r);
@@ -365,10 +365,10 @@ function N(t, a = {}) {
 		for (const e of o) yield e, d += BigInt(e.length);
 		if (u || a >= 4294967295n) {
 			const t = e(76);
-			t.setUint32(0, 1347094022), t.setBigUint64(4, BigInt(44), 1), t.setUint32(12, 755182848), t.setBigUint64(24, s, 1), t.setBigUint64(32, s, 1), t.setBigUint64(40, d, 1), t.setBigUint64(48, a, 1), t.setUint32(56, 1347094023), t.setBigUint64(64, a + d, 1), t.setUint32(72, 1, 1), yield n(t);
+			t.setUint32(0, 0x504b0606), t.setBigUint64(4, BigInt(44), 1), t.setUint32(12, 755182848), t.setBigUint64(24, s, 1), t.setBigUint64(32, s, 1), t.setBigUint64(40, d, 1), t.setBigUint64(48, a, 1), t.setUint32(56, 0x504b0607), t.setBigUint64(64, a + d, 1), t.setUint32(72, 1, 1), yield n(t);
 		}
 		const l = e(22);
-		l.setUint32(0, 1347093766), l.setUint16(8, r(s), 1), l.setUint16(10, r(s), 1), l.setUint32(12, i(d), 1), l.setUint32(16, i(a), 1), yield n(l);
+		l.setUint32(0, 0x504b0506), l.setUint16(8, r(s), 1), l.setUint16(10, r(s), 1), l.setUint32(12, i(d), 1), l.setUint32(16, i(a), 1), yield n(l);
 	}(u, a), u);
 }
 

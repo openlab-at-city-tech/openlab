@@ -6,25 +6,29 @@ include_once(EMCS_INCLUDES . 'api.php');
 
 class EMCS_Event_Types
 {
+    const EMPTY_FETCH_TRANSIENT = 'emcs_event_types_empty_fetch';
+
     public static function get_event_types()
     {
         $cached_event_types = self::get_event_types_from_db();
 
         if (!$cached_event_types) {
 
+            // An empty account or failed request would otherwise call Calendly on every page load.
+            if (get_transient(self::EMPTY_FETCH_TRANSIENT)) {
+                return [];
+            }
+
             $event_types = self::fetch_event_types_from_calendly();
 
-            if (is_wp_error($event_types)) {
+            if (is_wp_error($event_types) || empty($event_types)) {
+                set_transient(self::EMPTY_FETCH_TRANSIENT, 1, 10 * MINUTE_IN_SECONDS);
                 return [];
             }
 
-            if (!empty($event_types)) {
-                self::cache_calendly_event_types($event_types);
+            self::cache_calendly_event_types($event_types);
 
-                return self::get_event_types_from_db();
-            } else {
-                return [];
-            }
+            return self::get_event_types_from_db();
         }
 
         return $cached_event_types;
@@ -206,6 +210,12 @@ class EMCS_Event_Types
 
     public static function sync_event_types()
     {
+        delete_transient(self::EMPTY_FETCH_TRANSIENT);
+
+        if (class_exists('EMCS_Availability_Api')) {
+            EMCS_Availability_Api::clear_cache();
+        }
+
         $event_types = self::fetch_event_types_from_calendly();
 
         if (is_wp_error($event_types)) {
@@ -214,11 +224,13 @@ class EMCS_Event_Types
 
         self::flush_event_types();
 
-        if ($event_types === false) {
+        if (empty($event_types)) {
             return false;
         }
 
         self::cache_calendly_event_types($event_types);
+
+        return true;
     }
 
     private static function flush_event_types()

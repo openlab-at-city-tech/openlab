@@ -95,6 +95,7 @@
  */
 .wp-block-audio {
   box-sizing: border-box;
+  min-width: min(300px, 100%);
 }
 .wp-block-audio :where(figcaption) {
   margin-top: 0.5em;
@@ -102,5 +103,4 @@
 }
 .wp-block-audio audio {
   width: 100%;
-  min-width: 300px;
 }

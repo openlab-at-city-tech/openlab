@@ -2,8 +2,8 @@
 Contributors: photocrati, imagely
 Tags: gallery, wordpress gallery plugin, photo gallery, image gallery, slideshow
 Requires at least: 5.5.4
-Stable tag: 4.6.0
-Tested up to: 7.1
+Stable tag: 4.6.2
+Tested up to: 7.2
 License: GPLv3
 Requires PHP: 7.4
 
@@ -196,6 +196,43 @@ For more information, feel free to visit the official website for the NextGEN Ga
 
 
 == Changelog ==
+
+= 4.6.2 - 12.01.2026 =
+* Fixed: Security hardening on Shutter, slideshow and "apply to all images" lightbox links. We recommend updating.
+* Fixed: Images imported from the Media Library take their Alt & Title Text from the image title, as a direct upload does, not from the caption.
+* Fixed: Scanning a gallery folder no longer imports the WebP and AVIF copies made by image optimizers as duplicate images.
+* Fixed: Dynamic thumbnails are created for images with very long filenames.
+* Fixed: Dynamic image sizes are regenerated when an image is replaced.
+* Fixed: The Edit Thumbnail window shows the image preview on servers that don't route /nextgen-image/ URLs, such as some Nginx setups.
+* Fixed: The legacy Search Images page shows its results in pages instead of loading every match at once and running out of memory.
+* Fixed: The album editor no longer gets stuck loading after all its galleries are deleted.
+* Fixed: Custom template folders are found correctly on Windows servers.
+* Fixed: Basic Thumbnails (legacy view) keeps its column setting on narrow screens instead of splitting rows.
+* Fixed: The classic Insert Into Page window opens quickly on sites with thousands of galleries.
+* Fixed: Compact Album titles are no longer cut short before their preview images have loaded.
+* Fixed: WPML translations are no longer saved over the original titles during thumbnail generation, page deletion or WP-CLI commands.
+
+= 4.6.1 - 11.24.2026 =
+* Fixed: Security hardening on the REST image and album routes. We recommend updating.
+* Fixed: Private galleries are kept out of the rest of the site again on databases that use mixed collations.
+* Fixed: Updating to 4.6 no longer hits a database error when the private gallery column has not been added yet.
+* Fixed: WPML translations edited in the gallery admin are no longer saved over the original gallery and album titles.
+* Fixed: Renaming a gallery now updates its WPML strings.
+* Fixed: Gallery and album links with non-Latin slugs, such as Hebrew, Arabic, Chinese, Japanese or Korean, open the right gallery again.
+* Fixed: The import folder list in Add a New Gallery is sorted by name again.
+* Fixed: "Automatically resize images after upload" is back on the Image Options tab, so you can see and change it.
+* Fixed: The gallery Images tab keeps loading when one of its images is damaged, for example after a failed WebP conversion.
+* Fixed: Bulk-deleting images now reports which items could not be deleted, instead of a general failure when the rest were deleted.
+* Fixed: The Actions column stays visible when an admin table is wider than the screen.
+* Fixed: "Reload Preview" on the gallery Customize tab now shows a fresh preview, even behind a page cache or CDN.
+* Fixed: Gallery previews in the admin are no longer blank on themes such as Salient.
+* Fixed: A license activated in Settings is recognised right away, so Add New Gallery works without reloading the page.
+* Fixed: The Imagely block's gallery picker now closes when you click away, instead of covering the next block.
+* Fixed: The legacy NextGEN Gallery block's uploader adds images to the gallery selected in its dropdown.
+* Fixed: The first-run wizard now loads on multisite and when NextGEN Pro is active.
+* Fixed: The Related Images heading shows only on single posts that have related images.
+* Fixed: Page builders such as Divi 5 finish loading on pages with a gallery.
+* Fixed: Loading gallery scripts and styles no longer logs a PHP warning about shortcode attributes.
 
 = 4.6.0 - 11.17.2026 =
 * Added: Private galleries. Make a gallery private, share it on a password-protected client page, and keep it out of every other gallery, album and search on the site.

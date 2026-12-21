@@ -70,6 +70,15 @@ class GF_Field_Survey extends GF_Field {
 		return true;
 
 	}
+
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 4.2.3
+	 *
+	 * @var bool
+	 */
+	public $repeatable = false;
 }
 
 GF_Fields::register( new GF_Field_Survey() );

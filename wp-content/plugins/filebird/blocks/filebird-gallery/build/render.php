@@ -27,7 +27,7 @@ $query = new \WP_Query(
         'post_status'    => 'inherit',
     )
 );
-$posts = $query->get_posts();
+$posts = array_values( array_filter( $query->get_posts(), 'wp_attachment_is_image' ) );
 if ( $attributes['sortBy'] == 'file_name' ) {
     if ( $attributes['sortType'] == 'ASC' ) {
         usort(
@@ -77,19 +77,20 @@ $wrapper_attributes = get_block_wrapper_attributes(
 );
 $html .= '<ul ' . $wrapper_attributes . '>';
 
+$sizeSlug = empty( $attributes['sizeSlug'] ) ? 'full' : sanitize_key( $attributes['sizeSlug'] );
+
 $lis = array();
 foreach ( $posts as $post ) {
-    if ( ! wp_attachment_is_image( $post ) ) {
-        continue;
-    }
     $href     = '';
-    $imageSrc = wp_get_attachment_image_src( $post->ID, 'full' );
-    $imageSrc = $imageSrc[0];
+    $fullImage = wp_get_attachment_image_src( $post->ID, 'full' );
+    $fullSrc   = $fullImage[0];
+    $image     = wp_get_attachment_image_src( $post->ID, $sizeSlug );
+    $imageSrc  = $image ? $image[0] : $fullSrc;
     $imageAlt = get_post_meta( $post->ID, '_wp_attachment_image_alt', true );
     $imageAlt = empty( $imageAlt ) ? $post->post_title : $imageAlt;
     switch ( $attributes['linkTo'] ) {
         case 'media':
-            $href = $imageSrc;
+            $href = $fullSrc;
             break;
         case 'attachment':
             $href = get_attachment_link( $post->ID );
@@ -100,6 +101,7 @@ foreach ( $posts as $post ) {
     }
 
     $img  = '<img src="' . esc_attr( $imageSrc ) . '" alt="' . esc_attr( $imageAlt ) . '"';
+    $img .= ' data-full-src="' . esc_attr( $fullSrc ) . '" data-full-width="' . esc_attr( $fullImage[1] ) . '" data-full-height="' . esc_attr( $fullImage[2] ) . '"';
     $img .= ' class="' . "wp-image-{$post->ID}" . '"/>';
 
     $li  = '<li class="blocks-gallery-item">';

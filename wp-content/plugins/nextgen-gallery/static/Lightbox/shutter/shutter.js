@@ -136,6 +136,10 @@ shutterReloaded = {
 					: L.href.substring(0, L.href.indexOf('?')).slice(-4).toLowerCase();
 			if (ext != '.jpg' && ext != '.png' && ext != '.gif' && ext != 'jpeg' && ext != 'webp')
 				continue;
+			// SECURITY (#1309): only web URLs open as a lightbox image. A mailto: href keeps the
+			// quotes WordPress stored as &quot; once the browser decodes it, so it could break
+			// out of the img src built in make(). isSafeUrl() allows mailto:, so it is not used here.
+			if (L.protocol !== 'http:' && L.protocol !== 'https:') continue;
 			if (a == 'sh' && L.className.toLowerCase().indexOf('shutter') == -1) continue;
 			if (a == 'lb' && L.rel.toLowerCase().indexOf('lightbox') == -1) continue;
 
@@ -280,9 +284,10 @@ shutterReloaded = {
 			imgNum +
 			'</div>';
 
+		// SECURITY (#1309): the link URL is author-controlled; escape it for the attribute.
 		D.innerHTML =
 			'<div id="shWrap"><img src="' +
-			shutterLinks[ln].link +
+			shutterReloaded.esc(shutterLinks[ln].link) +
 			'" id="shTopImg" title="' +
 			t.msgClose +
 			'" onload="shutterReloaded.showImg();" onclick="shutterReloaded.hideShutter();" />' +

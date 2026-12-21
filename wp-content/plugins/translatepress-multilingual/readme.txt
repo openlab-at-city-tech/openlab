@@ -3,9 +3,9 @@ Contributors: cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
 Donate link: https://www.translatepress.com/
 Tags: translate, translation, multilingual, automatic translation, ai translation, front-end translation, google translate, language
 Requires at least: 3.1.0
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4
+Stable tag: 3.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,14 +171,11 @@ Please report security bugs found in the source code of the TranslatePress plugi
 
 
 == Changelog ==
-= 3.4 =
-* Import Export functionality, now in TranslatePress → Settings → Advanced Settings → Import & Export.
-* Improvement: added a new dynamic translation caching system that substantially reduces the number of requests sent to the server for dynamically translated content (popups, sliders, mini-cart, product filters, "load more" results).
-* Fixed stored XSS via unescaped data-src in image srcset translation. Thanks to Khanh Nguyen and the Patchstack team
-* Fixed some edge cases of double billing by automatic translation engines
-* Fixed some cases of 504 timeout errors in database updater process
-* Fixed wrong site activation for a license by sending the language parameter along side home_url to TranslatePress AI
-* Improved performance by optimizing class_exists calls
+= 3.4.3 =
+* Improved how regular strings table handle potential duplicates. Database upgrade step needed to take effect
+* Improved gettext performance, especially on default language pages and WooCommerce stores
+* Accept plural-form translations whose placeholders match msgid
+* Translate WooCommerce emails sent during a wc-api callback
 
 = Older versions =
 [Click Here](https://translatepress.com/docs/translatepress-free-changelog/?utm_source=wp.org&utm_medium=tp-description-page&utm_campaign=TPFree) to view the full changelog, or you can find it in the changelog.txt file in the plugin folder.

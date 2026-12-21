@@ -356,7 +356,7 @@ class B2S_Settings_Item {
                     $faqLink =  esc_url(B2S_Tools::getSupportLink('faq_postformats'));
                     $content .= '<div class="b2s-user-network-settings-post-format-faq">'.esc_html__('Image Post vs. Link Post:', 'blog2social').' <a class="b2s-faq-link" target="_blank" href="'.$faqLink.'">'.esc_html__("What`s the difference?", "blog2social").'</a></div>';
                     $content .= '<div class= "b2s-user-network-settings-post-format-button-container">';
-                    $content .= '<button type="button" class="b2s-user-network-settings-post-format-apply" name="b2s-user-network-settings-post-format-' . esc_attr($networkId) . '" class="b2s-user-network-settings-post-format-new ' . esc_attr($post_format_0) . '" data-post-wp-type="" data-post-format-type="' . esc_attr($postFormatType) . '" data-network-type="' . esc_attr($typeId) . '" data-network-id="' . esc_attr($networkId) . '">Änderung übernehmen</button>';
+                    $content .= '<button type="button" class="b2s-user-network-settings-post-format-apply" name="b2s-user-network-settings-post-format-' . esc_attr($networkId) . '" class="b2s-user-network-settings-post-format-new ' . esc_attr($post_format_0) . '" data-post-wp-type="" data-post-format-type="' . esc_attr($postFormatType) . '" data-network-type="' . esc_attr($typeId) . '" data-network-id="' . esc_attr($networkId) . '">Apply Changes</button>';
                     $content .= '</div>';
                     $content .= '</div>';
                 $content .= '</div>';

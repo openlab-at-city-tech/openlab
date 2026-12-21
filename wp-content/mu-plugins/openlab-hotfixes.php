@@ -33,19 +33,6 @@ function openlab_hypothesis_hotfix() {
 add_action( 'wp', 'openlab_hypothesis_hotfix', 20 );
 
 /**
- * Load scripts for Fixed TOC fixes.
- */
-add_action(
-	'wp_enqueue_scripts',
-	function() {
-		if ( ! class_exists( 'Fixedtoc_Frontend_Control' ) ) {
-			return;
-		}
-		wp_enqueue_script( 'openlab-fixed-toc', home_url( 'wp-content/mu-plugins/js/fixed-toc.js' ), array('jquery'), OL_VERSION, true );
-	}
-);
-
-/**
  * Init TablePress caps.
  *
  * See #2498.
@@ -88,21 +75,14 @@ add_action(
 
 		?>
 <style type="text/css">
-.plugins tr[data-plugin="gravityforms/gravityforms.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformsdropbox/dropbox.php"] td.plugin-update,
-.plugins tr[data-plugin="gf-image-choices/gf-image-choices.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformsquiz/quiz.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformssurvey/survey.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformszapier/zapier.php"] td.plugin-update {
+.plugins tr[data-plugin^="gravityforms"] td.plugin-update,
+.plugins tr[data-plugin="gf-image-choices/gf-image-choices.php"] td.plugin-update {
 	padding-bottom: 1px;
 }
 
-tr[data-plugin="gravityforms/gravityforms.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformsdropbox/dropbox.php"] td.plugin-update .update-message,
+tr[data-plugin^="gravityforms"] td.plugin-update .update-message,
 tr[data-plugin="gf-image-choices/gf-image-choices.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformsquiz/quiz.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformssurvey/survey.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformszapier/zapier.php"] td.plugin-update .update-message {
+tr[data-plugin^="gravityforms"] + tr.plugin-update-tr:not([data-plugin]) {
 	display: none;
 }
 

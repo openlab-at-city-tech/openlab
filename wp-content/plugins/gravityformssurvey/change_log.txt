@@ -1,9 +1,13 @@
-### 4.2.2
+### 4.2.3 | 2026-08-13
+- Added security enhancements.
+- Removed the ability to place a Survey field inside of a repeater field.
+- Updated `get_value_entry_detail()` of `GF_Field_Likert`, `GF_Field_Rank`, and `GF_Field_Rating` for compatibility with the change to `GF_Field::get_value_entry_detail()` in Gravity Forms 2.9.29.
+- Updated the Survey field for compatibility with the state validation enhancements in Gravity Forms 3.0.
+- Updated Likert settings so that the Enable Scoring feature is in line with the tooltip.
 - Fixed an issue where Survey icon is not displayed on Uninstall screen.
 - Fixed a fatal error that occurs when the site is using plain permalinks.
-
-### 4.2.1
-- Fixed fatal error due to class name duplication.
+- Fixed an issue where Likert fields could have incorrect styling in RTL languages.
+- Fixed a fatal error due to class name duplication.
 
 ### 4.2.0 | 2025-06-10
 - Updated the add-on to be released with minified and non-minified assets.

@@ -1190,6 +1190,112 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 		}
 
 		/**
+		 * Remove keys from the localized control configs that the customizer JS never reads.
+		 *
+		 * Every control config passes through wp_parse_args() with the configuration defaults, so
+		 * PHP-only keys (capability, sanitize callbacks, datastore type, transport) reach the browser
+		 * as null on all ~3,000 controls. `link`, `settings` and `name` are derived from the control id
+		 * and are rebuilt by customizer.js hydrateDerivedKeys(), which walks the whole payload at boot
+		 * before anything reads it; addControl() only re-derives them for configs passed in by other
+		 * callers. Together these are ~2 MB of the inline payload.
+		 * Internal consumers (get_control_defaults(), prepare_tabbed_sections()) keep reading the
+		 * untouched self::$js_configs.
+		 *
+		 * @since 4.14.5
+		 * @param mixed $js_configs Configs as returned by get_js_configs().
+		 * @return mixed
+		 */
+		private static function strip_redundant_js_config_keys( $js_configs ) {
+			if ( ! is_array( $js_configs ) ) {
+				return $js_configs;
+			}
+
+			$unread_keys = array(
+				'capability',
+				'active_callback',
+				'sanitize_js_callback',
+				'theme_supports',
+				'selector',
+				'sanitize_callback',
+				'context',
+				'control',
+				'datastore_type',
+				'transport',
+				'link',
+				'settings',
+				'name',
+			);
+
+			foreach ( array( 'controls', 'sub_controls' ) as $bucket ) {
+				if ( empty( $js_configs[ $bucket ] ) || ! is_array( $js_configs[ $bucket ] ) ) {
+					continue;
+				}
+				foreach ( $js_configs[ $bucket ] as $group => $configs ) {
+					// A third party filtering astra_javascript_configurations can leave a non-array here.
+					if ( ! is_array( $configs ) ) {
+						continue;
+					}
+					foreach ( $configs as $index => $config ) {
+						$js_configs[ $bucket ][ $group ][ $index ] = self::strip_redundant_control_keys( $config, $unread_keys );
+					}
+				}
+			}
+
+			if ( ! empty( $js_configs['contextual_sub_controls'] ) && is_array( $js_configs['contextual_sub_controls'] ) ) {
+				foreach ( $js_configs['contextual_sub_controls'] as $name => $config ) {
+					$js_configs['contextual_sub_controls'][ $name ] = self::strip_redundant_control_keys( $config, $unread_keys );
+				}
+			}
+
+			return $js_configs;
+		}
+
+		/**
+		 * Strip unread keys and an empty description from a single control config.
+		 *
+		 * @since 4.14.5
+		 * @param mixed $config      Single control config.
+		 * @param array $unread_keys Keys to remove.
+		 * @return mixed
+		 */
+		private static function strip_redundant_control_keys( $config, $unread_keys ) {
+			if ( ! is_array( $config ) ) {
+				return $config;
+			}
+			foreach ( $unread_keys as $key ) {
+				unset( $config[ $key ] );
+			}
+			// wp.customize.Control defaults description to '' when the key is absent.
+			if ( array_key_exists( 'description', $config ) && ( null === $config['description'] || '' === $config['description'] ) ) {
+				unset( $config['description'] );
+			}
+			return $config;
+		}
+
+		/**
+		 * Dynamic setting options for the browser, without the PHP sanitize callbacks.
+		 *
+		 * customizer.js initializeDynamicSettings() only uses `default`, `type` and `transport`;
+		 * the callbacks stay in self::$dynamic_options for the customize_dynamic_setting_args filter.
+		 *
+		 * @since 4.14.5
+		 * @return array
+		 */
+		private static function get_dynamic_setting_options_for_js() {
+			$settings = isset( self::$dynamic_options['settings'] ) ? self::$dynamic_options['settings'] : array();
+			if ( ! is_array( $settings ) ) {
+				return array();
+			}
+			foreach ( $settings as $id => $setting ) {
+				// Entries can come from the astra_partials_config_cache option (:371); unsetting a string offset is fatal.
+				if ( is_array( $setting ) ) {
+					unset( $settings[ $id ]['sanitize_callback'] );
+				}
+			}
+			return $settings;
+		}
+
+		/**
 		 * Prepare tabbed sections.
 		 *
 		 * @return mixed|void
@@ -1259,9 +1365,9 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			// faster than the equivalent object literal wp_localize_script() would inline.
 			$this->customizer_js_data = array(
 				'contexts'                => self::get_contexts(),
-				'dynamic_setting_options' => self::$dynamic_options['settings'],
+				'dynamic_setting_options' => self::get_dynamic_setting_options_for_js(),
 				'choices'                 => self::get_choices(),
-				'js_configs'              => self::get_js_configs(),
+				'js_configs'              => self::strip_redundant_js_config_keys( self::get_js_configs() ),
 				'tabbed_sections'         => self::get_tabbed_sections(),
 				'component_limit'         => Astra_Builder_Helper::$component_limit,
 				'is_site_rtl'             => is_rtl(),
@@ -1282,6 +1388,7 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 					'blog-archive'   => astra_get_pro_url( '/pricing/', 'free-theme', 'customizer', 'blog-archive' ),
 					'hfb-pro-widget' => astra_get_pro_url( '/pricing/', 'free-theme', 'astra-header-footer', 'unlock-pro-widget' ),
 					'lifterlms'      => astra_get_pro_url( '/pricing/', 'free-theme', 'customizer', 'lifterlms' ),
+					'accessibility'  => astra_get_pro_url( '/pricing/', 'free-theme', 'customizer', 'accessibility' ),
 				),
 				/** @psalm-suppress RedundantCondition */
 				'is_woo_market_zip'       => ! ASTRA_THEME_ORG_VERSION,
@@ -1331,7 +1438,8 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			wp_enqueue_script(
 				'astra-google-fonts-loader',
 				ASTRA_THEME_URI . 'assets/js/' . $dir_name . '/customizer-google-fonts' . $file_prefix . '.js',
-				array( 'jquery', 'customize-controls' ),
+				// AstTypography (plain controls script) must be loaded first: it binds the astraGoogleFontsLoaded listener.
+				array( 'jquery', 'customize-controls', 'astra-custom-control-plain-script' ),
 				ASTRA_THEME_VERSION,
 				true
 			);
@@ -2003,7 +2111,12 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 		}
 
 		/**
-		 * Generates HTML for font dropdown.
+		 * Generates HTML for the font dropdown: default, system fonts and anything added on
+		 * `astra_customizer_font_list`.
+		 *
+		 * Google fonts are no longer inlined here. The list arrives through the `astra_load_google_fonts`
+		 * AJAX call (see customizer-google-fonts.js) and AstTypography._fontOptionsHtml() appends the
+		 * "Google" optgroup client-side, which keeps ~140 KB of HTML out of every customizer load.
 		 *
 		 * @return string
 		 */
@@ -2017,7 +2130,6 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			<optgroup label="<?php echo esc_attr_e( 'Other System Fonts', 'astra' ); ?>">
 				<?php
 				$system_fonts = Astra_Font_Families::get_system_fonts();
-				$google_fonts = Astra_Font_Families::get_google_fonts();
 
 				foreach ( $system_fonts as $name => $variants ) {
 					?>
@@ -2032,20 +2144,7 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			 * Filter to add custom font list into customizer.
 			 */
 			do_action( 'astra_customizer_font_list', '' );
-			?>
 
-			<optgroup label="Google">
-				<?php
-				foreach ( $google_fonts as $name => $single_font ) {
-					$category = astra_get_prop( $single_font, '1' );
-					?>
-					<option value="<?php echo "'" . esc_attr( $name ) . "', " . esc_attr( $category ); ?>"><?php echo esc_html( $name ); ?></option>
-					<?php
-				}
-				?>
-			</optgroup>
-
-			<?php
 			return ob_get_clean();
 		}
 
@@ -2079,7 +2178,8 @@ if ( ! class_exists( 'Astra_Customizer' ) ) {
 			$localize_array = array(
 				'headerBreakpoint'                     => astra_header_break_point(),
 				'includeAnchorsInHeadindsCss'          => Astra_Dynamic_CSS::anchors_in_css_selectors_heading(),
-				'googleFonts'                          => Astra_Font_Families::get_google_fonts(),
+				// customizer-preview.js only asks `fontName in googleFonts`; ship the names, not the variants.
+				'googleFonts'                          => array_fill_keys( array_keys( Astra_Font_Families::get_google_fonts() ), true ),
 				'page_builder_button_style_css'        => Astra_Dynamic_CSS::page_builder_button_style_css(),
 				'elementor_default_color_font_setting' => Astra_Dynamic_CSS::elementor_default_color_font_setting(),
 				'dynamic_partial_options'              => self::$dynamic_options['partials'],

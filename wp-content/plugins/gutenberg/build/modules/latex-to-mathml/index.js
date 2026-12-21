@@ -142,7 +142,7 @@ var Settings = class {
 		this.colorIsTextColor = utils.deflt(options.colorIsTextColor, false);
 		this.strict = utils.deflt(options.strict, false);
 		this.trust = utils.deflt(options.trust, false);
-		this.maxSize = options.maxSize === void 0 ? [Infinity, Infinity] : Array.isArray(options.maxSize) ? options.maxSize : [Infinity, Infinity];
+		this.maxSize = options.maxSize === void 0 ? [1e400, 1e400] : Array.isArray(options.maxSize) ? options.maxSize : [1e400, 1e400];
 		this.maxExpand = Math.max(0, utils.deflt(options.maxExpand, 1e3));
 	}
 	/**
@@ -2076,7 +2076,7 @@ const ptPerUnit = {
 	pt: 800 / 803,
 	pc: 9600 / 803,
 	dd: 1238 / 1157 * 800 / 803,
-	cc: 14856 / 1157 * 800 / 803,
+	cc: 12.792133216944668,
 	nd: 685 / 642 * 800 / 803,
 	nc: 1370 / 107 * 800 / 803,
 	sp: 1 / 65536 * 800 / 803,
@@ -9772,7 +9772,7 @@ const controlWordWhitespaceRegexString = `(${controlWordRegexString})${spaceRege
 const controlSpaceRegexString = "\\\\(\n|[ \r	]+\n?)[ \r	]*";
 const combiningDiacriticalMarkString = "[̀-ͯ]";
 const combiningDiacriticalMarksEndRegex = new RegExp(`${combiningDiacriticalMarkString}+$`);
-const tokenRegexString = `(${spaceRegexString}+)|${controlSpaceRegexString}|([!-\\[\\]-‧‪-퟿豈-￿]${combiningDiacriticalMarkString}*` + "|[\ud800-\udbff][\udc00-\udfff]" + `${combiningDiacriticalMarkString}*|\\\\verb\\*([^]).*?\\4|\\\\verb([^*a-zA-Z]).*?\\5|${controlWordWhitespaceRegexString}|${controlSymbolRegexString})`;
+const tokenRegexString = `(${spaceRegexString}+)|${controlSpaceRegexString}|([!-\\[\\]-‧‪-퟿豈-￿]${combiningDiacriticalMarkString}*|[\ud800-\udbff][\udc00-\udfff]${combiningDiacriticalMarkString}*|\\\\verb\\*([^]).*?\\4|\\\\verb([^*a-zA-Z]).*?\\5|${controlWordWhitespaceRegexString}|${controlSymbolRegexString})`;
 /** Main Lexer class */
 var Lexer = class {
 	constructor(input, settings) {

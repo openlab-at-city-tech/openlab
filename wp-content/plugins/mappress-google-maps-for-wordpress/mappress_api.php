@@ -96,6 +96,45 @@ class Mappress_Api extends WP_REST_Controller {
 	}
 
 	// Note that this is used only for internal reads in the editor
+	/**
+	* One page of maps, oldest first, without the trash.  Each map comes with what identifies its post or user on
+	* another site: a post's slug and type, a user's login.
+	*/
+	public function export_maps($request) {
+		global $wpdb;
+		$maps_table = $wpdb->prefix . 'mapp_maps';
+
+		$page = max(1, (int) $request->get_param('page'));
+		$page_size = min(200, max(1, (int) $request->get_param('page_size')));
+
+		$total = (int) $wpdb->get_var("SELECT COUNT(*) FROM $maps_table WHERE status != 'trashed'");
+		$rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM $maps_table WHERE status != 'trashed' ORDER BY mapid LIMIT %d OFFSET %d", $page_size, ($page - 1) * $page_size));
+
+		$maps = array();
+		foreach ($rows as $row) {
+			$map = array('mapid' => (int) $row->mapid, 'otype' => $row->otype, 'oid' => (int) $row->oid, 'status' => $row->status, 'title' => $row->title, 'obj' => json_decode($row->obj));
+
+			if ($row->oid && $row->otype == 'user') {
+				$user = get_userdata($row->oid);
+				// Login names only go to someone who can already list users
+				if ($user && current_user_can('list_users'))
+					$map['user'] = array('login' => $user->user_login);
+			} else if ($row->oid) {
+				$post = get_post($row->oid);
+				if ($post)
+					$map['post'] = array('name' => $post->post_name, 'type' => $post->post_type);
+			}
+			$maps[] = $map;
+		}
+
+		return rest_ensure_response(array(
+			'version' => Mappress::VERSION,
+			'total' => $total,
+			'poiFields' => (Mappress::$options->poiFields) ? array_values((array) Mappress::$options->poiFields) : array(),
+			'maps' => $maps,
+		));
+	}
+
 	public function get_map($request) {
 		ob_start();
 		$mapid = $request->get_param('mapid');
@@ -107,21 +146,6 @@ class Mappress_Api extends WP_REST_Controller {
 		return $this->rest_response($map);
 	}
 	
-	public function get_map_display($request) {
-		ob_start();
-		$mapid = $request->get_param('mapid');
-		$map   = ($mapid) ? Mappress_Map::get($mapid) : null;
-
-		// Must exist and not be trashed
-		if (!$map || $map->status === 'trashed')
-			return new WP_Error('get_map', 'Map not found', array('status' => 404));
-
-		// Strip edit-only data
-		$data = $map->to_json();
-		unset($data['metaKey'], $data['status']);
-		return $this->rest_response($data);        
-	}    
-
 	public function get_map_schema() {
 		$schema = array(
 			'$schema' => 'http://json-schema.org/draft-04/schema#',
@@ -375,17 +399,6 @@ class Mappress_Api extends WP_REST_Controller {
 			)
 		);
 		
-		// Map display - for future use
-		register_rest_route(
-			$this->namespace,
-			'/maps/(?P<mapid>\d+)/display',
-			array(
-				'methods' => 'GET',
-				'callback' => array($this, 'get_map_display'),
-				'permission_callback' => '__return_true',
-			)
-		);        
-
 		// Clone 
 		register_rest_route(
 			$this->namespace,
@@ -428,6 +441,22 @@ class Mappress_Api extends WP_REST_Controller {
 			)
 		);
 		
+		// Hand the maps to another site's "Copy maps from another site" (Pro, see pro/mappress_copy.php).  This side is in
+		// the free plugin too, so maps can be copied from a free site
+		register_rest_route(
+			$this->namespace,
+			'/maps/export',
+			array(
+				'methods' => 'GET',
+				'callback' => array($this, 'export_maps'),
+				'permission_callback' => function() { return current_user_can(Mappress::cap()); },
+				'args' => array(
+					'page' => array('sanitize_callback' => 'absint', 'default' => 1),
+					'page_size' => array('sanitize_callback' => 'absint', 'default' => 50),
+				),
+			)
+		);
+
 		// Import
 		register_rest_route(
 			$this->namespace,

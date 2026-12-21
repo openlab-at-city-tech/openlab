@@ -96,19 +96,34 @@
         //Create caption
         slider.append($('<div class="nivo-caption"></div>'));
 
+		// Parse the caption in an inert document (no scripts run, nothing loads), drop anything that can run code, then move the nodes in without re-parsing
+		var setCaption = function(nivoCaption, caption) {
+			var doc = new DOMParser().parseFromString(caption, 'text/html')
+			$(doc.body).find('script,iframe,frame,frameset,object,embed,applet,base,link,meta,style,template,noscript,svg,math').remove()
+			$(doc.body).find('*').each(function() {
+				for (var i = this.attributes.length - 1; i >= 0; i--) {
+					var attr = this.attributes[i]
+					var value = attr.value.replace(/[\u0000-\u0020\u007f-\u00a0]+/g, '')
+					if (/^on/i.test(attr.name) || /^(javascript|vbscript):/i.test(value)) this.removeAttribute(attr.name)
+				}
+			})
+			nivoCaption.empty().append($(doc.body).contents())
+		}
+
 		// Process caption function
 		var processCaption = function(settings) {
 			var nivoCaption = $('.nivo-caption', slider)
 			if (vars.currentImage.data('caption')) {
-				var caption = vars.currentImage.data('caption')
-				if ('#' === caption.substr(0, 1)) caption = $(caption).html()
+				var caption = String(vars.currentImage.data('caption'))
+				// "#id" captions are looked up only inside this slider's own markup, never page-wide
+				if (/^#[A-Za-z][\w-]*$/.test(caption)) caption = slider.parent().find(caption).html() || ''
 
 				if ('block' === nivoCaption.css('display')) {
 					setTimeout(function() {
-						nivoCaption.html(caption)
+						setCaption(nivoCaption, caption)
 					}, settings.animSpeed)
 				} else {
-					nivoCaption.html(caption)
+					setCaption(nivoCaption, caption)
 					nivoCaption.stop().fadeIn(settings.animSpeed)
 				}
 

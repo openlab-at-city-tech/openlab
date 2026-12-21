@@ -465,6 +465,7 @@ class C_NGG_Legacy_Installer {
 			delete_option( 'ngg_pictures_guard_deferred' );
 			delete_option( 'ngg_pictures_dedupe_done' );
 			delete_option( 'ngg_pictures_dedupe_attempts' );
+			delete_option( \Imagely\NGG\Display\I18N::GALLERY_STRINGS_BACKFILL_OPTION );
 			delete_option( 'ngg_upgrade_error' );
 			delete_option( 'ngg_update_exists' );
 			delete_option( 'ngg_options' );

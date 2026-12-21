@@ -200,14 +200,42 @@ class Image extends Model {
 			$this->validates_numericality_of( 'galleryid' ),
 			$this->validates_numericality_of( 'pid' ),
 			$this->validates_numericality_of( 'sortorder' ),
-			$this->validates_length_of(
-				'filename',
-				185,
-				'<=',
-				__( 'Image filenames may not be longer than 185 characters in length', 'nggallery' )
-			)
+			$this->validates_filename_length()
 		);
 
 		return empty( $errors ) ? true : $errors;
+	}
+
+	/**
+	 * Caps the filename of new images at 185 bytes.
+	 *
+	 * Rows written before the cap, or through nggdb::add_image(), which runs no validation, can
+	 * hold longer names. Rejecting those on every save meant such an image could never be
+	 * updated: generating a dynamic size wrote its file but could not record it in the image's
+	 * meta, so the size reported a failure and its first request got the placeholder (#62).
+	 * An existing image may keep the filename it is stored with; it may not be given a new long one.
+	 *
+	 * @return array Validation errors for the filename, empty if valid.
+	 */
+	protected function validates_filename_length() {
+		$errors = $this->validates_length_of(
+			'filename',
+			185,
+			'<=',
+			__( 'Image filenames may not be longer than 185 characters in length', 'nggallery' )
+		);
+
+		if ( $errors && ! $this->is_new() ) {
+			global $wpdb;
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$stored = $wpdb->get_var( $wpdb->prepare( "SELECT `filename` FROM `{$wpdb->nggpictures}` WHERE `pid` = %d", $this->id() ) );
+
+			if ( null !== $stored && $stored === $this->filename ) {
+				$errors = [];
+			}
+		}
+
+		return $errors;
 	}
 }

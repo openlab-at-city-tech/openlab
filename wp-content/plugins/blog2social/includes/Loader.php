@@ -66,7 +66,7 @@ class B2S_Loader {
         define('B2S_PLUGIN_NETWORK_SUPPORT_VIDEO', serialize(array(1, 2, 3, 4, 6, 7, 12, 32, 35, 36, 38, 39, 44, 45, 47)));
         define('B2S_PLUGIN_NETWORK_SUPPORT_SOCIAL', serialize(array(1, 2, 3, 4, 6, 7, 9, 11, 12, 14, 15, 16, 17, 18, 19, 21, 24, 25, 26, 27, 36, 37, 38, 39, 42, 43, 44, 45, 46, 47)));
         define('B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT', serialize(array(19 => array(2 => 3)))); //2=group
-        define('B2S_PLUGIN_NETWORK_ALLOW_MODIFY_BOARD_AND_GROUP', serialize(array(6 => array('TYPE' => array(1), 'TITLE' => esc_html__('Modify pin board', 'blog2social')), 8 => array('TYPE' => array(2), 'TITLE' => esc_html__('Edit group settings', 'blog2social')), 15 => array('TYPE' => array(0), 'TITLE' => esc_html__('Modify subreddit', 'blog2social')))));
+        define('B2S_PLUGIN_NETWORK_ALLOW_MODIFY_BOARD_AND_GROUP', serialize(array(6 => array('TYPE' => array(1), 'TITLE' => esc_html__('Modify pin board', 'blog2social')), 8 => array('TYPE' => array(2), 'TITLE' => esc_html__('Edit group settings', 'blog2social')))));
         define('B2S_PLUGIN_AUTO_POST_LIMIT', serialize(array(0 => 0, 1 => 25, 2 => 50, 3 => 100, 4 => 100)));
         define('B2S_PLUGIN_RE_POST_LIMIT', serialize(array(0 => 0, 1 => 25, 2 => 50, 3 => 100, 4 => 100)));
         define('B2S_PLUGIN_NETWORK_OAUTH', serialize(array(1, 2, 3, 4, 6, 7, 8, 11, 15, 17, 18, 21, 25, 32, 35, 36, 37, 38, 39, 42, 43, 44, 45, 46)));
@@ -76,39 +76,38 @@ class B2S_Loader {
         define('B2S_PLUGIN_ALLOW_ADD_LINK', serialize(array(1, 2, 3, 6, 12, 43, 44, 45, 46)));
         define('B2S_PLUGIN_REMOVE_PAGE_TITLE', serialize(array('blog2social', 'blog2social-video', 'blog2social-onboarding','blog2social-ship')));
         define('B2S_PLUGIN_CHANGELOG_CONTENT', serialize(array(
-            'version_info' => esc_html__('Blog2Social Version 9.1 (September 26)', 'blog2social'),
+            'version_info' => esc_html__('Blog2Social Version 9.2', 'blog2social'),
+            // translators: %s is a link
+            'footer' => sprintf(__('Discover the new features and possibilities of Blog2Social 9.2. For details about AI image generation, visit the <a target="_blank" href="%s">FAQ on AI image generation</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('ai_image_generation'))),
             'new' => array(
-                "headingbadges"=>array(
+                "headingbadges" => array(
                     esc_html__('New', 'blog2social'),
                     esc_html__('New', 'blog2social'),
-                    esc_html__('Fixed', 'blog2social'),
                 ),
                 "headings" => array(
-                    esc_html__('AI Support for Custom Social Media Posts ', 'blog2social'),
-                    esc_html__('EU AI Acts transparency rules: Use AI Labels for your AI-generated social media posts or images', 'blog2social'),
-                    esc_html__('Resharer', 'blog2social'),
+                    esc_html__('Create AI-generated images for social media posts', 'blog2social'),
+                    esc_html__('Share up to ten images on Facebook Pages and LinkedIn', 'blog2social'),
                 ),
-                "texts"=>array(
-                // translators: %s is a link
-                sprintf(__('Activate AI to create, rewrite, or update your copy  for all your social media post based on text, link, image or video Use a network-specific AI template and your own instructions to tailor the text to the selected network. <a target="_blank" href="%s">Find detailed instructions</a>', 'blog2social'), esc_url(B2S_Tools::getSupportLink('faq_social_media_all_format'))),
-                // translators: %s is a link
-                sprintf(__('With the EU AI Acts transparency rules taking effect on August 2, 2026, some social media networks like X, TikTok, Instagram, and Pinterest provide AI- Tags to label your posts. These labels can be now easily applied directly in your Blog2Social dashboard.<a target="_blank" href="%s">Find detailed information and instructions</a>', 'blog2social'), esc_url(B2S_Tools::getSupportLink('ai_generation'))),
+                "texts" => array(
+                    // translators: %s is a link
+                    sprintf(__('Create custom images directly in the Blog2Social post preview. Describe the image you want or use your post text as a starting point, choose a style and format, and let AI create your image. The generated image is automatically saved to your WordPress media library and remains available for future posts. Available for PRO, BUSINESS and TRIAL. Image generation uses a connected AI account with shared credits for text and images. Discover all the new features in Blog2Social 9.2 and find out more about <a target="_blank" href="%s">AI image generation</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('ai_image_generation'))),
+                    // translators: %s is a link
+                    sprintf(__('You can now share up to ten images in a single post on Facebook Pages and supported LinkedIn accounts. This is ideal for product collections, events, or photo galleries. Read the <a target="_blank" href="%s">FAQ about sharing multiple images</a> for details.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('faq_multiple_images'))),
                 )
             ),
             'fixes & tweaks' => array(
-               "headingbadges" => array(
-                   esc_html__('Improvements', 'blog2social'),
-                   esc_html__('Improvements', 'blog2social'),
-               ),
-               "headings" => array(
-                   esc_html__('Blog2Social Menu', 'blog2social'),
-                   esc_html__('LinkedIn Post Preview', 'blog2social'),
-               ),
-               "texts" => array(
-                   esc_html__('Find features and sections faster with the restructured navigation.', 'blog2social'),
-                    // translators: %s is a link
-                   sprintf(__('Updated to match the current LinkedIn layout. <a target="_blank" href="%s">Find detailed instructions</a>', 'blog2social'), esc_url(B2S_Tools::getSupportLink('faq_direct'))),
-               )
+                "headingbadges" => array(
+                    esc_html__('Improvements', 'blog2social'),
+                    esc_html__('Improvements', 'blog2social'),
+                ),
+                "headings" => array(
+                    esc_html__('Set up Auto-Poster more easily', 'blog2social'),
+                    esc_html__('Keep track of AI credits', 'blog2social'),
+                ),
+                "texts" => array(
+                    esc_html__('When first activated, new posts are selected for automatic sharing by default. Updated posts are not automatically reshared. Previously saved custom settings are preserved.', 'blog2social'),
+                    esc_html__('When an AI connection is active, your available credits remain visible in the navigation.', 'blog2social'),
+                )
             ),
             'fixed' => array(),
             'upcoming' => array()
@@ -377,7 +376,15 @@ class B2S_Loader {
                                     }
                                 } 
                             }
+                            $verifiedAutoPostAuthIds = false;
                             if ($filter && isset($autoPostData['network_auth_id']) && !empty($autoPostData['network_auth_id']) && is_array($autoPostData['network_auth_id'])) {
+                                $verifiedAutoPostAuthIds = B2S_Tools::verifyUserAuths($autoPostData['network_auth_id'], (int) $post->post_author);
+                                if ($verifiedAutoPostAuthIds !== false) {
+                                    $autoPostData['network_auth_id'] = $verifiedAutoPostAuthIds;
+                                }
+                            }
+
+                            if ($filter && is_array($verifiedAutoPostAuthIds) && !empty($verifiedAutoPostAuthIds)) {
                                 //LIMIT
                                 $limit = false;
                                 $ship = false;
@@ -950,6 +957,15 @@ class B2S_Loader {
                                         if (isset($_POST['b2s-post-meta-box-profil-data-' . $profilId]) && !empty($_POST['b2s-post-meta-box-profil-data-' . $profilId])) {
                                             $networkData = json_decode(base64_decode(sanitize_text_field(wp_unslash($_POST['b2s-post-meta-box-profil-data-' . $profilId]))));
                                             if ($networkData !== false && is_array($networkData) && !empty($networkData)) {
+                                                $verifiedNetworkData = B2S_Tools::verifyUserAuths($networkData);
+                                                if ($verifiedNetworkData === false) {
+                                                    return;
+                                                }
+                                                $networkData = $verifiedNetworkData;
+                                                if (empty($networkData)) {
+                                                    return;
+                                                }
+
                                                 $user_timezone = isset($_POST['b2s-user-timezone']) ? (int) $_POST['b2s-user-timezone'] : 0;
                                                 $current_utc_date = gmdate('Y-m-d H:i:s');
                                                 $current_user_date = wp_date('Y-m-d H:i:s', strtotime(B2S_Util::getUTCForDate($current_utc_date, $user_timezone)), new DateTimeZone(date_default_timezone_get()));
@@ -1375,7 +1391,6 @@ class B2S_Loader {
             6 => array(0 => __('Board', 'blog2social'), 1 => __('Board', 'blog2social')),
             11 => array(2 => __('Publication', 'blog2social')),
             12 => array(1 => __('Business', 'blog2social')),
-            15 => array(0 => __('Subreddit', 'blog2social')),
             17 => array(2 => __('Community', 'blog2social')),
             18 => array(0 => __('Location', 'blog2social')),
             19 => array(1 => __('Employer Branding', 'blog2social')),
@@ -1425,7 +1440,7 @@ class B2S_Loader {
             'DEPRECATED_NETWORK_8' => esc_html__('This XING API is no longer supported by XING. Please connect your XING accounts with the new XING interface to reschedule your posts.', 'blog2social'),
             // translators: %s is a link
             'IMAGE_FOR_CURATION' => sprintf(__('An image is required to post on this social network. <a target="_blank" href="%s">Guide</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('IMAGE_FOR_CURATION'))), // special for content curation V.5.0.0
-            'LINK_FOR_CURATION' => esc_html__('To share social media posts on Reddit or Diigo, a link is required.', 'blog2social'), // special for content curation V.6.0.0
+            'LINK_FOR_CURATION' => esc_html__('To share social media posts on this network, a link is required.', 'blog2social'), // special for content curation V.6.0.0
             // translators: %s is a link
             'IMAGE_NETWORK' => sprintf(__('Your post could not be posted, because your image can not be processed by the network. <a target="_blank" href="%s">Guide</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('IMAGE_NETWORK'))),
             // translators: %s is a link
@@ -1708,6 +1723,8 @@ class B2S_Loader {
     public function b2sPost() {
          if (B2S_Tools::showNotice() == false) {
             wp_enqueue_script('B2SPOSTJS');
+            wp_enqueue_style('B2SIMAGESELECTCSS');
+            wp_enqueue_script('B2SIMAGESELECTJS');
             wp_enqueue_script('B2SVALIDATEJS');
             wp_enqueue_style('B2SCURATIONCSS');
             wp_enqueue_script('B2SEMOJIBUTTONJS');
@@ -1878,6 +1895,7 @@ class B2S_Loader {
     //PageFunktion
     public function b2sRePost() {
         if (B2S_Tools::showNotice() == false) {
+            wp_enqueue_style('B2SIMAGESELECTCSS');
             wp_enqueue_script('B2SVALIDATEJS');
             wp_enqueue_style('B2SFULLCALLENDARCSS');
             wp_enqueue_style('B2SCALENDARCSS');
@@ -1886,6 +1904,7 @@ class B2S_Loader {
             wp_enqueue_script('B2SFULLCALENDARLOCALEJS');
             wp_enqueue_script('B2SLIB');
             wp_enqueue_style('B2SREPOSTCSS');
+            wp_enqueue_style('B2SBTNTOOGLECSS');
             wp_enqueue_style('B2SCHOSENCSS');
             wp_enqueue_script('B2SCHOSENJS');
             wp_enqueue_style('B2SDATEPICKERCSS');
@@ -1968,9 +1987,11 @@ class B2S_Loader {
 //PageFunktion
     public function b2sPostSched() {
         if (B2S_Tools::showNotice() == false) {
+            wp_enqueue_style('B2SIMAGESELECTCSS');
             wp_enqueue_script('B2SVALIDATEJS');
             wp_enqueue_script('B2SLIB');
             wp_enqueue_style('B2SPOSTSCHEDCSS');
+            wp_enqueue_style('B2SBTNTOOGLECSS');
             wp_enqueue_style('B2SDATEPICKERCSS');
             wp_enqueue_style('B2STIMEPICKERCSS');
             wp_enqueue_script('B2SDATEPICKERJS');
@@ -2050,10 +2071,12 @@ class B2S_Loader {
 //PageFunktion
     public function b2sPostCalendar() {
         if (B2S_Tools::showNotice() == false) {
+            wp_enqueue_style('B2SIMAGESELECTCSS');
             wp_enqueue_script('B2SVALIDATEJS');
             wp_enqueue_script('B2SLIB');
             wp_enqueue_style('B2SFULLCALLENDARCSS');
             wp_enqueue_style('B2SCALENDARCSS');
+            wp_enqueue_style('B2SBTNTOOGLECSS');
             wp_enqueue_style('B2SDATEPICKERCSS');
             wp_enqueue_style('B2STIMEPICKERCSS');
             wp_enqueue_script('B2SDATEPICKERJS');
@@ -2181,7 +2204,8 @@ class B2S_Loader {
         wp_register_style('B2SAIDASHBOARDCSS', plugins_url('assets/css/b2s/ai.dashboard.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_style('B2SSTARTCSS', plugins_url('assets/css/b2s/start.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_style('B2SPOSTCSS', plugins_url('assets/css/b2s/post.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
-        wp_register_style('B2SSHIPCSS', plugins_url('assets/css/b2s/ship.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
+        wp_register_style('B2SIMAGESELECTCSS', plugins_url('assets/css/b2s/image-select-modal.css', B2S_PLUGIN_FILE), array('B2SCROPPERCSS'), B2S_PLUGIN_VERSION);
+        wp_register_style('B2SSHIPCSS', plugins_url('assets/css/b2s/ship.css', B2S_PLUGIN_FILE), array('B2SIMAGESELECTCSS'), B2S_PLUGIN_VERSION);
         wp_register_style('B2SCURATIONCSS', plugins_url('assets/css/b2s/curation.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
         wp_register_style('B2SVIDEOCSS', plugins_url('assets/css/b2s/video.css', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION);
 
@@ -2226,7 +2250,8 @@ class B2S_Loader {
         wp_register_script('B2SREPOSTJS', plugins_url('assets/js/b2s/repost.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
         wp_register_script('B2SSTARTJS', plugins_url('assets/js/b2s/start.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
         wp_register_script('B2SPOSTJS', plugins_url('assets/js/b2s/post.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
-        wp_register_script('B2SSHIPJS', plugins_url('assets/js/b2s/ship.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
+        wp_register_script('B2SIMAGESELECTJS', plugins_url('assets/js/b2s/image-select-modal.js', B2S_PLUGIN_FILE), array('jquery', 'B2SCROPPERJS'), B2S_PLUGIN_VERSION, true);
+        wp_register_script('B2SSHIPJS', plugins_url('assets/js/b2s/ship.js', B2S_PLUGIN_FILE), array('B2SIMAGESELECTJS'), B2S_PLUGIN_VERSION, true);
         wp_register_script('B2SCURATIONJS', plugins_url('assets/js/b2s/curation.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
         wp_register_script('B2SVIDEOJS', plugins_url('assets/js/b2s/video.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
         wp_register_script('PRGSHIPJS', plugins_url('assets/js/prg/ship.js', B2S_PLUGIN_FILE), array(), B2S_PLUGIN_VERSION, true);
@@ -2525,7 +2550,7 @@ class B2S_Loader {
         ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci AUTO_INCREMENT=1;";
         
         // No user input is used in this statement.
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifier is the configured WordPress prefix plus a fixed plugin table name.
         if (!$wpdb->query($sqlCreateSchedDetails)) {
             $mySqlPermission = false;
         }
@@ -2543,11 +2568,13 @@ class B2S_Loader {
                 : '';
         
             if ($tableCollation !== 'utf8mb4_unicode_ci') {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
                 if (!$wpdb->query(
-                    "ALTER TABLE `{$schedDetailsTable}`
-                     CONVERT TO CHARACTER SET utf8mb4
-                     COLLATE utf8mb4_unicode_ci"
+                    $wpdb->prepare(
+                        'ALTER TABLE %i
+                         CONVERT TO CHARACTER SET utf8mb4
+                         COLLATE utf8mb4_unicode_ci',
+                        $schedDetailsTable
+                    )
                 )) {
                     $mySqlPermission = false;
                 }
@@ -2567,12 +2594,14 @@ class B2S_Loader {
                     : '';
         
                 if ($schedDataCollation !== 'utf8mb4_unicode_ci') {
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
                     if (!$wpdb->query(
-                        "ALTER TABLE `{$schedDetailsTable}`
-                         CHANGE `sched_data` `sched_data`
-                         TEXT CHARACTER SET utf8mb4
-                         COLLATE utf8mb4_unicode_ci NOT NULL"
+                        $wpdb->prepare(
+                            'ALTER TABLE %i
+                             CHANGE `sched_data` `sched_data`
+                             TEXT CHARACTER SET utf8mb4
+                             COLLATE utf8mb4_unicode_ci NOT NULL',
+                            $schedDetailsTable
+                        )
                     )) {
                         $mySqlPermission = false;
                     }

@@ -1,0 +1,35 @@
+/* PublishPress Cart slides (front end), styled like the WooCommerce slide in MetaSlider Pro */
+
+.metaslider .flexslider .slides .ms-ppcart .caption p {
+    margin: 0 0 15px;
+}
+
+.metaslider .flexslider .slides .ms-ppcart .caption del {
+    opacity: 0.5;
+}
+
+.metaslider .flexslider .slides .ms-ppcart .caption .ms-ppcart-buy-button {
+    display: inline-block;
+    background-color: #111;
+    color: #fff !important;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: none;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease;
+}
+
+.metaslider .flexslider .slides .ms-ppcart .caption .ms-ppcart-buy-button:hover,
+.metaslider .flexslider .slides .ms-ppcart .caption .ms-ppcart-buy-button:active,
+.metaslider .flexslider .slides .ms-ppcart .caption .ms-ppcart-buy-button:focus {
+    opacity: 0.8;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+.metaslider .flexslider .slides .ms-ppcart .caption ul.ms-ppcart-plans {
+    margin: 0 0 15px;
+    padding: 0;
+    list-style: none;
+}

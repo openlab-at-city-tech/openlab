@@ -6,7 +6,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="b2s-modal-close b2s-modal-close-edit-post close release_locks" data-modal-name="#b2s-edit-event-modal-<?php echo esc_attr($item->getB2SId()); ?>">&times;</button>
+                <button type="button" class="b2s-modal-close b2s-modal-close-edit-post close release_locks" data-modal-name="#b2s-edit-event-modal-<?php echo esc_attr($item->getB2SId()); ?>" data-post-id="<?php echo esc_attr($item->getPostId()); ?>">&times;</button>
                 <h4 class="modal-title">
                     <?php esc_html_e("Edit Post", "blog2social"); ?>
                     <?php if (B2S_PLUGIN_USER_VERSION == 0) { ?>
@@ -44,10 +44,12 @@
                             echo wp_kses($item->getEditHtml(), array(
                                 'div' => array(
                                     'class' => array(),
+                                    'id' => array(),
                                     'data-network-auth-id' => array(),
                                     'data-network-id' => array(),
                                     'style' => array(),
                                     'data-network-count' => array(),
+                                    'hidden' => array(),
                                 ),
                                 'img' => array(
                                     'class' => array(),
@@ -137,7 +139,10 @@
                                 ),
                                 'select' => array(
                                     'class' => array(),
-                                    'name' => array()
+                                    'name' => array(),
+                                    'id' => array(),
+                                    'data-network-auth-id' => array(),
+                                    'hidden' => array()
                                 ),
                                 'option' => array(
                                     'value' => array(),

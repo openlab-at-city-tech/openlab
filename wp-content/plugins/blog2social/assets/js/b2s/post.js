@@ -10,46 +10,6 @@ function updateToggleCommentValue($toggle) {
     });
 }
 
-function initAssSidebar() {
-    if (jQuery('#b2s-ship-ass-connected').val() == 1) {
-        jQuery('.b2s-ass-sidebar-account').show();
-        updateAssSidebarWords(jQuery('#b2s-ship-ass-words-open').val(), jQuery('#b2s-ship-ass-words-total').val());
-    }
-}
-
-function updateAssSidebarWords(wordsOpen, wordsTotal) {
-    if (typeof wordsOpen !== 'undefined') {
-        jQuery('#sidebar_ship_ass_words_open').text(wordsOpen);
-        jQuery('#b2s-ship-ass-words-open').val(wordsOpen);
-    }
-    if (typeof wordsTotal !== 'undefined') {
-        jQuery('#sidebar_ship_ass_words_total').text(wordsTotal);
-        jQuery('#b2s-ship-ass-words-total').val(wordsTotal);
-    }
-}
-
-jQuery(document).on('click', '#b2s-sidebar-ship-ass-logout-btn', function () {
-    jQuery.ajax({
-        url: ajaxurl,
-        type: "POST",
-        cache: false,
-        async: true,
-        data: {
-            'action': 'b2s_ass_logout',
-            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
-        },
-        success: function (data) {
-            var response = JSON.parse(data);
-            if (response.error == 'nonce') {
-                jQuery('.b2s-nonce-check-fail').show();
-            } else if (response.result == true) {
-                window.location.reload();
-            }
-        }
-    });
-});
-
-
 function applyShareAsStoryState($checkbox, isChecked) {
     if (!$checkbox || $checkbox.length === 0) {
         return;
@@ -295,9 +255,6 @@ jQuery(document).on('click', '.b2s-sched-calendar-btn', function () {
 });
 
 //Overlay second modal
-jQuery('#b2s-network-select-image').on('hidden.bs.modal', function () {
-    jQuery('body').addClass('modal-open');
-});
 //Overlay second modal
 jQuery('#b2s-post-ship-item-post-format-modal').on('hidden.bs.modal', function () {
     jQuery('body').addClass('modal-open');
@@ -869,7 +826,11 @@ jQuery(document).on('click', '.b2s-approve-delete-confirm-btn', function () {
 
 //Modal Edit Post close
 jQuery(document).on('click', '.b2s-modal-close-edit-post', function (e) {
-    jQuery(jQuery(this).attr('data-modal-name')).remove();
+    var $modal = jQuery(jQuery(this).attr('data-modal-name'));
+    $modal.modal('hide');
+    $modal.remove();
+    jQuery('body').removeClass('modal-open');
+    jQuery('body').removeAttr('style');
     return false;
 });
 
@@ -1141,6 +1102,20 @@ function showEditSchedPost(b2s_id, post_id, network_auth_id, network_type, netwo
             jQuery('.b2s-post-item-details-preview-url-reload[data-network-id="' + network_id + '"]').hide();
         }
 
+        var modalOriginalArea = jQuery('.b2s-post-original-area[data-network-auth-id="' + network_auth_id + '"]');
+        var modalPostFormat = jQuery('.b2s-post-item-details-post-format[data-network-auth-id="' + network_auth_id + '"]').val();
+        if (modalPostFormat == "1") {
+            modalOriginalArea.children(':not(div.input-group)').attr("style", "display: none !important;");
+        } else if (network_id != 6) {
+            modalOriginalArea.children(':not(div.input-group)').show();
+        }
+
+        if (((modalPostFormat == 1 && ((network_id == 1 && (network_type == 1 || network_type == 2)) || network_id == 2 || network_id == 45 || (network_id == 3 && (network_type == 0 || network_type == 1)))) || network_id == 12) && jQuery('.b2s-post-item-details-release-input-date-select[data-network-auth-id="' + network_auth_id + '"]').val() != 1) {
+            jQuery('.b2s-multi-image-area[data-network-auth-id="' + network_auth_id + '"][data-network-count="-1"]').show();
+        } else {
+            jQuery('.b2s-multi-image-area[data-network-auth-id="' + network_auth_id + '"][data-network-count="-1"]').hide();
+        }
+
         //Content Curation
         if (jQuery('.b2s-post-ship-item-post-format[data-network-auth-id="' + network_auth_id + '"]').attr('data-post-wp-type') == 'ex') {
             jQuery('.b2s-post-item-details-preview-title[data-network-auth-id="' + network_auth_id + '"]').prop("readonly", true);
@@ -1227,7 +1202,9 @@ function showEditSchedPost(b2s_id, post_id, network_auth_id, network_type, netwo
 }
 
 jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
-    jQuery('.b2s-network-select-image-content').html("");
+    var $opener = jQuery(this);
+    var $imageModal = jQuery();
+    var imageModalNonceError = false;
     jQuery.ajax({
         url: ajaxurl,
         type: "POST",
@@ -1235,30 +1212,30 @@ jQuery(document).on('click', '.b2s-select-image-modal-open', function () {
         async: false,
         data: {
             'action': 'b2s_get_image_modal',
-            'id': jQuery(this).data('post-id'),
-            'image_url': jQuery(this).data('image-url'),
+            'id': $opener.data('post-id'),
+            'image_url': $opener.data('image-url'),
             'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
         },
         success: function (data) {
             if (data.error == 'nonce') {
                 jQuery('.b2s-nonce-check-fail').show();
+                imageModalNonceError = true;
             } else {
-                jQuery(".b2s-network-select-image-content").html(data);
+                var authId = $opener.attr('data-network-auth-id');
+                $imageModal = window.B2SImageSelectModal.openModal(data, {
+                    authId: authId,
+                    networkId: $opener.attr('data-network-id'),
+                    networkCount: $opener.attr('data-network-count'),
+                    metaType: $opener.attr('data-meta-type') || '',
+                    postFormat: jQuery('.b2s-post-item-details-post-format[data-network-auth-id="' + authId + '"]').val(),
+                    mode: 'single'
+                });
             }
         }
     });
-    var authId = jQuery(this).data('network-auth-id');
-    jQuery('.b2s-image-change-this-network').attr('data-network-auth-id', authId);
-    jQuery('.b2s-upload-image').attr('data-network-auth-id', authId);
-    var content = "<img class='b2s-post-item-network-image-selected-account' height='22px' src='" + jQuery('.b2s-post-item-network-image[data-network-auth-id="' + authId + '"]').attr('src') + "' /> " + jQuery('.b2s-post-item-details-network-display-name[data-network-auth-id="' + authId + '"]').html();
-    jQuery('.b2s-selected-network-for-image-info').html(content);
-    jQuery('#b2sInsertImageType').val("0");
-    jQuery('.networkImage').each(function () {
-        var width = this.naturalWidth;
-        var height = this.naturalHeight;
-        jQuery(this).parents('.b2s-image-item').find('.b2s-image-item-caption-resolution').html(width + 'x' + height);
-    });
-    jQuery('#b2s-network-select-image').modal('show');
+    if ($imageModal.length === 0 && !imageModalNonceError) {
+        jQuery('.b2s-server-connection-fail').show();
+    }
     return false;
 });
 
@@ -1297,10 +1274,9 @@ jQuery(document).on("click", ".release_locks", function () {
         url: ajaxurl,
         type: "POST",
         cache: false,
-        async: false,
         data: {
             'action': 'b2s_get_calendar_release_locks',
-            'post_id': jQuery('#post_id').val(),
+            'post_id': jQuery(this).data('post-id'),
             'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
         },
         success: function (data) {
@@ -1657,7 +1633,9 @@ jQuery(document).on('click', '.b2s-get-settings-sched-time-user', function () {
 });
 
 jQuery(document).on('click', '.b2s-add-multi-image', function () {
-    jQuery('.b2s-network-select-image-content').html("");
+    var $opener = jQuery(this);
+    var $imageModal = jQuery();
+    var imageModalNonceError = false;
     jQuery.ajax({
         url: ajaxurl,
         type: "POST",
@@ -1666,29 +1644,28 @@ jQuery(document).on('click', '.b2s-add-multi-image', function () {
         data: {
             'action': 'b2s_get_image_modal',
             'id': jQuery('#post_id').val(),
-            'image_url': jQuery(this).data('image-url'),
+            'image_url': $opener.data('image-url'),
             'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
         },
         success: function (data) {
             if (data.error == 'nonce') {
                 jQuery('.b2s-nonce-check-fail').show();
+                imageModalNonceError = true;
             } else {
-                jQuery(".b2s-network-select-image-content").html(data);
+                var authId = $opener.attr('data-network-auth-id');
+                $imageModal = window.B2SImageSelectModal.openModal(data, {
+                    authId: authId,
+                    networkId: $opener.attr('data-network-id'),
+                    networkCount: $opener.attr('data-network-count'),
+                    imageCount: $opener.attr('data-image-count'),
+                    mode: 'gallery'
+                });
             }
         }
     });
-    var authId = jQuery(this).data('network-auth-id');
-    jQuery('.b2s-image-change-this-network').attr('data-network-auth-id', authId);
-    jQuery('.b2s-upload-image').attr('data-network-auth-id', authId);
-    var content = "<img class='b2s-post-item-network-image-selected-account' height='22px' src='" + jQuery('.b2s-post-item-network-image[data-network-auth-id="' + authId + '"]').attr('src') + "' /> " + jQuery('.b2s-post-item-details-network-display-name[data-network-auth-id="' + authId + '"]').html();
-    jQuery('.b2s-selected-network-for-image-info').html(content);
-    jQuery('#b2sInsertImageType').val("0");
-    jQuery('.networkImage').each(function () {
-        var width = this.naturalWidth;
-        var height = this.naturalHeight;
-        jQuery(this).parents('.b2s-image-item').find('.b2s-image-item-caption-resolution').html(width + 'x' + height);
-    });
-    jQuery('#b2s-network-select-image').modal('show');
+    if ($imageModal.length === 0 && !imageModalNonceError) {
+        jQuery('.b2s-server-connection-fail').show();
+    }
 });
 
 jQuery(document).on('click', '.ad-tag-btn', function (e) {
@@ -1697,10 +1674,6 @@ jQuery(document).on('click', '.ad-tag-btn', function (e) {
     if (networkAuthId) {
         addTag(networkAuthId);
     }
-});
-
-jQuery(window).on("load", function () {
-    initAssSidebar();
 });
 
 jQuery(document).on('click', '.remove-tag-btn', function (e) {
@@ -1891,4 +1864,3 @@ jQuery(document).on('click', '.b2s-post-notice-delete-all-confirm-btn', function
         }
     });
 });
-

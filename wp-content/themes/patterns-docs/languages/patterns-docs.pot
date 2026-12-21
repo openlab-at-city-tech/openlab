@@ -2,20 +2,20 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Patterns Docs 2.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/patterns-docs\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-24T17:16:30+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-14T13:42:52+00:00\n"
+"Project-Id-Version: Patterns Docs 2.0.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/patterns-docs\n"
 "X-Domain: patterns-docs\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:2
 #: admin/templates/notice-getting-started.php:21
 #: admin/templates/page-theme-info.php:99
 #: admin/templates/page-theme-info.php:104
@@ -23,22 +23,22 @@ msgid "Patterns Docs"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:3
 msgid "https://patternswp.com/full-site-editing-fse-themes/patterns-docs/"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:6
 msgid "Patterns Docs is a clean and professional WordPress theme designed for documentation websites, knowledge bases, wikis, and help centers. Built with WordPress Full Site Editing (FSE), this theme allows effortless customization of headers, footers, templates, and global styles directly within the WordPress Site Editor. The theme includes pre-designed patterns and layouts crafted for organizing guides, FAQs, and support articles. Its responsive design ensures that your documentation remains well-structured, user-friendly, and accessible across all devices."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:4
 msgid "patternswp"
 msgstr ""
 
 #. Author URI of the theme
-#: style.css
+#: style.css:5
 msgid "https://patternswp.com/"
 msgstr ""
 
@@ -442,12 +442,12 @@ msgstr ""
 msgid "To use global styles, go to Appearance > Editor > Styles, then click on the Edit icon in the top right side of Styles. From there, you can customize the colors, typography, and layout for your entire site."
 msgstr ""
 
-#: patterns/archives.php
+#: patterns/archives.php:3
 msgctxt "Pattern title"
 msgid "Archives"
 msgstr ""
 
-#: patterns/archives.php
+#: patterns/archives.php:6
 msgctxt "Pattern description"
 msgid "Display a date-based archive of posts, commonly placed in sidebars, footers, or site maps."
 msgstr ""
@@ -456,12 +456,12 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
-#: patterns/calendar.php
+#: patterns/calendar.php:3
 msgctxt "Pattern title"
 msgid "Calendar"
 msgstr ""
 
-#: patterns/calendar.php
+#: patterns/calendar.php:6
 msgctxt "Pattern description"
 msgid "Display a calendar showing your site’s posts, commonly placed in sidebars, footers, or site maps."
 msgstr ""
@@ -470,12 +470,12 @@ msgstr ""
 msgid "Calendar"
 msgstr ""
 
-#: patterns/card-1.php
+#: patterns/card-1.php:3
 msgctxt "Pattern title"
 msgid "Card 1"
 msgstr ""
 
-#: patterns/card-1.php
+#: patterns/card-1.php:6
 msgctxt "Pattern description"
 msgid "A layout featuring an icon, title, and content, commonly used in repeated columns or as a standalone section."
 msgstr ""
@@ -492,12 +492,12 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: patterns/card-2.php
+#: patterns/card-2.php:3
 msgctxt "Pattern title"
 msgid "Card 2"
 msgstr ""
 
-#: patterns/card-2.php
+#: patterns/card-2.php:6
 msgctxt "Pattern description"
 msgid "A layout featuring an circular design text, title, and content, commonly used in repeated columns or as a standalone section."
 msgstr ""
@@ -516,12 +516,12 @@ msgstr ""
 msgid "View All"
 msgstr ""
 
-#: patterns/comments.php
+#: patterns/comments.php:3
 msgctxt "Pattern title"
 msgid "Comments"
 msgstr ""
 
-#: patterns/comments.php
+#: patterns/comments.php:6
 msgctxt "Pattern description"
 msgid "Display post comments."
 msgstr ""
@@ -530,12 +530,12 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: patterns/contact-form.php
+#: patterns/contact-form.php:3
 msgctxt "Pattern title"
 msgid "Contact Form"
 msgstr ""
 
-#: patterns/contact-form.php
+#: patterns/contact-form.php:6
 msgctxt "Pattern description"
 msgid "A layout with a contact information on the left and a contact form on the right."
 msgstr ""
@@ -583,22 +583,22 @@ msgstr ""
 msgid "Add Contact form shortcode"
 msgstr ""
 
-#: patterns/contact.php
+#: patterns/contact.php:3
 msgctxt "Pattern title"
 msgid "Page contact"
 msgstr ""
 
-#: patterns/contact.php
+#: patterns/contact.php:7
 msgctxt "Pattern description"
 msgid "A layout that displays contact page."
 msgstr ""
 
-#: patterns/copyright.php
+#: patterns/copyright.php:3
 msgctxt "Pattern title"
 msgid "Copyright"
 msgstr ""
 
-#: patterns/copyright.php
+#: patterns/copyright.php:7
 msgctxt "Pattern description"
 msgid "Dynamic copyright text"
 msgstr ""
@@ -611,23 +611,23 @@ msgstr ""
 msgid "Dynamic copyright text"
 msgstr ""
 
-#: patterns/docs-archive-left-sidebar.php
+#: patterns/docs-archive-left-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Docs Archive with Left Sidebar"
 msgstr ""
 
-#: patterns/docs-archive-left-sidebar.php
-#: patterns/list-archive-left-sidebar.php
+#: patterns/docs-archive-left-sidebar.php:6
+#: patterns/list-archive-left-sidebar.php:6
 msgctxt "Pattern description"
 msgid "Layout template for displaying a archives with a left sidebar."
 msgstr ""
 
-#: patterns/docs-sidebar.php
+#: patterns/docs-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Docs Sidebar"
 msgstr ""
 
-#: patterns/docs-sidebar.php
+#: patterns/docs-sidebar.php:7
 msgctxt "Pattern description"
 msgid "Display a collection of blocks for docs sidebar template part."
 msgstr ""
@@ -641,12 +641,12 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: patterns/faq.php
+#: patterns/faq.php:3
 msgctxt "Pattern title"
 msgid "Frequently Asked Questions (FAQ)"
 msgstr ""
 
-#: patterns/faq.php
+#: patterns/faq.php:6
 msgctxt "Pattern description"
 msgid "A layout with a title and subtitle on the header and FAQ as a content ."
 msgstr ""
@@ -680,25 +680,25 @@ msgstr ""
 msgid "How long is support valid for?"
 msgstr ""
 
-#: patterns/featured-section-1.php
+#: patterns/featured-section-1.php:3
 msgctxt "Pattern title"
 msgid "Featured Section 1"
 msgstr ""
 
-#: patterns/featured-section-1.php
+#: patterns/featured-section-1.php:6
 msgctxt "Pattern description"
 msgid "A layout with a title, content and button in the left column, and a Card 1 pattern in the right column."
 msgstr ""
 
-#: patterns/featured-section-2.php
+#: patterns/featured-section-2.php:3
 msgctxt "Pattern title"
 msgid "Featured Section 2"
 msgstr ""
 
-#: patterns/featured-section-2.php
-#: patterns/featured-section-3.php
-#: patterns/featured-section-4.php
-#: patterns/featured-section-5.php
+#: patterns/featured-section-2.php:6
+#: patterns/featured-section-3.php:6
+#: patterns/featured-section-4.php:6
+#: patterns/featured-section-5.php:6
 msgctxt "Pattern description"
 msgid "A layout with an image in the left column and a title, content, and Card 2 pattern in the right column."
 msgstr ""
@@ -711,7 +711,7 @@ msgstr ""
 msgid "Documentations"
 msgstr ""
 
-#: patterns/featured-section-3.php
+#: patterns/featured-section-3.php:3
 msgctxt "Pattern title"
 msgid "Featured Section 3"
 msgstr ""
@@ -721,7 +721,7 @@ msgstr ""
 msgid "Installation"
 msgstr ""
 
-#: patterns/featured-section-4.php
+#: patterns/featured-section-4.php:3
 msgctxt "Pattern title"
 msgid "Featured Section 4"
 msgstr ""
@@ -752,7 +752,7 @@ msgstr ""
 msgid "How can I deploy Documentation Landing?"
 msgstr ""
 
-#: patterns/featured-section-5.php
+#: patterns/featured-section-5.php:3
 msgctxt "Pattern title"
 msgid "Featured Section 5"
 msgstr ""
@@ -770,12 +770,12 @@ msgstr ""
 msgid "Chat with Us"
 msgstr ""
 
-#: patterns/footer.php
+#: patterns/footer.php:3
 msgctxt "Pattern title"
 msgid "Footer"
 msgstr ""
 
-#: patterns/footer.php
+#: patterns/footer.php:7
 msgctxt "Pattern description"
 msgid "A pattern for displaying the site footer."
 msgstr ""
@@ -801,27 +801,27 @@ msgstr ""
 msgid "000 - 9874 563 210"
 msgstr ""
 
-#: patterns/header-absolute.php
+#: patterns/header-absolute.php:3
 msgctxt "Pattern title"
 msgid "Header Absolute"
 msgstr ""
 
-#: patterns/header-absolute.php
+#: patterns/header-absolute.php:7
 msgctxt "Pattern description"
 msgid "A pattern for displaying the site header with an absolute positioning."
 msgstr ""
 
-#: patterns/header-default.php
+#: patterns/header-default.php:3
 msgctxt "Pattern title"
 msgid "Header Default"
 msgstr ""
 
-#: patterns/header-default.php
+#: patterns/header-default.php:7
 msgctxt "Pattern description"
 msgid "A pattern for displaying the site header."
 msgstr ""
 
-#: patterns/hidden-404.php
+#: patterns/hidden-404.php:3
 msgctxt "Pattern title"
 msgid "404"
 msgstr ""
@@ -846,7 +846,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: patterns/hidden-no-search-results.php
+#: patterns/hidden-no-search-results.php:3
 msgctxt "Pattern title"
 msgid "No Search Result"
 msgstr ""
@@ -865,7 +865,7 @@ msgctxt "placeholder for search field"
 msgid "Search..."
 msgstr ""
 
-#: patterns/hidden-primary-header.php
+#: patterns/hidden-primary-header.php:3
 msgctxt "Pattern title"
 msgid "Primary Header"
 msgstr ""
@@ -874,7 +874,7 @@ msgstr ""
 msgid "Get Started"
 msgstr ""
 
-#: patterns/hidden-query-no-results.php
+#: patterns/hidden-query-no-results.php:3
 msgctxt "Pattern title"
 msgid "Query No Result"
 msgstr ""
@@ -891,38 +891,38 @@ msgstr ""
 msgid "Back to Home"
 msgstr ""
 
-#: patterns/hidden-single-docs-content.php
+#: patterns/hidden-single-docs-content.php:3
 msgctxt "Pattern title"
 msgid "Single Docs"
 msgstr ""
 
-#: patterns/hidden-single-docs-content.php
-#: patterns/hidden-single-post-content.php
+#: patterns/hidden-single-docs-content.php:7
+#: patterns/hidden-single-post-content.php:7
 msgctxt "Pattern description"
 msgid "A layout that displays single post content with post navigation and comments."
 msgstr ""
 
-#: patterns/hidden-single-post-content.php
+#: patterns/hidden-single-post-content.php:3
 msgctxt "Pattern title"
 msgid "Single Post"
 msgstr ""
 
-#: patterns/landing.php
+#: patterns/landing.php:3
 msgctxt "Pattern title"
 msgid "Landing"
 msgstr ""
 
-#: patterns/landing.php
+#: patterns/landing.php:7
 msgctxt "Pattern description"
 msgid "A layout template for displaying the main landing front page."
 msgstr ""
 
-#: patterns/latest-comments.php
+#: patterns/latest-comments.php:3
 msgctxt "Pattern title"
 msgid "Latest Comments"
 msgstr ""
 
-#: patterns/latest-comments.php
+#: patterns/latest-comments.php:6
 msgctxt "Pattern description"
 msgid "Display latest comments, commonly placed in sidebars or footers."
 msgstr ""
@@ -931,12 +931,12 @@ msgstr ""
 msgid "Recent comments"
 msgstr ""
 
-#: patterns/latest-posts.php
+#: patterns/latest-posts.php:3
 msgctxt "Pattern title"
 msgid "Latest Posts"
 msgstr ""
 
-#: patterns/latest-posts.php
+#: patterns/latest-posts.php:6
 msgctxt "Pattern description"
 msgid "Display latest posts, commonly placed in sidebars or footers."
 msgstr ""
@@ -945,57 +945,57 @@ msgstr ""
 msgid "Recent Posts"
 msgstr ""
 
-#: patterns/list-archive-both-sidebar.php
+#: patterns/list-archive-both-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Archive with Both Sidebars"
 msgstr ""
 
-#: patterns/list-archive-both-sidebar.php
+#: patterns/list-archive-both-sidebar.php:6
 msgctxt "Pattern description"
 msgid "Layout template for displaying archives with both left and right sidebars."
 msgstr ""
 
-#: patterns/list-archive-full-width.php
+#: patterns/list-archive-full-width.php:3
 msgctxt "Pattern title"
 msgid "Archive Full Width"
 msgstr ""
 
-#: patterns/list-archive-full-width.php
+#: patterns/list-archive-full-width.php:6
 msgctxt "Pattern description"
 msgid "Full-width layout template for displaying archives without sidebars."
 msgstr ""
 
-#: patterns/list-archive-header.php
+#: patterns/list-archive-header.php:3
 msgctxt "Pattern title"
 msgid "Archive Page Header"
 msgstr ""
 
-#: patterns/list-archive-header.php
+#: patterns/list-archive-header.php:7
 msgctxt "Pattern description"
 msgid "Layout template for displaying the header of an archive page."
 msgstr ""
 
-#: patterns/list-archive-left-sidebar.php
+#: patterns/list-archive-left-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Archive with Left Sidebar"
 msgstr ""
 
-#: patterns/list-archive-right-sidebar.php
+#: patterns/list-archive-right-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Archive with Right Sidebar"
 msgstr ""
 
-#: patterns/list-archive-right-sidebar.php
+#: patterns/list-archive-right-sidebar.php:6
 msgctxt "Pattern description"
 msgid "Layout template for displaying archives with a right sidebar."
 msgstr ""
 
-#: patterns/navigation-menu.php
+#: patterns/navigation-menu.php:3
 msgctxt "Pattern title"
 msgid "Navigation Menu"
 msgstr ""
 
-#: patterns/navigation-menu.php
+#: patterns/navigation-menu.php:5
 msgctxt "Pattern description"
 msgid "A pattern for displaying the site menu."
 msgstr ""
@@ -1013,12 +1013,12 @@ msgstr ""
 msgid "Services"
 msgstr ""
 
-#: patterns/pagination.php
+#: patterns/pagination.php:3
 msgctxt "Pattern title"
 msgid "Pagination"
 msgstr ""
 
-#: patterns/pagination.php
+#: patterns/pagination.php:6
 msgctxt "Pattern description"
 msgid "Display pagination controls, commonly used within a query block."
 msgstr ""
@@ -1033,12 +1033,12 @@ msgctxt "label"
 msgid "Next"
 msgstr ""
 
-#: patterns/post-meta.php
+#: patterns/post-meta.php:3
 msgctxt "Pattern title"
 msgid "Post Meta"
 msgstr ""
 
-#: patterns/post-meta.php
+#: patterns/post-meta.php:7
 msgctxt "Pattern description"
 msgid "Display post meta information, commonly used within a query block."
 msgstr ""
@@ -1051,74 +1051,74 @@ msgstr ""
 msgid "by :"
 msgstr ""
 
-#: patterns/post-navigation-docs.php
+#: patterns/post-navigation-docs.php:3
 msgctxt "Pattern title"
 msgid "Post Navigation Docs"
 msgstr ""
 
-#: patterns/post-navigation-docs.php
-#: patterns/post-navigation.php
+#: patterns/post-navigation-docs.php:7
+#: patterns/post-navigation.php:7
 msgctxt "Pattern description"
 msgid "Display post navigation controls, commonly used within a query block in single post templates."
 msgstr ""
 
-#: patterns/post-navigation.php
+#: patterns/post-navigation.php:3
 msgctxt "Pattern title"
 msgid "Post Navigation"
 msgstr ""
 
-#: patterns/primary-sidebar.php
+#: patterns/primary-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Primary Sidebar"
 msgstr ""
 
-#: patterns/primary-sidebar.php
+#: patterns/primary-sidebar.php:7
 msgctxt "Pattern description"
 msgid "Display a collection of blocks for primary sidebar template part."
 msgstr ""
 
-#: patterns/query-docs.php
+#: patterns/query-docs.php:3
 msgctxt "Pattern title"
 msgid "Query Docs"
 msgstr ""
 
-#: patterns/query-docs.php
-#: patterns/query-list.php
+#: patterns/query-docs.php:7
+#: patterns/query-list.php:7
 msgctxt "Pattern description"
 msgid "Display a query block in a list layout."
 msgstr ""
 
-#: patterns/query-grid.php
+#: patterns/query-grid.php:3
 msgctxt "Pattern title"
 msgid "Query Grid"
 msgstr ""
 
-#: patterns/query-grid.php
+#: patterns/query-grid.php:7
 msgctxt "Pattern description"
 msgid "Display a query block in a grid layout."
 msgstr ""
 
-#: patterns/query-list-min.php
+#: patterns/query-list-min.php:3
 msgctxt "Pattern title"
 msgid "Query List Minimal"
 msgstr ""
 
-#: patterns/query-list-min.php
+#: patterns/query-list-min.php:7
 msgctxt "Pattern description"
 msgid "Displays a query block in a list layout with minimal content."
 msgstr ""
 
-#: patterns/query-list.php
+#: patterns/query-list.php:3
 msgctxt "Pattern title"
 msgid "Query List"
 msgstr ""
 
-#: patterns/scroll-to-top-button.php
+#: patterns/scroll-to-top-button.php:3
 msgctxt "Pattern title"
 msgid "Scroll To Top Button"
 msgstr ""
 
-#: patterns/scroll-to-top-button.php
+#: patterns/scroll-to-top-button.php:7
 msgctxt "Pattern description"
 msgid "Display a button to scroll to the top of the page."
 msgstr ""
@@ -1127,32 +1127,32 @@ msgstr ""
 msgid "Scroll To Top"
 msgstr ""
 
-#: patterns/search-form.php
+#: patterns/search-form.php:3
 msgctxt "Pattern title"
 msgid "Search Form"
 msgstr ""
 
-#: patterns/search-form.php
+#: patterns/search-form.php:6
 msgctxt "Pattern description"
 msgid "Display a search block, commonly used in headers, sidebars, and footers."
 msgstr ""
 
-#: patterns/secondary-sidebar.php
+#: patterns/secondary-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Secondary Sidebar"
 msgstr ""
 
-#: patterns/secondary-sidebar.php
+#: patterns/secondary-sidebar.php:7
 msgctxt "Pattern description"
 msgid "Display a collection of blocks for secondary sidebar template part."
 msgstr ""
 
-#: patterns/section-title-1.php
+#: patterns/section-title-1.php:3
 msgctxt "Pattern title"
 msgid "Section Title 1"
 msgstr ""
 
-#: patterns/section-title-1.php
+#: patterns/section-title-1.php:6
 msgctxt "Pattern description"
 msgid "A layout featuring a title, content, and button group in centered alignment, commonly used for section titles in feature areas."
 msgstr ""
@@ -1165,12 +1165,12 @@ msgstr ""
 msgid "Patterns Docs is a fully featured knowledge base theme for WordPress."
 msgstr ""
 
-#: patterns/section-title-2.php
+#: patterns/section-title-2.php:3
 msgctxt "Pattern title"
 msgid "Section Title 2"
 msgstr ""
 
-#: patterns/section-title-2.php
+#: patterns/section-title-2.php:6
 msgctxt "Pattern description"
 msgid "A layout featuring a title, content, and button group in left alignment, commonly used for section titles in feature areas."
 msgstr ""
@@ -1179,130 +1179,130 @@ msgstr ""
 msgid "Check out our guide categories"
 msgstr ""
 
-#: patterns/single-docs-both-sidebar.php
+#: patterns/single-docs-both-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Single Docs Both Sidebar"
 msgstr ""
 
-#: patterns/single-docs-both-sidebar.php
-#: patterns/single-post-both-sidebar.php
+#: patterns/single-docs-both-sidebar.php:6
+#: patterns/single-post-both-sidebar.php:6
 msgctxt "Pattern description"
 msgid "A layout template for displaying a post with both left and right sidebars."
 msgstr ""
 
-#: patterns/single-docs-left-sidebar.php
+#: patterns/single-docs-left-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Single Docs Left Sidebar"
 msgstr ""
 
-#: patterns/single-docs-left-sidebar.php
-#: patterns/single-post-left-sidebar.php
+#: patterns/single-docs-left-sidebar.php:6
+#: patterns/single-post-left-sidebar.php:6
 msgctxt "Pattern description"
 msgid "A layout template for displaying a post with a left sidebar."
 msgstr ""
 
-#: patterns/single-docs-right-sidebar.php
+#: patterns/single-docs-right-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Single Docs Right Sidebar"
 msgstr ""
 
-#: patterns/single-docs-right-sidebar.php
-#: patterns/single-post-right-sidebar.php
+#: patterns/single-docs-right-sidebar.php:6
+#: patterns/single-post-right-sidebar.php:6
 msgctxt "Pattern description"
 msgid "A layout template for displaying a post with a right sidebar."
 msgstr ""
 
-#: patterns/single-header.php
+#: patterns/single-header.php:3
 msgctxt "Pattern title"
 msgid "Page Header With Post Title"
 msgstr ""
 
-#: patterns/single-header.php
+#: patterns/single-header.php:6
 msgctxt "Pattern description"
 msgid "Page header that displays the post, page or post type title."
 msgstr ""
 
-#: patterns/single-page-both-sidebar.php
+#: patterns/single-page-both-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Page Both Sidebar"
 msgstr ""
 
-#: patterns/single-page-both-sidebar.php
+#: patterns/single-page-both-sidebar.php:6
 msgctxt "Pattern description"
 msgid "A layout template for displaying a page with both left and right sidebars."
 msgstr ""
 
-#: patterns/single-page-full-width.php
+#: patterns/single-page-full-width.php:3
 msgctxt "Pattern title"
 msgid "Page Full Width"
 msgstr ""
 
-#: patterns/single-page-full-width.php
+#: patterns/single-page-full-width.php:6
 msgctxt "Pattern description"
 msgid "A full-width layout template for displaying a page without sidebars."
 msgstr ""
 
-#: patterns/single-page-left-sidebar.php
+#: patterns/single-page-left-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Page Left Sidebar"
 msgstr ""
 
-#: patterns/single-page-left-sidebar.php
+#: patterns/single-page-left-sidebar.php:6
 msgctxt "Pattern description"
 msgid "A layout template for displaying a page with a left sidebar."
 msgstr ""
 
-#: patterns/single-page-right-sidebar.php
+#: patterns/single-page-right-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Page Right Sidebar"
 msgstr ""
 
-#: patterns/single-page-right-sidebar.php
+#: patterns/single-page-right-sidebar.php:6
 msgctxt "Pattern description"
 msgid "A layout template for displaying a page with a right sidebar."
 msgstr ""
 
-#: patterns/single-post-both-sidebar.php
+#: patterns/single-post-both-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Single Post Both Sidebar"
 msgstr ""
 
-#: patterns/single-post-full-width.php
+#: patterns/single-post-full-width.php:3
 msgctxt "Pattern title"
 msgid "Single Full width"
 msgstr ""
 
-#: patterns/single-post-full-width.php
+#: patterns/single-post-full-width.php:6
 msgctxt "Pattern description"
 msgid "A full-width layout template for displaying a post without sidebars."
 msgstr ""
 
-#: patterns/single-post-left-sidebar.php
+#: patterns/single-post-left-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Single Left Sidebar"
 msgstr ""
 
-#: patterns/single-post-right-sidebar.php
+#: patterns/single-post-right-sidebar.php:3
 msgctxt "Pattern title"
 msgid "Single Right Sidebar"
 msgstr ""
 
-#: patterns/site-identity.php
+#: patterns/site-identity.php:3
 msgctxt "Pattern title"
 msgid "Site Identity"
 msgstr ""
 
-#: patterns/site-identity.php
+#: patterns/site-identity.php:6
 msgctxt "Pattern description"
 msgid "Display site logo, title and tagline."
 msgstr ""
 
-#: patterns/sitemap.php
+#: patterns/sitemap.php:3
 msgctxt "Pattern title"
 msgid "Page Sitemap"
 msgstr ""
 
-#: patterns/sitemap.php
+#: patterns/sitemap.php:6
 msgctxt "Pattern description"
 msgid "A layout that displays site maps."
 msgstr ""

@@ -8,27 +8,27 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp$15(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp$15(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp$15(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -307,13 +307,15 @@ react_dom = __toESM(react_dom, 1);
 		});
 		const isControlled = prop !== void 0;
 		const value = isControlled ? prop : uncontrolledProp;
-		if (true) {
-			const isControlledRef = react$1.useRef(prop !== void 0);
-			react$1.useEffect(() => {
-				const wasControlled = isControlledRef.current;
-				if (wasControlled !== isControlled) console.warn(`${caller} is changing from ${wasControlled ? "controlled" : "uncontrolled"} to ${isControlled ? "controlled" : "uncontrolled"}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`);
-				isControlledRef.current = isControlled;
-			}, [isControlled, caller]);
+		{
+			{
+				const isControlledRef = react$1.useRef(prop !== void 0);
+				react$1.useEffect(() => {
+					const wasControlled = isControlledRef.current;
+					if (wasControlled !== isControlled) console.warn(`${caller} is changing from ${wasControlled ? "controlled" : "uncontrolled"} to ${isControlled ? "controlled" : "uncontrolled"}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`);
+					isControlledRef.current = isControlled;
+				}, [isControlled, caller]);
+			}
 		}
 		return [value, react$1.useCallback((nextValue) => {
 			if (isControlled) {
@@ -357,13 +359,15 @@ react_dom = __toESM(react_dom, 1);
 		const { prop: controlledState, defaultProp, onChange: onChangeProp, caller } = userArgs;
 		const isControlled = controlledState !== void 0;
 		const onChange = useEffectEvent(onChangeProp);
-		if (true) {
-			const isControlledRef = react$1.useRef(controlledState !== void 0);
-			react$1.useEffect(() => {
-				const wasControlled = isControlledRef.current;
-				if (wasControlled !== isControlled) console.warn(`${caller} is changing from ${wasControlled ? "controlled" : "uncontrolled"} to ${isControlled ? "controlled" : "uncontrolled"}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`);
-				isControlledRef.current = isControlled;
-			}, [isControlled, caller]);
+		{
+			{
+				const isControlledRef = react$1.useRef(controlledState !== void 0);
+				react$1.useEffect(() => {
+					const wasControlled = isControlledRef.current;
+					if (wasControlled !== isControlled) console.warn(`${caller} is changing from ${wasControlled ? "controlled" : "uncontrolled"} to ${isControlled ? "controlled" : "uncontrolled"}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`);
+					isControlledRef.current = isControlled;
+				}, [isControlled, caller]);
+			}
 		}
 		const args = [{
 			...initialArg,
@@ -1629,8 +1633,7 @@ react_dom = __toESM(react_dom, 1);
 	var styleSingleton = function() {
 		var useStyle = styleHookSingleton();
 		var Sheet = function(_a) {
-			var styles = _a.styles, dynamic = _a.dynamic;
-			useStyle(styles, dynamic);
+			useStyle(_a.styles, _a.dynamic);
 			return null;
 		};
 		return Sheet;

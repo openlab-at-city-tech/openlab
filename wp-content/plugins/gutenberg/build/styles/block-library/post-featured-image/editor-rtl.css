@@ -70,7 +70,7 @@
   border-radius: 50%;
   position: relative;
   background: var(--wp-admin-theme-color);
-  border-color: var(--wp-admin-theme-color);
+  border-color: #fff;
   border-style: solid;
   color: #fff;
 }

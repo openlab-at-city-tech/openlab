@@ -27,6 +27,11 @@ class ImportPostType {
         $this->post_types = $post_types;
     }
 
+    /** The importer for a plugin, keyed like the media importers (premio, wf), or null if there is none. */
+    public function importer( $plugin_key ) {
+        return isset( $this->plugins[ $plugin_key ] ) ? $this->plugins[ $plugin_key ]['class'] : null;
+    }
+
     public function get() {
         $need_import = array();
 

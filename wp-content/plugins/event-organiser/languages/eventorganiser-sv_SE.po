@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-10 20:08+0000\n"
+"POT-Creation-Date: 2026-12-18 22:23+0000\n"
 "PO-Revision-Date: 2017-07-05T19:32:07+00:00\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -109,11 +109,11 @@ msgstr "Evenemangplats"
 msgid "All Venues"
 msgstr "Alla lokaler"
 
-#: classes/class-eo-calendar-widget.php:298
+#: classes/class-eo-calendar-widget.php:301
 msgid "Previous month"
 msgstr "Föregående månad"
 
-#: classes/class-eo-calendar-widget.php:301
+#: classes/class-eo-calendar-widget.php:304
 msgid "Next month"
 msgstr "Nästa månad"
 
@@ -123,7 +123,7 @@ msgstr "Visar en lista med evenemang"
 
 #: classes/class-eo-event-list-widget.php:14
 #: classes/class-eo-event-list-widget.php:28 event-organiser-venues.php:468
-#: event-organiser.php:149 includes/event-organiser-cpt.php:226
+#: event-organiser.php:134 includes/event-organiser-cpt.php:226
 #: includes/event-organiser-cpt.php:238
 #: includes/event-organiser-install.php:106 templates/archive-event.php:40
 msgid "Events"
@@ -291,29 +291,9 @@ msgstr "Lokaler"
 msgid "Select Venue"
 msgstr "Välj plats/lokal"
 
-#: classes/class-eventorganiser-shortcodes.php:472
+#: classes/class-eventorganiser-shortcodes.php:474
 msgid "There is no excerpt because this is a protected post."
 msgstr "Det finns inget utdrag eftersom detta är ett skyddat inlägg."
-
-#: event-organiser-add-ons.php:18 event-organiser-add-ons.php:91
-msgid "Event Organiser Extensions"
-msgstr "Event Organisers Tillägg"
-
-#: event-organiser-add-ons.php:19
-msgid "Extensions"
-msgstr "Tillägg"
-
-#: event-organiser-add-ons.php:95
-msgid ""
-"Event Organiser offers a range of extension which add additional features to "
-"the plug-in."
-msgstr ""
-"Event Organiser erbjuder ett flertal tillägg som erbjuder funktionalitet "
-"till plug-in."
-
-#: event-organiser-add-ons.php:127 event-organiser-go-pro.php:89
-msgid "Find out more &hellip;"
-msgstr "Mer information &hellip;"
 
 #: event-organiser-calendar.php:21 event-organiser-calendar.php:22
 msgid "Calendar View"
@@ -395,7 +375,7 @@ msgstr "När"
 msgid "Event Title"
 msgstr "Evenemangstitel"
 
-#: event-organiser-calendar.php:286 includes/event-organiser-ajax.php:406
+#: event-organiser-calendar.php:286 includes/event-organiser-ajax.php:409
 msgid "Where"
 msgstr "Var"
 
@@ -692,74 +672,6 @@ msgstr ""
 msgid "Event dates were not saved."
 msgstr "Evenemangsdatum sparades inte."
 
-#: event-organiser-go-pro.php:23
-msgid "Get Event Organiser Pro Add-On"
-msgstr "Skaffa Event Organiser Pro Add-On"
-
-#: event-organiser-go-pro.php:24
-msgid "Go Pro"
-msgstr "Välj Pro"
-
-#: event-organiser-go-pro.php:51
-msgid "Get Event Organiser Pro"
-msgstr "Skaffa Event Organiser Pro"
-
-#: event-organiser-go-pro.php:54
-msgid ""
-"Event Organiser Pro is a premium add-on bringing advanced booking management "
-"to Event Organiser."
-msgstr ""
-"Event Organiser Pro är ett premiumtillägg som ger avancerad "
-"bokningshantering till Event Organiser."
-
-#: event-organiser-go-pro.php:55
-msgid "But that's not all &hellip;"
-msgstr "Men det är inte alla &hellip;"
-
-#: event-organiser-go-pro.php:70
-msgid "Flexible Booking Options"
-msgstr "Flexsibla bokningsval"
-
-#: event-organiser-go-pro.php:71
-msgid ""
-"Sell tickets for specific dates or sell tickets for all dates of an event - "
-"such as booking places on a course. You can offer multiple tickets, and "
-"customise the booking form to suit your needs."
-msgstr ""
-"Sälj biljetter för ett specifikt datum eller sälj biljetter för alla datum "
-"för ett evenemang - som att boka platser till en kurs. Du kan erbjuda flera "
-"biljetter, och anpassa bokningsformuläret för att passa dina behov."
-
-#: event-organiser-go-pro.php:75
-msgid "Additional shortcodes & improved UI"
-msgstr "Ytterligare kortkoder & förbättrat användargränssnitt"
-
-#: event-organiser-go-pro.php:76
-msgid ""
-"Give your users the ability to search and filter through your events with "
-"the event search shortcode. Event Organiser Pro also adds a text editor "
-"button to make inserting and configuring your shortcodes that bit easier. "
-msgstr ""
-"Ge dina användare möjlighet att söka och filtrera genom dina händelser med "
-"snabbkoder. Event Organiser Pro lägger också till en textredigerarknapp för "
-"att förenkla skapandet och konfigurationen av dina snabbkoder."
-
-#: event-organiser-go-pro.php:80
-msgid "Venue custom fields & thumbnails"
-msgstr "Plats för"
-
-#: event-organiser-go-pro.php:81
-msgid ""
-"Add information on your venue pages with venue custom fields, or give your "
-"venues more attentioned with their own 'featured image'"
-msgstr ""
-"Lägg till information på dina sidor med platser med egna användarfält, eller "
-"ge dina platser mer uppmärksamhet med sin egna \"utvalda bild\""
-
-#: event-organiser-go-pro.php:95
-msgid "Go to Event Organiser settings"
-msgstr "Gå till Event Organisers inställningar"
-
 #: event-organiser-manage.php:19 includes/event-organiser-cpt.php:227
 msgid "Event"
 msgstr "Evenemang"
@@ -842,43 +754,43 @@ msgstr "Inställningar för Event Organiser"
 msgid "Event Organiser"
 msgstr "Event Organiser"
 
-#: event-organiser-settings.php:48 event-organiser.php:122
-#: includes/event-organiser-install.php:123
+#: event-organiser-settings.php:48 includes/event-organiser-install.php:123
+#: includes/event-organiser-install.php:460
 msgid "Edit Events"
 msgstr "Redigera evenemang"
 
-#: event-organiser-settings.php:49 event-organiser.php:123
-#: includes/event-organiser-install.php:124
+#: event-organiser-settings.php:49 includes/event-organiser-install.php:124
+#: includes/event-organiser-install.php:461
 msgid "Publish Events"
 msgstr "Publicera evenemang"
 
-#: event-organiser-settings.php:50 event-organiser.php:124
-#: includes/event-organiser-install.php:125
+#: event-organiser-settings.php:50 includes/event-organiser-install.php:125
+#: includes/event-organiser-install.php:462
 msgid "Delete Events"
 msgstr "Ta bort evenemang"
 
-#: event-organiser-settings.php:51 event-organiser.php:125
-#: includes/event-organiser-install.php:126
+#: event-organiser-settings.php:51 includes/event-organiser-install.php:126
+#: includes/event-organiser-install.php:463
 msgid "Edit Others' Events"
 msgstr "Redigera andras evenemang"
 
-#: event-organiser-settings.php:52 event-organiser.php:126
-#: includes/event-organiser-install.php:127
+#: event-organiser-settings.php:52 includes/event-organiser-install.php:127
+#: includes/event-organiser-install.php:464
 msgid "Delete Other's Events"
 msgstr "Ta bort andras evenemang"
 
-#: event-organiser-settings.php:53 event-organiser.php:127
-#: includes/event-organiser-install.php:128
+#: event-organiser-settings.php:53 includes/event-organiser-install.php:128
+#: includes/event-organiser-install.php:465
 msgid "Read Private Events"
 msgstr "Läsa privata evenemang"
 
-#: event-organiser-settings.php:54 event-organiser.php:128
-#: includes/event-organiser-install.php:129
+#: event-organiser-settings.php:54 includes/event-organiser-install.php:129
+#: includes/event-organiser-install.php:466
 msgid "Manage Venues"
 msgstr "Administrera lokaler"
 
-#: event-organiser-settings.php:55 event-organiser.php:129
-#: includes/event-organiser-install.php:130
+#: event-organiser-settings.php:55 includes/event-organiser-install.php:130
+#: includes/event-organiser-install.php:467
 msgid "Manage Event Categories & Tags"
 msgstr "Administrera evenemangkategorier och etiketter"
 
@@ -1024,7 +936,7 @@ msgstr ""
 msgid "Google Maps"
 msgstr "Google Maps"
 
-#: event-organiser-settings.php:252 event-organiser-settings.php:719
+#: event-organiser-settings.php:252 event-organiser-settings.php:706
 msgid "None"
 msgstr "Ingen"
 
@@ -1125,16 +1037,16 @@ msgstr "Inaktivera mallhantering"
 msgid "Event Organiser's page templates will not be used."
 msgstr "Event Organisers sidmallar kommer inte att användas."
 
-#: event-organiser-settings.php:601
+#: event-organiser-settings.php:590
 msgid "Event Settings"
 msgstr "Evenemangsinställningar"
 
-#: event-organiser-settings.php:602
+#: event-organiser-settings.php:591
 #, php-format
 msgid "Event Settings: %s"
 msgstr "Evenemangsinställningar: %s"
 
-#: event-organiser-settings.php:679
+#: event-organiser-settings.php:666
 msgid ""
 "For each of the pages, the corresponding template is used. To use your own "
 "template simply give it the same name and store in your theme folder. By "
@@ -1148,23 +1060,23 @@ msgstr ""
 "standardmall. Du kan inaktivera det nedan. WordPress kommer sedan bestämma "
 "vilken mall från din temamapp den kommer att använda."
 
-#: event-organiser-settings.php:686
+#: event-organiser-settings.php:673
 msgid "Events archives:"
 msgstr "Evenemangsarkiv"
 
-#: event-organiser-settings.php:687
+#: event-organiser-settings.php:674
 msgid "Event page:"
 msgstr "Evenemangssida"
 
-#: event-organiser-settings.php:688
+#: event-organiser-settings.php:675
 msgid "Venue page:"
 msgstr "Lokalsida"
 
-#: event-organiser-settings.php:689
+#: event-organiser-settings.php:676
 msgid "Events Category page:"
 msgstr "Kategorisida för evenemang"
 
-#: event-organiser-settings.php:692
+#: event-organiser-settings.php:679
 #, php-format
 msgid ""
 "For more information see documentation <a href='%s'>on editing the "
@@ -1173,19 +1085,19 @@ msgstr ""
 "För mer information se dokumentationen <a href='%s'>on editing the "
 "templates</a>"
 
-#: event-organiser-settings.php:702
+#: event-organiser-settings.php:689
 msgid "Event management permissions"
 msgstr "Evenemangsadministrationsbehörigheter"
 
-#: event-organiser-settings.php:703
+#: event-organiser-settings.php:690
 msgid "Set permissions for events and venue management"
 msgstr "Ändra rättigheter för evenemang och lokalhantering"
 
-#: event-organiser-settings.php:708
+#: event-organiser-settings.php:695
 msgid "Role"
 msgstr "Roll"
 
-#: event-organiser-settings.php:748
+#: event-organiser-settings.php:735
 msgid ""
 "Choose a custom permalink structure for events, venues, event categories and "
 "event tags."
@@ -1193,7 +1105,7 @@ msgstr ""
 "Välj en specialanpassad permalänkstruktur för evenemang, lokaler, "
 "evenemangskategorier och evenemangstaggar."
 
-#: event-organiser-settings.php:749
+#: event-organiser-settings.php:736
 msgid ""
 "Please note to enable these structures you must first have pretty permalinks "
 "enabled on WordPress in Settings > Permalinks."
@@ -1201,7 +1113,7 @@ msgstr ""
 "Observera att för att aktivera dessa strukturer måste du först ha aktiverat "
 "'anpassade permalänkar' i WordPress under Inställningar > Permalänkar."
 
-#: event-organiser-settings.php:750
+#: event-organiser-settings.php:737
 msgid ""
 "You may also need to go to WordPress Settings > Permalinks and click 'Save "
 "Changes' before any changes will take effect."
@@ -1209,11 +1121,11 @@ msgstr ""
 "Du kan behöva gå till WordPress-inställningar > Permalänkar och klicka "
 "'Spara ändringar' innan ändringarna syns."
 
-#: event-organiser-settings.php:786
+#: event-organiser-settings.php:773
 msgid "Do not add to menu"
 msgstr "Lägg inte till i meny"
 
-#: event-organiser-settings.php:790
+#: event-organiser-settings.php:777
 msgid "Page list (fallback)"
 msgstr "Sidlista (reserv)"
 
@@ -1300,28 +1212,28 @@ msgstr "Widgets i detta område kommer att visas på alla inlägg och sidor."
 msgid "Dismiss this notice"
 msgstr "Avfärda denna notis"
 
-#: includes/class-eo-ical-parser.php:193
+#: includes/class-eo-ical-parser.php:213
 msgid "There was an error detecting iCal source."
 msgstr "Ett fel uppstod vid inläsning av iCal-källan"
 
-#: includes/class-eo-ical-parser.php:201
+#: includes/class-eo-ical-parser.php:221
 msgid "Unable to read iCal file"
 msgstr "ICal-filen kan ej läsas"
 
-#: includes/class-eo-ical-parser.php:208
+#: includes/class-eo-ical-parser.php:228
 msgid "Feed not found"
 msgstr "Flödet hittades inte"
 
-#: includes/class-eo-ical-parser.php:279
+#: includes/class-eo-ical-parser.php:299
 #, php-format
 msgid "There was an error fetching the feed. Response code: %s."
 msgstr "Det uppstod problem att läsa feeden.Returkod: %s."
 
-#: includes/class-eo-ical-parser.php:299
+#: includes/class-eo-ical-parser.php:319
 msgid "There was an error opening the ICAL file."
 msgstr "Ett fel uppstod när ICAL-filen öppnades"
 
-#: includes/class-eo-ical-parser.php:431
+#: includes/class-eo-ical-parser.php:451
 #, php-format
 msgid ""
 "Feed contains an indefinitely recurring event. This event will recurr until "
@@ -1330,22 +1242,22 @@ msgstr ""
 "Flödet innehåller ett återkommande evenemang utan sluttid. Evenemanget "
 "kommer återkomma till och med %s."
 
-#: includes/class-eo-ical-parser.php:560 includes/class-eo-ical-parser.php:585
+#: includes/class-eo-ical-parser.php:580 includes/class-eo-ical-parser.php:605
 #, php-format
 msgid "[Lines %1$d-%2$d]"
 msgstr "[Rad %1$d-%2$d]"
 
-#: includes/class-eo-ical-parser.php:567 includes/class-eo-ical-parser.php:592
+#: includes/class-eo-ical-parser.php:587 includes/class-eo-ical-parser.php:612
 #, php-format
 msgid "[Line %1$d]"
 msgstr "[Rad %1$d]"
 
-#: includes/class-eo-ical-parser.php:1066
+#: includes/class-eo-ical-parser.php:1086
 #, php-format
 msgid "Invalid date \"%s\". Date expected in YYYYMMDD format."
 msgstr "Ogiltigt datum \"%s\". Använd YYYYMMDD som format"
 
-#: includes/class-eo-ical-parser.php:1104
+#: includes/class-eo-ical-parser.php:1124
 #, fuzzy, php-format
 msgid ""
 "Invalid datetime \"%s\". Date expected in YYYYMMDDTHHiissZ or "
@@ -1455,72 +1367,77 @@ msgstr "1 kategori skapades"
 msgid "%d categories were created"
 msgstr "%d kategorier importerades"
 
-#: includes/event-organiser-ajax.php:345
+#: includes/event-organiser-ajax.php:308 includes/event-organiser-ajax.php:713
+#, fuzzy
+msgid "You do not have permission to access this."
+msgstr "Du har inte rätt att redigera denna lokal"
+
+#: includes/event-organiser-ajax.php:348
 msgid "Protected"
 msgstr "Skyddad"
 
-#: includes/event-organiser-ajax.php:347
+#: includes/event-organiser-ajax.php:350
 msgid "Private"
 msgstr "Privat"
 
-#: includes/event-organiser-ajax.php:349
+#: includes/event-organiser-ajax.php:352
 msgid "Draft"
 msgstr "Utkast"
 
-#: includes/event-organiser-ajax.php:389
+#: includes/event-organiser-ajax.php:392
 msgid "Start"
 msgstr "Start"
 
-#: includes/event-organiser-ajax.php:390
+#: includes/event-organiser-ajax.php:393
 msgid "End"
 msgstr "Slut"
 
-#: includes/event-organiser-ajax.php:393
+#: includes/event-organiser-ajax.php:396
 msgid "Organiser:"
 msgstr "Organisatör:"
 
-#: includes/event-organiser-ajax.php:432
+#: includes/event-organiser-ajax.php:435
 msgid "This event recurs"
 msgstr "Detta evenemang är återkommande"
 
-#: includes/event-organiser-ajax.php:443 includes/event-organiser-cpt.php:230
+#: includes/event-organiser-ajax.php:446 includes/event-organiser-cpt.php:230
 msgid "Edit Event"
 msgstr "Redigera evenemang"
 
-#: includes/event-organiser-ajax.php:444
+#: includes/event-organiser-ajax.php:447
 #, php-format
 msgid "Edit Event: %s"
 msgstr "Ändra evenemang: %s"
 
-#: includes/event-organiser-ajax.php:466
+#: includes/event-organiser-ajax.php:469
 msgid "Delete this occurrence"
 msgstr "Ta bort detta tillfälle"
 
-#: includes/event-organiser-ajax.php:472
+#: includes/event-organiser-ajax.php:475
 msgid "Delete this event"
 msgstr "Ta bort det här evenemanget"
 
-#: includes/event-organiser-ajax.php:490
+#: includes/event-organiser-ajax.php:493
 msgid "Break this series"
 msgstr "Avbryt denna serie"
 
-#: includes/event-organiser-ajax.php:787
+#: includes/event-organiser-ajax.php:774
 msgid "Event not found"
 msgstr "Evenemanget hittas inte"
 
-#: includes/event-organiser-ajax.php:795
+#: includes/event-organiser-ajax.php:782
 msgid "Events are not editable via the admin calendar"
 msgstr "Evenemang är inte ändringsbara via adminkalendern"
 
-#: includes/event-organiser-ajax.php:801
+#: includes/event-organiser-ajax.php:788
 msgid "Are you sure you want to do this?"
 msgstr "Är du säker på att du vill göra detta?"
 
-#: includes/event-organiser-ajax.php:808
+#: includes/event-organiser-ajax.php:795
 msgid "You do not have permission to edit this event"
 msgstr "Du har inte behörighet att ändra detta evenemang"
 
-#: includes/event-organiser-ajax.php:824
+#: includes/event-organiser-ajax.php:811
 #, php-format
 msgid "Event not created: %s"
 msgstr "Evenemanget skapades inte: %s"
@@ -2044,15 +1961,11 @@ msgstr "Se <a %s> dokumentationen</a>"
 msgid "Debugging Event Organiser"
 msgstr "Debugga Event Organiser"
 
-#: includes/event-organiser-cpt.php:607
-msgid "Go Pro!"
-msgstr "Välj Pro!"
-
-#: includes/event-organiser-cpt.php:717 includes/event-organiser-cpt.php:740
+#: includes/event-organiser-cpt.php:716 includes/event-organiser-cpt.php:739
 msgid "Color"
 msgstr "Färg"
 
-#: includes/event-organiser-cpt.php:723
+#: includes/event-organiser-cpt.php:722
 msgid "Assign the category a colour."
 msgstr "Ge kategorin en färg"
 
@@ -2374,3 +2287,80 @@ msgstr "Det här evenemanget var publicerat av <a href=\"%3$s\">%2$s</a>."
 #, php-format
 msgid "Events at: %s"
 msgstr "Evenemang på: %s"
+
+#~ msgid "Event Organiser Extensions"
+#~ msgstr "Event Organisers Tillägg"
+
+#~ msgid "Extensions"
+#~ msgstr "Tillägg"
+
+#~ msgid ""
+#~ "Event Organiser offers a range of extension which add additional features "
+#~ "to the plug-in."
+#~ msgstr ""
+#~ "Event Organiser erbjuder ett flertal tillägg som erbjuder funktionalitet "
+#~ "till plug-in."
+
+#~ msgid "Find out more &hellip;"
+#~ msgstr "Mer information &hellip;"
+
+#~ msgid "Get Event Organiser Pro Add-On"
+#~ msgstr "Skaffa Event Organiser Pro Add-On"
+
+#~ msgid "Go Pro"
+#~ msgstr "Välj Pro"
+
+#~ msgid "Get Event Organiser Pro"
+#~ msgstr "Skaffa Event Organiser Pro"
+
+#~ msgid ""
+#~ "Event Organiser Pro is a premium add-on bringing advanced booking "
+#~ "management to Event Organiser."
+#~ msgstr ""
+#~ "Event Organiser Pro är ett premiumtillägg som ger avancerad "
+#~ "bokningshantering till Event Organiser."
+
+#~ msgid "But that's not all &hellip;"
+#~ msgstr "Men det är inte alla &hellip;"
+
+#~ msgid "Flexible Booking Options"
+#~ msgstr "Flexsibla bokningsval"
+
+#~ msgid ""
+#~ "Sell tickets for specific dates or sell tickets for all dates of an event "
+#~ "- such as booking places on a course. You can offer multiple tickets, and "
+#~ "customise the booking form to suit your needs."
+#~ msgstr ""
+#~ "Sälj biljetter för ett specifikt datum eller sälj biljetter för alla "
+#~ "datum för ett evenemang - som att boka platser till en kurs. Du kan "
+#~ "erbjuda flera biljetter, och anpassa bokningsformuläret för att passa "
+#~ "dina behov."
+
+#~ msgid "Additional shortcodes & improved UI"
+#~ msgstr "Ytterligare kortkoder & förbättrat användargränssnitt"
+
+#~ msgid ""
+#~ "Give your users the ability to search and filter through your events with "
+#~ "the event search shortcode. Event Organiser Pro also adds a text editor "
+#~ "button to make inserting and configuring your shortcodes that bit easier. "
+#~ msgstr ""
+#~ "Ge dina användare möjlighet att söka och filtrera genom dina händelser "
+#~ "med snabbkoder. Event Organiser Pro lägger också till en "
+#~ "textredigerarknapp för att förenkla skapandet och konfigurationen av dina "
+#~ "snabbkoder."
+
+#~ msgid "Venue custom fields & thumbnails"
+#~ msgstr "Plats för"
+
+#~ msgid ""
+#~ "Add information on your venue pages with venue custom fields, or give "
+#~ "your venues more attentioned with their own 'featured image'"
+#~ msgstr ""
+#~ "Lägg till information på dina sidor med platser med egna användarfält, "
+#~ "eller ge dina platser mer uppmärksamhet med sin egna \"utvalda bild\""
+
+#~ msgid "Go to Event Organiser settings"
+#~ msgstr "Gå till Event Organisers inställningar"
+
+#~ msgid "Go Pro!"
+#~ msgstr "Välj Pro!"

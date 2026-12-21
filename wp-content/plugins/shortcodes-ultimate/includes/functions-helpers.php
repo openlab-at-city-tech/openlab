@@ -450,7 +450,15 @@ function su_is_live_preview_request() {
 }
 
 function su_is_unsafe_features_enabled() {
-	return 'on' === get_option( 'su_option_unsafe_features' );
+	if ( 'on' !== get_option( 'su_option_unsafe_features' ) ) {
+		return false;
+	}
+
+	// Check the content author, not the visitor previewing the post.
+	$post = get_post();
+
+	return $post instanceof WP_Post
+		&& user_can( $post->post_author, 'unfiltered_html' );
 }
 
 /**
@@ -536,6 +544,13 @@ function su_current_user_can_read_post( $post_id ) {
 	}
 
 	if ( 'publish' !== get_post_status( $post_id ) && ! current_user_can( 'read_post', $post_id ) ) {
+		return false;
+	}
+
+	// Non-viewable post types can store sensitive records with publish status.
+	$post_type = get_post_type_object( get_post_type( $post_id ) );
+
+	if ( ! $post_type || ( ! is_post_type_viewable( $post_type ) && ! current_user_can( 'edit_post', $post_id ) ) ) {
 		return false;
 	}
 

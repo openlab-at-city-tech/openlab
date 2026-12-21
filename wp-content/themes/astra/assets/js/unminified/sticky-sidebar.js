@@ -4,7 +4,7 @@
  * Feature: Sticky Sidebar
  * Description: Calculates offset for sticky sidebar positioning.
  * @package Astra
- * @since x.x.x
+ * @since 4.4.0
  */
 (function () {
     'use strict';

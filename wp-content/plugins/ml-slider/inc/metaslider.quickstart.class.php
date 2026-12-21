@@ -248,7 +248,7 @@ class MetaSliderQuickstart
             ),
             array(
                 'slug' => 'livid-slideshow',
-                'label' => 'Livid',
+                'label' => __( 'Livid.com Video', 'ml-slider' ),
                 'is_dummy' => false, // Is Free
                 'price' => 'free',
                 'theme' => 'bubble',
@@ -257,6 +257,18 @@ class MetaSliderQuickstart
                 'animation' => array( 'slide' ),
                 'integration' => false,
                 'demo' => 'https://demo.metaslider.com/livid-slideshow/'
+            ),
+            array(
+                'slug' => 'publishpress-cart-products',
+                'label' => __( 'PublishPress Cart Products', 'ml-slider' ),
+                'is_dummy' => false, // Is Free
+                'price' => 'free',
+                'theme' => 'nexus',
+                'type' => array( 'ppcart' ),
+                'features' => array( 'boxed', 'carousel' ),
+                'animation' => array( 'slide' ),
+                'integration' => array( 'ppcart' ),
+                'demo' => 'https://demo.metaslider.com/publishpress-cart-products/'
             ),
             array(
                 'slug' => 'cars-display',
@@ -760,6 +772,7 @@ class MetaSliderQuickstart
      *
      * @since 3.107.0
      * @since 3.113.0 Added the Livid slide type.
+     * @since 3.115.0 Added the PublishPress Cart slide type.
      *
      * @param string $type Slide type. e.g. 'external', 'image', etc.
      *
@@ -791,7 +804,10 @@ class MetaSliderQuickstart
                 return 'TikTok';
                 break;
             case 'livid':
-                return 'Livid';
+                return __( 'Livid.com Video', 'ml-slider' );
+                break;
+            case 'ppcart':
+                return 'PublishPress Cart';
                 break;
             case 'custom_html':
                 return __( 'Custom HTML', 'ml-slider' );

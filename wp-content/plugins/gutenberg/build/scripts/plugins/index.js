@@ -11,12 +11,12 @@
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -290,7 +290,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	/**
 	* Plugin definitions keyed by plugin name.
 	*/
-	const plugins$1 = {};
+	const plugins = {};
 	/**
 	* Registers a plugin to the editor.
 	*
@@ -381,7 +381,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			console.error("Plugin name must include only lowercase alphanumeric characters or dashes, and start with a letter. Example: \"my-plugin\".");
 			return null;
 		}
-		if (plugins$1[name]) console.error(`Plugin "${name}" is already registered.`);
+		if (plugins[name]) console.error(`Plugin "${name}" is already registered.`);
 		settings = (0, _wordpress_hooks.applyFilters)("plugins.registerPlugin", settings, name);
 		const { render, scope } = settings;
 		if (!(0, import_react_is.isValidElementType)(render)) {
@@ -398,7 +398,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return null;
 			}
 		}
-		plugins$1[name] = {
+		plugins[name] = {
 			name,
 			icon: plugins_default,
 			...settings
@@ -431,12 +431,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*         successfully unregistered; otherwise `undefined`.
 	*/
 	function unregisterPlugin(name) {
-		if (!plugins$1[name]) {
+		if (!plugins[name]) {
 			console.error("Plugin \"" + name + "\" is not registered.");
 			return;
 		}
-		const oldPlugin = plugins$1[name];
-		delete plugins$1[name];
+		const oldPlugin = plugins[name];
+		delete plugins[name];
 		(0, _wordpress_hooks.doAction)("plugins.pluginUnregistered", oldPlugin, name);
 		return oldPlugin;
 	}
@@ -448,7 +448,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Plugin setting.
 	*/
 	function getPlugin(name) {
-		return plugins$1[name];
+		return plugins[name];
 	}
 	/**
 	* Returns all registered plugins without a scope or for a given scope.
@@ -459,7 +459,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return The list of plugins without a scope or for a given scope.
 	*/
 	function getPlugins(scope) {
-		return Object.values(plugins$1).filter((plugin) => plugin.scope === scope);
+		return Object.values(plugins).filter((plugin) => plugin.scope === scope);
 	}
 
 // packages/plugins/build-module/components/plugin-area/index.mjs
@@ -507,13 +507,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function PluginArea({ scope, onError }) {
 		const store = (0, _wordpress_element.useMemo)(() => {
 			let lastValue = [];
+			const namespace = scope ? `core/plugins/plugin-area/${scope}` : "core/plugins/plugin-area";
 			return {
 				subscribe(listener) {
-					(0, _wordpress_hooks.addAction)("plugins.pluginRegistered", "core/plugins/plugin-area/plugins-registered", listener);
-					(0, _wordpress_hooks.addAction)("plugins.pluginUnregistered", "core/plugins/plugin-area/plugins-unregistered", listener);
+					(0, _wordpress_hooks.addAction)("plugins.pluginRegistered", namespace, listener);
+					(0, _wordpress_hooks.addAction)("plugins.pluginUnregistered", namespace, listener);
 					return () => {
-						(0, _wordpress_hooks.removeAction)("plugins.pluginRegistered", "core/plugins/plugin-area/plugins-registered");
-						(0, _wordpress_hooks.removeAction)("plugins.pluginUnregistered", "core/plugins/plugin-area/plugins-unregistered");
+						(0, _wordpress_hooks.removeAction)("plugins.pluginRegistered", namespace);
+						(0, _wordpress_hooks.removeAction)("plugins.pluginUnregistered", namespace);
 					};
 				},
 				getValue() {

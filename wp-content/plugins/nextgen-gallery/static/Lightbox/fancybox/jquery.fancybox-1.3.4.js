@@ -245,6 +245,22 @@
 				type = $(obj).length > 0 ? 'inline' : 'ajax';
 			}
 
+			// SECURITY (#1312): a link the "apply to all images" context added (and any link
+			// reached from it through Next/Prev in its rel group) may only open an image. As
+			// ajax/inline/iframe content a same-origin URL that echoes visitor text (e.g.
+			// /wp-json/wp/v2/comments/<id>) was inserted as HTML and ran as script.
+			if (
+				type !== 'image' &&
+				typeof nextgen_lightbox_is_context_link === 'function' &&
+				nextgen_lightbox_is_context_link(selectedArray[selectedIndex])
+			) {
+				busy = false;
+				if (href && isSafeUrl(href, false)) {
+					window.location.assign(href);
+				}
+				return;
+			}
+
 			selectedOpts.type = type;
 			selectedOpts.href = href;
 			selectedOpts.title = title;

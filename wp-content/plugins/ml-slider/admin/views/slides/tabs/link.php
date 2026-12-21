@@ -29,7 +29,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                     (bool) $target,
                     array(
                         'autocomplete' => 'off',
-                        'tabindex' => '0' 
+                        'tabindex' => '0',
+                        'aria-label' => esc_attr__( 'Open link in a new window', 'ml-slider' )
                     ),
                     'mr-0 ml-2'
                 );

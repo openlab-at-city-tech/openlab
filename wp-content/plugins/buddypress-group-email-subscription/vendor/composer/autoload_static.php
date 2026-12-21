@@ -7,22 +7,22 @@ namespace Composer\Autoload;
 class ComposerStaticInit08311855d0eb13e59e7e8d5d2ecf2323
 {
     public static $prefixLengthsPsr4 = array (
-        'H' => 
+        'H' =>
         array (
             'HardG\\BuddyPress120URLPolyfills\\' => 32,
         ),
-        'C' => 
+        'C' =>
         array (
             'Composer\\Installers\\' => 20,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'HardG\\BuddyPress120URLPolyfills\\' => 
+        'HardG\\BuddyPress120URLPolyfills\\' =>
         array (
             0 => __DIR__ . '/..' . '/hard-g/buddypress-12.0-url-polyfills/src',
         ),
-        'Composer\\Installers\\' => 
+        'Composer\\Installers\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
         ),

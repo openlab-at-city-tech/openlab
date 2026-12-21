@@ -6,6 +6,7 @@
     id="metaslider-ui"
     class="metaslider metaslider-ui block min-w-0 p-0 bg-white relative"
     style="min-height:calc(100vh - 32px)">
+<h1 class="screen-reader-text"><?php esc_html_e('MetaSlider Settings', 'ml-slider'); ?></h1>
 <metaslider-toolbar inline-template>
 <div id="ms-toolbar"
     class="flex-col bg-white h-16 shadow-sm sticky z-999">
@@ -38,8 +39,9 @@
                         @click.prevent="loadPage('settings')"
                         @keydown.space.prevent="loadPage('settings')"
                         @keyup.enter.prevent="loadPage('settings')"
-                        class="mt-1 group flex items-center justify-between px-2 py-2 text-sm leading-5 font-medium text-gray-darker rounded-md hover:text-gray-darkest hover:bg-gray-light focus:outline-none transition ease-in-out duration-150"
-                        :class="{'text-gray-darker bg-gray-light': 'settings' === component}">
+                        class="mt-1 group flex items-center justify-between px-2 py-2 text-sm leading-5 font-medium text-gray-darker rounded-md hover:text-gray-darkest hover:bg-gray-light transition ease-in-out duration-150"
+                        :class="{'text-gray-darker bg-gray-light': 'settings' === component}"
+                        :aria-current="'settings' === component ? 'page' : null">
                         <span class="hidden md:flex"><?php esc_html_e('Settings', 'ml-slider'); ?></span>
                         <svg
                             class='opacity-0 md:mr-2 w-5 group-hover:text-gray-darkest group-focus:text-gray-darkest transition ease-in-out duration-150'
@@ -55,8 +57,9 @@
                         @click.prevent="loadPage('helpcenter')"
                         @keydown.space.prevent="loadPage('helpcenter')"
                         @keyup.enter.prevent="loadPage('helpcenter')"
-                        class="mt-1 group flex items-center justify-between px-2 py-2 text-sm leading-5 font-medium text-gray-darker rounded-md hover:text-gray-darkest hover:bg-gray-light focus:outline-none transition ease-in-out duration-150"
-                        :class="{'text-gray-darker bg-gray-light': 'helpcenter' === component}">
+                        class="mt-1 group flex items-center justify-between px-2 py-2 text-sm leading-5 font-medium text-gray-darker rounded-md hover:text-gray-darkest hover:bg-gray-light transition ease-in-out duration-150"
+                        :class="{'text-gray-darker bg-gray-light': 'helpcenter' === component}"
+                        :aria-current="'helpcenter' === component ? 'page' : null">
                         <span class="hidden md:flex"><?php esc_html_e('Help Center', 'ml-slider'); ?></span>
                         <svg
                             class='opacity-0 md:mr-2 w-5 group-hover:text-gray-darkest group-focus:text-gray-darkest transition ease-in-out duration-150'
@@ -73,7 +76,8 @@
                         @keydown.space.prevent="loadPage('import')"
                         @keyup.enter.prevent="loadPage('import')"
                         class="mt-1 group flex items-center justify-between px-2 py-2 text-sm leading-5 font-medium text-gray-darker rounded-md hover:text-gray-darkest hover:bg-gray-light transition ease-in-out duration-150"
-                        :class="{'text-gray-darker bg-gray-light': 'import' === component}">
+                        :class="{'text-gray-darker bg-gray-light': 'import' === component}"
+                        :aria-current="'import' === component ? 'page' : null">
                         <span class="hidden md:flex"><?php esc_html_e('Import', 'ml-slider'); ?></span>
                         <svg
                             class='opacity-0 md:mr-2 w-5 group-hover:text-gray-darkest group-focus:text-gray-darkest transition ease-in-out duration-150'
@@ -89,7 +93,8 @@
                         @keydown.space.prevent="loadPage('export')"
                         @keyup.enter.prevent="loadPage('export')"
                         class="mt-1 group flex items-center justify-between px-2 py-2 text-sm leading-5 font-medium text-gray-darker rounded-md hover:text-gray-darkest hover:bg-gray-light transition ease-in-out duration-150"
-                        :class="{'text-gray-darker bg-gray-light': 'export' === component}">
+                        :class="{'text-gray-darker bg-gray-light': 'export' === component}"
+                        :aria-current="'export' === component ? 'page' : null">
                         <span class="hidden md:flex"><?php esc_html_e('Export', 'ml-slider'); ?></span>
                         <svg
                             class='opacity-0 md:mr-2 w-5 group-hover:text-gray-darkest group-focus:text-gray-darkest transition ease-in-out duration-150'
@@ -104,7 +109,7 @@
         </div>
     </div>
     <div class="flex flex-col w-0 flex-1 overflow-hidden">
-        <main class="flex-1 relative z-0 overflow-y-auto py-6 focus:outline-none" tabindex="0">
+        <main class="flex-1 relative z-0 overflow-y-auto py-6" tabindex="0">
             <div class="max-w-7xl w-full px-4 md:px-6 md:px-8">
                 <transition name="settings-fade" mode="out-in">
                     <?php $slideshowCount = wp_count_posts('ml-slider'); ?>

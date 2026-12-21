@@ -1129,6 +1129,27 @@ function bbp_update_reply_forum_id( $reply_id = 0, $forum_id = 0 ) {
 }
 
 /**
+ * Refresh a draft or scheduled reply's forum when it changes status.
+ *
+ * @since 2.6.23 bbPress (r8649)
+ *
+ * @param string  $new_status New post status.
+ * @param string  $old_status Previous post status.
+ * @param WP_Post $post       Reply post object.
+ */
+function bbp_update_reply_forum_id_on_status_change( $new_status, $old_status, $post ) {
+	$unsynced_statuses = array( 'draft', 'future' );
+	if ( ! ( $post instanceof WP_Post ) || ( bbp_get_reply_post_type() !== $post->post_type ) || ! in_array( $old_status, $unsynced_statuses, true ) || in_array( $new_status, $unsynced_statuses, true ) ) {
+		return;
+	}
+
+	$topic = get_post( $post->post_parent );
+	if ( ! empty( $topic ) && ( bbp_get_topic_post_type() === $topic->post_type ) ) {
+		bbp_update_reply_forum_id( $post->ID, $topic->post_parent );
+	}
+}
+
+/**
  * Update the reply with its topic id it is in
  *
  * @since 2.0.0 bbPress (r2858)
@@ -1473,6 +1494,8 @@ function bbp_move_reply_handler( $action = '' ) {
 					// Shouldn't happen
 					if ( false === $destination_topic_id || is_wp_error( $destination_topic_id ) || empty( $destination_topic ) ) {
 						bbp_add_error( 'bbp_move_reply_destination_reply', __( '<strong>Error</strong>: There was a problem converting the reply into the topic. Please try again.', 'bbpress' ) );
+					} else {
+						bbp_update_topic_forum_id( $move_reply->ID, $source_topic->post_parent );
 					}
 
 				// User cannot publish posts
@@ -2316,20 +2339,7 @@ function bbp_reply_enforce_visibility() {
 	$topic_id = bbp_get_reply_topic_id( $reply_id );
 
 	if ( ( ! bbp_is_reply_public( $reply_id ) && ! current_user_can( 'read_reply', $reply_id ) ) || ( ! bbp_is_topic_public( $topic_id ) && ! current_user_can( 'read_topic', $topic_id ) ) ) {
-		$query = bbp_get_wp_query();
-
-		bbp_set_404( $query );
-
-		// Prevent later templates from using the denied object.
-		$query->is_feed           = false;
-		$query->is_embed          = false;
-		$query->posts             = array();
-		$query->post              = null;
-		$query->post_count        = 0;
-		$query->found_posts       = 0;
-		$query->max_num_pages     = 0;
-		$query->queried_object    = null;
-		$query->queried_object_id = 0;
+		bbp_set_404();
 	}
 }
 

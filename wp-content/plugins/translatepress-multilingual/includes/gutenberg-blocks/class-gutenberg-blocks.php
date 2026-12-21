@@ -43,8 +43,10 @@ class TRP_Gutenberg_Blocks {
         wp_enqueue_script( 'trp-block-language-restriction', TRP_PLUGIN_URL . 'includes/gutenberg-blocks/block-language-restriction/build/index.js', $arrDeps, TRP_PLUGIN_VERSION );
         wp_localize_script('trp-block-language-restriction', 'trpBlockEditorData',
             [
-              'all_languages' => $published_languages,
-              'plugin_url'    => TRP_PLUGIN_URL
+              'all_languages'         => $published_languages,
+              // Older blocks saved language names instead of codes
+              'language_name_to_code' => (object) trp_block_restriction_get_language_name_map(),
+              'plugin_url'            => TRP_PLUGIN_URL
             ]
         );
     }

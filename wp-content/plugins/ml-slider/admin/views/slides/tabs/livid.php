@@ -15,11 +15,11 @@ $lazy_load_checked = ! isset($slide_settings['lazyLoad']) || $slide_settings['la
         <div class="row mb-2">
             <div class="mb-2">
                 <label>
-                    <?php /* translators: Livid is a video hosting service - keep the name as-is. */ esc_html_e('Livid Video URL', 'ml-slider') ?>
+                    <?php /* translators: Livid.com is a video hosting service - keep the name as-is. */ esc_html_e('Livid.com Video URL', 'ml-slider') ?>
                     <span class="dashicons dashicons-info tipsy-tooltip-top" title="<?php esc_attr_e('Paste the link to a video hosted on livid.com. We will create the embed for you.', 'ml-slider') ?>" style="line-height: 19px;"></span>
                 </label>
             </div>
-            <input class="url livid_url" data-lpignore="true" data-slide-id="<?php echo esc_attr($slide_id); ?>" type="text" name="attachment[<?php echo esc_attr($slide_id); ?>][livid_url]" placeholder="https://livid.com/watch/IoMGtM7uIDai" value="<?php echo esc_url($livid_url); ?>" />
+            <input class="url livid_url" data-lpignore="true" aria-label="<?php /* translators: Livid is a video hosting service - keep the name as-is. */ esc_attr_e('Livid Video URL', 'ml-slider') ?>" data-slide-id="<?php echo esc_attr($slide_id); ?>" type="text" name="attachment[<?php echo esc_attr($slide_id); ?>][livid_url]" placeholder="https://livid.com/watch/IoMGtM7uIDai" value="<?php echo esc_url($livid_url); ?>" />
             <ul class="ms-split-li mt-2">
                 <li>
                     <label>
@@ -27,7 +27,8 @@ $lazy_load_checked = ! isset($slide_settings['lazyLoad']) || $slide_settings['la
                         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo $this->switch_button(
                             'attachment[' . esc_attr($slide_id) . '][settings][mute]',
-                            (bool) $mute_checked
+                            (bool) $mute_checked,
+                            array('aria-label' => esc_attr__('Mute video', 'ml-slider'))
                         );
                         ?>
                         <span><?php esc_html_e('Mute video', 'ml-slider') ?></span>
@@ -39,14 +40,15 @@ $lazy_load_checked = ! isset($slide_settings['lazyLoad']) || $slide_settings['la
                         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo $this->switch_button(
                             'attachment[' . esc_attr($slide_id) . '][settings][controls]',
-                            (bool) $controls_checked
+                            (bool) $controls_checked,
+                            array('aria-label' => esc_attr__('Show controls', 'ml-slider'))
                         );
                         ?>
                         <span>
                             <?php
                             esc_html_e('Show controls', 'ml-slider');
-                            /* translators: Livid is a video hosting service - keep the name as-is. */
-                            echo $this->info_tooltip(__('Hiding the controls only works if the video is on a Livid Pro or Premium account', 'ml-slider')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                            /* translators: Livid.com is a video hosting service - keep the name as-is. */
+                            echo $this->info_tooltip(__('Hiding the controls only works if the video is on a Livid.com Pro or Premium account', 'ml-slider')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                             ?>
                         </span>
                     </label>
@@ -57,7 +59,8 @@ $lazy_load_checked = ! isset($slide_settings['lazyLoad']) || $slide_settings['la
                         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo $this->switch_button(
                             'attachment[' . esc_attr($slide_id) . '][settings][autoPlay]',
-                            (bool) $autoplay_checked
+                            (bool) $autoplay_checked,
+                            array('aria-label' => esc_attr__('Auto play', 'ml-slider'))
                         );
                         ?>
                         <span>
@@ -75,7 +78,8 @@ $lazy_load_checked = ! isset($slide_settings['lazyLoad']) || $slide_settings['la
                         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo $this->switch_button(
                             'attachment[' . esc_attr($slide_id) . '][settings][lazyLoad]',
-                            (bool) $lazy_load_checked
+                            (bool) $lazy_load_checked,
+                            array('aria-label' => esc_attr__('Lazy load video', 'ml-slider'))
                         );
                         ?>
                         <span>
@@ -93,7 +97,8 @@ $lazy_load_checked = ! isset($slide_settings['lazyLoad']) || $slide_settings['la
                         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo $this->switch_button(
                             'attachment[' . esc_attr($slide_id) . '][settings][loop]',
-                            (bool) $loop_checked
+                            (bool) $loop_checked,
+                            array('aria-label' => esc_attr__('Loop video', 'ml-slider'))
                         );
                         ?>
                         <span><?php esc_html_e('Loop video', 'ml-slider') ?></span>

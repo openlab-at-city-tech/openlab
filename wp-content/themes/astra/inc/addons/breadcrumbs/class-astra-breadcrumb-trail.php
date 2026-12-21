@@ -53,6 +53,70 @@ function astra_get_breadcrumb( $echo = true ) {
 }
 
 /**
+ * Check if SureRank can supply the breadcrumb trail.
+ * Requires SureRank Pro with the Breadcrumbs module loaded and enabled.
+ *
+ * @since 4.14.4
+ * @return bool
+ */
+function astra_is_surerank_breadcrumbs_available() {
+	if ( ! function_exists( 'surerank_the_breadcrumbs' ) || ! function_exists( 'surerank_get_breadcrumbs' ) ) {
+		return false;
+	}
+
+	// SureRank Pro also force-enables its breadcrumbs when the theme declares support.
+	if ( current_theme_supports( 'surerank-breadcrumbs' ) ) {
+		return true;
+	}
+
+	$settings = get_option( 'surerank_settings', array() );
+
+	return is_array( $settings ) && ! empty( $settings['breadcrumbs_settings']['enable'] );
+}
+
+/**
+ * Get the breadcrumb separator selected in the Customizer as HTML-escaped text.
+ * The option stores a CSS escape (for example \00BB) for Astra's CSS-based trail;
+ * sources that print the separator as markup need the actual character.
+ *
+ * @since 4.14.4
+ * @param string $separator Separator passed in when used as a filter callback; ignored, as the Customizer choice wins.
+ * @return string Separator text, escaped for HTML output.
+ */
+function astra_get_breadcrumb_separator_text( $separator = '' ) {
+	unset( $separator );
+
+	$selector  = astra_get_option( 'breadcrumb-separator-selector' );
+	$separator = 'unicode' === $selector ? astra_get_option( 'breadcrumb-separator' ) : $selector;
+
+	return esc_html(
+		(string) preg_replace_callback(
+			'/\\\\([0-9a-fA-F]{1,6})\s?/',
+			'astra_breadcrumb_css_escape_to_char',
+			(string) $separator
+		)
+	);
+}
+
+/**
+ * Convert one CSS escape match to its character.
+ * Code points that are not valid characters (0, surrogates, above 10FFFF) are kept as typed.
+ *
+ * @since 4.14.4
+ * @param array $matches Regex matches, index 0 is the full escape and index 1 the hex code point.
+ * @return string Character.
+ */
+function astra_breadcrumb_css_escape_to_char( $matches ) {
+	$code_point = hexdec( $matches[1] );
+
+	if ( 0 === $code_point || $code_point > 0x10FFFF || ( $code_point >= 0xD800 && $code_point <= 0xDFFF ) ) {
+		return $matches[0];
+	}
+
+	return html_entity_decode( '&#x' . $matches[1] . ';', ENT_QUOTES, 'UTF-8' );
+}
+
+/**
  * Get selected breadcrumb.
  * Returns or echo the breadcrumb depending upon the argument.
  *
@@ -106,6 +170,19 @@ function astra_get_selected_breadcrumb( $echo = true ) {
 			return ob_get_clean();
 		}
 		seopress_display_breadcrumbs();
+	} elseif ( 'surerank' === $breadcrumb_source && astra_is_surerank_breadcrumbs_available() ) {
+		// SureRank Pro caches its settings on first use, so a separator argument can be ignored.
+		// Its separator filter runs on every render; scope it to this call only. Astra's separator replaces one set through
+		// SureRank's settings filters; a site's own surerank_breadcrumbs_separator filter at a later priority still wins.
+		add_filter( 'surerank_breadcrumbs_separator', 'astra_get_breadcrumb_separator_text', 5 );
+		$surerank_breadcrumbs = wp_kses_post( surerank_get_breadcrumbs() );
+		remove_filter( 'surerank_breadcrumbs_separator', 'astra_get_breadcrumb_separator_text', 5 );
+
+		// Both paths return the same filtered markup. SureRank's schema is JSON-LD in the head, not in this HTML.
+		if ( ! $echo ) {
+			return $surerank_breadcrumbs;
+		}
+		echo $surerank_breadcrumbs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses_post() above.
 	} else {
 		// Load default Astra breadcrumb if none selected.
 		return astra_get_breadcrumb_trail( $echo );

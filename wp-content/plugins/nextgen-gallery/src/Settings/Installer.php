@@ -3,6 +3,7 @@
 namespace Imagely\NGG\Settings;
 
 use Imagely\NGG\Migrations\ClearDanglingPrivatePageLinks;
+use Imagely\NGG\Migrations\RefreshPrivateGalleryRegistry;
 use Imagely\NGG\Migrations\ResetIgnoredWatermarkOffsets;
 use Imagely\NGG\Migrations\ShowPrivacyColumn;
 
@@ -258,8 +259,12 @@ class Installer {
 		// save Util\Installer::update() already performs once every handler has run.
 		ResetIgnoredWatermarkOffsets::apply( $this->blog_settings );
 
-		// Same rules: once per upgrade, under the lock, marker saved with the settings.
-		ClearDanglingPrivatePageLinks::apply( $this->blog_settings );
+		// Same rules: once per upgrade, under the lock, marker saved with the settings. The clear-up
+		// rebuilds the private gallery list when it runs; on every other upgrade it is rebuilt here,
+		// so a list a failed rebuild left out of date catches up (#1287).
+		if ( ! ClearDanglingPrivatePageLinks::apply( $this->blog_settings ) ) {
+			RefreshPrivateGalleryRegistry::apply();
+		}
 		ShowPrivacyColumn::apply( $this->blog_settings );
 	}
 

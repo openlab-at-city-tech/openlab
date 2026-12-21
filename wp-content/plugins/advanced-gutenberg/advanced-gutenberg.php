@@ -4,14 +4,14 @@
  * Plugin Name: PublishPress Blocks
  * Plugin URI: https://publishpress.com/blocks/
  * Description: PublishPress Blocks has everything you need to build professional websites with the Gutenberg editor.
- * Version: 3.7.8
+ * Version: 3.7.9
  * Author: PublishPress
  * Author URI: https://publishpress.com/
  * Text Domain: advanced-gutenberg
  * Domain Path: /languages
- * Blocks: advgb/accordions, advgb/adv-tabs, advgb/button, advgb/columns, advgb/contact-form, advgb/count-up, advgb/image, advgb/images-slider, advgb/infobox, advgb/icon, advgb/list, advgb/login-form, advgb/map, advgb/newsletter, advgb/recent-posts, advgb/search-bar, advgb/social-links, advgb/summary, advgb/table, advgb/tabs, advgb/testimonial, advgb/video, advgb/woo-products, advgb/countdown, advgb/feature, advgb/feature-list, advgb/pricing-table
+ * Blocks: advgb/accordions, advgb/adv-tabs, advgb/button, advgb/columns, advgb/contact-form, advgb/count-up, advgb/image, advgb/images-slider, advgb/infobox, advgb/icon, advgb/list, advgb/login-form, advgb/newsletter, advgb/recent-posts, advgb/search-bar, advgb/social-links, advgb/summary, advgb/table, advgb/tabs, advgb/testimonial, advgb/video, advgb/woo-products, advgb/countdown, advgb/feature, advgb/feature-list, advgb/pricing-table
  * Requires at least: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  * License: GPL2
  */
 
@@ -40,13 +40,17 @@
  */
 
 defined('ABSPATH') || die;
+
+const MINIMUM_PHP_VERSION = '8.2';
+
 global $wp_version;
-$min_php_version = '7.2.5';
 $min_wp_version  = '5.5';
 // If the PHP or WP version is not compatible, terminate the plugin execution.
-$invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
-$invalid_wp_version  = version_compare($wp_version, $min_wp_version, '<');
-if ($invalid_php_version || $invalid_wp_version) {
+if (version_compare(PHP_VERSION, MINIMUM_PHP_VERSION, '<')) {
+    return;
+}
+
+if (version_compare($wp_version, $min_wp_version, '<')) {
     return;
 }
 
@@ -74,7 +78,7 @@ if (class_exists('PublishPressInstanceProtection\\Config')) {
 if (! defined('ADVANCED_GUTENBERG_LOADED')) {
     define('ADVANCED_GUTENBERG_LOADED', true);
     if (! defined('ADVANCED_GUTENBERG_VERSION')) {
-        define('ADVANCED_GUTENBERG_VERSION', '3.7.8');
+        define('ADVANCED_GUTENBERG_VERSION', '3.7.9');
     }
 
     if (! defined('ADVANCED_GUTENBERG_PLUGIN')) {

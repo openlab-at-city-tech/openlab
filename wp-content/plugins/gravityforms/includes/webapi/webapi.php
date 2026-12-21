@@ -22,7 +22,7 @@ if ( ! defined( 'GFWEBAPI_API_BASE_URL' ) ) {
 }
 
 if ( class_exists( 'GFForms' ) ) {
-	GFForms::include_addon_framework();
+	GFForms::include_feed_addon_framework();
 
 	class GFWebAPI extends GFAddOn {
 		protected $_version = '1.0';
@@ -39,6 +39,7 @@ if ( class_exists( 'GFForms' ) ) {
 
 		private $_private_key;
 		private $_public_key;
+		private $authenticated_submission_request = false;
 
 		// Members plugin integration
 		protected $_capabilities = array( 'gravityforms_api', 'gravityforms_api_settings' );
@@ -397,7 +398,7 @@ if ( class_exists( 'GFForms' ) ) {
 						<div class="gform-settings-field gform-settings-field__select">
 							<label class="gform-settings-label"><?php esc_html_e( 'User', 'gravityforms' ); ?></label>
 							<div class="gform-webapi-user-select">
-								<!-- Default author dropdown is populated dynamically in js/src/admin/settings/gfwebapi.js -->
+								<!-- dropdown is populated dynamically in js/src/admin/settings/gfwebapi.js -->
 							</div>
 						</div>
 
@@ -589,6 +590,8 @@ if ( class_exists( 'GFForms' ) ) {
 			}
 
 
+			$settings = $this->get_plugin_settings();
+
 			return array(
 				array(
 					'description' => esc_html__( 'The Gravity Forms API allows developers to interact with this install via a JSON REST API.', 'gravityforms' ),
@@ -636,7 +639,7 @@ if ( class_exists( 'GFForms' ) ) {
 							'name'              => 'public_key',
 							'label'             => esc_html__( 'Public API Key', 'gravityforms' ),
 							'type'              => 'text',
-							'default_value'     => substr( wp_hash( site_url() ), 0, 10 ),
+							'default_value'     => isset( $settings['public_key'] ) ? '' : bin2hex( random_bytes( 32 ) ),
 							'class'             => 'medium',
 							'feedback_callback' => array( $this, 'is_valid_public_key' ),
 						),
@@ -644,7 +647,7 @@ if ( class_exists( 'GFForms' ) ) {
 							'name'              => 'private_key',
 							'label'             => esc_html__( 'Private API Key', 'gravityforms' ),
 							'type'              => 'text',
-							'default_value'     => substr( wp_hash( get_bloginfo( 'admin_email' ) ), 0, 15 ),
+							'default_value'     => isset( $settings['private_key'] ) ? '' : bin2hex( random_bytes( 32 ) ),
 							'class'             => 'medium',
 							'feedback_callback' => array( $this, 'is_valid_private_key' )
 						),
@@ -657,8 +660,7 @@ if ( class_exists( 'GFForms' ) ) {
 						array(
 							'name'    => 'impersonate_account',
 							'label'   => esc_html__( 'Impersonate account', 'gravityforms' ),
-							'type'    => 'select',
-							'choices' => self::get_users(),
+							'type'    => 'webapi_user_select',
 						),
 					)
 				),
@@ -755,6 +757,32 @@ if ( class_exists( 'GFForms' ) ) {
 		}
 
 		/**
+		 * Output the user select field for impersonating an account when using the API key.
+		 *
+		 * @since 2.10.4
+		 *
+		 * @return void
+		 */
+		public function settings_webapi_user_select() {
+			$current_id    = $this->get_setting( 'impersonate_account' );
+			$current_label = '';
+			if ( $current_id ) {
+				$user          = get_user_by( 'id', absint( $current_id ) );
+				$current_label = $user ? $user->user_login : '';
+			}
+			//dropdown is populated dynamically in js/src/admin/settings/gfwebapi.js
+			?>
+			<div id="gform-webapi-impersonate-account-select" class="gform-webapi-v1-user-select"></div>
+			<input type="hidden"
+				id="gform-webapi-impersonate-account-value"
+				name="_gform_setting_impersonate_account"
+				value="<?php echo esc_attr( $current_id ); ?>"
+				data-label="<?php echo esc_attr( $current_label ); ?>"
+			/>
+			<?php
+		}
+
+		/**
 		 * Removes the REST API from the logging page.
 		 *
 		 * @since 2.4.11
@@ -804,6 +832,7 @@ if ( class_exists( 'GFForms' ) ) {
 			if ( false == $route ) {
 				return;
 			}
+			$this->authenticated_submission_request = false;
 
 			send_origin_headers();
 
@@ -862,8 +891,12 @@ if ( class_exists( 'GFForms' ) ) {
 			 */
 			$authentication_required = apply_filters( 'gform_webapi_authentication_required_' . $endpoint, $authentication_required );
 
-			if ( $authentication_required ) {
-				$this->authenticate();
+			// Verify credentials supplied to the public submissions endpoint before treating it as an authenticated API request.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- authenticate() validates any provided credentials.
+			$submission_credentials_supplied = $endpoint === 'post_forms_submissions' && ( isset( $_GET['api_key'] ) || ( is_user_logged_in() && isset( $_REQUEST['_gf_json_nonce'] ) ) );
+			if ( $authentication_required || $submission_credentials_supplied ) {
+				$this->authenticate( $endpoint === 'post_forms_submissions' ? $id : 0 );
+				$this->authenticated_submission_request = $endpoint === 'post_forms_submissions';
 			} else {
 				$this->log_debug( __METHOD__ . '(): Authentication not required.' );
 			}
@@ -1081,6 +1114,20 @@ if ( class_exists( 'GFForms' ) ) {
 		}
 
 		/**
+		 * Stops the request with a 403 response if the status change is not allowed.
+		 *
+		 * @since 3.3.0
+		 *
+		 * @param int   $entry_id The entry ID.
+		 * @param mixed $status   The requested status.
+		 */
+		private function authorize_entry_status_change( $entry_id, $status ) {
+			if ( ! GFCommon::current_user_can_change_entry_status( $entry_id, $status ) ) {
+				$this->die_forbidden();
+			}
+		}
+
+		/**
 		 * Deletes a REST API key from an AJAX request.
 		 *
 		 * @since Unknown
@@ -1289,10 +1336,21 @@ if ( class_exists( 'GFForms' ) ) {
 				$this->die_not_found();
 			}
 
-			$response = false === empty( $feed_ids ) && false === is_array( $feed_ids ) && is_array( $output ) ? array_shift( $output ) : '';
+			$authorized = array();
+			foreach ( $output as $feed ) {
+				if ( GFFeedAddOn::current_user_can_manage_feeds( rgar( $feed, 'addon_slug' ) ) ) {
+					$authorized[] = $feed;
+				}
+			}
+
+			$single_feed = ! empty( $feed_ids ) && ! is_array( $feed_ids );
+			if ( $single_feed && empty( $authorized ) ) {
+				$this->die_forbidden();
+			}
+
+			$response = $single_feed ? array_shift( $authorized ) : '';
 
 			$this->end( 200, $response );
-
 		}
 
 		public function delete_feeds( $feed_ids, $form_id = null ) {
@@ -1309,25 +1367,32 @@ if ( class_exists( 'GFForms' ) ) {
 			$count = 0;
 			if ( empty( $feed_ids ) ) {
 				$feeds = GFAPI::get_feeds( null, $form_id );
-				foreach ( $feeds as $feed ) {
-					$result = GFAPI::delete_feed( $feed['id'] );
-					if ( is_wp_error( $result ) ) {
-						break;
-					}
-					$count ++;
-				}
-			} else {
-				if ( is_array( $feed_ids ) ) {
-					foreach ( $feed_ids as $feed_id ) {
-						$result = GFAPI::delete_feed( $feed_id );
+				if ( ! is_wp_error( $feeds ) ) {
+					foreach ( $feeds as $feed ) {
+						if ( ! GFFeedAddOn::current_user_can_manage_feeds( rgar( $feed, 'addon_slug' ) ) ) {
+							continue;
+						}
+						$result = GFAPI::delete_feed( $feed['id'] );
 						if ( is_wp_error( $result ) ) {
 							break;
 						}
-						$count ++;
+						$count++;
 					}
-				} else {
-					$result = GFAPI::delete_feed( $feed_ids );
-					$count ++;
+				}
+			} else {
+				$ids = is_array( $feed_ids ) ? $feed_ids : array( $feed_ids );
+				foreach ( $ids as $id ) {
+					$feed = GFAPI::get_feed( $id );
+					if ( ! is_wp_error( $feed ) && ! GFFeedAddOn::current_user_can_manage_feeds( rgar( $feed, 'addon_slug' ) ) ) {
+						$this->die_forbidden();
+					}
+				}
+				foreach ( $ids as $feed_id ) {
+					$result = GFAPI::delete_feed( $feed_id );
+					if ( is_wp_error( $result ) ) {
+						break;
+					}
+					$count++;
 				}
 			}
 
@@ -1352,6 +1417,14 @@ if ( class_exists( 'GFForms' ) ) {
 			 */
 			$capability = apply_filters( 'gform_web_api_capability_put_feeds', 'gravityforms_edit_forms' );
 			$this->authorize( $capability );
+
+			$pending = empty( $feed_id ) ? $feed_data : array( array( 'id' => $feed_id ) );
+			foreach ( $pending as $feed ) {
+				$existing = GFAPI::get_feed( rgar( $feed, 'id' ) );
+				if ( ! is_wp_error( $existing ) && ! GFFeedAddOn::current_user_can_manage_feeds( rgar( $existing, 'addon_slug' ) ) ) {
+					$this->die_forbidden();
+				}
+			}
 
 			$count  = 0;
 			$result = array();
@@ -1391,6 +1464,13 @@ if ( class_exists( 'GFForms' ) ) {
 			 */
 			$capability = apply_filters( 'gform_web_api_capability_post_feeds', 'gravityforms_edit_forms' );
 			$this->authorize( $capability );
+
+			foreach ( $feeds as $feed ) {
+				$addon_slug = isset( $feed['addon_slug'] ) ? $feed['addon_slug'] : rgget( 'addon' );
+				if ( ! GFFeedAddOn::current_user_can_manage_feeds( $addon_slug ) ) {
+					$this->die_forbidden();
+				}
+			}
 
 			$feed_ids = array();
 			$result   = array();
@@ -1434,13 +1514,27 @@ if ( class_exists( 'GFForms' ) ) {
 				$this->die_bad_request();
 			}
 
+			$form = GFAPI::get_form( $form_id );
+			if ( is_array( $form ) && GFCommon::form_requires_login( $form ) && ! is_user_logged_in() ) {
+				status_header( 401 );
+				$this->die_permission_denied();
+			}
+
 			$field_values = isset( $data['field_values'] ) ? $data['field_values'] : array();
 			$target_page  = isset( $data['target_page'] ) ? $data['target_page'] : 0;
 			$source_page  = isset( $data['source_page'] ) ? $data['source_page'] : 1;
 
-			add_filter( 'gform_require_login', '__return_false' );
+			if ( $this->authenticated_submission_request ) {
+				add_filter( 'gform_skip_form_login_nonce_' . $form_id, '__return_true' );
+			}
 
-			$result = GFAPI::submit_form( $form_id, $data['input_values'], $field_values, $target_page, $source_page );
+			try {
+				$result = GFAPI::submit_form( $form_id, $data['input_values'], $field_values, $target_page, $source_page );
+			} finally {
+				if ( $this->authenticated_submission_request ) {
+					remove_filter( 'gform_skip_form_login_nonce_' . $form_id, '__return_true' );
+				}
+			}
 
 			if ( is_wp_error( $result ) ) {
 				$response = $this->get_error_response( $result );
@@ -1543,10 +1637,13 @@ if ( class_exists( 'GFForms' ) ) {
 			$entries = array();
 			if ( empty( $entry_id ) ) {
 				foreach ( $data as $entry ) {
+					// An omitted status defaults to active, so this request could restore a trashed entry.
+					$this->authorize_entry_status_change( rgar( $entry, 'id' ), rgar( $entry, 'status' ) );
 					$entries[] = $this->maybe_serialize_list_fields( $entry );
 				}
 				$result = GFAPI::update_entries( $entries );
 			} else {
+				$this->authorize_entry_status_change( $entry_id, rgar( $data, 'status' ) );
 				$entry  = $this->maybe_serialize_list_fields( $data );
 				$result = GFAPI::update_entry( $entry, $entry_id );
 			}
@@ -1604,6 +1701,17 @@ if ( class_exists( 'GFForms' ) ) {
 			$this->authorize( $capability );
 
 			if ( is_array( $property_values ) ) {
+				// The database treats "STATUS" as "status"; reject it before writing any properties.
+				foreach ( $property_values as $key => $property_value ) {
+					if ( 0 === strcasecmp( (string) $key, 'status' ) && 'status' !== $key ) {
+						$this->die_bad_request();
+					}
+				}
+
+				if ( array_key_exists( 'status', $property_values ) ) {
+					$this->authorize_entry_status_change( $entry_id, $property_values['status'] );
+				}
+
 				foreach ( $property_values as $key => $property_value ) {
 					$result = GFAPI::update_entry_property( $entry_id, $key, $property_value );
 					if ( is_wp_error( $result ) ) {
@@ -1663,7 +1771,7 @@ if ( class_exists( 'GFForms' ) ) {
 			 *
 			 * @since 1.9.2
 			 */
-			$capability = apply_filters( 'gform_web_api_capability_put_forms', 'gravityforms_create_form' );
+			$capability = apply_filters( 'gform_web_api_capability_put_forms', 'gravityforms_edit_forms' );
 			$this->authorize( $capability );
 
 			if ( empty( $form_id ) ) {
@@ -1908,7 +2016,7 @@ if ( class_exists( 'GFForms' ) ) {
 				foreach ( $form['fields'] as $field ) {
 					/* @var GF_Field $field */
 					if ( $field->get_input_type() == 'list' ) {
-						$new_value = maybe_unserialize( $entry[ $field->id ] );
+						$new_value = GFCommon::maybe_unserialize( $entry[ $field->id ] );
 
 						if ( ! $this->is_json( $new_value ) ) {
 							$new_value = json_encode( $new_value );
@@ -2320,7 +2428,15 @@ if ( class_exists( 'GFForms' ) ) {
 		// ----- end RESULTS
 
 
-		private function authenticate() {
+		/**
+		 * Authenticates a v1 request and rejects credentials that do not verify.
+		 *
+		 * @since unknown
+		 * @since 3.2.1
+		 *
+		 * @param int $submission_form_id Form ID for a submissions request, or zero for other endpoints.
+		 */
+		private function authenticate( $submission_form_id = 0 ) {
 			$this->log_debug( __METHOD__ . '(): Running.' );
 
 			if ( isset( $_REQUEST['_gf_json_nonce'] ) && is_user_logged_in() ) {
@@ -2357,6 +2473,12 @@ if ( class_exists( 'GFForms' ) ) {
 
 			if ( ! $authenticated ) {
 				$this->log_debug( __METHOD__ . '(): Could not authenticate, permission denied.' );
+				if ( $submission_form_id && ! is_user_logged_in() ) {
+					$form = GFAPI::get_form( absint( $submission_form_id ) );
+					if ( is_array( $form ) && GFCommon::form_requires_login( $form ) ) {
+						status_header( 401 );
+					}
+				}
 				$this->die_permission_denied();
 			}
 		}

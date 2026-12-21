@@ -15,6 +15,8 @@ class DataImport {
     public $completed;
     public $noThanks;
     public $description;
+    public $post_type_counter;
+    public $post_type_completed;
 
     public function __construct( $prefix, $attributes ) {
         $this->prefix = $prefix;

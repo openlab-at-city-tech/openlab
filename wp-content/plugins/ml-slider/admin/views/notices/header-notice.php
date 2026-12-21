@@ -5,7 +5,7 @@
 <div class="updraft-ad-container ml-discount-ad notice updated">
     <div class="updraft_notice_container">
         <div class="updraft_advert_content_left">
-            <img src="<?php echo esc_url(METASLIDER_BASE_URL . 'admin/images/' . $args['image']);?>" width="60" height="60" alt="<?php esc_attr_e('Logo', 'ml-slider');?>" />
+            <img src="<?php echo esc_url(METASLIDER_BASE_URL . 'admin/images/' . $args['image']);?>" width="60" height="60" alt="" />
         </div>
         <div class="updraft_advert_content_right">
             <div class="ml-discount-ad-title">
@@ -18,7 +18,7 @@
                 ?>
             </div>
             <div class="updraft-advert-dismiss">
-                <a class="underline text-blue-dark" href="#" onclick="jQuery('.updraft-ad-container').slideUp(); jQuery.post(ajaxurl, {action: 'notice_handler', ad_identifier: '<?php echo esc_js($args['dismiss_time']);?>', _wpnonce: metaslider_notices_handle_notices_nonce });">
+                <a class="underline text-blue-dark" href="#" role="button" onclick="jQuery('.updraft-ad-container').slideUp(); jQuery.post(ajaxurl, {action: 'notice_handler', ad_identifier: '<?php echo esc_js($args['dismiss_time']);?>', _wpnonce: metaslider_notices_handle_notices_nonce });">
                 <?php 
                     echo sprintf('%s', esc_html__('Dismiss', 'ml-slider'));
                     /* translators: %s is the number of weeks the notice will be hidden */

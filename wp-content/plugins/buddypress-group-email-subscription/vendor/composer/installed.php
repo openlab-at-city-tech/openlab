@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'boonebgorges/buddypress-group-email-subscription',
-        'pretty_version' => '4.2.1',
-        'version' => '4.2.1.0',
+        'pretty_version' => '4.3.0',
+        'version' => '4.3.0.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -11,8 +11,8 @@
     ),
     'versions' => array(
         'boonebgorges/buddypress-group-email-subscription' => array(
-            'pretty_version' => '4.2.1',
-            'version' => '4.2.1.0',
+            'pretty_version' => '4.3.0',
+            'version' => '4.3.0.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',

@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_blocks, _wordpress_core_data, _wordpress_block_editor, _wordpress_private_apis, _wordpress_components, _wordpress_element, _wordpress_i18n, react_jsx_runtime, react, _wordpress_primitives, _wordpress_compose, _wordpress_a11y, _wordpress_notices, _wordpress_html_entities, _wordpress_url) {
+(function(exports, _wordpress_data, _wordpress_blocks, _wordpress_core_data, _wordpress_block_editor, _wordpress_private_apis, _wordpress_components, _wordpress_element, _wordpress_i18n, react_jsx_runtime, react, _wordpress_notices, _wordpress_compose, _wordpress_html_entities, _wordpress_primitives, _wordpress_url, _wordpress_a11y) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,27 +8,27 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -93,7 +93,7 @@ react = __toESM(react, 1);
 			meta: syncType === PATTERN_SYNC_TYPES.unsynced ? { wp_pattern_sync_status: syncType } : void 0,
 			wp_pattern_category: categories
 		};
-		return await registry.dispatch(_wordpress_core_data.store).saveEntityRecord("postType", "wp_block", reusableBlock);
+		return await registry.dispatch(_wordpress_core_data.store).saveEntityRecord("postType", "wp_block", reusableBlock, { throwOnError: true });
 	};
 	/**
 	* Create a pattern from a JSON file.
@@ -112,6 +112,21 @@ react = __toESM(react, 1);
 		return await dispatch.createPattern(parsedContent.title, parsedContent.syncStatus, parsedContent.content, categories);
 	};
 	/**
+	* Returns the bindings of a block that outlive detaching its pattern.
+	*
+	* Pattern overrides only apply while a block is part of a synced pattern, so
+	* detaching drops them. Bindings to other sources, such as post meta, are kept.
+	*
+	* @param bindings The `metadata.bindings` of a block, which is untyped.
+	*
+	* @return The remaining bindings, or `undefined` when none remain.
+	*/
+	function getBindingsToKeep(bindings) {
+		if (!bindings || typeof bindings !== "object" || Array.isArray(bindings)) return;
+		const kept = Object.fromEntries(Object.entries(bindings).filter(([, binding]) => binding?.source !== PATTERN_OVERRIDES_BINDING_SOURCE));
+		return Object.keys(kept).length > 0 ? kept : void 0;
+	}
+	/**
 	* Returns a generator converting a synced pattern block into a static block.
 	*
 	* @param clientId The client ID of the block to attach.
@@ -119,23 +134,25 @@ react = __toESM(react, 1);
 	const convertSyncedPatternToStatic = (clientId) => ({ registry }) => {
 		const patternBlock = registry.select(_wordpress_block_editor.store).getBlock(clientId);
 		const existingOverrides = patternBlock.attributes?.content;
-		function cloneBlocksAndRemoveBindings(blocks) {
+		function cloneBlocksAndRemoveOverrideBindings(blocks) {
 			return blocks.map((block) => {
 				let metadata = block.attributes.metadata;
 				if (metadata) {
 					metadata = { ...metadata };
 					delete metadata.id;
-					delete metadata.bindings;
+					const bindings = getBindingsToKeep(metadata.bindings);
+					if (bindings) metadata.bindings = bindings;
+					else delete metadata.bindings;
 					if (existingOverrides?.[metadata.name]) for (const [attributeName, value] of Object.entries(existingOverrides[metadata.name])) {
 						if (!(0, _wordpress_blocks.getBlockType)(block.name)?.attributes[attributeName]) continue;
 						block.attributes[attributeName] = value;
 					}
 				}
-				return (0, _wordpress_blocks.cloneBlock)(block, { metadata: metadata && Object.keys(metadata).length > 0 ? metadata : void 0 }, cloneBlocksAndRemoveBindings(block.innerBlocks));
+				return (0, _wordpress_blocks.cloneBlock)(block, { metadata: metadata && Object.keys(metadata).length > 0 ? metadata : void 0 }, cloneBlocksAndRemoveOverrideBindings(block.innerBlocks));
 			});
 		}
 		const patternInnerBlocks = registry.select(_wordpress_block_editor.store).getBlocks(patternBlock.clientId);
-		registry.dispatch(_wordpress_block_editor.store).replaceBlocks(patternBlock.clientId, cloneBlocksAndRemoveBindings(patternInnerBlocks));
+		registry.dispatch(_wordpress_block_editor.store).replaceBlocks(patternBlock.clientId, cloneBlocksAndRemoveOverrideBindings(patternInnerBlocks));
 	};
 	/**
 	* Returns an action descriptor for SET_EDITING_PATTERN action.
@@ -872,31 +889,31 @@ react = __toESM(react, 1);
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$1(targetDocument, hash, css);
 	}
-	registerStyle$1("09bae534ff", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._9745ffa515d864cf__text{text-wrap:pretty;margin:0}._8882b6a7feb4fd3d__heading-2xl{--_gcd-heading-font-size:var(--wpds-typography-font-size-2xl,32px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_gcd-p-font-size:var(--wpds-typography-font-size-2xl,32px);--_gcd-p-line-height:var(--wpds-typography-line-height-2xl,40px);font-size:var(--wpds-typography-font-size-2xl,32px);line-height:var(--wpds-typography-line-height-2xl,40px)}._664e3e7687c45603__heading-xl,._8882b6a7feb4fd3d__heading-2xl{font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-weight:var(--wpds-typography-font-weight-emphasis,600)}._664e3e7687c45603__heading-xl{--_gcd-heading-font-size:var(--wpds-typography-font-size-xl,20px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_gcd-p-font-size:var(--wpds-typography-font-size-xl,20px);--_gcd-p-line-height:var(--wpds-typography-line-height-md,24px);font-size:var(--wpds-typography-font-size-xl,20px);line-height:var(--wpds-typography-line-height-md,24px)}.dac661a5de0ed2bd__heading-lg{--_gcd-heading-font-size:var(--wpds-typography-font-size-lg,15px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_gcd-p-font-size:var(--wpds-typography-font-size-lg,15px);--_gcd-p-line-height:var(--wpds-typography-line-height-sm,20px);font-size:var(--wpds-typography-font-size-lg,15px)}._59c7f3f740e2f96e__heading-md,.dac661a5de0ed2bd__heading-lg{font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-weight:var(--wpds-typography-font-weight-emphasis,600);line-height:var(--wpds-typography-line-height-sm,20px)}._59c7f3f740e2f96e__heading-md{--_gcd-heading-font-size:var(--wpds-typography-font-size-md,13px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_gcd-p-font-size:var(--wpds-typography-font-size-md,13px);--_gcd-p-line-height:var(--wpds-typography-line-height-sm,20px);font-size:var(--wpds-typography-font-size-md,13px)}.cf052fbad8d93b7e__heading-sm{--_gcd-heading-font-size:var(--wpds-typography-font-size-xs,11px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_gcd-p-font-size:var(--wpds-typography-font-size-xs,11px);--_gcd-p-line-height:var(--wpds-typography-line-height-xs,16px);font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-xs,11px);font-weight:var(--wpds-typography-font-weight-emphasis,600);line-height:var(--wpds-typography-line-height-xs,16px);text-transform:uppercase}._212b9cfef57a0af4__body-xl{--_gcd-heading-font-size:var(--wpds-typography-font-size-xl,20px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-default,400);--_gcd-p-font-size:var(--wpds-typography-font-size-xl,20px);--_gcd-p-line-height:var(--wpds-typography-line-height-xl,32px);font-size:var(--wpds-typography-font-size-xl,20px);line-height:var(--wpds-typography-line-height-xl,32px)}._07f57bc0aa36b2c6__body-lg,._212b9cfef57a0af4__body-xl{font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-weight:var(--wpds-typography-font-weight-default,400)}._07f57bc0aa36b2c6__body-lg{--_gcd-heading-font-size:var(--wpds-typography-font-size-lg,15px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-default,400);--_gcd-p-font-size:var(--wpds-typography-font-size-lg,15px);--_gcd-p-line-height:var(--wpds-typography-line-height-md,24px);font-size:var(--wpds-typography-font-size-lg,15px);line-height:var(--wpds-typography-line-height-md,24px)}._0c6da4457aec9e62__body-md{--_gcd-heading-font-size:var(--wpds-typography-font-size-md,13px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-default,400);--_gcd-p-font-size:var(--wpds-typography-font-size-md,13px);--_gcd-p-line-height:var(--wpds-typography-line-height-sm,20px);font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-sm,20px)}._0c6da4457aec9e62__body-md,.b998f87ff17b7bec__body-sm{font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-weight:var(--wpds-typography-font-weight-default,400)}.b998f87ff17b7bec__body-sm{--_gcd-heading-font-size:var(--wpds-typography-font-size-sm,12px);--_gcd-heading-font-weight:var(--wpds-typography-font-weight-default,400);--_gcd-p-font-size:var(--wpds-typography-font-size-sm,12px);--_gcd-p-line-height:var(--wpds-typography-line-height-xs,16px);font-size:var(--wpds-typography-font-size-sm,12px);line-height:var(--wpds-typography-line-height-xs,16px)}}}");
+	registerStyle$1("f1111e65b4", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._071bdd99bfd7971d__text{--_gcd-heading-font-size:var(--_wp-ui-text-font-size);--_gcd-heading-font-weight:var(--_wp-ui-text-font-weight);--_gcd-p-font-size:var(--_wp-ui-text-font-size);--_gcd-p-line-height:var(--_wp-ui-text-line-height);text-wrap:pretty;font-family:var(--_wp-ui-text-font-family);font-size:var(--_wp-ui-text-font-size);font-weight:var(--_wp-ui-text-font-weight);line-height:var(--_wp-ui-text-line-height);margin:0}._044639169be0ddc8__heading-2xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-2xl,32px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-2xl,40px)}._6d09f119bc9d4082__heading-xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xl,20px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-md,24px)}._91d66fab1e491589__heading-lg{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-lg,15px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}.fa45095e6c448022__heading-md{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-md,13px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}._8005563893523539__heading-sm{--_wp-ui-text-font-family:var(--wpds-typography-font-family-heading,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-emphasis,600);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xs,11px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xs,16px);text-transform:uppercase}._304c298de3ee1214__body-xl{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-xl,20px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xl,32px)}._739e6a8e329f4d6a__body-lg{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-lg,15px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-md,24px)}._330441fcf3fa3e88__body-md{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-md,13px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-sm,20px)}.cf8040c939c453ff__body-sm{--_wp-ui-text-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_wp-ui-text-font-weight:var(--wpds-typography-font-weight-default,400);--_wp-ui-text-font-size:var(--wpds-typography-font-size-sm,12px);--_wp-ui-text-line-height:var(--wpds-typography-line-height-xs,16px)}}}");
 	var style_module_default$1 = {
-		"text": "_9745ffa515d864cf__text",
-		"heading-2xl": "_8882b6a7feb4fd3d__heading-2xl",
-		"heading-xl": "_664e3e7687c45603__heading-xl",
-		"heading-lg": "dac661a5de0ed2bd__heading-lg",
-		"heading-md": "_59c7f3f740e2f96e__heading-md",
-		"heading-sm": "cf052fbad8d93b7e__heading-sm",
-		"body-xl": "_212b9cfef57a0af4__body-xl",
-		"body-lg": "_07f57bc0aa36b2c6__body-lg",
-		"body-md": "_0c6da4457aec9e62__body-md",
-		"body-sm": "b998f87ff17b7bec__body-sm"
+		"text": "_071bdd99bfd7971d__text",
+		"heading-2xl": "_044639169be0ddc8__heading-2xl",
+		"heading-xl": "_6d09f119bc9d4082__heading-xl",
+		"heading-lg": "_91d66fab1e491589__heading-lg",
+		"heading-md": "fa45095e6c448022__heading-md",
+		"heading-sm": "_8005563893523539__heading-sm",
+		"body-xl": "_304c298de3ee1214__body-xl",
+		"body-lg": "_739e6a8e329f4d6a__body-lg",
+		"body-md": "_330441fcf3fa3e88__body-md",
+		"body-sm": "cf8040c939c453ff__body-sm"
 	};
-	registerStyle$1("726f348f3f", "._78c10a0773e51a91__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._5b33aa2d48624b4f__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#707070))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8d8d8d))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}}._980b3b4776ac8f81__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}._43e478b4279a076c__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._698099e25b0fb1a6__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._326aee4184d261fd__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.e9576240835601ba__a,.e9576240835601ba__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._3f05789653864a73__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}._3c72ff72abe57859__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._79d16267c15d9eb2__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+	registerStyle$1("b92a7a208a", ".b09f93ca9db3975d__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._3b1f4d7ae484fd26__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}.fb17c95f73a15f65__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._9accb800c6690ecb__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._34eaa4d831dd080e__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._582c55aabf0291c9__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.ff54babdded157be__a,.ff54babdded157be__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.a975f2dfdaa36915__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.b653a0298d3bb01d__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span.af98d421cd1131bd__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
 	var global_css_defense_module_default = {
-		"button": "_78c10a0773e51a91__button",
-		"input": "_5b33aa2d48624b4f__input",
-		"textarea": "_980b3b4776ac8f81__textarea",
-		"div": "_43e478b4279a076c__div",
-		"p": "_698099e25b0fb1a6__p",
-		"heading": "_326aee4184d261fd__heading",
-		"a": "e9576240835601ba__a",
-		"ol": "_3f05789653864a73__ol",
-		"li": "_3c72ff72abe57859__li",
-		"span": "_79d16267c15d9eb2__span"
+		"button": "b09f93ca9db3975d__button",
+		"input": "_3b1f4d7ae484fd26__input",
+		"textarea": "fb17c95f73a15f65__textarea",
+		"div": "_9accb800c6690ecb__div",
+		"p": "_34eaa4d831dd080e__p",
+		"heading": "_582c55aabf0291c9__heading",
+		"a": "ff54babdded157be__a",
+		"ol": "a975f2dfdaa36915__ol",
+		"li": "b653a0298d3bb01d__li",
+		"span": "af98d421cd1131bd__span"
 	};
 	/**
 	* A text component for rendering content with predefined typographic variants.
@@ -1249,9 +1266,17 @@ react = __toESM(react, 1);
 			content: pattern.content,
 			defaultCategories: getTermLabels(pattern, categories),
 			defaultSyncType: pattern.type !== PATTERN_TYPES.user ? PATTERN_SYNC_TYPES.unsynced : pattern.wp_pattern_sync_status || PATTERN_SYNC_TYPES.full,
-			defaultTitle: (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n._x)("%s (Copy)", "pattern"), typeof pattern.title === "string" ? pattern.title : pattern.title.raw),
+			defaultTitle: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: Existing pattern title */
+				(0, _wordpress_i18n._x)("%s (Copy)", "pattern"),
+				typeof pattern.title === "string" ? pattern.title : pattern.title.raw
+			),
 			onSuccess: ({ pattern: newPattern }) => {
-				createSuccessNotice((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n._x)("\"%s\" duplicated.", "pattern"), newPattern.title.raw), {
+				createSuccessNotice((0, _wordpress_i18n.sprintf)(
+					/** translators: %s: The new pattern's title e.g. 'Call to action (copy)'. */
+					(0, _wordpress_i18n._x)("\"%s\" duplicated.", "pattern"),
+					newPattern.title.raw
+				), {
 					type: "snackbar",
 					id: "patterns-create"
 				});
@@ -1272,64 +1297,6 @@ react = __toESM(react, 1);
 			onError: onClose,
 			...duplicatedProps
 		});
-	}
-
-// node_modules/.store/tslib@2.8.1-LT-dxu1EkVy7OUDyVf5glQ/node_modules/tslib/tslib.es6.mjs
-	var __assign = function() {
-		__assign = Object.assign || function __assign(t) {
-			for (var s, i = 1, n = arguments.length; i < n; i++) {
-				s = arguments[i];
-				for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
-			}
-			return t;
-		};
-		return __assign.apply(this, arguments);
-	};
-
-// node_modules/.store/lower-case@2.0.2-5YZP5nczP5_f_8Vt5KBPjA/node_modules/lower-case/dist.es2015/index.js
-/**
-	* Lower case as a function.
-	*/
-	function lowerCase(str) {
-		return str.toLowerCase();
-	}
-
-// node_modules/.store/no-case@3.0.4-R4Hzt6qn-erEsTak7ojDpg/node_modules/no-case/dist.es2015/index.js
-	var DEFAULT_SPLIT_REGEXP = [/([a-z0-9])([A-Z])/g, /([A-Z])([A-Z][a-z])/g];
-	var DEFAULT_STRIP_REGEXP = /[^A-Z0-9]+/gi;
-	/**
-	* Normalize the string into something other libraries can manipulate easier.
-	*/
-	function noCase(input, options) {
-		if (options === void 0) options = {};
-		var _a = options.splitRegexp, splitRegexp = _a === void 0 ? DEFAULT_SPLIT_REGEXP : _a, _b = options.stripRegexp, stripRegexp = _b === void 0 ? DEFAULT_STRIP_REGEXP : _b, _c = options.transform, transform = _c === void 0 ? lowerCase : _c, _d = options.delimiter, delimiter = _d === void 0 ? " " : _d;
-		var result = replace(replace(input, splitRegexp, "$1\0$2"), stripRegexp, "\0");
-		var start = 0;
-		var end = result.length;
-		while (result.charAt(start) === "\0") start++;
-		while (result.charAt(end - 1) === "\0") end--;
-		return result.slice(start, end).split("\0").map(transform).join(delimiter);
-	}
-	/**
-	* Replace `re` in the input string with the replacement value.
-	*/
-	function replace(input, re, value) {
-		if (re instanceof RegExp) return input.replace(re, value);
-		return re.reduce(function(input, re) {
-			return input.replace(re, value);
-		}, input);
-	}
-
-// node_modules/.store/dot-case@3.0.4-hi-rLWlWmiZ169n4dWcbUA/node_modules/dot-case/dist.es2015/index.js
-	function dotCase(input, options) {
-		if (options === void 0) options = {};
-		return noCase(input, __assign({ delimiter: "." }, options));
-	}
-
-// node_modules/.store/param-case@3.0.4-rdAht_VwpGpefPRylN2bTA/node_modules/param-case/dist.es2015/index.js
-	function paramCase(input, options) {
-		if (options === void 0) options = {};
-		return dotCase(input, __assign({ delimiter: "-" }, options));
 	}
 
 // packages/patterns/build-module/components/create-template-part-modal/utils.mjs
@@ -1362,7 +1329,7 @@ react = __toESM(react, 1);
 	* @return A valid template part slug.
 	*/
 	function getCleanTemplatePartSlug(title) {
-		return paramCase(title).replace(/[^\w-]+/g, "") || "wp-custom-part";
+		return (0, _wordpress_url.cleanForSlug)(title).replace(/[^\w-]+/g, "") || "wp-custom-part";
 	}
 
 // packages/patterns/build-module/components/create-template-part-modal/index.mjs
@@ -1646,7 +1613,15 @@ react = __toESM(react, 1);
 				replaceBlocks(clientIds, newBlock);
 				setEditingPattern(newBlock.clientId, true);
 			}
-			createSuccessNotice(pattern.wp_pattern_sync_status === PATTERN_SYNC_TYPES.unsynced ? (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Unsynced pattern created: %s"), pattern.title.raw) : (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Synced pattern created: %s"), pattern.title.raw), {
+			createSuccessNotice(pattern.wp_pattern_sync_status === PATTERN_SYNC_TYPES.unsynced ? (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: the name the user has given to the pattern. */
+				(0, _wordpress_i18n.__)("Unsynced pattern created: %s"),
+				pattern.title.raw
+			) : (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: the name the user has given to the pattern. */
+				(0, _wordpress_i18n.__)("Synced pattern created: %s"),
+				pattern.title.raw
+			), {
 				type: "snackbar",
 				id: "convert-to-pattern-success"
 			});
@@ -1780,23 +1755,25 @@ react = __toESM(react, 1);
 					id: category.id,
 					slug: category.slug,
 					name
-				});
+				}, { throwOnError: true });
 				invalidateResolution("getUserPatternCategories");
 				onSuccess?.(savedRecord);
-				onClose();
 				createSuccessNotice((0, _wordpress_i18n.__)("Pattern category renamed."), {
 					type: "snackbar",
 					id: "pattern-category-update"
 				});
 			} catch (error) {
 				onError?.();
-				createErrorNotice(error.message, {
+				const restError = error;
+				const errorMessage = restError.message && restError.code !== "unknown_error" ? restError.message : (0, _wordpress_i18n.__)("An error occurred while renaming the pattern category.");
+				createErrorNotice(errorMessage, {
 					type: "snackbar",
 					id: "pattern-category-update"
 				});
 			} finally {
 				setIsSaving(false);
 				setName("");
+				onClose();
 			}
 		};
 		const onRequestClose = () => {
@@ -1856,7 +1833,11 @@ react = __toESM(react, 1);
 		const isNameValid = !!editedBlockName.trim();
 		const handleSubmit = () => {
 			if (editedBlockName !== initialName) {
-				const message = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Block name changed to: \"%s\"."), editedBlockName);
+				const message = (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: new name/label for the block */
+					(0, _wordpress_i18n.__)("Block name changed to: \"%s\"."),
+					editedBlockName
+				);
 				(0, _wordpress_a11y.speak)(message, "assertive");
 			}
 			onSave(editedBlockName);
@@ -1880,7 +1861,7 @@ react = __toESM(react, 1);
 					children: [
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Text, {
 							id: descriptionId,
-							children: (0, _wordpress_i18n.__)("Overrides are changes you make to a block within a synced pattern instance. Use overrides to customize a synced pattern instance to suit its new context. Name this block to specify an override.")
+							children: (0, _wordpress_i18n.__)("Adding an override will allow this block to be edited within any instance of this synced pattern. To set an override, name this block.")
 						}),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
 							value: editedBlockName,
@@ -1928,7 +1909,7 @@ react = __toESM(react, 1);
 					gap: "xl",
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Text, {
 						id: descriptionId,
-						children: (0, _wordpress_i18n.__)("Are you sure you want to disable overrides? Disabling overrides will revert all applied overrides for this block throughout instances of this pattern.")
+						children: (0, _wordpress_i18n.__)("Are you sure you want to disable an override for this block? By disabling, any custom content for this block throughout every instance of this pattern will be reverted to the original content of the synced pattern.")
 					}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
 						gap: "sm",
 						justify: "end",
@@ -2068,5 +2049,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).patterns = exports;
 return exports;
-})({}, window.wp.data, window.wp.blocks, window.wp.coreData, window.wp.blockEditor, window.wp.privateApis, window.wp.components, window.wp.element, window.wp.i18n, window.ReactJSXRuntime, window.React, window.wp.primitives, window.wp.compose, window.wp.a11y, window.wp.notices, window.wp.htmlEntities, window.wp.url);
+})({}, window.wp.data, window.wp.blocks, window.wp.coreData, window.wp.blockEditor, window.wp.privateApis, window.wp.components, window.wp.element, window.wp.i18n, window.ReactJSXRuntime, window.React, window.wp.notices, window.wp.compose, window.wp.htmlEntities, window.wp.primitives, window.wp.url, window.wp.a11y);
 //# sourceMappingURL=index.js.map

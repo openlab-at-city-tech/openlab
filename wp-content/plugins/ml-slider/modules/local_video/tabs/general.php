@@ -52,7 +52,7 @@ $fade_checked       = isset($this->slide_settings['fade']) && filter_var(
         <div class="row mb-0"<?php echo count( $sources ) < 3 ? '' : ' style="display:none;"' ?>>
             <button data-slide-type="local_video" data-button-text="<?php 
                 esc_attr_e( 'Add a new video source', 'ml-slider' ) ?>" data-slide-id="<?php
-                esc_attr_e( $this->slide->ID ) ?>" class="add-video-source button button-secondary">
+                echo esc_attr( $this->slide->ID ); ?>" class="add-video-source button button-secondary">
                 <?php esc_html_e( 'Add a new video source', 'ml-slider' ); ?>
             </button>
             <span class="dashicons dashicons-info tipsy-tooltip-top" original-title="<?php 

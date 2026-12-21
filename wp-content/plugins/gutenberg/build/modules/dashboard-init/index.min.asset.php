@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'wp-core-data', 'wp-data', 'wp-dom', 'wp-element', 'wp-i18n'), 'module_dependencies' => array(array('id' => '@wordpress/widget-primitives', 'import' => 'static')), 'version' => 'ab431a99e8c72ce9a5d4');
+<?php return array('dependencies' => array('react', 'wp-core-data', 'wp-data', 'wp-dom', 'wp-element', 'wp-i18n'), 'module_dependencies' => array(array('id' => '@wordpress/widget-primitives', 'import' => 'static')), 'version' => '464ae38ade0800e21a58');

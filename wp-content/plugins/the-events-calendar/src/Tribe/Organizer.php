@@ -1,5 +1,7 @@
 <?php
 
+use TEC\Events\Linked_Posts\Existing_Match;
+
 class Tribe__Events__Organizer extends Tribe__Events__Linked_Posts__Base {
 	const POSTTYPE = 'tribe_organizer';
 
@@ -319,6 +321,7 @@ class Tribe__Events__Organizer extends Tribe__Events__Linked_Posts__Base {
 	 *
 	 * @since 4.2
 	 * @since 6.18.4.1 An existing organizer is only updated when the current user can edit it.
+	 * @since 6.18.5 A typed name links to an existing organizer when its email and website do not conflict, and never changes that organizer.
 	 *
 	 * @param int|null $id ID of event organizer
 	 * @param array $data The organizer data
@@ -341,6 +344,12 @@ class Tribe__Events__Organizer extends Tribe__Events__Linked_Posts__Base {
 			$this->update( $data['OrganizerID'], $data );
 
 			return $data['OrganizerID'];
+		}
+
+		$existing_id = is_array( $data ) ? tribe( Existing_Match::class )->find_organizer( $data ) : 0;
+
+		if ( $existing_id ) {
+			return $existing_id;
 		}
 
 		return $this->create( $data, $post_status );
@@ -663,6 +672,7 @@ class Tribe__Events__Organizer extends Tribe__Events__Linked_Posts__Base {
 	 * {@inheritDoc}
 	 *
 	 * @since 5.3.0 Changed the method to return Organizer post objects, not just organizer names.
+	 * @since 6.18.6 The fetched organizers are re-indexed from 0, so the first valid organizer is always at index 0.
 	 */
 	public static function get_fetch_callback( $event ) {
 		$event = Tribe__Main::post_id_helper( $event );
@@ -695,7 +705,7 @@ class Tribe__Events__Organizer extends Tribe__Events__Linked_Posts__Base {
 				? array_map( 'tribe_get_organizer_object', $organizer_ids )
 				: [];
 
-			return array_filter( $organizers );
+			return array_values( array_filter( $organizers ) );
 		};
 	}
 

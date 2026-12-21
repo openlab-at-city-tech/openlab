@@ -3,7 +3,7 @@
         'name' => 'wpsyntex/polylang',
         'pretty_version' => '3.9.x-dev',
         'version' => '3.9.9999999.9999999-dev',
-        'reference' => '598832ec51d1028ea791878ea4ed0117820ea094',
+        'reference' => '50c04ba9cd3cbdd84a46e3faaf68c5e20cb9f0b6',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -24,7 +24,7 @@
         'wpsyntex/polylang' => array(
             'pretty_version' => '3.9.x-dev',
             'version' => '3.9.9999999.9999999-dev',
-            'reference' => '598832ec51d1028ea791878ea4ed0117820ea094',
+            'reference' => '50c04ba9cd3cbdd84a46e3faaf68c5e20cb9f0b6',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -93,6 +93,37 @@ class EMCS_API
         return $events_data;
     }
 
+    /**
+     * Check the key works and return the Calendly account it belongs to.
+     *
+     * @return array|WP_Error ['name' => string, 'email' => string] on success.
+     */
+    public function verify_connection()
+    {
+        if (empty($this->api_key)) {
+            return new WP_Error('emcs_missing_key', __('No API key saved.', 'embed-calendly-scheduling'));
+        }
+
+        $user = $this->get_current_user();
+
+        if (is_wp_error($user)) {
+            return $user;
+        }
+
+        if (isset($user->resource)) {
+            $account = $user->resource;
+        } elseif (isset($user->data->attributes)) {
+            $account = $user->data->attributes;
+        } else {
+            return new WP_Error('emcs_unexpected_response', __('Calendly returned an unexpected response.', 'embed-calendly-scheduling'));
+        }
+
+        return array(
+            'name'  => isset($account->name) ? sanitize_text_field($account->name) : '',
+            'email' => isset($account->email) ? sanitize_email($account->email) : '',
+        );
+    }
+
     protected function get_current_user()
     {
         $calendly  = EMCS_API::connect('/users/me', $this->api_key);

@@ -2,10 +2,17 @@
 
     // Triggers sticky add to cart on scroll.
     const astraStickyAddToCart = document.querySelector(".ast-sticky-add-to-cart");
+    const addToCartButton = document.querySelector('.product .single_add_to_cart_button');
 
-    if (astraStickyAddToCart) {
-        const scrollOffset = document.querySelector('.product .single_add_to_cart_button').offsetTop;
+    if (astraStickyAddToCart && addToCartButton) {
         window.addEventListener("scroll", function () {
+            // Read the position on every scroll — layout shifts after load (e.g. gallery slider init) make a cached offset stale.
+            const buttonRect = addToCartButton.getBoundingClientRect();
+            // A hidden or detached button reports a zero rect — keep the bar's current state instead of mis-toggling.
+            if (!buttonRect.width && !buttonRect.height) {
+                return;
+            }
+            const scrollOffset = buttonRect.top + window.scrollY;
             if (window.scrollY >= scrollOffset) {
                 astraStickyAddToCart.classList.add('is-active');
             } else {
@@ -20,20 +27,15 @@
 
     if (AstraSmoothScrollBtn && element) {
         const headerOffset = 230;
-        const elementPosition = document.querySelector('.single_add_to_cart_button').offsetTop;
-        if (elementPosition) {
-            const offsetPosition = elementPosition - headerOffset;
 
-            if (offsetPosition) {
-                AstraSmoothScrollBtn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: "smooth"
-                    });
-                });
-            }
-        }
+        AstraSmoothScrollBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const offsetPosition = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+        });
     }
 
 })();

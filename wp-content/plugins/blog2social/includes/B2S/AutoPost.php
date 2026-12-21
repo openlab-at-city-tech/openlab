@@ -20,6 +20,7 @@ class B2S_AutoPost {
     private $setPreFillTextLimit;
     private $allowHashTag;
     private $limitHashTag =array(47=>4);
+    private $externalHashTags = array(4,7,9,11,16,21,47);
     private $userVersion;
     private $imageAiGeneratedNetworks = array(6, 12, 45);
     private $textIsAiGenerated = array(45);
@@ -57,7 +58,6 @@ class B2S_AutoPost {
     }
 
     public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0, $networkKind = 0) {
-
         if ((int) $networkId > 0 && (int) $networkAuthId > 0) {
             $postData = array('content' => '', 'custom_title' => '', 'tags' => array(), 'network_auth_id' => (int) $networkAuthId);
 
@@ -259,13 +259,6 @@ class B2S_AutoPost {
                 if ($networkId == 4) {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
                     //$postData['content'] = $this->contentHtml;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
                 }
                 if($networkId == 39) {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
@@ -273,21 +266,6 @@ class B2S_AutoPost {
 
                 if ($networkId == 47) {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
-                    $networkLimitHashTag = isset($this->limitHashTag[$networkId]) ? $this->limitHashTag[$networkId] : false;
-                    $countHashtags= 0;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                                if($networkLimitHashTag !== false){
-                                    $countHashtags++;
-                                    if($countHashtags >= $networkLimitHashTag){
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
                     $postData['content'] = $this->contentHtml;
                 }
             } else {
@@ -295,13 +273,6 @@ class B2S_AutoPost {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
 
                     $postData['content'] = $this->contentHtml;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
                 }
 
                 if ($networkId == 6) {
@@ -315,7 +286,6 @@ class B2S_AutoPost {
                         return false;
                     }
                 }
-
                 if ($networkId == 7) {
                     if ($this->imageUrl !== false) {
                         $postData['custom_title'] = wp_strip_all_tags($this->title);
@@ -340,13 +310,6 @@ class B2S_AutoPost {
                 if ($networkId == 9 || $networkId == 16) {
                     $postData['custom_title'] = $this->title;
                     $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
                 }
 
                 if ($networkId == 10 || $networkId == 17 || $networkId == 18) {
@@ -361,16 +324,6 @@ class B2S_AutoPost {
                     $postData['content'] = $this->contentHtml;
                 }
 
-                if ($networkId == 11) {
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
-                }
-
                 if ($networkId == 13 || $networkId == 15) {
                     $postData['content'] = wp_strip_all_tags($this->title);
                 }
@@ -379,13 +332,6 @@ class B2S_AutoPost {
                     if ($this->imageUrl !== false) {
                         $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
                         $postData['custom_title'] = wp_strip_all_tags($this->title);
-                        if ($this->allowHashTag) {
-                            if (is_array($this->keywords) && !empty($this->keywords)) {
-                                foreach ($this->keywords as $tag) {
-                                    $postData['tags'][] = str_replace(" ", "", $tag->name);
-                                }
-                            }
-                        }
                     } else {
                         return false;
                     }
@@ -396,7 +342,32 @@ class B2S_AutoPost {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
                 }
             }
+
+            if(in_array($networkId, $this->externalHashTags)) {
+                $networkLimitHashTag = isset($this->limitHashTag[$networkId]) ? $this->limitHashTag[$networkId] : false;
+                $countHashtags= 0;
+                if ($this->allowHashTag) {
+                    if (is_array($this->keywords) && !empty($this->keywords)) {
+                        foreach ($this->keywords as $tag) {
+                            $postData['tags'][] = str_replace(" ", "", $tag->name);
+                            if($networkLimitHashTag !== false){
+                                $countHashtags++;
+                                if($countHashtags >= $networkLimitHashTag){
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
        
+            $aiTagProperties = B2S_Tools::getAiTagProperties($networkType);
+            if (isset($aiTagProperties['image_ai_generated_support'])) {
+                $this->imageAiGeneratedNetworks = $aiTagProperties['image_ai_generated_support'];
+            }
+            if (isset($aiTagProperties['text_ai_generated_support'])) {
+                $this->textIsAiGenerated = $aiTagProperties['text_ai_generated_support'];
+            }
             if ($this->imageIsAiGenerated && in_array($networkId, $this->imageAiGeneratedNetworks)) {
                 $postData['image_is_ai_generated'] = 1;
             }

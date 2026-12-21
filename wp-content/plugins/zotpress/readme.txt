@@ -6,9 +6,9 @@ Donate link: https://paypal.me/zotpress
 Tags: zotero, citation manager, bibliography, academic blogging, publications
 Author URI: http://katieseaborn.com/
 Author: Katie Seaborn
-Requires at least: 3.6
-Tested up to: 7.1.3
-Stable tag: 7.4.5
+Requires at least: 4.7
+Tested up to: 7.1
+Stable tag: 7.4.7
 License: Apache2.0
 
 Zotpress displays your Zotero citations on WordPress.
@@ -71,6 +71,18 @@ The F.A.Q. can be found on the "Help" page of every Zotpress installation. If yo
 6. Allow visitors to search your library by item metadata or tag, or both.
 
 == Changelog ==
+
+= 7.4.7 =
+
+* Fixed/updated download PDF/file function.
+* Fixed hidden meta data JavaScript issue.
+* Now requires WordPress 4.7 or higher.
+
+= 7.4.6 =
+
+* Added friendlier in-text citation error messages.
+* Added hidden meta data to bibliography items.
+* Various security fixes.
 
 = 7.4.5 =
 

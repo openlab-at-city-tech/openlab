@@ -159,7 +159,7 @@ class B2S_Metrics_Item {
         
         $sqlGetPosts .= " ORDER BY insights.id DESC ";
         //Statement is prepared
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are prepared or use the WordPress current-user ID; network IDs are integer-cast and placeholders are generated from their count.
         $getPosts = $wpdb->get_results($sqlGetPosts);
         
         $postsData = array();
@@ -306,7 +306,7 @@ class B2S_Metrics_Item {
             $sqlLast = "SELECT $fields, blog_user_id FROM `{$wpdb->prefix}b2s_posts` WHERE $where $addNotAdmin AND `hide` = 0 $addPostid ORDER BY $order LIMIT 1";
 
             //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters are static or prepared, and the table uses the configured WordPress prefix.
             $result = $wpdb->get_results($sqlLast);
             if (!empty($result)) {
                 $date = $result[0]->publish_date;

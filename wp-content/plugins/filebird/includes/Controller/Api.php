@@ -40,7 +40,7 @@ class Api {
 		$lang = ! empty( $lang ) ? $lang : null;
 
 		$counter           = FolderModel::countAttachments( $lang )['display'];
-		$result['folders'] = $this->addFolderCounter( Tree::getFolders(), $counter );
+		$result['folders'] = $this->addFolderCounter( Tree::getFolders( null, null, false, $lang ), $counter );
 
 		wp_send_json_success( $result );
 	}

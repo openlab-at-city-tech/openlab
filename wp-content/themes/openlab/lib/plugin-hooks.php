@@ -64,7 +64,7 @@ function openlab_manage_members_email_status( $user_id = '', $group = '' ) {
 	global $members_template, $groups_template;
 
 	// if group admins / mods cannot manage email subscription settings, stop now!
-	if ( get_option( 'ass-admin-can-edit-email' ) === 'no' ) {
+	if ( bp_get_option( 'ass-admin-can-edit-email' ) === 'no' ) {
 		return;
 	}
 
@@ -90,10 +90,10 @@ function openlab_manage_members_email_status( $user_id = '', $group = '' ) {
 	echo '<h3>Email Status</h3>';
 
 	echo '<ul class="group-manage-members-bpges-status">';
-	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'supersub', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/supersub/' . esc_attr( $user_id ) . '/', 'ass_member_email_status' ) ) . '" value="supersub" /> All Email</label></li>';
-	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'dig', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/dig/' . esc_attr( $user_id ) . '/', 'ass_member_email_status' ) ) . '" value="dig" /> Daily</label></li>';
-	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'sum', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/sum/' . esc_attr( $user_id ) . '/', 'ass_member_email_status' ) ) . '" value="sum" /> Weekly</label></li>';
-	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'no', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/no/' . esc_attr( $user_id ) . '/', 'ass_member_email_status' ) ) . '" value="no" /> No Email</label></li>';
+	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'supersub', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/supersub/' . esc_attr( $user_id ) . '/', bpges_member_email_status_nonce_action( $user_id, $group->id ) ) ) . '" value="supersub" /> All Email</label></li>';
+	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'dig', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/dig/' . esc_attr( $user_id ) . '/', bpges_member_email_status_nonce_action( $user_id, $group->id ) ) ) . '" value="dig" /> Daily</label></li>';
+	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'sum', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/sum/' . esc_attr( $user_id ) . '/', bpges_member_email_status_nonce_action( $user_id, $group->id ) ) ) . '" value="sum" /> Weekly</label></li>';
+	echo '  <li><label><input name="group-manage-members-bpges-status-' . esc_attr( $user_id ) . '" type="radio" ' . checked( 'no', $sub_type, false ) . ' data-url="' . esc_url( wp_nonce_url( $group_url . '/no/' . esc_attr( $user_id ) . '/', bpges_member_email_status_nonce_action( $user_id, $group->id ) ) ) . '" value="no" /> No Email</label></li>';
 
 	echo '</ul>';
 

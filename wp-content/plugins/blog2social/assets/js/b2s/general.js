@@ -166,6 +166,10 @@ jQuery(document).on('click', '.b2sProFeatureMultiImageModal', function () {
     jQuery("#b2sProFeatureMultiImageModal").modal('show');
 });
 
+jQuery(document).on('click', '.b2sProFeatureAiImageModal', function () {
+    jQuery("#b2sProFeatureAiImageModal").modal('show');
+});
+
 jQuery(document).on('click', '.b2sPreFeaturePostFormatModal', function () {
 
     jQuery("#b2sPreFeaturePostFormatModal").modal('show');
@@ -333,10 +337,19 @@ jQuery(document).on('click', '.b2s-modal-close', function () {
             });
         }
     }
-    jQuery(jQuery(this).attr('data-modal-name')).modal('hide');
-    jQuery(jQuery(this).attr('data-modal-name')).hide();
-    jQuery('body').removeClass('modal-open');
-    jQuery('body').removeAttr('style');
+    var $modal = jQuery(jQuery(this).attr('data-modal-name'));
+    if ($modal.is('[data-b2s-image-select-modal]')) {
+        $modal.modal('hide');
+        return false;
+    }
+    $modal.modal('hide');
+    $modal.hide();
+    if (jQuery('.modal.in:visible').not($modal).length > 0) {
+        jQuery('body').addClass('modal-open');
+    } else {
+        jQuery('body').removeClass('modal-open');
+        jQuery('body').removeAttr('style');
+    }
     return false;
 });
 
@@ -410,6 +423,8 @@ function updateAssConnectButtons(isConnected) {
         jQuery('.b2s-ai-ass-connected-indicator').hide();
     }
 
+    jQuery('.b2s-ai-page .b2s-ass-logout-btn, .b2s-ai-page .b2s-ai-ass-connected-indicator').toggleClass('b2s-ai-hidden', !isConnected);
+
     if (typeof initAiTemplateSettings === 'function') {
         initAiTemplateSettings(jQuery('.b2s-edit-template-content'));
     }
@@ -429,8 +444,15 @@ function resetAssAuthModal() {
 }
 
 window.addEventListener('message', function (e) {
-    var serverUrlElm = jQuery('#b2sServerUrl');
-    if (!serverUrlElm.length || e.origin != serverUrlElm.val()) {
+  var serverUrlElm = jQuery('#b2sServerUrl');
+    var authUrl = jQuery('#b2s-ass-auth-step1-btn').attr('data-url');
+    var authOrigin = '';
+    if (authUrl) {
+        var authUrlElement = document.createElement('a');
+        authUrlElement.href = authUrl;
+        authOrigin = authUrlElement.protocol + '//' + authUrlElement.host;
+    }
+    if ((!serverUrlElm.length || e.origin != serverUrlElm.val()) && e.origin != authOrigin) {
         return;
     }
     var data = JSON.parse(e.data);
@@ -496,6 +518,103 @@ jQuery(document).on('click', '.b2s-ass-logout-btn', function () {
         }
     });
     return false;
+});
+
+jQuery(document).on('click', '.b2s-sidebar-ass-quota-reload', function () {
+    var button = jQuery(this);
+    if (button.prop('disabled')) {
+        return false;
+    }
+
+    button.prop('disabled', true).addClass('is-loading');
+    jQuery('.b2s-server-connection-fail, .b2s-nonce-check-fail').hide();
+    jQuery.ajax({
+        url: ajaxurl,
+        type: 'POST',
+        dataType: 'json',
+        cache: false,
+        data: {
+            action: 'b2s_get_ass_details',
+            b2s_security_nonce: jQuery('#b2s_security_nonce').val()
+        },
+        error: function () {
+            jQuery('.b2s-server-connection-fail').show();
+        },
+        success: function (data) {
+            if (data.error === 'nonce') {
+                jQuery('.b2s-nonce-check-fail').show();
+            } else if (data.result === true) {
+                jQuery('#sidebar_ship_ass_words_open').text(data.ass_words_open);
+                jQuery('#sidebar_ship_ass_words_total').text(data.ass_words_total);
+                jQuery('#b2s-ship-ass-words-open').val(data.ass_words_open);
+                jQuery('#b2s-ship-ass-words-total').val(data.ass_words_total);
+            } else {
+                jQuery('.b2s-server-connection-fail').show();
+            }
+        },
+        complete: function () {
+            button.prop('disabled', false).removeClass('is-loading');
+        }
+    });
+    return false;
+});
+
+jQuery(document).on('click', '#b2s-sidebar-ship-ass-logout-btn', function () {
+    jQuery('#b2s-ass-disconnect-modal').modal('show');
+    return false;
+});
+
+jQuery(document).on('click', '#b2s-sidebar-ass-disconnect-confirm-btn', function () {
+    var button = jQuery(this);
+    if (button.prop('disabled')) {
+        return false;
+    }
+
+    button.prop('disabled', true);
+    jQuery.ajax({
+        url: ajaxurl,
+        type: "POST",
+        cache: false,
+        async: true,
+        data: {
+            'action': 'b2s_ass_logout',
+            'b2s_security_nonce': jQuery('#b2s_security_nonce').val()
+        },
+        success: function (data) {
+            var response = JSON.parse(data);
+            if (response.error == 'nonce') {
+                jQuery('.b2s-nonce-check-fail').show();
+            } else if (response.result == true) {
+                window.location.reload();
+            }
+        },
+        complete: function () {
+            button.prop('disabled', false);
+        }
+    });
+    return false;
+});
+
+jQuery(function () {
+    var openCredits = document.getElementById('sidebar_ship_ass_words_open');
+    var buyMoreLink = jQuery('.b2s-sidebar-ass-buy-credits');
+    if (!openCredits || !buyMoreLink.length) {
+        return;
+    }
+
+    var updateBuyMoreLink = function () {
+        var credits = parseInt(openCredits.textContent, 10);
+        buyMoreLink.toggle(!isNaN(credits) && credits < 1);
+    };
+
+    updateBuyMoreLink();
+    if (typeof MutationObserver !== 'undefined') {
+        new MutationObserver(updateBuyMoreLink).observe(openCredits, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    }
 });
 
 

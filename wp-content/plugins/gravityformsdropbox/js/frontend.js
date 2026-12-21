@@ -2,6 +2,17 @@ window.GFDropbox = null;
 
 ( function( $ ) {
 
+	window.gform.addFilter( 'gform_gfcf_custom_empty_field_check', function( validations ) {
+		// Return false to indicate this input should NOT bypass the empty-field check.
+		// This makes the Dropbox field count as filled when it has a value.
+		validations.push( [
+			( inputEl ) => inputEl && inputEl.closest( '.gdropbox' ),
+			// eslint-disable-next-line no-unused-vars
+			( inputEl ) => false,
+		] );
+		return validations;
+	} );
+
 	GFDropbox = function ( args ) {
 
 		for ( var prop in args ) {

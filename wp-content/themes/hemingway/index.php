@@ -11,7 +11,7 @@
 			$paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
 
 			$archive_title = get_the_archive_title();
-			$archive_description = get_the_archive_description( '', '' );
+			$archive_description = get_the_archive_description();
 
 			$archive_current_page_str = sprintf( __( 'Page %1$s of %2$s', 'hemingway' ), $paged, $wp_query->max_num_pages );
 

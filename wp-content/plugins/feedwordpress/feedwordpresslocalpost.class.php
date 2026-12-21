@@ -98,7 +98,10 @@ class FeedWordPressLocalPost {
 	}
 
 	public function syndication_permalink () {
-		return $this->meta('syndication_permalink');
+		$url = $this->meta('syndication_permalink');
+
+		// Also re-check stored values, which may predate the check on import
+		return (is_null($url) ? $url : SyndicatedPost::sanitize_url($url, 'permalink'));
 	}
 
 	public function feed () {
@@ -140,7 +143,10 @@ class FeedWordPressLocalPost {
 	}
 	
 	public function syndication_source_link ($original = NULL) {
-		return $this->meta('syndication_source_uri', array("unproxy" => $original));
+		$url = $this->meta('syndication_source_uri', array("unproxy" => $original));
+
+		// Also re-check stored values, which may predate the check on import
+		return (is_null($url) ? $url : SyndicatedPost::sanitize_url($url, 'source'));
 	}
 	
 	public function is_exposed_to_formatting_filters () {

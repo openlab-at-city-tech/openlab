@@ -1,6 +1,7 @@
 <?php
 namespace FileBird\Model;
 
+use FileBird\Addons\PostType\Init as PostTypeInit;
 use FileBird\Classes\Helpers;
 
 defined( 'ABSPATH' ) || exit;
@@ -62,6 +63,25 @@ class Folder {
 		}
 		return $folders;
 	}
+
+	/**
+	 * Every distinct folder name of every owner, media and post type folders alike.
+	 */
+	public static function allFolderNames() {
+		global $wpdb;
+
+		return $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT name FROM {$wpdb->prefix}fbv
+				UNION
+				SELECT t.name FROM {$wpdb->terms} AS t
+				INNER JOIN {$wpdb->term_taxonomy} AS tt ON tt.term_id = t.term_id
+				WHERE tt.taxonomy LIKE %s",
+				$wpdb->esc_like( PostTypeInit::PREFIX ) . '%'
+			)
+		);
+	}
+
 	private static function sort_natural_asc( $a, $b ) {
 		return strnatcasecmp( $a->name, $b->name );
 	}

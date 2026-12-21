@@ -1,0 +1,495 @@
+.b2s-image-ai-loading-overlay {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1080;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.b2s-image-ai-loading-overlay .b2s-loader-impulse {
+    margin: 0;
+}
+
+/* Shared image selector modal */
+.b2s-image-select-info-btn {
+    padding: 0 4px;
+    font-size: 15px;
+    line-height: 1;
+    color: #8a8a8a;
+    vertical-align: baseline;
+}
+.b2s-image-select-info-btn:hover,
+.b2s-image-select-info-btn:focus,
+.b2s-image-select-info-btn.b2s-image-select-info-btn--notice {
+    color: #2e6da4;
+}
+#b2s-network-select-image .popover {
+    max-width: 380px;
+}
+#b2s-network-editor-image-modal {
+    z-index: 1085 !important;
+}
+#b2s-network-editor-image-option-area {
+    margin: 15px;
+}
+#b2s-network-editor-error-not-save {
+    display: none;
+}
+.b2s-image-select-info-popover .alert {
+    margin-bottom: 10px;
+    padding: 10px;
+}
+.b2s-image-select-info-popover .b2s-image-select-info-size i {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.b2s-image-select-heading {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #333;
+}
+.b2s-image-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+.b2s-image-select--normal .b2s-image-choose-area {
+    display: contents;
+}
+.b2s-image-select--normal .b2s-choose-image-no-image-info-text {
+    grid-column: 1 / -1;
+}
+.b2s-image-select--normal .b2s-choose-image-no-image-info-text .alert {
+    margin-bottom: 0;
+}
+
+.b2s-image-select--normal .b2s-image-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    border: 2px solid #e1e4e8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.b2s-image-select--normal .b2s-image-select-cropper {
+    display: none;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #d5dbe2;
+    border-radius: 50%;
+    background: #fff;
+    color: #2e6da4;
+}
+.b2s-image-select--normal[data-image-editor-enabled="1"] .b2s-image-select-cropper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.b2s-image-select--normal .b2s-image-select-cropper .label {
+    position: absolute;
+    top: -7px;
+    right: -14px;
+    padding: 2px 3px;
+    font-size: 8px;
+}
+.b2s-image-select--normal .b2s-image-item:hover {
+    border-color: #a9bfd6;
+}
+.b2s-image-select--normal .b2s-image-item:focus-within {
+    outline: 2px solid #2e6da4;
+    outline-offset: 2px;
+}
+.b2s-image-select--normal .b2s-image-item.b2s-image-item-selected {
+    background-color: #f3f8fd;
+    border-color: #2e6da4;
+    box-shadow: 0 0 0 1px #2e6da4;
+}
+/* progressive enhancement; kept as a separate rule so browsers without :has() keep the class-based rule above */
+.b2s-image-select--normal .b2s-image-item:has(.checkNetworkImage:checked) {
+    background-color: #f3f8fd;
+    border-color: #2e6da4;
+    box-shadow: 0 0 0 1px #2e6da4;
+}
+.b2s-image-select--normal .b2s-image-item.b2s-image-item-selected::before {
+    content: "\e013";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 2;
+    width: 22px;
+    height: 22px;
+    font-family: 'Glyphicons Halflings';
+    font-size: 11px;
+    line-height: 22px;
+    text-align: center;
+    color: #fff;
+    background-color: #2e6da4;
+    border-radius: 50%;
+}
+.b2s-image-select--normal .b2s-image-item-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    overflow: hidden;
+    background-color: #f5f6f8;
+    border-radius: 4px;
+}
+.b2s-image-select--normal .b2s-image-item-thumb label {
+    display: block;
+    max-height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+/* stretches the existing label over the whole tile, so a click anywhere selects the radio */
+.b2s-image-select--normal .b2s-image-item-thumb label::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+}
+.b2s-image-select--normal .b2s-image-item-thumb img {
+    width: auto;
+    max-width: 100%;
+    max-height: 120px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+.b2s-image-select--normal .b2s-image-item-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.b2s-image-select--normal .b2s-image-item-caption-resolution {
+    color: #666;
+    font-variant-numeric: tabular-nums;
+}
+.b2s-image-select--normal .b2s-image-item-caption-resolution::before {
+    display: none;
+}
+.b2s-image-select--normal .b2s-image-item-caption-resolution:not(:empty)::after {
+    content: " px";
+    display: inline;
+    clear: none;
+}
+.b2s-image-select--normal .b2s-image-item-caption input[type="radio"] {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+}
+
+.b2s-image-select--normal .b2s-image-upload-tile,
+.b2s-image-select--normal .b2s-image-ai-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 162px;
+    margin: 0 !important;
+    padding: 12px;
+    font-weight: 600;
+    color: #2e6da4;
+    text-align: center;
+    white-space: normal;
+    background-color: #fff;
+    border: 1px solid #d5dbe2;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(16, 42, 67, 0.08);
+    cursor: pointer;
+    transition: border-color 0.15s ease-in-out, background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.b2s-image-select--normal .b2s-image-ai-tile {
+    color: #f5365c;
+    border-color: #d5dbe2;
+}
+.b2s-image-select--normal .b2s-image-upload-tile:hover,
+.b2s-image-select--normal .b2s-image-upload-tile:focus,
+.b2s-image-select--normal .b2s-image-ai-tile:hover,
+.b2s-image-select--normal .b2s-image-ai-tile:focus {
+    background-color: #f7fafd;
+    border-color: #2e6da4;
+    box-shadow: 0 2px 6px rgba(16, 42, 67, 0.14);
+    outline: none;
+}
+.b2s-image-select--normal .b2s-image-ai-tile:hover,
+.b2s-image-select--normal .b2s-image-ai-tile:focus {
+    background-color: #fff5f7;
+    border-color: #2e6da4;
+}
+.b2s-image-select--normal .b2s-image-upload-tile:focus-visible,
+.b2s-image-select--normal .b2s-image-ai-tile:focus-visible {
+    outline: 2px solid #2e6da4;
+    outline-offset: 2px;
+}
+.b2s-image-select--normal .b2s-image-ai-tile:focus-visible {
+    outline-color: #2e6da4;
+}
+.b2s-image-select--normal .b2s-image-upload-tile .glyphicon,
+.b2s-image-select--normal .b2s-image-ai-tile .glyphicon {
+    top: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    line-height: 44px;
+    background-color: #eaf2fa;
+    border-radius: 50%;
+}
+.b2s-image-select--normal .b2s-image-ai-tile .glyphicon {
+    background-color: #fde4e9;
+}
+.b2s-image-select--normal .b2s-image-ai-tile .b2s-ass-button-icon {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 12px;
+    background-color: #fde4e9;
+    border-radius: 50%;
+}
+/* locked tiles (Free/Smart) still open their upgrade hint, so they keep the pointer but get no hover emphasis */
+.b2s-image-select--normal .b2s-image-upload-tile.b2s-btn-disabled:hover,
+.b2s-image-select--normal .b2s-image-ai-tile.b2s-btn-disabled:hover {
+    background-color: #fff;
+    border-color: #d5dbe2;
+    box-shadow: 0 1px 2px rgba(16, 42, 67, 0.08);
+}
+
+.b2s-image-select--normal .b2s-image-apply {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+}
+.b2s-image-select--normal .b2s-image-apply-target {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.b2s-image-select--normal .b2s-image-apply-target-title {
+    font-weight: 600;
+    color: #333;
+}
+.b2s-image-select--normal .b2s-image-apply-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+.b2s-image-select--normal .b2s-image-apply-option input[type="radio"] {
+    margin: 0;
+}
+.b2s-image-select--normal .b2s-image-apply-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.b2s-image-select--normal .b2s-image-apply-license-info {
+    color: #666;
+}
+
+/* AI image: second state of the image select modal */
+.b2s-image-select--normal.b2s-image-select--ai .b2s-image-select-heading,
+.b2s-image-select--normal.b2s-image-select--ai .b2s-image-select-grid,
+.b2s-image-select--normal.b2s-image-select--ai .b2s-image-apply {
+    display: none;
+}
+.b2s-image-select--normal .b2s-image-ai-view {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.b2s-image-select--normal .b2s-image-ai-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+.b2s-image-select--normal .b2s-image-ai-prompt-label {
+    margin: 0;
+    font-weight: normal;
+}
+.b2s-image-select--normal .b2s-image-ai-prompt {
+    resize: vertical;
+}
+.b2s-image-select--normal .b2s-image-ai-context {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.b2s-image-select--normal .b2s-image-ai-context-toggle {
+    margin-bottom: 0;
+}
+.b2s-image-select--normal .b2s-image-ai-context-info-box {
+    padding: 8px;
+    font-size: 12px;
+}
+.b2s-image-select--normal .b2s-image-ai-context-info-link {
+    padding-left: 3px;
+}
+.b2s-image-select--normal .b2s-image-ai-context-info-link:hover,
+.b2s-image-select--normal .b2s-image-ai-context-info-link:focus {
+    color: #337ab7 !important;
+    text-decoration: none !important;
+}
+.b2s-image-select--normal .b2s-image-ai-context-info-link:focus:not(:focus-visible) {
+    outline: none;
+}
+.b2s-image-select--normal .b2s-image-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+}
+.b2s-image-select--normal .b2s-image-ai-generate {
+    color: #fff !important;
+    background-color: rgb(245, 54, 92) !important;
+    border-color: #f5365c !important;
+}
+.b2s-image-select--normal .b2s-image-ai-generate:hover,
+.b2s-image-select--normal .b2s-image-ai-generate:focus {
+    color: #fff !important;
+    background-color: rgb(245, 54, 92) !important;
+    border-color: #f5365c !important;
+}
+.b2s-image-select--normal .b2s-image-ai-generate:focus-visible {
+    outline: 2px solid #f5365c;
+    outline-offset: 2px;
+}
+.b2s-image-select--normal .b2s-image-ai-generate-label {
+    color: #fff;
+}
+
+/* AI image options */
+.b2s-image-select--normal .b2s-image-ai-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+.b2s-image-select--normal .b2s-image-ai-credits {
+    font-size: 12px;
+    color: #666;
+}
+.b2s-image-select--normal .b2s-image-ai-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px 24px;
+}
+@media (min-width: 768px) {
+    .b2s-image-select--normal .b2s-image-ai-options {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.b2s-image-select--normal .b2s-image-ai-style,
+.b2s-image-select--normal .b2s-image-ai-size,
+.b2s-image-select--normal .b2s-image-ai-style-custom {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.b2s-image-select--normal .b2s-image-ai-label {
+    margin: 0;
+    font-weight: 600;
+    color: #333;
+}
+/* keep the actions reachable when the modal scrolls */
+.b2s-image-select--normal .b2s-image-ai-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background-color: #fff;
+}
+
+/* AI image style: description of the selected preset and custom style help */
+.b2s-image-select--normal .b2s-image-ai-style-select {
+    width: 100%;
+    max-width: 100%;
+}
+.b2s-image-select--normal .b2s-image-ai-style-description,
+.b2s-image-select--normal .b2s-image-ai-style-custom-help {
+    font-size: 12px;
+    color: #666;
+    overflow-wrap: anywhere;
+}
+
+/* AI image layout */
+.b2s-image-select--normal .b2s-image-ai-options {
+    grid-template-areas: "style" "target";
+    align-items: start;
+}
+.b2s-image-select--normal .b2s-image-ai-style {
+    grid-area: style;
+    min-width: 0;
+}
+.b2s-image-select--normal .b2s-image-ai-target {
+    grid-area: target;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+@media (min-width: 768px) {
+    .b2s-image-select--normal .b2s-image-ai-options {
+        grid-template-areas: "style target";
+    }
+}
+
+/* AI image credits below the title, in the style of the existing quota display */
+.b2s-image-select--normal .b2s-image-ai-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+.b2s-image-select--normal .b2s-image-ai-credits {
+    max-width: 360px;
+}
+.b2s-image-select--normal .b2s-image-ai-credits-head {
+    color: #333;
+}
+
+
+/* Image size guide: full-width help link above the apply controls */
+.b2s-image-select--normal .b2s-image-ai-guide {
+    flex: 0 0 100%;
+    order: -1;
+    font-size: 12px;
+    color: #666;
+    overflow-wrap: anywhere;
+}

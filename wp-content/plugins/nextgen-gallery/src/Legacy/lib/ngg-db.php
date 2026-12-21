@@ -510,6 +510,32 @@ public static function find_last_images( $page = 0, $limit = 30, $exclude = true
 	 * @return \Imagely\NGG\DataTypes\Image[]
 	 */
 	public function search_for_images( string $request, int $limit = 0 ): array {
+		$result = $this->search_for_image_ids( $request, $limit );
+
+		// TODO: Currently we don't support a proper pagination
+		$this->paged['total_objects']        = $this->paged['objects_per_page'] = count( $result );
+		$this->paged['max_objects_per_page'] = 1;
+
+		// Return the object from the query result
+		if ($result) {
+			$images = array();
+			$mapper = \Imagely\NGG\DataMappers\Image::get_instance();
+			foreach ($result as $image_id) {
+				$images[] = $mapper->find( $image_id );
+			}
+			return $images;
+		}
+
+		return [];
+	}
+
+	/**
+	 * Image IDs whose description, alt text or filename match the search request, ascending.
+	 *
+	 * @param int $limit Number of results, 0 shows all results
+	 * @return int[]
+	 */
+	public function search_for_image_ids( string $request, int $limit = 0 ): array {
 		global $wpdb;
 
 		// If a search pattern is specified, load the posts that match
@@ -575,22 +601,7 @@ public static function find_last_images( $page = 0, $limit = 30, $exclude = true
 			)
 		);
 
-		// TODO: Currently we don't support a proper pagination
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
-		$this->paged['total_objects']        = $this->paged['objects_per_page'] = intval( $wpdb->get_var( "SELECT FOUND_ROWS()" ) );
-		$this->paged['max_objects_per_page'] = 1;
-
-		// Return the object from the query result
-		if ($result) {
-			$images = array();
-			$mapper = \Imagely\NGG\DataMappers\Image::get_instance();
-			foreach ($result as $image_id) {
-				$images[] = $mapper->find( $image_id );
-			}
-			return $images;
-		}
-
-		return [];
+		return array_map( 'intval', (array) $result );
 	}
 
 	public function trim_quotes_and_whitespace( $str ): string {

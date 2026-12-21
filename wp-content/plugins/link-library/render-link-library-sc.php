@@ -33,26 +33,26 @@ function ll_create_temp_column( $fields ) {
 	$genoptions = wp_parse_args( $genoptions, ll_reset_gen_settings( 'return' ) );
 
 	$matches = $genoptions['ignoresortarticles'];;
-	$has_the = " CASE 
+	$has_the = " CASE
 		WHEN $wpdb->posts.post_title regexp( '^($matches)[[:space:]]' )
-		  THEN trim(substr($wpdb->posts.post_title from 4)) 
-		ELSE $wpdb->posts.post_title 
+		  THEN trim(substr($wpdb->posts.post_title from 4))
+		ELSE $wpdb->posts.post_title
 		  END AS title2";
 	if ( $has_the ) {
 		$fields .= ( preg_match( '/^(\s+)?,/', $has_the ) ) ? $has_the : ", $has_the";
 	}
 	return $fields;
   }
-  
+
 function ll_sort_by_temp_column ( $orderby ) {
 	$custom_orderby = '';
-	
+
 	global $globallibraryoptions;
-	
+
 	if ( $globallibraryoptions['featuredfirst'] && 'random' != $globallibraryoptions['linkorder'] ) {
 		$custom_orderby = 'wp_postmeta.meta_value+0 DESC, ';
 	}
-	
+
 	$custom_orderby .= " UPPER(title2) ASC";
 	if ( $custom_orderby ) {
 		$orderby = $custom_orderby;
@@ -85,7 +85,7 @@ function link_library_get_breadcrumb_path( $slug, $rewritepage, $rewritecategori
 	}
 
 	if ( $level != 0 ) {
-		$cat_path .= '<a href="' . esc_url( $new_link ) . '">' . $term->name . '</a>';		
+		$cat_path .= '<a href="' . esc_url( $new_link ) . '">' . $term->name . '</a>';
 	} elseif ( $level == 0 ) {
 		$cat_path .= $term->name;
 		$new_top_link = home_url() . '/' . $rewritecategoriespage . '/';
@@ -126,7 +126,7 @@ function link_library_display_pagination( $previouspagenumber, $nextpagenumber, 
 
 			if ( !$showonecatonly ) {
 				if ( 'AJAX' == $showonecatmode ) {
-					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('', '" . $settings . "', " . $previouspagenumber . ");return false;\" >" . __('Previous', 'link-library') . '</a>';
+					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('', '" . $settings . "', " . $previouspagenumber . ");return false;\" >" . esc_html__('Previous', 'link-library') . '</a>';
 				} else {
 					global $page_query;
 					$argumentarray = array( 'linkresultpage' => $previouspagenumber );
@@ -138,11 +138,11 @@ function link_library_display_pagination( $previouspagenumber, $nextpagenumber, 
 					$argumentarray = array_merge( $argumentarray, $incomingget );
 					$targetaddress = esc_url( add_query_arg( $argumentarray ) );
 
-					$paginationoutput .= '<a href="' . $targetaddress . '">' . __( 'Previous', 'link-library' ) . '</a>';
+					$paginationoutput .= '<a href="' . $targetaddress . '">' . esc_html__( 'Previous', 'link-library' ) . '</a>';
 				}
 			} elseif ( $showonecatonly ) {
 				if ( 'AJAX' == $showonecatmode || empty( $showonecatmode ) ) {
-					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('" . $AJAXcatid . "', '" . $settings . "', " . $previouspagenumber . ");return false;\" >" . __('Previous', 'link-library') . '</a>';
+					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('" . $AJAXcatid . "', '" . $settings . "', " . $previouspagenumber . ");return false;\" >" . esc_html__('Previous', 'link-library') . '</a>';
 				} elseif ( 'HTMLGET' == $showonecatmode || 'HTMLGETSLUG' == $showonecatmode || 'HTMLGETCATNAME' == $showonecatmode || 'HTMLGETPERM' == $showonecatmode ) {
 					if ( 'HTMLGET' == $showonecatmode ) {
 						$argumentarray = array ( 'linkresultpage' => $previouspagenumber, 'cat_id' => $AJAXcatid );
@@ -155,13 +155,13 @@ function link_library_display_pagination( $previouspagenumber, $nextpagenumber, 
 					$argumentarray = array_merge( $argumentarray, $incomingget );
 					$targetaddress = esc_url( add_query_arg( $argumentarray ) );
 
-					$paginationoutput .= '<a href="' . $targetaddress . '" >' . __('Previous', 'link-library') . '</a>';
+					$paginationoutput .= '<a href="' . $targetaddress . '" >' . esc_html__('Previous', 'link-library') . '</a>';
 				}
 			}
 
 			$paginationoutput .= '</span>';
 		} else {
-			$paginationoutput .= '<span class="previousnextinactive">' . __('Previous', 'link-library') . '</span>';
+			$paginationoutput .= '<span class="previousnextinactive">' . esc_html__('Previous', 'link-library') . '</span>';
 		}
 
 		$dotabove = false;
@@ -226,7 +226,7 @@ function link_library_display_pagination( $previouspagenumber, $nextpagenumber, 
 
 			if ( !$showonecatonly ) {
 				if ( 'AJAX' == $showonecatmode ) {
-					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('', '" . $settings . "', " . $nextpagenumber . ");return false;\" >" . __('Next', 'link-library') . '</a>';
+					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('', '" . $settings . "', " . $nextpagenumber . ");return false;\" >" . esc_html__('Next', 'link-library') . '</a>';
 				} else {
 					$argumentarray = array( 'page_id' => $pageID, 'linkresultpage' => $nextpagenumber );
 
@@ -237,11 +237,11 @@ function link_library_display_pagination( $previouspagenumber, $nextpagenumber, 
 					$argumentarray = array_merge( $argumentarray, $incomingget );
 					$targetaddress = esc_url( add_query_arg( $argumentarray ) );
 
-					$paginationoutput .= '<a href="' . $targetaddress . '">' . __( 'Next', 'link-library' ) . '</a>';
+					$paginationoutput .= '<a href="' . $targetaddress . '">' . esc_html__( 'Next', 'link-library' ) . '</a>';
 				}
 			} elseif ( $showonecatonly ) {
 				if ( 'AJAX' == $showonecatmode || empty( $showonecatmode ) ) {
-					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('" . $AJAXcatid . "', '" . $settings . "', " . $nextpagenumber . ");return false;\" >" . __('Next', 'link-library') . '</a>';
+					$paginationoutput .= "<a href=\"#\" onClick=\"showLinkCat" . $settings . "('" . $AJAXcatid . "', '" . $settings . "', " . $nextpagenumber . ");return false;\" >" . esc_html__('Next', 'link-library') . '</a>';
 				} elseif ( 'HTMLGET' == $showonecatmode || 'HTMLGETSLUG' == $showonecatmode || 'HTMLGETCATNAME' == $showonecatmode || 'HTMLGETPERM' == $showonecatmode ) {
 					if ( 'HTMLGET' == $showonecatmode ) {
 						$argumentarray = array ( 'linkresultpage' => $nextpagenumber, 'cat_id' => $AJAXcatid );
@@ -250,18 +250,18 @@ function link_library_display_pagination( $previouspagenumber, $nextpagenumber, 
 					} else {
 						$argumentarray = array ( 'linkresultpage' => $nextpagenumber, 'cat' => $AJAXcatid );
 					}
-					
+
 					$argumentarray = array_merge( $argumentarray, $incomingget );
 					$targetaddress = esc_url( add_query_arg( $argumentarray ) );
 
-					$paginationoutput .= '<a href="' . $targetaddress . '" >' . __('Next', 'link-library') . '</a>';
+					$paginationoutput .= '<a href="' . $targetaddress . '" >' . esc_html__('Next', 'link-library') . '</a>';
 				}
 
 			}
 
 			$paginationoutput .= '</span>';
 		} else {
-			$paginationoutput .= '<span class="previousnextinactive">' . __('Next', 'link-library') . '</span>';
+			$paginationoutput .= '<span class="previousnextinactive">' . esc_html__('Next', 'link-library') . '</span>';
 		}
 
 		$paginationoutput .= '</div><!-- Div Pagination -->';
@@ -711,7 +711,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 				$args = array(
 					'post_type' => 'link_library_links',
-					'tax_query' => array( 
+					'tax_query' => array(
 						array(
 							'taxonomy'  => $generaloptions['cattaxonomy'],
 							'field'     => 'term_id',
@@ -722,7 +722,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 				);
 
 				if ( !empty( $tag_array ) ) {
-					$args['tax_query'][] = array( 
+					$args['tax_query'][] = array(
 						array(
 							'taxonomy'  => $generaloptions['tagtaxonomy'],
 							'field'     => $tag_type,
@@ -735,7 +735,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 					$args['tax_query']['relation'] = 'AND';
 				}
 
-				$posts_array = get_posts( $args );				
+				$posts_array = get_posts( $args );
 
 				$number_of_links += sizeof( $posts_array );
 				$link_categories[$cat_array_index]->count = sizeof( $posts_array );
@@ -772,7 +772,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 			if ( 'categorymasonrygrid' == $displayastable ) {
 				$output .= ' grid';
 			}
-			
+
 			$output .= "'><!-- Div Linklist -->\n";
 		}
 
@@ -793,7 +793,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 		}
 
 		if ( $level == 0 && 'search' == $mode && !$suppressonemptysearch ) {
-			$output .= '<div class="resulttitle">' . __('Search Results for', 'link-library') . ' "' . esc_html( stripslashes( $searchstring ) ) . '"</div><!-- Div search results title -->';
+			$output .= '<div class="resulttitle">' . esc_html__('Search Results for', 'link-library') . ' "' . esc_html( stripslashes( $searchstring ) ) . '"</div><!-- Div search results title -->';
 		}
 
 		if ( $enablerewrite && !empty( $toppagetext ) && $parent_cat_id == 0 ) {
@@ -844,8 +844,8 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 							'terms'    => explode( ',', $categorylist_cpt ),
 							'include_children' => false
 						);
-					}		
-					
+					}
+
 					if ( !empty( $excludecategorylist_cpt ) ) {
 						$link_query_args['tax_query'][] =
 						array(
@@ -885,7 +885,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 							'field' => 'id',
 							'terms' => $tag_array,
 						);
-					}					
+					}
 				}
 
 				if ( !empty( $excludetaglist_cpt ) ) {
@@ -936,7 +936,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 				if ( !empty( $customqueryarg ) && !empty( $customqueryargvalue ) ) {
 					$link_query_args[$customqueryarg] = $customqueryargvalue;
-				}				
+				}
 
 				if ( isset( $_GET['linkname'] ) && in_array( $_GET['linkname'], array( 'ASC', 'DESC' ) ) ) {
 					$linkorder = 'name';
@@ -1064,7 +1064,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 				if ( $debugmode ) {
 					foreach ( $link_query_args as $key => $value ) {
-						
+
 						if ( is_array( $link_query_args[$key] ) ) {
 							foreach ( $link_query_args[$key] as $lower_key => $lower_value ) {
 								if ( is_array( $link_query_args[$key][$lower_key] ) ) {
@@ -1073,7 +1073,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 									}
 								} else {
 									$link_query_args[$key][$lower_key] = esc_html( $lower_value );
-								}								
+								}
 							}
 						} else {
 							$link_query_args[$key] = esc_html( $value );
@@ -1107,7 +1107,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 				// Display links
 				if ( ( $the_link_query->found_posts && $showonecatonly && ( ( 'AJAX' == $showonecatmode && $AJAXnocatset ) || ( 'AJAX' != $showonecatmode && $GETnocatset ) ) && $nocatonstartup && empty( $searchstring ) ) || ( 0 == $the_link_query->found_posts && $nocatonstartup && empty( $searchstring ) ) ) {
 					if ( $level == 0 && 'search' == $mode && !$suppressonemptysearch ) {
-						$output .= '<div class="resulttitle">' . __( 'Search Results for', 'link-library' ) . ' "' . esc_html( stripslashes( $searchstring ) ) . '"</div><!-- Div search results title -->';
+						$output .= '<div class="resulttitle">' . esc_html__( 'Search Results for', 'link-library' ) . ' "' . esc_html( stripslashes( $searchstring ) ) . '"</div><!-- Div search results title -->';
 					}
 
 					$output .= "<div id='linklist" . $settings . "' class='linklist'>\n";
@@ -1119,11 +1119,11 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 						if ( ! $combineresults ) {
 							$currentcategoryid = $link_category->term_id;
 							$current_cat_output .= '<div class="LinkLibraryCat LinkLibraryCat' . $currentcategoryid;
-							
+
 							if ( 'categorymasonrygrid' == $displayastable ) {
 								$current_cat_output .= ' ll-grid-item ';
 							}
-							
+
 							$current_cat_output .=  ( $level == 0 ? '' : ' childlevel'). ' level' . $level .'"><!-- Div Category -->';
 
 							$catlink = '';
@@ -1399,15 +1399,15 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 									                               13 => 'showsubmittername', 14 => 'showcatdesc', 15 => 'showlinktags', 16 => 'showlinkprice',
 									                               17 => 'showcatname' );
 
-									$default_labels = array( 1 => __( 'Image', 'link-library' ), 2 => __( 'Name', 'link-library' ),
-									                         3 => __( 'Date', 'link-library' ), 4 => __( 'Description', 'link-library'),
-									                         5 => __( 'Notes', 'link-library'), 6 => __( 'RSS', 'link-library' ),
-									                         7 => __( 'Web Link', 'link-library' ), 8 => __( 'Telephone', 'link-library'),
-									                         9 => __( 'E-mail', 'link-library' ), 10 => __( 'Hits', 'link-library' ),
-									                         11 => __( 'Rating', 'link-library' ), 12 => __( 'Large Description', 'link-library' ),
-									                         13 => __( 'Submitter Name', 'link-library' ), 14 => __( 'Category Description', 'link-library' ),
-									                         15 => __( 'Tags', 'link-library' ), 16 => __( 'Price', 'link-library'),
-									                         17 => __( 'Category Name', 'link-library' ) );
+									$default_labels = array( 1 => esc_html__( 'Image', 'link-library' ), 2 => esc_html__( 'Name', 'link-library' ),
+									                         3 => esc_html__( 'Date', 'link-library' ), 4 => esc_html__( 'Description', 'link-library'),
+									                         5 => esc_html__( 'Notes', 'link-library'), 6 => esc_html__( 'RSS', 'link-library' ),
+									                         7 => esc_html__( 'Web Link', 'link-library' ), 8 => esc_html__( 'Telephone', 'link-library'),
+									                         9 => esc_html__( 'E-mail', 'link-library' ), 10 => esc_html__( 'Hits', 'link-library' ),
+									                         11 => esc_html__( 'Rating', 'link-library' ), 12 => esc_html__( 'Large Description', 'link-library' ),
+									                         13 => esc_html__( 'Submitter Name', 'link-library' ), 14 => esc_html__( 'Category Description', 'link-library' ),
+									                         15 => esc_html__( 'Tags', 'link-library' ), 16 => esc_html__( 'Price', 'link-library'),
+									                         17 => esc_html__( 'Category Name', 'link-library' ) );
 
 									$dragndroparray = explode( ',', $dragndroporder );
 
@@ -1490,7 +1490,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 						}
 
 						if ( 0 == $the_link_query->found_posts && !$cat_has_children && !$hide_children_cat_links ) {
-							$current_cat_output .= __('No links found', 'link-library');
+							$current_cat_output .= esc_html__('No links found', 'link-library');
 						} elseif ( !$hide_children_cat_links ) {
 							if ( $the_link_query->found_posts > 0 ) {
 								$current_cat_output .= $catstartlist;
@@ -1732,7 +1732,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 														$new_rss_item['title'] = $item->get_title();
 														$new_rss_item['description'] = $item->get_description();
 
-														$rss_array_items[] = $new_rss_item;														
+														$rss_array_items[] = $new_rss_item;
 													}
 												}
 
@@ -1745,7 +1745,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 										}
 
 										set_transient( 'Link' . get_the_ID() . 'RSSItems', $rss_array_items, $rsscachedelay );
-									}									
+									}
 
 									if ( true == $debugmode ) {
 										$current_cat_output .= "\n<!-- Time to render RSS Feed section of link id " . $linkitem['proper_link_id'] . ': ' . ( microtime( true ) - $starttimerssfeed ) . " --> \n";
@@ -1812,11 +1812,6 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 									$linkitem['link_rel'] = trim( ' rel="' . implode( ' ', $rel_list ) . '"' );
 								}
 
-								global $wp_embed;
-								$linkitem['link_textfield'] = $wp_embed->run_shortcode( $linkitem['link_textfield'] );
-
-								$linkitem['link_textfield'] = do_shortcode( $linkitem['link_textfield'] );
-
 								$descnotes = esc_html( $linkitem['link_notes'], ENT_QUOTES );
 								$desc = esc_html($linkitem['link_description'], ENT_QUOTES);
 								$textfield = stripslashes( $linkitem['link_textfield'] );
@@ -1857,11 +1852,11 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 								$target = $linkitem['link_target'];
 								if ( !empty( $target ) ) {
-									$target = ' target="' . $target . '"';
+									$target = ' target="' . esc_attr( $target ) . '"';
 								} else {
 									$target = $linktarget;
 									if ( !empty( $target ) ) {
-										$target = ' target="' . $target . '"';
+										$target = ' target="' . esc_attr( $target ) . '"';
 									}
 								}
 
@@ -1910,7 +1905,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 																	$imageoutput .= admin_url( 'admin-ajax.php' . '?action=link_library_popup_content&linkid=' . $linkitem['proper_link_id'] . '&settings=' . $settings . '&height=' . ( empty( $popup_height ) ? 300 : $popup_height ) . '&width=' . ( empty( $popup_width ) ? 400 : $popup_width ) . '&xpath=' . $xpath . '&settingsnonce=' . wp_create_nonce( 'll_popup_setting_' . $settings . '_linkid_' . $linkitem['proper_link_id'] ) );
 																}
 
-																$imageoutput .= '" id="link-' . $linkitem['proper_link_id'] . '" class="' . ( $enable_link_popup ? 'thickbox' : 'track_this_link' ) . ' ' . ( $linkitem['link_featured'] ? 'featured' : '' ). '" ' . $linkitem['link_rel'] . $title . $target. '>';
+																$imageoutput .= '" id="link-' . $linkitem['proper_link_id'] . '" class="' . ( $enable_link_popup ? 'thickbox' : 'track_this_link' ) . ' ' . ( $linkitem['link_featured'] ? 'featured' : '' ). '" ' . $linkitem['link_rel'] . $title . $target . '>';
 															}
 
 															if ( $usethumbshotsforimages && ( !$uselocalimagesoverthumbshots || empty( $uselocalimagesoverthumbshots ) || ( $uselocalimagesoverthumbshots && empty( $linkitem['link_image'] ) ) ) ) {
@@ -2006,12 +2001,12 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 															}
 
 															if ( 'description' == $tooltipname && !empty( $desc ) ) {
-																$title = ' title="' . $cleandesc . '"';
+																$title = ' title="' . esc_attr( $cleandesc ) . '"';
 															} else {
 																$title = '';
 															}
 
-															$current_cat_output .= '" id="link-' . $linkitem['proper_link_id'] . '" class="' . ( $enable_link_popup ? 'thickbox' : 'track_this_link' ) . ' ' . ( $linkitem['link_featured'] ? ' featured' : '' ). '" ' . $linkitem['link_rel'] . $title . $target. '>';
+															$current_cat_output .= '" id="link-' . $linkitem['proper_link_id'] . '" class="' . ( $enable_link_popup ? 'thickbox' : 'track_this_link' ) . ' ' . ( $linkitem['link_featured'] ? ' featured' : '' ). '" ' . $linkitem['link_rel'] . $title . $target . '>';
 														}
 
 														$current_cat_output .= $name;
@@ -2023,7 +2018,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 														if ( $showadmineditlinks && is_user_logged_in() && ( $linkeditoruser || current_user_can( 'edit_posts', get_the_ID() ) ) ) {
 															$current_cat_output .= $between . '<span class="editlink"><a href="' . esc_url( add_query_arg( array(
 																	'action' => 'edit', 'post' => $linkitem['proper_link_id'] ),
-																	admin_url( 'post.php' ) ) ) . '">(' . __('Edit', 'link-library') . ')</a></span>';
+																	admin_url( 'post.php' ) ) ) . '">(' . esc_html__('Edit', 'link-library') . ')</a></span>';
 														}
 
 														if ( $showupdated && $linkitem['recently_updated'] && 'after' == $showupdatedpos ) {
@@ -2148,7 +2143,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 														}
 
 														if ( $rsspreview && !empty( $linkitem['link_rss'] ) ) {
-															$current_cat_output .= $between . '<a href="' . home_url() . '/?link_library_rss_preview=1&keepThis=true&linkid=' . $linkitem['proper_link_id'] . '&previewcount=' . $rsspreviewcount . 'height=' . ( empty( $rsspreviewwidth ) ?  900 : $rsspreviewwidth ) . '&width=' . ( empty( $rsspreviewheight ) ? 700 : $rsspreviewheight ) . '&xpath=' . urlencode( $xpath ) . '" title="' . __('Preview of RSS feed for', 'link-library') . ' ' . $cleanname . '" class="thickbox"><img src="' . plugins_url( 'icons/preview-16x16.png', __FILE__ ) . '" /></a>';
+															$current_cat_output .= $between . '<a href="' . home_url() . '/?link_library_rss_preview=1&keepThis=true&linkid=' . $linkitem['proper_link_id'] . '&previewcount=' . $rsspreviewcount . 'height=' . ( empty( $rsspreviewwidth ) ?  900 : $rsspreviewwidth ) . '&width=' . ( empty( $rsspreviewheight ) ? 700 : $rsspreviewheight ) . '&xpath=' . urlencode( $xpath ) . '" title="' . esc_html__('Preview of RSS feed for', 'link-library') . ' ' . esc_attr( $cleanname ) . '" class="thickbox"><img src="' . plugins_url( 'icons/preview-16x16.png', __FILE__ ) . '" /></a>';
 														}
 
 														$current_cat_output .= '</div><!-- Div RSS -->';
@@ -2183,7 +2178,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 														$current_cat_output .= '</div><!-- RSS Results -->';
 													} elseif ( 'ERROR' == $rss_array_items ) {
-														$current_cat_output .= '<div class="rss_feed_error">' . __( 'Invalid RSS feed', 'link-library' ) . '</div>';
+														$current_cat_output .= '<div class="rss_feed_error">' . esc_html__( 'Invalid RSS feed', 'link-library' ) . '</div>';
 													}
 												}
 
@@ -2546,7 +2541,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 														$value = number_format((float)$linkitem['link_price'], 2, '.', '');
 														if ( $value == 0 ) {
-															$value = __( 'Free', 'link-library' );
+															$value = esc_html__( 'Free', 'link-library' );
 														}
 														$current_cat_output .= $value;
 
@@ -2592,12 +2587,12 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 																		$cat_url = esc_url( site_url() . '/' . $rewritepage . '/' . $link_term->slug );
 																	} else {
 																		$cat_url = get_term_meta( $link_term->term_id, 'linkcaturl', true );
-																	}																	
-																	
+																	}
+
 																	if ( !empty( $cat_url ) ) {
 																		$link_cat_string .= '<a href="' . $cat_url . '">';
 																	}
-																	
+
 																	$link_cat_string .= $link_term->name;
 
 																	if ( !empty( $cat_url ) ) {
@@ -2610,7 +2605,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 															if ( !empty( $link_terms_array ) ) {
 																$current_cat_output .= implode( $categoryseparator, $link_terms_array );
 															}
-														}														
+														}
 
 														if ( true == $debugmode ) {
 															$current_cat_output .= "\n<!-- Time to render category name section of link id " . $linkitem['proper_link_id'] . ': ' . ( microtime( true ) - $starttimedesc ) . " --> \n";
@@ -2889,14 +2884,14 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 						$output .= $current_cat_output;
 					}
 				} else {
-					$output .= '<span class="nolinksfoundincat">' . __( 'No links found', 'link-library' ) . '</span>';
+					$output .= '<span class="nolinksfoundincat">' . esc_html__( 'No links found', 'link-library' ) . '</span>';
 				}
 			}
 		} else {
-			$output .= '<span class="nolinkstodisplay">' . __( 'All of your links must be assigned at least to one category to be displayed', 'link-library') . '</span>';
+			$output .= '<span class="nolinkstodisplay">' . esc_html__( 'All of your links must be assigned at least to one category to be displayed', 'link-library') . '</span>';
 		}
 	} else {
-		$output .= '<span class="nolinksfoundallcats">' . __( 'No links found', 'link-library' ) . '</span>';
+		$output .= '<span class="nolinksfoundallcats">' . esc_html__( 'No links found', 'link-library' ) . '</span>';
 	}
 
 	if ( !empty( $searchstring ) && $linkcount == 1 && $level == 0 && !$suppressonemptysearch ) {
@@ -2905,13 +2900,13 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 	if ( $usethumbshotsforimages && $level == 0 ) {
 		if ( $thumbnailgenerator == 'robothumb' ) {
-			$output .= '<div class="llthumbshotsnotice"><a href="http://www.robothumb.com" target="_blank">' . __( 'Screenshots by Robothumb', 'link-library' ) . '</a></div>';
+			$output .= '<div class="llthumbshotsnotice"><a href="http://www.robothumb.com" target="_blank">' . esc_html__( 'Screenshots by Robothumb', 'link-library' ) . '</a></div>';
 		} elseif ( $thumbnailgenerator == 'thumbshots' ) {
-			$output .= '<div class="llthumbshotsnotice"><a href="http://www.thumbshots.com" target="_blank" title="Thumbnails Screenshots by Thumbshots">' . __( 'Thumbnail Screenshots by Thumbshots', 'link-library' ) . '</a></div>';
+			$output .= '<div class="llthumbshotsnotice"><a href="http://www.thumbshots.com" target="_blank" title="Thumbnails Screenshots by Thumbshots">' . esc_html__( 'Thumbnail Screenshots by Thumbshots', 'link-library' ) . '</a></div>';
 		} elseif ( $thumbnailgenerator == 'Shrink the Web' ) {
-			$output .= '<div class="llthumbshotsnotice"><a href="http://www.shrinktheweb.com" target="_blank" title="Thumbnails Screenshots by Shrink the Web">' . __( 'Thumbnail Screenshots by Shrink the Web', 'link-library' ) . '</a></div>';
+			$output .= '<div class="llthumbshotsnotice"><a href="http://www.shrinktheweb.com" target="_blank" title="Thumbnails Screenshots by Shrink the Web">' . esc_html__( 'Thumbnail Screenshots by Shrink the Web', 'link-library' ) . '</a></div>';
 		} elseif ( $thumbnailgenerator == 'Page Peeker' ) {
-			$output .= '<div class="llthumbshotsnotice"><a href="http://www.shrinktheweb.com" target="_blank" title="Thumbnails Screenshots by Page Peeker">' . __( 'Thumbnail Screenshots by Page Peeker', 'link-library' ) . '</a></div>';
+			$output .= '<div class="llthumbshotsnotice"><a href="http://www.shrinktheweb.com" target="_blank" title="Thumbnails Screenshots by Page Peeker">' . esc_html__( 'Thumbnail Screenshots by Page Peeker', 'link-library' ) . '</a></div>';
 		}
 	}
 
@@ -2931,14 +2926,14 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 		$output .= "jQuery(document).ready(function()\n";
 		$output .= "{\n";
-		
+
 		if ( 'linkmasonrygrid' == $displayastable || 'categorymasonrygrid' == $displayastable ) {
 			$output .= "jQuery( '.grid' ).masonry({\n";
 			$output .= "\titemSelector: '.ll-grid-item',\n";
 			$output .= "\tcolumnWidth: 1\n";
 			$output .= "});\n";
 		}
-		
+
 		$output .= "jQuery('.arrow-up').hide();\n";
 		$output .= "jQuery('#linklist" . $settings . " a.track_this_link').click(function() {\n";
 		$output .= "linkid = this.id;\n";
@@ -3009,7 +3004,7 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 	if ( $level == 0 ) {
 		if ( !$suppresslinksdiv ) {
 			$output .= '</div><!-- Div Linklist -->';
-		}		
+		}
 
 		$output .= "\n<!-- End of Link Library Output -->\n\n";
 	}
@@ -3018,5 +3013,5 @@ function RenderLinkLibrary( &$linkcount, $LLPluginClass, $generaloptions, $libra
 
 	wp_reset_postdata();
 
-	return do_shortcode( $output );
+	return $output;
 }

@@ -42,11 +42,12 @@ class GP_Media_Library extends GWPerk {
 		add_action( 'gform_after_submission', array( $this, 'maybe_refresh_media_library_links' ), 10, 2 );
 		add_action( 'gform_after_update_entry', array( $this, 'maybe_upload_to_media_library_after_update' ), 10, 2 );
 		add_action( 'wp_ajax_rg_delete_file', array( $this, 'hijack_delete_file' ), 9 );
-		add_action( 'gform_delete_lead', array( $this, 'maybe_delete_from_media_library' ) );
+		add_action( 'gform_delete_entry', array( $this, 'maybe_delete_from_media_library' ) );
 
 		add_action( 'gform_after_create_post', array( $this, 'acf_integration' ), 10, 3 );
 		add_action( 'gform_advancedpostcreation_post_after_creation', array( $this, 'apc_acf_integration' ), 10, 4 );
 		add_action( 'gform_advancedpostcreation_post_after_creation', array( $this, 'apc_custom_field_integration' ), 10, 4 );
+		add_action( 'gform_advancedpostcreation_post_update_post', array( $this, 'apc_post_update_integration' ), 10, 3 );
 
 		add_action( 'gform_after_create_post', array( $this, 'check_for_featured_image_custom_field' ), 10, 3 );
 
@@ -187,7 +188,9 @@ class GP_Media_Library extends GWPerk {
 
 			$value = $entry[ $field->id ];
 
-			if ( $field->multipleFiles ) {
+			if ( is_callable( array( $field, 'to_array' ) ) ) {
+				$value = $field->to_array( $value );
+			} elseif ( $field->multipleFiles ) {
 				$value = json_decode( $value );
 			}
 
@@ -219,7 +222,9 @@ class GP_Media_Library extends GWPerk {
 				}
 			}
 
-			if ( $field->multipleFiles ) {
+			if ( is_callable( array( $field, 'to_string' ) ) ) {
+				$new_value = $field->to_string( $new_value );
+			} else if ( $field->multipleFiles ) {
 				$new_value = json_encode( $new_value );
 			} else {
 				$new_value = $new_value[0];
@@ -372,7 +377,9 @@ class GP_Media_Library extends GWPerk {
 
 				}
 
-				$this->save_file_path_entry_meta( $id, $entry['id'] );
+				if ( ! is_wp_error( $id ) ) {
+					$this->save_file_path_entry_meta( $id, $entry['id'] );
+				}
 
 			}
 
@@ -401,11 +408,15 @@ class GP_Media_Library extends GWPerk {
 			return false;
 		}
 
-		$attachment = get_post( $attachment_id );
-		$url        = wp_get_attachment_url( $attachment_id );
+		$url           = wp_get_attachment_url( $attachment_id );
+		$attached_file = get_attached_file( $attachment_id );
+
+		if ( empty( $url ) || empty( $attached_file ) ) {
+			return false;
+		}
 
 		$file_path_info = array(
-			'path'      => trailingslashit( pathinfo( get_attached_file( $attachment_id ) )['dirname'] ),
+			'path'      => trailingslashit( pathinfo( $attached_file )['dirname'] ),
 			'url'       => trailingslashit( dirname( $url ) ),
 			'file_name' => wp_basename( $url ),
 		);
@@ -473,7 +484,11 @@ class GP_Media_Library extends GWPerk {
 		}
 
 		$entry = GFAPI::get_entry( $entry_id );
-		$form  = GFAPI::get_form( $entry['form_id'] );
+		if ( is_wp_error( $entry ) ) {
+			return;
+		}
+
+		$form = GFAPI::get_form( $entry['form_id'] );
 
 		/**
 		 * Filter whether files imported into the Media Library from a given entry should be deleted when the entry is deleted.
@@ -847,6 +862,28 @@ class GP_Media_Library extends GWPerk {
 
 	}
 
+	public function apc_post_update_integration( $post, $feed, $entry ) {
+
+		if ( is_array( $post ) ) {
+			$post_id = rgar( $post, 'ID' );
+		} else if ( is_object( $post ) ) {
+			$post_id = rgar( get_object_vars( $post ), 'ID' );
+		} else {
+			$post_id = $post;
+		}
+
+		$post_id = absint( $post_id );
+		$form    = GFAPI::get_form( rgar( $entry, 'form_id' ) );
+
+		if ( ! $post_id || ! $form || is_wp_error( $form ) ) {
+			return;
+		}
+
+		$this->apc_custom_field_integration( $post_id, $feed, $entry, $form );
+		$this->apc_acf_integration( $post_id, $feed, $entry, $form );
+
+	}
+
 	/**
 	 * Handle mapping GPML-enabled file upload fields to their corresponding ACF fields when mapped via the Advanced
 	 * Post Creation add-on.
@@ -933,7 +970,15 @@ class GP_Media_Library extends GWPerk {
 			return $this->acf_update_repeater_field( $post_id, $acf_field, $gf_field, $entry );
 		}
 
-		$value = $this->acf_get_field_value( 'id', $entry, $gf_field, $acf_field['type'] === 'gallery' );
+		if ( $acf_field['type'] === 'gallery' ) {
+			// During a post update, APC merges the previously uploaded files with the newly added ones and stores them
+			// as URLs in the field's post meta. Resolve those merged values to attachment IDs so previously uploaded
+			// images are preserved in the gallery rather than being replaced by only the newly uploaded images.
+			$value = $this->apc_get_custom_field_file_ids( $post_id, $acf_field['name'], $entry, $gf_field );
+		} else {
+			$value = $this->acf_get_field_value( 'id', $entry, $gf_field, false );
+		}
+
 		if ( ! $value ) {
 			return false;
 		}
@@ -1030,7 +1075,7 @@ class GP_Media_Library extends GWPerk {
 				continue;
 			}
 
-			$value = $this->acf_get_field_value( 'id', $entry, $field, true );
+			$value = $this->apc_get_custom_field_file_ids( $post_id, $key, $entry, $field );
 			if ( ! $value ) {
 				continue;
 			}
@@ -1046,6 +1091,89 @@ class GP_Media_Library extends GWPerk {
 			update_post_meta( $post_id, $key, $value );
 
 		}
+
+	}
+
+	public function apc_get_custom_field_file_ids( $post_id, $meta_key, $entry, $field ) {
+
+		$files = array();
+
+		foreach ( get_post_meta( $post_id, $meta_key, false ) as $value ) {
+			$files = array_merge( $files, $this->parse_file_urls_from_value( $value ) );
+		}
+
+		if ( empty( $files ) ) {
+			return $this->acf_get_field_value( 'id', $entry, $field, true );
+		}
+
+		// During a post update APC merges the existing and newly uploaded files and stores them as URLs. Resolve each
+		// value to its attachment ID in order. upload_to_media_library() already reuses the existing attachment when a
+		// URL has been imported before, so previously uploaded images are reused rather than duplicated.
+		$file_ids = array();
+
+		foreach ( $files as $file ) {
+
+			if ( is_numeric( $file ) ) {
+				$file_ids[] = absint( $file );
+				continue;
+			}
+
+			$uploaded = $this->upload_to_media_library( $file, $field, $entry );
+			$file_id  = is_array( $uploaded ) ? rgar( $uploaded, 0 ) : $uploaded;
+
+			if ( $file_id && ! is_wp_error( $file_id ) ) {
+				$file_ids[] = (int) $file_id;
+			}
+
+		}
+
+		if ( ! empty( $file_ids ) ) {
+			$this->update_file_ids( $entry['id'], $field->id, $file_ids );
+		}
+
+		return $file_ids;
+
+	}
+
+	public function parse_file_urls_from_value( $value, $depth = 0 ) {
+
+		if ( $depth >= 10 ) {
+			return array();
+		}
+
+		if ( is_array( $value ) ) {
+			$files = array();
+
+			foreach ( $value as $file ) {
+				$files = array_merge( $files, $this->parse_file_urls_from_value( $file, $depth + 1 ) );
+			}
+
+			return $files;
+		}
+
+		if ( ! is_string( $value ) ) {
+			return array();
+		}
+
+		$value = trim( $value );
+		if ( $value === '' ) {
+			return array();
+		}
+
+		if ( is_numeric( $value ) ) {
+			return array( $value );
+		}
+
+		$decoded = json_decode( $value, true );
+		if ( json_last_error() === JSON_ERROR_NONE && is_array( $decoded ) ) {
+			return $this->parse_file_urls_from_value( $decoded, $depth + 1 );
+		}
+
+		if ( strpos( $value, ',' ) !== false ) {
+			return array_filter( array_map( 'trim', explode( ',', $value ) ) );
+		}
+
+		return array( $value );
 
 	}
 

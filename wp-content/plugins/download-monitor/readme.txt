@@ -2,8 +2,8 @@
 Contributors: wpchill, silkalns, barrykooij, mikejolley  
 Tags: download manager, file manager, digital store, ecommerce, password protection  
 Requires at least: 5.5  
-Tested up to: 7.1
-Stable tag: 5.3.9
+Tested up to: 7.2
+Stable tag: 5.3.10
 License: GPLv3  
 Requires PHP: 7.4
 
@@ -114,6 +114,9 @@ Admin hits are not counted, log out and try again!
 4. The quick add panel can be opened via a link about the post editor. This lets you quickly add a file and insert it into a post.
 
 == Changelog ==
+= 5.3.10 - 23.11.2026 =
+Fixed: Security update.
+
 = 5.3.9 - 17.11.2026 =
 Added: The [download] and [download_data] shortcodes now show the translated download on translated pages (WPML).
 Fixed: Translated downloads (WPML) lost the "Members only", "Featured" and "Redirect to file" settings.

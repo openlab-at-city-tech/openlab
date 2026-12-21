@@ -16,6 +16,10 @@ env.php
 robots.txt
 security.txt
 
+# HTTP auth password files. Keep them outside the web root.
+.htpasswd
+.passwd
+
 # Don't include .htaccess, which causes problems with the dev site
 .htaccess
 !/wp-content/plugins/out-of-the-box/cache/.htaccess

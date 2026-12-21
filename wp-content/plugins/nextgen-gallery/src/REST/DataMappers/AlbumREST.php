@@ -8,6 +8,7 @@
 namespace Imagely\NGG\REST\DataMappers;
 
 use WP_REST_Request;
+use Imagely\NGG\REST\RouteId;
 use WP_REST_Response;
 use WP_Error;
 use Imagely\NGG\DataMappers\Album as AlbumMapper;
@@ -435,11 +436,16 @@ class AlbumREST {
 			return true;
 		}
 
-		$url_params = $request->get_url_params();
-		$album_id   = isset( $url_params['id'] ) ? (int) $url_params['id'] : 0;
-		if ( $album_id <= 0 ) {
+		if ( ! RouteId::in_url( $request ) ) {
 			// POST /albums (create) — no per-album id, base cap is sufficient.
 			return true;
+		}
+
+		// PUT / DELETE /albums/{id}: the id from the URL path only, and none at all when the
+		// query or body names another. An id of 0 (/albums/0) is not the create route.
+		$album_id = RouteId::authorized_target( $request );
+		if ( $album_id <= 0 ) {
+			return false;
 		}
 
 		return self::current_user_can_manage_album( $album_id );
@@ -809,7 +815,7 @@ class AlbumREST {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function update_album( WP_REST_Request $request ) {
-		$id     = $request->get_param( 'id' );
+		$id     = RouteId::from_url( $request );
 		$mapper = AlbumMapper::get_instance();
 		$album  = $mapper->find( $id );
 
@@ -874,7 +880,10 @@ class AlbumREST {
 		}
 
 		try {
-			// Ensure defaults are set before saving (including slug generation if missing)
+			// Normalizes the sortorder the request just assigned (and backfills a missing slug). It runs
+			// after the assignments above, so anything it rewrites overwrites what the caller typed --
+			// keep it free of value substitution. Translating here is what discarded album renames in
+			// GH issue #1257; I18N::should_translate_entity_text() now keeps it out of REST.
 			$mapper->set_defaults( $album );
 
 			$mapper->save( $album );
@@ -902,7 +911,7 @@ class AlbumREST {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function delete_album( WP_REST_Request $request ) {
-		$id     = $request->get_param( 'id' );
+		$id     = RouteId::from_url( $request );
 		$mapper = AlbumMapper::get_instance();
 		$album  = $mapper->find( $id );
 
@@ -934,6 +943,56 @@ class AlbumREST {
 	}
 
 	/**
+	 * Counts the members of an album's sortorder that still exist.
+	 *
+	 * An album sortorder can still list a gallery or album deleted before deleting it cleaned up its albums;
+	 * counting that entry made the album list say "Galleries: 1" while the editor showed none (#1305).
+	 *
+	 * @param array|string $sortorder Gallery IDs and "a{id}" album entries (array or JSON string).
+	 * @return int
+	 */
+	private static function count_existing_members( $sortorder ) {
+		global $wpdb;
+
+		if ( is_string( $sortorder ) ) {
+			$sortorder = json_decode( $sortorder, true );
+		}
+		if ( empty( $sortorder ) || ! is_array( $sortorder ) ) {
+			return 0;
+		}
+
+		$members = [
+			'gallery' => [],
+			'album'   => [],
+		];
+		foreach ( $sortorder as $entry ) {
+			if ( is_string( $entry ) && 0 === strpos( $entry, 'a' ) ) {
+				$members['album'][] = absint( substr( $entry, 1 ) );
+			} else {
+				$members['gallery'][] = absint( $entry );
+			}
+		}
+
+		$count = 0;
+		foreach ( $members as $type => $ids ) {
+			$unique = array_values( array_unique( array_filter( $ids ) ) );
+			if ( empty( $unique ) ) {
+				continue;
+			}
+
+			$mapper       = 'album' === $type ? AlbumMapper::get_instance() : GalleryMapper::get_instance();
+			$key          = $mapper->get_primary_key_column();
+			$placeholders = implode( ',', array_fill( 0, count( $unique ), '%d' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+			$existing = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT `{$key}` FROM `{$mapper->get_table_name()}` WHERE `{$key}` IN ({$placeholders})", $unique ) ) );
+
+			$count += count( array_intersect( $ids, $existing ) );
+		}
+
+		return $count;
+	}
+
+	/**
 	 * Prepare album list item for API response.
 	 *
 	 * @param object $album The album object.
@@ -958,18 +1017,7 @@ class AlbumREST {
 			$thumbnail = $storage->get_image_url( $album->previewpic, 'thumb' );
 		}
 
-		// Count galleries from sortorder (can be array or JSON string)
-		$gallery_count = 0;
-		if ( ! empty( $album->sortorder ) ) {
-			if ( is_array( $album->sortorder ) ) {
-				$gallery_count = count( $album->sortorder );
-			} elseif ( is_string( $album->sortorder ) ) {
-				$sortorder = json_decode( $album->sortorder, true );
-				if ( is_array( $sortorder ) ) {
-					$gallery_count = count( $sortorder );
-				}
-			}
-		}
+		$gallery_count = self::count_existing_members( $album->sortorder );
 
 		return [
 			'id'          => $album->id,
@@ -996,18 +1044,7 @@ class AlbumREST {
 			$thumbnail = $storage->get_image_url( $album->previewpic, 'thumb' );
 		}
 
-		// Count galleries from sortorder (can be array or JSON string)
-		$gallery_count = 0;
-		if ( ! empty( $album->sortorder ) ) {
-			if ( is_array( $album->sortorder ) ) {
-				$gallery_count = count( $album->sortorder );
-			} elseif ( is_string( $album->sortorder ) ) {
-				$sortorder = json_decode( $album->sortorder, true );
-				if ( is_array( $sortorder ) ) {
-					$gallery_count = count( $sortorder );
-				}
-			}
-		}
+		$gallery_count = self::count_existing_members( $album->sortorder );
 
 		return [
 			'id'                    => $album->id,

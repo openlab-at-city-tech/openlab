@@ -134,8 +134,8 @@ The "b" field of a regular string:
 RULES FOR EDITING
 -----------------
 
-  - Change only "t" and "s". Leave everything else as it is.
-  - Keep one JSON object per line, and do not add, join or reorder lines.
+  - In existing lines, change only "t" and "s".
+  - One JSON object per line: don't join or split lines.
   - Keep the file valid JSON: inside a text, a double quote is written \"
     a backslash \\ and a line break \n. A line that is not valid JSON is
     skipped on import.
@@ -147,3 +147,39 @@ RULES FOR EDITING
     names and folders.
   - An editor made for code or plain text is safer than a word processor,
     which may change the quotes and the encoding.
+
+
+PACKING THE FILES AGAIN
+-----------------------
+
+Any zip tool works. The files can be at the top of the .zip or in a
+folder, next to manifest.json. Other files are ignored, so check the
+language list before importing. A .zip holding PHP, JavaScript, HTML or
+SVG files is refused.
+
+
+ADDING TEXTS OR LANGUAGES
+-------------------------
+
+To add a text, add a line with "o" (original) and "t" (translation):
+
+  {"o":"Opening hours","t":"Horaires d'ouverture"}
+
+It is imported as human reviewed. In gettext files also add "d" (text
+domain).
+
+To add a language, add a file such as dictionary/es_ES.jsonl. Use the
+language code shown in the target site's TranslatePress settings, with
+the same capitals.
+
+
+MAKING AN ARCHIVE BY HAND
+-------------------------
+
+The smallest file the import accepts is a .zip that holds manifest.json
+and one language file:
+
+  manifest.json             {"default_language":"en_US"}
+  dictionary/fr_FR.jsonl    {"o":"Read more","t":"Lire la suite"}
+
+"default_language" must be the target site's default language.

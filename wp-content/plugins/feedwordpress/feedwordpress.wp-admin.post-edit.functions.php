@@ -64,7 +64,9 @@ function feedwordpress_post_edit_controls() {
 	?>
 	<p><?php esc_html_e( 'This is a syndicated post, which originally appeared at' ); ?>
 	<cite><?php print esc_html( get_syndication_source( NULL, $post->ID ) ); ?></cite>.
-	<a href="<?php print esc_html( get_syndication_permalink( $post->ID ) ); ?>"><?php esc_html_e( 'View original post' ); ?></a>.</p>
+	<?php $original_url = esc_url( get_syndication_permalink( $post->ID ) ); if ( '' !== $original_url ) : ?>
+	<a href="<?php print $original_url; ?>"><?php esc_html_e( 'View original post' ); ?></a>.
+	<?php endif; ?></p>
 
 	<?php do_action( 'feedwordpress_post_edit_controls_pre', $post ); ?>
 

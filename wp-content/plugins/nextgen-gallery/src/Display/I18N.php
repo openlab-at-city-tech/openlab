@@ -4,12 +4,23 @@ namespace Imagely\NGG\Display;
 
 use Imagely\NGG\DataMappers\DisplayedGallery as DisplayedGalleryMapper;
 use Imagely\NGG\DataMappers\Gallery as GalleryMapper;
+use Imagely\NGG\Util\Security;
 use Imagely\NGG\Util\URL;
 
 /**
  * Internationalization helper class.
  */
 class I18N {
+
+	/**
+	 * Option holding the gallery-strings backfill cursor: the last gallery ID registered, or 'done'.
+	 */
+	const GALLERY_STRINGS_BACKFILL_OPTION = 'ngg_wpml_gallery_strings_backfill';
+
+	/**
+	 * Galleries registered per admin request by the backfill.
+	 */
+	const GALLERY_STRINGS_BACKFILL_BATCH = 100;
 
 	/**
 	 * Singleton instance.
@@ -60,6 +71,10 @@ class I18N {
 		\add_action( 'ngg_image_updated', [ $this, 'register_image_strings' ] );
 		\add_action( 'ngg_album_updated', [ $this, 'register_album_strings' ] );
 		\add_action( 'ngg_created_new_gallery', [ $this, 'register_gallery_strings' ] );
+		\add_action( 'ngg_gallery_updated', [ $this, 'register_gallery_strings' ] );
+
+		// Galleries renamed before ngg_gallery_updated existed, or saved while String Translation was inactive.
+		\add_action( 'admin_init', [ $this, 'backfill_gallery_strings' ] );
 
 		// do not let WPML translate posts we use as a document store.
 		\add_filter( 'get_translatable_documents', [ $this, 'wpml_translatable_documents' ] );
@@ -116,19 +131,92 @@ class I18N {
 	/**
 	 * Registers gallery strings with WPML
 	 *
-	 * @param int|object $gallery_id Gallery object or ID
+	 * The stored row is read directly rather than through GalleryMapper::find(): outside is_admin()
+	 * (REST, Lightroom) find() runs set_defaults(), which returns the current language's translation,
+	 * and registering that would make the translation the WPML original. The front end passes the
+	 * stored title to I18N::translate(), so the stored value is the one WPML must hold.
+	 *
+	 * @param int|object $gallery Gallery object or ID.
 	 */
-	public function register_gallery_strings( $gallery_id ) {
-		if ( \function_exists( 'icl_register_string' ) ) {
-			$gallery = GalleryMapper::get_instance()->find( $gallery_id );
-			if ( $gallery ) {
-				if ( isset( $gallery->title ) && ! empty( $gallery->title ) ) {
-					\icl_register_string( 'plugin_ngg', 'gallery_' . $gallery->{$gallery->id_field} . '_name', $gallery->title, true );
-				}
-				if ( isset( $gallery->galdesc ) && ! empty( $gallery->galdesc ) ) {
-					\icl_register_string( 'plugin_ngg', 'gallery_' . $gallery->{$gallery->id_field} . '_description', $gallery->galdesc, true );
-				}
-			}
+	public function register_gallery_strings( $gallery ) {
+		if ( ! \function_exists( 'icl_register_string' ) ) {
+			return;
+		}
+
+		if ( \is_object( $gallery ) ) {
+			$gallery = $gallery->{$gallery->id_field ?? 'gid'} ?? 0;
+		}
+
+		$gallery_id = (int) $gallery;
+		if ( $gallery_id <= 0 ) {
+			return;
+		}
+
+		global $wpdb;
+		$table = GalleryMapper::get_instance()->get_table_name();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from the mapper; read must bypass the translating mapper and its cache.
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT gid, title, galdesc FROM {$table} WHERE gid = %d", $gallery_id ) );
+
+		if ( $row ) {
+			$this->register_gallery_row_strings( $row );
+		}
+	}
+
+	/**
+	 * Registers the strings of every existing gallery with WPML once, a batch per admin request.
+	 *
+	 * Until #1243 a gallery's strings were registered only when it was created, so galleries renamed
+	 * since then, and galleries saved while String Translation was inactive, hold a stale or missing
+	 * WPML original and never show their translation. Re-registering an unchanged string is a no-op
+	 * in WPML; a changed one is updated and its translations are flagged as needing an update.
+	 *
+	 * admin_init also fires for admin-ajax.php (heartbeat included) and admin-post.php before they
+	 * authenticate, so the work is left to a gallery manager's ordinary admin page load.
+	 */
+	public function backfill_gallery_strings() {
+		if ( ! \function_exists( 'icl_register_string' )
+			|| \wp_doing_ajax()
+			|| ! Security::is_allowed( 'nextgen_edit_gallery' ) ) {
+			return;
+		}
+
+		$cursor = \get_option( self::GALLERY_STRINGS_BACKFILL_OPTION, 0 );
+		if ( 'done' === $cursor ) {
+			return;
+		}
+
+		global $wpdb;
+		$table = GalleryMapper::get_instance()->get_table_name();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name from the mapper; raw stored values are required, see register_gallery_strings().
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT gid, title, galdesc FROM {$table} WHERE gid > %d ORDER BY gid ASC LIMIT %d", (int) $cursor, self::GALLERY_STRINGS_BACKFILL_BATCH ) );
+
+		// wpdb::get_results() returns an empty array on a failed query too, which would read as the
+		// last batch and end the backfill for good; leave the cursor for the next admin request.
+		if ( '' !== $wpdb->last_error || ! \is_array( $rows ) ) {
+			return;
+		}
+
+		foreach ( $rows as $row ) {
+			$this->register_gallery_row_strings( $row );
+		}
+
+		$next = \count( $rows ) < self::GALLERY_STRINGS_BACKFILL_BATCH ? 'done' : (int) \end( $rows )->gid;
+		\update_option( self::GALLERY_STRINGS_BACKFILL_OPTION, $next );
+	}
+
+	/**
+	 * Registers a gallery row's title and description with WPML.
+	 *
+	 * @param object $row Row holding gid, title and galdesc as stored.
+	 */
+	protected function register_gallery_row_strings( $row ) {
+		if ( ! empty( $row->title ) ) {
+			\icl_register_string( 'plugin_ngg', 'gallery_' . $row->gid . '_name', $row->title, true );
+		}
+		if ( ! empty( $row->galdesc ) ) {
+			\icl_register_string( 'plugin_ngg', 'gallery_' . $row->gid . '_description', $row->galdesc, true );
 		}
 	}
 
@@ -278,6 +366,295 @@ class I18N {
 				}
 			}
 		}
+	}
+
+	/**
+	 * REST namespace that serves the admin app.
+	 *
+	 * Every route registered under it, in both NextGEN Gallery and NextGEN Pro, is gated on a
+	 * NextGEN capability. The public front-end routes Pro registers live under `nggpro/v1`.
+	 *
+	 * @var string
+	 */
+	const ADMIN_APP_REST_NAMESPACE = 'imagely/v1';
+
+	/**
+	 * Nesting depth of explicit entity-authoring scopes.
+	 *
+	 * @var int
+	 */
+	private static $authoring_depth = 0;
+
+	/**
+	 * Whether stored entity text should be swapped for its translation while an entity is loaded.
+	 *
+	 * Translating gallery, album and image text is a display concern. Code that reads the stored,
+	 * default-language text in order to edit it and save it back must see the stored text, or the
+	 * translation is written over the original on the way out (GH issue #1257).
+	 *
+	 * @return bool
+	 */
+	public static function should_translate_entity_text() {
+		return ! \is_admin() && ! self::is_entity_authoring_request();
+	}
+
+	/**
+	 * Whether the current request edits stored entity text rather than displaying it.
+	 *
+	 * `is_admin()`, tested by the caller, already covers the admin screens and admin-ajax. The
+	 * authoring surfaces it does not cover are the admin app (REST), the XML-RPC publishing API,
+	 * WP-CLI, and the Lightroom client, which announces itself with suspend_entity_translation()
+	 * because it is dispatched over the same front-end AJAX entry point as display requests.
+	 *
+	 * WP-CLI is here rather than wrapped around the individual `edit` commands: a CLI run is never
+	 * a display context, and the commands that read entities to re-save them are not only the ones
+	 * named `edit` (GH issue #1264).
+	 *
+	 * @return bool
+	 */
+	public static function is_entity_authoring_request() {
+		if ( self::$authoring_depth > 0 ) {
+			return true;
+		}
+
+		if ( \defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+			return true;
+		}
+
+		if ( \defined( 'WP_CLI' ) && WP_CLI ) {
+			return true;
+		}
+
+		return self::is_admin_app_request();
+	}
+
+	/**
+	 * Declares that the code about to run loads entities in order to edit and save them.
+	 *
+	 * Reentrant: each call must be paired with resume_entity_translation().
+	 */
+	public static function suspend_entity_translation() {
+		++self::$authoring_depth;
+	}
+
+	/**
+	 * Ends one entity-authoring scope opened by suspend_entity_translation().
+	 */
+	public static function resume_entity_translation() {
+		if ( self::$authoring_depth > 0 ) {
+			--self::$authoring_depth;
+		}
+	}
+
+	/**
+	 * Whether the current request is served by one of the admin app's own REST routes.
+	 *
+	 * WordPress records the dispatched route in the `rest_route` query var for every REST request,
+	 * pretty permalinks and plain `?rest_route=` alike, and does so before it defines REST_REQUEST.
+	 * It matches routes case-insensitively and does not normalize the dispatched path, so the
+	 * comparison lowercases it first -- the same hardening NextGEN Pro applies to this namespace in
+	 * `src/Commerce/Manager.php`.
+	 *
+	 * @return bool
+	 */
+	public static function is_admin_app_request() {
+		if ( ! isset( $GLOBALS['wp']->query_vars['rest_route'] ) ) {
+			return false;
+		}
+
+		$route = $GLOBALS['wp']->query_vars['rest_route'];
+
+		if ( ! \is_string( $route ) || '' === $route ) {
+			return false;
+		}
+
+		$route = \strtolower( \ltrim( \trim( $route ), '/' ) );
+
+		return 0 === \strpos( $route, self::ADMIN_APP_REST_NAMESPACE . '/' );
+	}
+
+	/**
+	 * Stored entity text that hydration replaced with a translation.
+	 *
+	 * Keyed by primary key column and value rather than by object identity: a row always holds
+	 * the same stored text, so every hydration of it produces the same record, and nothing here
+	 * depends on an object still being alive. There is deliberately no cap on the table: a render
+	 * records every image it hydrates up front and generate_image_size() saves them one at a time
+	 * afterwards, so evicting by insertion order would drop exactly the records still to be used
+	 * and write the translation back for the first images of a large gallery. What is held is two
+	 * strings per translated field of rows the request has already loaded in full.
+	 *
+	 * The class is deliberately not part of the key --
+	 * the same row is loaded both as a bare \stdClass (run_query() without a model, which is how
+	 * DisplayedGallery loads the images it renders) and as a DataTypes model, and the record made
+	 * for one has to be found from the other.
+	 *
+	 * @var array<string, array<string, array<string, string>>>
+	 */
+	private static $entity_text_records = [];
+
+	/**
+	 * Translates one text field of an entity, remembering the stored text it replaced.
+	 *
+	 * The mappers translate in set_defaults(), which Model::__construct() runs on every
+	 * hydration -- including hydrations whose purpose is to edit the row and save it back. The
+	 * request-surface guard in should_translate_entity_text() covers the surfaces that only ever
+	 * author (the admin screens, the admin app's REST namespace, XML-RPC, WP-CLI, and whatever
+	 * declares itself with suspend_entity_translation()), but front-end code also loads entities
+	 * in order to write them -- dynamic thumbnail generation is the reported case (GH #1264) --
+	 * and there the hydration is a display one by every measure available to the request layer.
+	 *
+	 * So the stored text is kept here, and restore_untranslated_entity_text() puts it back on the
+	 * way into the database. Callers keep reading the translation, which is what a display
+	 * context asked for; only the row is written as it was stored.
+	 *
+	 * @param object $entity      Entity being hydrated.
+	 * @param string $field       Property holding the text.
+	 * @param string $string_name WPML string name registered for this field.
+	 * @return void
+	 */
+	public static function translate_entity_field( $entity, $field, $string_name ) {
+		if ( ! \is_object( $entity ) || ! isset( $entity->$field ) || ! \is_string( $entity->$field ) ) {
+			return;
+		}
+
+		$stored = $entity->$field;
+
+		if ( '' === $stored ) {
+			return;
+		}
+
+		$translated = self::translate( $stored, $string_name );
+
+		if ( ! \is_string( $translated ) || $translated === $stored ) {
+			return;
+		}
+
+		$entity->$field = $translated;
+
+		self::record_entity_translation( $entity, $field, $stored, $translated );
+	}
+
+	/**
+	 * Remembers that $field of this row reads as $translated but is stored as $stored.
+	 *
+	 * @param object $entity     Entity being hydrated.
+	 * @param string $field      Property holding the text.
+	 * @param string $stored     Text as the row holds it.
+	 * @param string $translated Text the entity now carries.
+	 * @return void
+	 */
+	private static function record_entity_translation( $entity, $field, $stored, $translated ) {
+		$key = self::entity_record_key( $entity );
+
+		if ( null === $key ) {
+			return;
+		}
+
+		if ( ! isset( self::$entity_text_records[ $key ] ) ) {
+			self::$entity_text_records[ $key ] = [];
+		}
+
+		self::$entity_text_records[ $key ][ $field ] = [
+			'stored'     => $stored,
+			'translated' => $translated,
+		];
+	}
+
+	/**
+	 * Puts back the stored text of every field this entity was hydrated translated in.
+	 *
+	 * A field whose value no longer matches the translation that was applied was deliberately
+	 * changed by the caller since, so it is left alone: an edit made in a display context is
+	 * still an edit. That test is also what keeps a record from reaching an entity it was not
+	 * made for -- an entity loaded inside an authoring scope holds the stored text, which never
+	 * matches the translation, so nothing is touched.
+	 *
+	 * @param object $entity Entity about to be written.
+	 * @return array<string, array<string, string>> The fields put back, for reapply_entity_translation().
+	 */
+	public static function restore_untranslated_entity_text( $entity ) {
+		if ( ! \is_object( $entity ) ) {
+			return [];
+		}
+
+		$key = self::entity_record_key( $entity );
+
+		if ( null === $key || ! isset( self::$entity_text_records[ $key ] ) ) {
+			return [];
+		}
+
+		$restored = [];
+
+		foreach ( self::$entity_text_records[ $key ] as $field => $values ) {
+			if ( isset( $entity->$field ) && $entity->$field === $values['translated'] ) {
+				$entity->$field     = $values['stored'];
+				$restored[ $field ] = $values;
+			}
+		}
+
+		return $restored;
+	}
+
+	/**
+	 * Puts the translation back on an entity after its stored text was written.
+	 *
+	 * The entity is the caller's, and in a display context the caller asked for the translated
+	 * text; saving it must not silently swap what it is holding for the default language.
+	 *
+	 * @param object                               $entity   Entity that was written.
+	 * @param array<string, array<string, string>> $restored Return value of restore_untranslated_entity_text().
+	 * @return void
+	 */
+	public static function reapply_entity_translation( $entity, $restored ) {
+		if ( ! \is_object( $entity ) || ! \is_array( $restored ) || empty( $restored ) ) {
+			return;
+		}
+
+		foreach ( $restored as $field => $values ) {
+			// Only when the write left the stored text in place: _create() copies the inserted row
+			// back over the entity, and a subclass save_entity() may have changed it as well.
+			if ( ! isset( $entity->$field ) || $entity->$field !== $values['stored'] ) {
+				continue;
+			}
+
+			$entity->$field = $values['translated'];
+		}
+	}
+
+	/**
+	 * Forgets every remembered translation. For tests and long-running processes.
+	 *
+	 * @return void
+	 */
+	public static function forget_entity_translations() {
+		self::$entity_text_records = [];
+	}
+
+	/**
+	 * The record key for an entity: its primary key column and value, or null when it has no row.
+	 *
+	 * The column name is part of the key, so the three entity families this applies to cannot
+	 * collide: images are keyed `pid`, galleries `gid`, albums `id`. Nothing else records
+	 * anything, and restore_untranslated_entity_text() only acts on a field whose value still
+	 * equals the translation that was applied, so a key that somehow reached the wrong entity
+	 * would find nothing to put back.
+	 *
+	 * @param object $entity Entity to key.
+	 * @return string|null
+	 */
+	private static function entity_record_key( $entity ) {
+		if ( ! isset( $entity->id_field ) || ! \is_string( $entity->id_field ) || '' === $entity->id_field ) {
+			return null;
+		}
+
+		$id_field = $entity->id_field;
+
+		if ( ! isset( $entity->$id_field ) || empty( $entity->$id_field ) ) {
+			return null;
+		}
+
+		return $id_field . '#' . $entity->$id_field;
 	}
 
 	/**

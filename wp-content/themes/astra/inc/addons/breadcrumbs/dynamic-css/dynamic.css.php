@@ -308,6 +308,62 @@ function astra_breadcrumb_section_dynamic_css( $dynamic_css, $dynamic_css_filter
 				'font-size' => astra_responsive_font( $breadcrumb_font_size, 'mobile' ),
 			),
 		);
+	} elseif ( 'surerank' === $breadcrumb_source && astra_is_surerank_breadcrumbs_available() ) {
+
+		/* SureRank CSS - Desktop */
+		$breadcrumbs_desktop = array(
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a' => array(
+				'color' => esc_attr( $breadcrumb_text_color['desktop'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label' => array(
+				'color' => esc_attr( $breadcrumb_active_color['desktop'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a:hover' => array(
+				'color' => esc_attr( $breadcrumb_hover_color['desktop'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' => array(
+				'color' => esc_attr( $breadcrumb_separator_color['desktop'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' => astra_get_font_array_css( astra_get_option( 'breadcrumb-font-family' ), astra_get_option( 'breadcrumb-font-weight' ), $breadcrumb_font_size, 'breadcrumb-font-extras' ),
+		);
+
+		/* SureRank CSS - Tablet */
+		$breadcrumbs_tablet = array(
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a' => array(
+				'color' => esc_attr( $breadcrumb_text_color['tablet'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label' => array(
+				'color' => esc_attr( $breadcrumb_active_color['tablet'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a:hover' => array(
+				'color' => esc_attr( $breadcrumb_hover_color['tablet'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' => array(
+				'color' => esc_attr( $breadcrumb_separator_color['tablet'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' => array(
+				'font-size' => astra_responsive_font( $breadcrumb_font_size, 'tablet' ),
+			),
+		);
+
+		/* SureRank CSS - Mobile */
+		$breadcrumbs_mobile = array(
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a' => array(
+				'color' => esc_attr( $breadcrumb_text_color['mobile'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label' => array(
+				'color' => esc_attr( $breadcrumb_active_color['mobile'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a:hover' => array(
+				'color' => esc_attr( $breadcrumb_hover_color['mobile'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' => array(
+				'color' => esc_attr( $breadcrumb_separator_color['mobile'] ),
+			),
+			'.ast-breadcrumbs-wrapper .surerank-breadcrumbs a, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' => array(
+				'font-size' => astra_responsive_font( $breadcrumb_font_size, 'mobile' ),
+			),
+		);
 	} elseif ( function_exists( 'seopress_display_breadcrumbs' ) && $breadcrumb_source && 'seopress' === $breadcrumb_source ) {
 
 		/* SEOPress CSS - Desktop */
@@ -560,7 +616,7 @@ function astra_breadcrumb_section_dynamic_css( $dynamic_css, $dynamic_css_filter
 
 	$css .= astra_parse_css(
 		array(
-			'.ast-breadcrumbs-wrapper .rank-math-breadcrumb p' => array(
+			'.ast-breadcrumbs-wrapper .rank-math-breadcrumb p, .ast-breadcrumbs-wrapper .surerank-breadcrumbs p' => array(
 				'margin-bottom' => '0px',
 			),
 		),

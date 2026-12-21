@@ -1,0 +1,14 @@
+(function(){'use strict';var strings=window.emcsAdmin||{copied:'Copied!',copyFailed:'Press Ctrl+C to copy'};function cleanUrl(value){return String(value||'').trim().replace(/["\[\]]/g,'')}
+function updateShortcodes(){var input=document.getElementById('emcs-calendly-link');if(!input){return}
+var url=cleanUrl(input.value)||input.getAttribute('data-placeholder');document.querySelectorAll('.emcs-embed-option').forEach(function(card){var field=card.querySelector('.emcs-shortcode');var template=field.getAttribute('data-template');var shortcode=template.replace(/url="[^"]*"/,'url="'+url+'"');var toggle=card.querySelector('.emcs-floating-toggle');if(toggle){card.classList.toggle('emcs-is-floating',toggle.checked);if(toggle.checked){shortcode=shortcode.replace(/\]$/,' button_style="2"]')}}
+field.value=shortcode})}
+function flash(button,text){var original=button.getAttribute('data-label')||button.textContent;button.setAttribute('data-label',original);button.textContent=text;clearTimeout(button._emcsTimer);button._emcsTimer=setTimeout(function(){button.textContent=original},2000)}
+function fallbackCopy(text){var area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='absolute';area.style.left='-9999px';document.body.appendChild(area);area.select();var ok=!1;try{ok=document.execCommand('copy')}catch(e){ok=!1}
+document.body.removeChild(area);return ok}
+function copy(button){var target=document.getElementById(button.getAttribute('data-copy-target'));if(!target){return}
+var text='value' in target?target.value:target.textContent;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){flash(button,strings.copied)},function(){flash(button,fallbackCopy(text)?strings.copied:strings.copyFailed)})}else{flash(button,fallbackCopy(text)?strings.copied:strings.copyFailed)}
+if(typeof target.select==='function'){target.select()}}
+document.addEventListener('DOMContentLoaded',function(){var input=document.getElementById('emcs-calendly-link');if(input){input.addEventListener('input',updateShortcodes);updateShortcodes()}
+document.addEventListener('change',function(event){if(event.target.classList.contains('emcs-floating-toggle')){updateShortcodes()}});document.addEventListener('click',function(event){var button=event.target.closest('button');if(!button){return}
+if(button.classList.contains('emcs-copy')){copy(button)}
+if(button.classList.contains('emcs-use-link')&&input){input.value=button.getAttribute('data-url');updateShortcodes();input.scrollIntoView({behavior:'smooth',block:'center'});input.focus();flash(button,strings.linkUsed||'✓')}});document.querySelectorAll('.emcs-shortcode').forEach(function(field){field.addEventListener('focus',function(){field.select()})})})})()

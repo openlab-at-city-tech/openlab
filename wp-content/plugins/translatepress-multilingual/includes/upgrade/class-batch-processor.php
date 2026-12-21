@@ -17,6 +17,8 @@ class TRP_Batch_Processor {
     const STATE_OPTION_PREFIX    = 'trp_batch_state_';
     const LOCK_TTL               = HOUR_IN_SECONDS;
     const DISPATCH_STALE_SECONDS = 60;
+    const STATUS_POLL_CONTEXT    = 'status_poll'; // a slice run by the admin's status poll, see status_poll_must_run_task()
+    const STATUS_POLL_DELAY      = 10;   // seconds between such slices, so a background request can take over
 
     protected $lock = array();
     protected $task_load_error = '';
@@ -135,6 +137,11 @@ class TRP_Batch_Processor {
             if ( is_array( $todo_list ) ) {
                 foreach ( $todo_list as &$item ) {
                     if ( isset( $item['status'] ) && $item['status'] === 'failed' ) {
+                        // The stored item is the one the failed step started from. A task can reset the budgets it
+                        // keeps in it, so the Retry does not start with the counters that made it fail.
+                        if ( method_exists( $task, 'prepare_retry_item' ) ) {
+                            $item = $task->prepare_retry_item( $item );
+                        }
                         $item['status'] = 'not_completed';
                         $item['error']  = null;
                     }
@@ -497,16 +504,8 @@ class TRP_Batch_Processor {
                     $notice .= ' ' . sprintf( __( 'Error: %s', 'translatepress-multilingual' ), $error['error'] );
                 }
 
-                $retry_url = wp_nonce_url(
-                    add_query_arg(
-                        array(
-                            'trp_batch_action' => 'retry',
-                            'trp_batch_task'   => $flag_name,
-                        )
-                    ),
-                    'trp_batch_task_action_' . $flag_name
-                );
-                $notice .= ' <a href="' . esc_url( $retry_url ) . '">' . esc_html__( 'Retry', 'translatepress-multilingual' ) . '</a>';
+                $notice .= ' <a href="' . esc_url( $this->get_task_action_url( $flag_name, 'retry' ) ) . '">' . esc_html__( 'Retry', 'translatepress-multilingual' ) . '</a>';
+                $notice .= ' | <a href="' . esc_url( $this->get_task_action_url( $flag_name, 'restart' ) ) . '">' . esc_html__( 'Start over', 'translatepress-multilingual' ) . '</a>';
 
                 $this->add_notice( 'trp_batch_failed_' . $flag_name, $notice, 'trp-notice notice notice-error', false );
                 continue;
@@ -525,14 +524,31 @@ class TRP_Batch_Processor {
                 continue;
             }
 
-            $notice_id = 'trp_batch_notice_' . $flag_name;
-            $state     = $this->get_task_state( $flag_name );
-            if ( ! empty( $state['started_at'] ) ) {
-                $notice_id .= '_' . absint( $state['started_at'] );
+            // Flagged again since it completed (e.g. rows saved by an older plugin version): the notice asking to start it is shown.
+            if ( ! empty( $task_config['updater_option'] ) && get_option( $task_config['updater_option'] ) === 'no' ) {
+                continue;
             }
 
-            $this->add_notice( $notice_id, $task_config['completion_notice'], 'trp-notice notice notice-success is-dismissible', true );
+            $this->add_notice( $this->get_completion_notice_id( $flag_name ), $task_config['completion_notice'], 'trp-notice notice notice-success is-dismissible', true );
         }
+    }
+
+    /**
+     * Return the completion notice ID of a task. It changes with every run, so dismissing it only hides that run's notice.
+     *
+     * @param string $flag_name Task flag option name.
+     *
+     * @return string
+     */
+    protected function get_completion_notice_id( $flag_name ) {
+        $notice_id = 'trp_batch_notice_' . $flag_name;
+        $state     = $this->get_task_state( $flag_name );
+
+        if ( ! empty( $state['started_at'] ) ) {
+            $notice_id .= '_' . absint( $state['started_at'] );
+        }
+
+        return $notice_id;
     }
 
     /**
@@ -606,6 +622,7 @@ class TRP_Batch_Processor {
                 'poll_interval' => (int) apply_filters( 'trp_batch_status_poll_interval', 5000 ),
                 'tasks'         => $tasks,
                 'retry_text'    => __( 'Retry', 'translatepress-multilingual' ),
+                'restart_text'  => __( 'Start over', 'translatepress-multilingual' ),
                 'dismiss_text'  => __( 'Dismiss this notice.', 'translatepress-multilingual' ),
             )
         );
@@ -645,6 +662,10 @@ class TRP_Batch_Processor {
             } elseif ( ! empty( $state['message'] ) ) {
                 $message .= ' ' . $state['message'];
             }
+
+            if ( ! empty( $state['context'] ) && $state['context'] === self::STATUS_POLL_CONTEXT ) {
+                $message .= ' ' . __( 'This site cannot run background requests. Keep this page open until the process completes.', 'translatepress-multilingual' );
+            }
         } elseif ( $flag_value === 'yes' ) {
             $message = ! empty( $task_config['completion_notice'] ) ? $task_config['completion_notice'] : __( 'TranslatePress background processing completed successfully.', 'translatepress-multilingual' );
         } elseif ( $flag_value === 'failed' ) {
@@ -657,26 +678,69 @@ class TRP_Batch_Processor {
             }
         }
 
-        $retry_url = '';
+        $retry_url   = '';
+        $restart_url = '';
         if ( $flag_value === 'failed' ) {
-            $retry_url = wp_nonce_url(
-                add_query_arg(
-                    array(
-                        'trp_batch_action' => 'retry',
-                        'trp_batch_task'   => $flag_name,
-                    )
-                ),
-                'trp_batch_task_action_' . $flag_name
-            );
+            $retry_url   = $this->get_task_action_url( $flag_name, 'retry' );
+            $restart_url = $this->get_task_action_url( $flag_name, 'restart' );
         }
 
         wp_send_json_success(
             array(
-                'task'      => $flag_name,
-                'status'    => $flag_value,
-                'message'   => wp_kses_post( $message ),
-                'retry_url' => $retry_url,
+                'task'        => $flag_name,
+                'status'      => $flag_value,
+                'message'     => wp_kses_post( $message ),
+                'retry_url'   => $retry_url,
+                'restart_url' => $restart_url,
+                'dismiss_url' => $flag_value === 'yes' ? $this->get_dismiss_url( $this->get_completion_notice_id( $flag_name ) ) : '',
             )
+        );
+    }
+
+    /**
+     * Return the link that dismisses a notice, on the admin page that polled the status.
+     *
+     * @param string $notice_id Notification ID.
+     *
+     * @return string
+     */
+    protected function get_dismiss_url( $notice_id ) {
+        return esc_url_raw( add_query_arg( array( 'trp_dismiss_admin_notification' => $notice_id ), $this->get_polling_page_url() ) );
+    }
+
+    /**
+     * Return the admin page that polled the status. The referer is rejected when the site is opened on another domain
+     * than its own (e.g. a host's temporary domain), so the dashboard is used then.
+     *
+     * @return string
+     */
+    protected function get_polling_page_url() {
+        $referer = wp_get_referer();
+
+        return $referer ? $referer : admin_url();
+    }
+
+    /**
+     * Return the nonced link that retries a failed task ('retry') or runs it again from the beginning ('restart').
+     *
+     * @param string $flag_name Task flag option name.
+     * @param string $action    'retry' or 'restart'.
+     *
+     * @return string
+     */
+    protected function get_task_action_url( $flag_name, $action ) {
+        // The status poll runs on admin-ajax.php: link to the admin page that polled, not to admin-ajax.php.
+        $base_url = wp_doing_ajax() ? $this->get_polling_page_url() : false;
+
+        return wp_nonce_url(
+            add_query_arg(
+                array(
+                    'trp_batch_action' => $action,
+                    'trp_batch_task'   => $flag_name,
+                ),
+                $base_url
+            ),
+            'trp_batch_task_action_' . $flag_name
         );
     }
 
@@ -781,17 +845,52 @@ class TRP_Batch_Processor {
      * @param array  $registry  Task registry.
      */
     protected function maybe_restart_stalled_task_from_status_poll( $flag_name, $registry ) {
-        if ( $flag_name !== $this->get_first_pending_task_flag( $registry ) || $this->has_fresh_lock() ) {
+        if ( get_option( $flag_name, 'is not set' ) !== 'no' || $this->has_fresh_lock() ) {
             return;
         }
 
         $this->clear_stale_lock();
+
+        // The queue runs the first pending task, which is not necessarily the polled one.
+        if ( $this->status_poll_must_run_task( $this->get_first_pending_task_flag( $registry ) ) ) {
+            if ( function_exists( 'ignore_user_abort' ) ) {
+                ignore_user_abort( true );
+            }
+
+            $this->run_queue( self::STATUS_POLL_CONTEXT );
+            return;
+        }
 
         if ( $this->pending_dispatch_is_stale( $registry ) ) {
             $this->schedule();
             $this->schedule_healthcheck();
             $this->dispatch_async_runner();
         }
+    }
+
+    /**
+     * Check whether nothing else runs a pending task, so the status poll has to run it.
+     *
+     * On hosts where the site cannot call itself (loopback requests and WP-Cron are blocked), dispatching again never
+     * helps and the task would wait forever. Call only when no runner holds the queue lock.
+     *
+     * @param string $flag_name Task flag option name.
+     *
+     * @return bool
+     */
+    protected function status_poll_must_run_task( $flag_name ) {
+        $state      = $this->get_task_state( $flag_name );
+        $started_at = ! empty( $state['started_at'] ) ? (int) $state['started_at'] : 0;
+        $heartbeat  = ! empty( $state['last_heartbeat'] ) ? (int) $state['last_heartbeat'] : 0;
+
+        // Not counted from last_dispatch_at: every admin page load dispatches again, which would postpone this forever.
+        $idle = time() - max( $started_at, $heartbeat );
+
+        if ( $heartbeat >= $started_at && ! empty( $state['context'] ) && $state['context'] === self::STATUS_POLL_CONTEXT ) {
+            return $idle >= self::STATUS_POLL_DELAY;
+        }
+
+        return $idle >= self::DISPATCH_STALE_SECONDS;
     }
 
     /**
@@ -958,8 +1057,11 @@ class TRP_Batch_Processor {
             return;
         }
 
-        if ( sanitize_text_field( wp_unslash( $_GET['trp_batch_action'] ) ) === 'retry' ) {
-            $this->start_task( $flag_name, false );
+        $action = sanitize_text_field( wp_unslash( $_GET['trp_batch_action'] ) );
+
+        // Start over is offered only for a failed task, so it never resets one that is running.
+        if ( $action === 'retry' || ( $action === 'restart' && get_option( $flag_name ) === 'failed' ) ) {
+            $this->start_task( $flag_name, $action === 'restart' );
             wp_safe_redirect( remove_query_arg( array( 'trp_batch_action', 'trp_batch_task', '_wpnonce' ) ) );
             exit;
         }

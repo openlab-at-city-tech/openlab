@@ -53,6 +53,10 @@
       "type": "string",
       "default": "none"
     },
+    "sizeSlug": {
+      "type": "string",
+      "default": "full"
+    },
     "sortBy": {
       "type": "string",
       "default": "date"

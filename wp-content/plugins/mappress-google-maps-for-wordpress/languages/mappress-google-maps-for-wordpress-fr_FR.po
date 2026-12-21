@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-05T02:59:52+00:00\n"
-"PO-Revision-Date: 2026-11-07 18:52+0000\n"
+"PO-Revision-Date: 2026-11-07 20:48+0000\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: mappress-google-maps-for-wordpress\n"
@@ -98,7 +98,7 @@ msgstr "Mettre à niveau"
 
 #: mappress.php:265
 msgid "Your MapPress data must be upgraded!  Please %s.</strong>"
-msgstr "Vos données MapPress doivent être mises à niveau !  Veuillez %s.</strong>"
+msgstr "Vos données MapPress doivent être mises à niveau !  Veuillez %s.</strong>"
 
 #: mappress.php:593
 msgid "MapPress requires WordPress 6.3 or later. Please update WordPress."
@@ -110,7 +110,7 @@ msgstr "Veuillez saisir votre clé de licence MapPress pour activer les mises à
 
 #: mappress.php:824
 msgid "Are you sure you want to delete?"
-msgstr "Voulez-vous vraiment supprimer ?"
+msgstr "Voulez-vous vraiment supprimer ?"
 
 #: mappress.php:885
 msgid "Standard"
@@ -208,7 +208,7 @@ msgstr "Sans titre"
 
 #: mappress_db.php:56
 msgid "Success!  Upgrade complete."
-msgstr "Terminé !  Mise à niveau effectuée."
+msgstr "Terminé !  Mise à niveau effectuée."
 
 #: mappress_db.php:156
 #: mappress_map.php:500
@@ -257,7 +257,7 @@ msgstr "Publication non disponible"
 
 #: mappress_map.php:362
 msgid "Geocoding error: %s"
-msgstr "Erreur de géocodage : %s"
+msgstr "Erreur de géocodage : %s"
 
 #: mappress_map.php:368
 msgid "Location"
@@ -265,7 +265,7 @@ msgstr "Emplacement"
 
 #: mappress_poi.php:119
 msgid "Invalid lat/lng coordinate: %s,%s"
-msgstr "Coordonnées lat/lng non valides : %s,%s"
+msgstr "Coordonnées lat/lng non valides : %s,%s"
 
 #: mappress_settings.php:157
 msgid "Select at least one post type"
@@ -333,11 +333,11 @@ msgstr "J’ai besoin d’aide pour utiliser l’extension"
 
 #: mappress_settings.php:626
 msgid "A quick favor?"
-msgstr "Un petit service ?"
+msgstr "Un petit service ?"
 
 #: mappress_settings.php:627
 msgid "Hi, I hope you're enjoying MapPress.  Would you mind taking a moment to write a brief review?  It would mean a lot to me!"
-msgstr "Bonjour, j’espère que MapPress vous plaît.  Accepteriez-vous de prendre un moment pour écrire un court avis ?  Cela compterait beaucoup pour moi !"
+msgstr "Bonjour, j’espère que MapPress vous plaît.  Accepteriez-vous de prendre un moment pour écrire un court avis ?  Cela compterait beaucoup pour moi !"
 
 #: mappress_template.php:37
 #: mappress_template.php:48
@@ -394,7 +394,7 @@ msgstr "Recherche textuelle"
 
 #: pro/mappress_geocoder.php:29
 msgid "Invalid geocoder: %s"
-msgstr "Géocodeur non valide : %s"
+msgstr "Géocodeur non valide : %s"
 
 #: pro/mappress_geocoder.php:47
 msgid "API Key is missing - see MapPress Settings"
@@ -402,25 +402,25 @@ msgstr "Clé d’API manquante – voir les réglages de MapPress"
 
 #: pro/mappress_geocoder.php:65
 msgid "Invalid status: %s, %s"
-msgstr "Statut non valide : %s, %s"
+msgstr "Statut non valide : %s, %s"
 
 #: pro/mappress_geocoder.php:75
 #: pro/mappress_geocoder.php:111
 #: pro/mappress_geocoder.php:155
 msgid "No results for address: %s"
-msgstr "Aucun résultat pour l’adresse : %s"
+msgstr "Aucun résultat pour l’adresse : %s"
 
 #: pro/mappress_geocoder.php:184
 msgid "Error: %s %s"
-msgstr "Erreur : %s %s"
+msgstr "Erreur : %s %s"
 
 #: pro/mappress_geocoder.php:189
 msgid "Invalid JSON from Geocoding service: %s"
-msgstr "JSON non valide renvoyé par le service de géocodage : %s"
+msgstr "JSON non valide renvoyé par le service de géocodage : %s"
 
 #: pro/mappress_icons.php:153
 msgid "Files error: "
-msgstr "Erreur de fichier :"
+msgstr "Erreur de fichier :"
 
 #: pro/mappress_import.php:46
 msgid "Setting \"allow_url_fopen=1\" must in your php.ini file to process remote files.  Not all hosting services allow this."
@@ -456,7 +456,7 @@ msgstr "Échec du géocodage"
 
 #: pro/mappress_import.php:186
 msgid "No address or lat/lng provided!"
-msgstr "Aucune adresse ni coordonnées lat/lng fournies !"
+msgstr "Aucune adresse ni coordonnées lat/lng fournies !"
 
 #: pro/mappress_import.php:211
 msgid "Import Maps"
@@ -518,7 +518,7 @@ msgstr "Erreur lors de la vérification de la licence"
 
 #: pro/mappress_updater.php:237
 msgid "This is the free version of MapPress and would overwrite MapPress Pro, disabling mashups, filters, icons and other Pro features. Install MapPress Pro from mappresspro.com instead. To install the free version deliberately, delete MapPress Pro first."
-msgstr "Ceci est la version gratuite de MapPress : elle remplacerait MapPress Pro et désactiverait les mashups, les filtres, les icônes et les autres fonctionnalités Pro. Installez plutôt MapPress Pro depuis mappresspro.com. Pour installer volontairement la version gratuite, supprimez d’abord MapPress Pro."
+msgstr "Ceci est la version gratuite de MapPress : elle remplacerait MapPress Pro et désactiverait les mashups, les filtres, les icônes et les autres fonctionnalités Pro. Installez plutôt MapPress Pro depuis mappresspro.com. Pour installer volontairement la version gratuite, supprimez d’abord MapPress Pro."
 
 #: pro/mappress_widget.php:71
 #: pro/mappress_widget_map.php:59
@@ -567,7 +567,7 @@ msgstr "Autres réglages"
 #: pro/mappress_widget.php:106
 #: pro/mappress_widget_map.php:87
 msgid "Example: initialopeninfo=\"true\""
-msgstr "Exemple : initialopeninfo=\"true\""
+msgstr "Exemple : initialopeninfo=\"true\""
 
 #: pro/mappress_widget_map.php:64
 #: build/index_mappress.js
@@ -590,4 +590,4 @@ msgstr "Dans"
 
 #: templates/mashup-modal.php:28
 msgid " Tagged "
-msgstr " Étiquettes :"
+msgstr " Étiquettes :"

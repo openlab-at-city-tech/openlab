@@ -34,7 +34,7 @@ class blcHttpChecker extends blcChecker {
 			$conf->get( 'http_throttle_min_interval', 2 )
 		);
 
-		if ( apply_filters( 'wpmudev_blc_local_use_curl', function_exists( 'curl_init' ) || is_callable( 'curl_init' ) )  ) {
+		if ( defined( 'CURLOPT_CONNECT_TO' ) && apply_filters( 'wpmudev_blc_local_use_curl', function_exists( 'curl_init' ) ) ) {
 			$this->implementation = new blcCurlHttp(
 				$this->module_id,
 				$this->cached_header,
@@ -338,44 +338,168 @@ class blcHttpCheckerBase extends blcChecker {
 	 * @return bool
 	 */
 	public function is_safe_url( $url ) {
-		if ( ! wp_http_validate_url( $url ) ) {
-			return false;
-		}
+		$url = wp_http_validate_url( $url );
 
-		$host = @parse_url( $url, PHP_URL_HOST );
-		if ( empty( $host ) ) {
-			return false;
-		}
+		return $url && $this->validated_addresses( $url );
+	}
 
-		$host = trim( $host, '.' );
+	/**
+	 * Get the approved addresses for a URL already validated by WordPress.
+	 *
+	 * @param string $url Validated URL.
+	 * @return string[] Addresses the transport may connect to.
+	 */
+	protected function validated_addresses( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( empty( $host ) || false !== strpbrk( $host, '\\%' ) ) {
+			return array();
+		}
 
 		// Links pointing back at the site itself are legitimate even when the site
-		// is served from a private address, which is the case on a great many
-		// intranet and staging installs. Core makes the same exemption, and the
-		// port allow-list still applies to these URLs.
-		$home = @parse_url( get_option( 'home' ), PHP_URL_HOST );
-		if ( ! empty( $home ) && strtolower( $home ) === strtolower( $host ) ) {
-			return true;
-		}
+		// is served from a private address. Pin those connections as well.
+		$home      = wp_parse_url( get_option( 'home' ), PHP_URL_HOST );
+		$same_host = ! empty( $home ) && 0 === strcasecmp( $home, $host );
 
-		if ( $this->is_non_canonical_ip_host( $host ) ) {
-			return false;
+		if ( $this->is_non_canonical_ip_host( trim( $host, '.' ) ) ) {
+			return array();
 		}
 
 		$addresses = $this->resolve_host( $host );
 
-		// A host we cannot resolve is a host we cannot clear.
-		if ( empty( $addresses ) ) {
-			return false;
-		}
-
 		foreach ( $addresses as $address ) {
-			if ( $this->is_blocked_ip( $address ) ) {
-				return false;
+			if ( $same_host ? ! filter_var( $address, FILTER_VALIDATE_IP ) : $this->is_blocked_ip( $address ) ) {
+				return array();
 			}
 		}
 
-		return true;
+		return $addresses;
+	}
+
+	/**
+	 * Get the proxy WordPress would send a request to this URL through.
+	 *
+	 * A proxy resolves the host itself, so the plugin cannot pin the address of
+	 * a request it sends through one. WP_HTTP_Proxy decides, the same as for the
+	 * WordPress HTTP API: hosts listed in WP_PROXY_BYPASS_HOSTS, localhost and
+	 * the site's own host are sent directly and stay pinned.
+	 *
+	 * @param string $url Request URL.
+	 * @return array|null Proxy 'host', 'port' and 'auth' ('user:password' or an
+	 *                    empty string), or null when the request goes direct.
+	 */
+	protected function proxy_for( $url ) {
+		if ( ! class_exists( 'WP_HTTP_Proxy' ) ) {
+			return null;
+		}
+
+		$proxy = new WP_HTTP_Proxy();
+		if ( ! $proxy->is_enabled() || ! $proxy->send_through_proxy( $url ) ) {
+			return null;
+		}
+
+		return array(
+			'host' => $proxy->host(),
+			'port' => $proxy->port(),
+			'auth' => $proxy->use_authentication() ? $proxy->authentication() : '',
+		);
+	}
+
+	/**
+	 * Prepare a cURL request that a proxy will deliver.
+	 *
+	 * No destination is pinned and no CONNECT tunnel is forced, so plain HTTP is
+	 * forwarded as an ordinary proxy request and HTTPS tunnels to the hostname,
+	 * as they did before pinning was added. Proxies that only allow CONNECT to
+	 * port 443, or that filter by domain name, keep working. The URL was still
+	 * validated before this request, and the certificate is still verified.
+	 *
+	 * @param resource|\CurlHandle $ch  cURL handle.
+	 * @param string               $url Request URL.
+	 * @return bool Whether cURL accepted the options.
+	 */
+	protected function prepare_curl_proxy_request( $ch, $url ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt_array -- Configure the proxied request on the cURL handle.
+		return curl_setopt_array(
+			$ch,
+			array(
+				CURLOPT_URL            => $url,
+				CURLOPT_FOLLOWLOCATION => false,
+				CURLOPT_SSL_VERIFYPEER => true,
+				CURLOPT_SSL_VERIFYHOST => 2,
+			)
+		);
+	}
+
+	/**
+	 * Pin cURL's connection while retaining the URL hostname for HTTP and TLS.
+	 *
+	 * Used for requests that do not go through a proxy. If libcurl still picks
+	 * one up, for example from the environment, the forced CONNECT tunnel sends
+	 * it the approved address rather than the hostname.
+	 *
+	 * @param resource|\CurlHandle $ch cURL handle.
+	 * @param string               $url Request URL.
+	 * @param string               $address Approved address.
+	 * @return bool Whether cURL accepted the destination restrictions.
+	 */
+	protected function pin_curl_destination( $ch, $url, $address ) {
+		$parts = wp_parse_url( $url );
+		$port  = $parts['port'] ?? ( 'https' === strtolower( $parts['scheme'] ) ? 443 : 80 );
+		$ip    = false !== strpos( $address, ':' ) ? '[' . $address . ']' : $address;
+
+		if ( defined( 'CURLOPT_SUPPRESS_CONNECT_HEADERS' ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- Exclude proxy response headers from the origin response.
+			curl_setopt( $ch, CURLOPT_SUPPRESS_CONNECT_HEADERS, true );
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt_array -- Destination pinning requires the cURL handle.
+		return defined( 'CURLOPT_CONNECT_TO' ) && curl_setopt_array(
+			$ch,
+			array(
+				CURLOPT_URL             => $url,
+				CURLOPT_CONNECT_TO      => array( "::{$ip}:{$port}" ),
+				CURLOPT_FRESH_CONNECT   => true,
+				CURLOPT_FOLLOWLOCATION  => false,
+				CURLOPT_HTTPPROXYTUNNEL => true,
+				CURLOPT_SSL_VERIFYPEER  => true,
+				CURLOPT_SSL_VERIFYHOST  => 2,
+			)
+		);
+	}
+
+	/**
+	 * Check the connected address before using a direct cURL response.
+	 *
+	 * For an HTTP CONNECT tunnel cURL reports the proxy as the peer. The
+	 * destination of that tunnel was already set to the approved IP address.
+	 *
+	 * @param resource|\CurlHandle $ch cURL handle.
+	 * @param string               $address Approved address.
+	 * @return bool Whether the transfer used the approved destination.
+	 */
+	protected function curl_destination_matches( $ch, $address ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_getinfo -- Detect an HTTP CONNECT tunnel.
+		if ( 200 === curl_getinfo( $ch, CURLINFO_HTTP_CONNECTCODE ) ) {
+			return true;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_getinfo -- Verify the direct peer against the approved address.
+		$peer = curl_getinfo( $ch, CURLINFO_PRIMARY_IP );
+
+		return $peer && inet_pton( $peer ) === inet_pton( $address );
+	}
+
+	/**
+	 * Identify failures that happened before reaching the origin.
+	 *
+	 * @param int   $errno cURL error number.
+	 * @param float $connect_time Time taken to establish a connection.
+	 * @param int   $proxy_status HTTP CONNECT response code, if any.
+	 * @return bool Whether another approved address may be tried.
+	 */
+	protected function curl_connection_failed( $errno, $connect_time, $proxy_status ) {
+		return 7 === $errno
+			|| ( 28 === $errno && 0.0 === (float) $connect_time )
+			|| ( 0 !== $errno && in_array( $proxy_status, array( 502, 503, 504 ), true ) );
 	}
 
 	/**
@@ -387,11 +511,12 @@ class blcHttpCheckerBase extends blcChecker {
 	 * would leave the string that was checked free to disagree with the string
 	 * that is ultimately requested.
 	 *
-	 * @param string $url URL to prepare.
+	 * @param string   $url       URL to prepare.
+	 * @param string[] $addresses Approved addresses for the returned URL.
 	 * @return string The URL to request, or an empty string when it must not be
 	 *                requested at all.
 	 */
-	protected function prepare_url( $url ) {
+	protected function prepare_url( $url, &$addresses ) {
 		$url = $this->clean_url( $url );
 
 		/*
@@ -407,11 +532,9 @@ class blcHttpCheckerBase extends blcChecker {
 		 */
 		$url = wp_http_validate_url( $url );
 
-		if ( empty( $url ) || ! $this->is_safe_url( $url ) ) {
-			return '';
-		}
+		$addresses = $url ? $this->validated_addresses( $url ) : array();
 
-		return $url;
+		return $addresses ? $url : '';
 	}
 
 }
@@ -438,7 +561,7 @@ class blcCurlHttp extends blcHttpCheckerBase {
 		 * html_entity_decode(), so validating ahead of it would leave the two free
 		 * to disagree about where the URL actually points.
 		 */
-		$url = $this->prepare_url( $url );
+		$url = $this->prepare_url( $url, $addresses );
 
 		if ( empty( $url ) ) {
 			$blclog->error( __CLASS__ . ' Invalid URL:', $url );
@@ -484,12 +607,30 @@ class blcCurlHttp extends blcHttpCheckerBase {
 		$total_measured_duration = 0;
 
 		while ( true ) {
-			$response  = $this->perform_request( $request_url, $nobody, $conf, $use_get );
+			// A proxy connects on our behalf, so there is only one connection to try.
+			$hop_addresses = $this->proxy_for( $request_url ) ? array_slice( $addresses, 0, 1 ) : $addresses;
+			$remaining     = (float) $conf->options['timeout'];
+			$candidates    = count( $hop_addresses );
+			foreach ( $hop_addresses as $address ) {
+				$connect_timeout = $remaining / $candidates;
+				--$candidates;
+
+				$response                 = $this->perform_request( $request_url, $address, $nobody, $remaining, $use_get, $connect_timeout );
+				$total_duration          += $response['info']['total_time'] ?? 0;
+				$total_measured_duration += $response['measured_duration'];
+				$remaining               -= $response['measured_duration'];
+
+				$connection_failed = $this->curl_connection_failed(
+					$response['errno'],
+					$response['info']['connect_time'] ?? 0.0,
+					$response['info']['proxy_connect_code'] ?? 0
+				);
+				if ( ! empty( $response['proxied'] ) || ! $connection_failed || ! empty( $response['info']['http_code'] ) || $remaining <= 0 ) {
+					break;
+				}
+			}
 			$final_url = $request_url;
 			$http_code = intval( $response['info']['http_code'] );
-
-			$total_duration          += empty( $response['info']['total_time'] ) ? 0 : $response['info']['total_time'];
-			$total_measured_duration += $response['measured_duration'];
 
 			// Anything that is not a redirect is the end of the chain.
 			if ( $http_code < 300 || $http_code >= 400 ) {
@@ -507,12 +648,14 @@ class blcCurlHttp extends blcHttpCheckerBase {
 				break;
 			}
 
-			if ( ! $this->is_safe_url( $next_url ) ) {
+			$validated_url = wp_http_validate_url( $next_url );
+			$addresses     = $validated_url ? $this->validated_addresses( $validated_url ) : array();
+			if ( ! $addresses ) {
 				$blocked_url = $next_url;
 				break;
 			}
 
-			$request_url = $next_url;
+			$request_url = $validated_url;
 			++$redirect_count;
 		}
 
@@ -600,6 +743,23 @@ class blcCurlHttp extends blcHttpCheckerBase {
 			// libcurl "CURLE_" constants can't be used here because some of them have
 			// different names or values in PHP.
 			switch ( $error_code ) {
+				case 51: // Older versions of CURLE_PEER_FAILED_VERIFICATION.
+				case 60: // CURLE_PEER_FAILED_VERIFICATION.
+					$result['broken']      = false;
+					$result['warning']     = true;
+					$result['status_code'] = BLC_LINK_STATUS_WARNING;
+					$result['status_text'] = __( 'TLS Certificate Could Not Be Verified', 'broken-link-checker' );
+					$result['error_code']  = 'certificate_verification_failed';
+					break;
+
+				case -1: // The plugin could not enforce or confirm the destination pin.
+					$result['broken']      = false;
+					$result['warning']     = true;
+					$result['status_code'] = BLC_LINK_STATUS_WARNING;
+					$result['status_text'] = __( 'Connection Destination Could Not Be Verified', 'broken-link-checker' );
+					$result['error_code']  = 'destination_unverified';
+					break;
+
 				case 6: // CURLE_COULDNT_RESOLVE_HOST
 					$result['status_code'] = BLC_LINK_STATUS_WARNING;
 					$result['status_text'] = __( 'Server Not Found', 'broken-link-checker' );
@@ -643,6 +803,12 @@ class blcCurlHttp extends blcHttpCheckerBase {
 				isset( $result['status_text'] ) ? $result['status_text'] : 'N/A'
 			)
 		);
+
+		if ( in_array( $result['error_code'] ?? '', array( 'destination_unverified', 'certificate_verification_failed' ), true ) ) {
+			// A verification error leaves the end of the redirect chain unknown.
+			$result['final_url']      = $url;
+			$result['redirect_count'] = 0;
+		}
 
 		$use_get = apply_filters( 'blc_use_get_checker', false, $result );
 
@@ -741,23 +907,25 @@ class blcCurlHttp extends blcHttpCheckerBase {
 	 * is what stops an attacker-supplied Location header from reaching hosts the
 	 * plugin is not allowed to talk to.
 	 *
-	 * @param string $url     URL to request. Must already have been cleared by is_safe_url().
+	 * @param string $url     URL to request.
+	 * @param string $address Address approved for this request.
 	 * @param bool   $nobody  Whether to send a HEAD request rather than a GET.
-	 * @param object $conf    Plugin configuration.
+	 * @param float  $timeout Remaining request timeout in seconds.
 	 * @param bool   $use_get Whether this is the GET retry. Passed to the user agent filter.
+	 * @param float  $connect_timeout Time reserved for connecting to this address, in seconds.
 	 * @return array {
 	 *     @type string|false $content           Response body, or false when the request failed.
 	 *     @type array        $info              curl_getinfo() output.
 	 *     @type int          $errno             cURL error number.
 	 *     @type string       $error             cURL error message.
 	 *     @type float        $measured_duration Wall-clock duration of the request.
+	 *     @type bool         $proxied           Whether the request went through a proxy, unpinned.
 	 * }
 	 */
-	protected function perform_request( $url, $nobody, $conf, $use_get ) {
+	protected function perform_request( $url, $address, $nobody, $timeout, $use_get, $connect_timeout ) {
 		// Init curl.
 		$ch              = curl_init();
 		$request_headers = array();
-		curl_setopt( $ch, CURLOPT_URL, $this->urlencodefix( $url ) );
 		curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
 
 		// Masquerade as a recent version of Chrome
@@ -775,32 +943,30 @@ class blcCurlHttp extends blcHttpCheckerBase {
 		curl_setopt( $ch, CURLOPT_REFERER, home_url() );
 
 		// Set the timeout
-		curl_setopt( $ch, CURLOPT_TIMEOUT, $conf->options['timeout'] );
-		curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT, $conf->options['timeout'] );
+		$timeout_ms = max( 1, (int) ceil( $timeout * 1000 ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- Set the budget on the pinned cURL handle.
+		curl_setopt( $ch, CURLOPT_TIMEOUT_MS, $timeout_ms );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- Reserve time for other approved addresses.
+		curl_setopt( $ch, CURLOPT_CONNECTTIMEOUT_MS, max( 1, (int) ceil( $connect_timeout * 1000 ) ) );
 
-		// Set the proxy configuration. The user can provide this in wp-config.php
-		if ( defined( 'WP_PROXY_HOST' ) ) {
-			curl_setopt( $ch, CURLOPT_PROXY, WP_PROXY_HOST );
-		}
-		if ( defined( 'WP_PROXY_PORT' ) ) {
-			curl_setopt( $ch, CURLOPT_PROXYPORT, WP_PROXY_PORT );
-		}
-		if ( defined( 'WP_PROXY_USERNAME' ) ) {
-			$auth = WP_PROXY_USERNAME;
-			if ( defined( 'WP_PROXY_PASSWORD' ) ) {
-				$auth .= ':' . WP_PROXY_PASSWORD;
+		// Match WordPress HTTP's default CA bundle. The cURL options filter can still supply a private CA.
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- Set the CA bundle on the pinned cURL handle.
+		curl_setopt( $ch, CURLOPT_CAINFO, ABSPATH . WPINC . '/certificates/ca-bundle.crt' );
+
+		// Use the proxy configured in wp-config.php whenever WordPress would.
+		$proxy = $this->proxy_for( $url );
+		if ( $proxy ) {
+			curl_setopt( $ch, CURLOPT_PROXY, $proxy['host'] );
+			if ( $proxy['port'] ) {
+				curl_setopt( $ch, CURLOPT_PROXYPORT, (int) $proxy['port'] );
 			}
-			curl_setopt( $ch, CURLOPT_PROXYUSERPWD, $auth );
+			if ( '' !== $proxy['auth'] ) {
+				curl_setopt( $ch, CURLOPT_PROXYUSERPWD, $proxy['auth'] );
+			}
 		}
 
 		// Make CURL return a valid result even if it gets a 404 or other error.
 		curl_setopt( $ch, CURLOPT_FAILONERROR, false );
-
-		$parts = @parse_url( $url );
-		if ( ! empty( $parts['scheme'] ) && 'https' === $parts['scheme'] ) {
-			curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, false ); // Required to make HTTPS URLs work.
-			curl_setopt( $ch, CURLOPT_SSL_VERIFYHOST, false );
-		}
 
 		if ( $nobody ) {
 			// If possible, use HEAD requests for speed.
@@ -828,24 +994,46 @@ class blcCurlHttp extends blcHttpCheckerBase {
 		}
 
 		// Apply filter for additional options
-		curl_setopt_array( $ch, apply_filters( 'broken-link-checker-curl-options', array() ) );
+		$curl_options = apply_filters( 'broken-link-checker-curl-options', array() );
+		curl_setopt_array( $ch, $curl_options );
+
+		// A proxy set through the filter replaces the configured one, and an empty
+		// one switches it off.
+		$proxied = isset( $curl_options[ CURLOPT_PROXY ] ) ? '' !== (string) $curl_options[ CURLOPT_PROXY ] : (bool) $proxy;
 
 		// Applied last, after the public filter above, so the boundary cannot be
 		// negotiated away by third-party code.
 		$this->apply_transport_restrictions( $ch );
+		$previous_headers = $this->last_headers;
 
-		// Execute the request
-		$start_time                = microtime_float();
-		$content                   = curl_exec( $ch );
+		// Execute the request. A proxied request cannot be pinned, because the
+		// proxy resolves the host, so its peer is not compared with $address.
+		$start_time = microtime_float();
+		$target     = $this->urlencodefix( $url );
+		$prepared   = $proxied ? $this->prepare_curl_proxy_request( $ch, $target ) : $this->pin_curl_destination( $ch, $target, $address );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_exec -- Only execute a request on a handle prepared above.
+		$content                   = $prepared ? curl_exec( $ch ) : false;
 		$measured_request_duration = microtime_float() - $start_time;
 
 		$info  = curl_getinfo( $ch );
 		$errno = curl_errno( $ch );
 		$error = curl_error( $ch );
 
-		// Apply filter before curl closes. This now runs once per hop rather than
-		// once per check, because each hop is a request in its own right.
-		apply_filters( 'broken-link-checker-curl-before-close', $ch, $content, $this->last_headers );
+		if ( $prepared && 0 !== $errno ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_getinfo -- Capture connection failures reported by the configured proxy.
+			$info['proxy_connect_code'] = curl_getinfo( $ch, CURLINFO_HTTP_CONNECTCODE );
+		}
+
+		if ( ! $prepared || ( ! $proxied && ! empty( $info['http_code'] ) && ! $this->curl_destination_matches( $ch, $address ) ) ) {
+			$content            = false;
+			$info               = array( 'http_code' => 0 );
+			$errno              = -1;
+			$error              = 'Could not verify the connection destination.';
+			$this->last_headers = $previous_headers;
+		} else {
+			// phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Preserve the public hook name.
+			apply_filters( 'broken-link-checker-curl-before-close', $ch, $content, $this->last_headers );
+		}
 
 		curl_close( $ch );
 
@@ -855,6 +1043,7 @@ class blcCurlHttp extends blcHttpCheckerBase {
 			'errno'             => $errno,
 			'error'             => $error,
 			'measured_duration' => $measured_request_duration,
+			'proxied'           => $proxied,
 		);
 	}
 
@@ -907,7 +1096,7 @@ class blcWPHttp extends blcHttpCheckerBase {
 		 * html_entity_decode(), so validating ahead of it would leave the two
 		 * free to disagree about where the URL actually points.
 		 */
-		$url = $this->prepare_url( $url );
+		$url = $this->prepare_url( $url, $addresses );
 
 		if ( empty( $url ) ) {
 			$blclog->error( __CLASS__ . ' Invalid URL:', $url );
@@ -951,12 +1140,13 @@ class blcWPHttp extends blcHttpCheckerBase {
 		$http_code      = 0;
 
 		while ( true ) {
-			$request   = wp_safe_remote_head( $this->urlencodefix( $request_url ), $request_args );
+			$request   = $this->request_with_address_failover( 'HEAD', $request_url, $addresses, $request_args );
 			$http_code = is_wp_error( $request ) ? 0 : (int) wp_remote_retrieve_response_code( $request );
 
 			// Fall back to GET if the server rejected HEAD (405 Method Not Allowed) or returned nothing.
-			if ( in_array( $http_code, array( 0, 405 ), true ) ) {
-				$request   = wp_safe_remote_get( $this->urlencodefix( $request_url ), $request_args );
+			$unverified = is_wp_error( $request ) && in_array( $request->get_error_code(), array( 'destination_unverified', 'certificate_verification_failed' ), true );
+			if ( ! $unverified && in_array( $http_code, array( 0, 405 ), true ) ) {
+				$request   = $this->request_with_address_failover( 'GET', $request_url, $addresses, $request_args );
 				$http_code = is_wp_error( $request ) ? 0 : (int) wp_remote_retrieve_response_code( $request );
 			}
 
@@ -987,12 +1177,14 @@ class blcWPHttp extends blcHttpCheckerBase {
 			$next_url = WP_Http::make_absolute_url( $location, $request_url );
 
 			// The same guard the starting URL went through, applied to every hop.
-			if ( ! $this->is_safe_url( $next_url ) ) {
+			$validated_url = wp_http_validate_url( $next_url );
+			$addresses     = $validated_url ? $this->validated_addresses( $validated_url ) : array();
+			if ( ! $addresses ) {
 				$blocked_url = $next_url;
 				break;
 			}
 
-			$request_url = $next_url;
+			$request_url = $validated_url;
 			++$redirect_count;
 		}
 
@@ -1063,13 +1255,20 @@ class blcWPHttp extends blcHttpCheckerBase {
 			$log .= esc_html( $result['message'] ) . "\n";
 		}
 
-		if ( is_wp_error( $request ) ) {
-			$log              .= __( 'Request timed out.', 'broken-link-checker' ) . "\n";
-			$result['timeout'] = true;
+		$request_error = is_wp_error( $request ) ? $request->get_error_code() : '';
+		if ( in_array( $request_error, array( 'destination_unverified', 'certificate_verification_failed' ), true ) ) {
+			$result['timeout']     = false;
+			$result['warning']     = true;
+			$result['status_code'] = BLC_LINK_STATUS_WARNING;
+			$result['status_text'] = $request->get_error_message();
+			$result['error_code']  = $request_error;
+			$final_url             = $url;
+			$redirect_count        = 0;
+		} elseif ( is_wp_error( $request ) ) {
+			$log .= __( 'Request timed out.', 'broken-link-checker' ) . "\n";
 		}
 
-		// Determine if the link counts as "broken"
-		$result['broken'] = $this->is_error_code( $result['http_code'] ) || $result['timeout'];
+		$result['broken'] = empty( $result['warning'] ) && ( $this->is_error_code( $result['http_code'] ) || $result['timeout'] );
 
 		$log          .= '<em>(' . __( 'Using WP HTTP', 'broken-link-checker' ) . ')</em>';
 		$result['log'] = $log;
@@ -1099,6 +1298,334 @@ class blcWPHttp extends blcHttpCheckerBase {
 		);
 
 		return $result;
+	}
+
+	/**
+	 * Try approved addresses within one WordPress HTTP request budget.
+	 *
+	 * @param string   $method HTTP method.
+	 * @param string   $url Validated URL.
+	 * @param string[] $addresses Approved addresses for this hop.
+	 * @param array    $args WordPress HTTP API arguments.
+	 * @return array|WP_Error
+	 */
+	private function request_with_address_failover( $method, $url, $addresses, $args ) {
+		$deadline   = microtime_float() + $args['timeout'];
+		$candidates = count( $addresses );
+		foreach ( $addresses as $address ) {
+			$args['wpmudev_blc_connect_timeout'] = $args['timeout'] / $candidates;
+			--$candidates;
+			$request = $this->request_pinned( $method, $url, $address, $args );
+			if ( ! is_wp_error( $request ) || 'blc_connection_failed' !== $request->get_error_code() ) {
+				break;
+			}
+			$args['timeout'] = $deadline - microtime_float();
+			if ( $args['timeout'] <= 0 ) {
+				break;
+			}
+		}
+
+		return $request;
+	}
+
+	/**
+	 * Set a connection destination on this WordPress HTTP API request only.
+	 *
+	 * @param string $method HTTP method.
+	 * @param string $url Validated URL.
+	 * @param string $address Approved address.
+	 * @param array  $args WordPress HTTP API arguments.
+	 * @return array|WP_Error
+	 */
+	protected function request_pinned( $method, $url, $address, $args ) {
+		$url        = $this->urlencodefix( $url );
+		$exception  = class_exists( '\WpOrg\Requests\Exception' ) ? '\WpOrg\Requests\Exception' : '\Requests_Exception';
+		$curl_class = class_exists( '\WpOrg\Requests\Transport\Curl' ) ? '\WpOrg\Requests\Transport\Curl' : '\Requests_Transport_cURL';
+
+		// WordPress retains private HTTP arguments on its Requests hook bridge,
+		// so the marker never enters the headers that other plugins can format.
+		$marker                             = new \stdClass();
+		$args['wpmudev_blc_pinned_request'] = $marker;
+
+		if ( ! property_exists( 'WP_HTTP_Requests_Hooks', 'request' ) ) {
+			return new WP_Error( 'destination_unverified', __( 'Connection Destination Could Not Be Verified', 'broken-link-checker' ) );
+		}
+
+		$get_marker = \Closure::bind(
+			static function ( $hooks ) {
+				return $hooks->request['wpmudev_blc_pinned_request'] ?? null;
+			},
+			null,
+			'WP_HTTP_Requests_Hooks'
+		);
+
+		$guard = static function ( $pre, $request, $target ) use ( $url, $marker ) {
+			if ( false === $pre && $url === $target && ( $request['wpmudev_blc_pinned_request'] ?? null ) !== $marker ) {
+				return new WP_Error( 'destination_unverified', __( 'Connection Destination Could Not Be Verified', 'broken-link-checker' ) );
+			}
+			return $pre;
+		};
+
+		$failure = '';
+		$handle  = null;
+		$proxied = false;
+
+		$pin = function ( $ch, $request ) use ( $url, $address, $exception, $marker, &$handle, &$failure, &$proxied ) {
+			if ( ( $request['wpmudev_blc_pinned_request'] ?? null ) !== $marker ) {
+				return;
+			}
+			$handle = $ch;
+			if ( $proxied ) {
+				// The proxy resolves the host, so there is no address to pin.
+				return;
+			}
+			if ( ! $this->pin_curl_destination( $ch, $url, $address ) ) {
+				$failure = 'destination_unverified';
+				throw new $exception( 'Could not pin the connection destination.', 'blc.destination' );
+			}
+		};
+
+		$classify = function () use ( &$handle, &$failure, &$proxied ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_errno -- Classify the error from this cURL transfer.
+			$errno = $handle ? curl_errno( $handle ) : 0;
+			if ( 0 === $errno ) {
+				return;
+			}
+
+			// phpcs:disable WordPress.WP.AlternativeFunctions.curl_curl_getinfo -- Identify connection failures on the pinned handle.
+			$connect_time = curl_getinfo( $handle, CURLINFO_CONNECT_TIME );
+			$proxy_status = curl_getinfo( $handle, CURLINFO_HTTP_CONNECTCODE );
+			// phpcs:enable WordPress.WP.AlternativeFunctions.curl_curl_getinfo
+
+			// Through a proxy there is no other address to fail over to.
+			if ( ! $proxied && $this->curl_connection_failed( $errno, $connect_time, $proxy_status ) ) {
+				$failure = 'blc_connection_failed';
+			} elseif ( in_array( $errno, array( 51, 60 ), true ) ) {
+				$failure = 'certificate_verification_failed';
+			}
+		};
+
+		$configure = function ( &$target, &$headers, &$data, &$type, &$options ) use ( $url, $method, $address, $args, $exception, $curl_class, $marker, $get_marker, $pin, $classify, &$handle, &$failure, &$proxied ) {
+			if ( ! $options['hooks'] instanceof WP_HTTP_Requests_Hooks || $marker !== $get_marker( $options['hooks'] ) ) {
+				return;
+			}
+
+			$options['follow_redirects'] = false;
+			$options['verifyname']       = true;
+			if ( false === $options['verify'] ) {
+				$options['verify'] = ABSPATH . WPINC . '/certificates/ca-bundle.crt';
+			}
+
+			/*
+			 * WordPress set a proxy for this request (WP_HTTP_Proxy, which honours
+			 * WP_PROXY_BYPASS_HOSTS). The proxy resolves the host, so the request is
+			 * left to the transport WordPress chose and sent unpinned: plain HTTP as
+			 * an ordinary proxy request and HTTPS through a tunnel to the hostname.
+			 */
+			if ( ! empty( $options['proxy'] ) ) {
+				$proxied = true;
+				$options['hooks']->register( 'curl.after_send', $classify );
+				return;
+			}
+
+			$options['connect_timeout'] = $args['wpmudev_blc_connect_timeout'] ?? $args['timeout'];
+
+			$ssl = 'https' === strtolower( wp_parse_url( $url, PHP_URL_SCHEME ) );
+			if ( defined( 'CURLOPT_CONNECT_TO' ) && $curl_class::test( array( 'ssl' => $ssl ) ) ) {
+				$options['transport'] = new $curl_class();
+				$options['hooks']->register(
+					'curl.before_send',
+					static function ( $ch ) use ( $pin, $args ) {
+						$pin( $ch, $args );
+					}
+				);
+				$options['hooks']->register( 'curl.after_send', $classify );
+				$options['hooks']->register(
+					'curl.after_request',
+					function () use ( $address, $exception, &$handle, &$failure ) {
+						if ( ! $handle || ! $this->curl_destination_matches( $handle, $address ) ) {
+							$failure = 'destination_unverified';
+							throw new $exception( 'Could not verify the connection destination.', 'blc.destination' );
+						}
+					}
+				);
+				return;
+			}
+
+			// Requests' socket transport cannot set a TLS peer name separately
+			// from its socket address. Keep the original name in the SSL context.
+			$send = function ( $headers, $options ) use ( $url, $method, $address, $exception, &$failure ) {
+				return $this->request_pinned_stream( $url, $method, $address, $headers, $options, $exception, $failure );
+			};
+
+			$options['transport'] = new class( $send ) {
+				/**
+				 * Callback that sends the pinned request.
+				 *
+				 * @var callable
+				 */
+				private $send;
+
+				/**
+				 * Configure the Requests transport adapter.
+				 *
+				 * @param callable $send Callback that sends the request.
+				 */
+				public function __construct( $send ) {
+					$this->send = $send;
+				}
+
+				/**
+				 * Send the request through the pinned transport.
+				 *
+				 * @param string $url     Request URL supplied by Requests.
+				 * @param array  $headers HTTP request headers.
+				 * @param mixed  $data    Request data supplied by Requests.
+				 * @param array  $options Requests transport options.
+				 * @return string Raw HTTP response.
+				 */
+				public function request( $url, $headers, $data, $options ) {
+					return ( $this->send )( $headers, $options );
+				}
+			};
+		};
+
+		add_filter( 'pre_http_request', $guard, PHP_INT_MAX, 3 );
+		add_action( 'requests-requests.before_request', $configure, PHP_INT_MAX, 5 );
+		add_action( 'http_api_curl', $pin, PHP_INT_MAX, 2 );
+		try {
+			$request = 'HEAD' === $method ? wp_safe_remote_head( $url, $args ) : wp_safe_remote_get( $url, $args );
+		} finally {
+			remove_action( 'http_api_curl', $pin, PHP_INT_MAX );
+			remove_action( 'requests-requests.before_request', $configure, PHP_INT_MAX );
+			remove_filter( 'pre_http_request', $guard, PHP_INT_MAX );
+		}
+
+		if ( is_wp_error( $request ) ) {
+			switch ( $failure ) {
+				case 'destination_unverified':
+					return new WP_Error( $failure, __( 'Connection Destination Could Not Be Verified', 'broken-link-checker' ) );
+				case 'certificate_verification_failed':
+					return new WP_Error( $failure, __( 'TLS Certificate Could Not Be Verified', 'broken-link-checker' ) );
+				case 'blc_connection_failed':
+					return new WP_Error( $failure, $request->get_error_message() );
+			}
+		}
+
+		return $request;
+	}
+
+	/**
+	 * Send a pinned request when cURL is unavailable.
+	 *
+	 * @param string $url Validated URL.
+	 * @param string $method HTTP method.
+	 * @param string $address Approved address.
+	 * @param array  $headers Request headers.
+	 * @param array  $options Requests transport options.
+	 * @param string $exception Requests exception class.
+	 * @param string $failure Machine-readable transport error returned to the checker.
+	 * @return string Raw HTTP response for Requests to parse.
+	 * @throws \WpOrg\Requests\Exception|\Requests_Exception If the approved connection fails.
+	 */
+	private function request_pinned_stream( $url, $method, $address, $headers, $options, $exception, &$failure ) {
+		$parts = wp_parse_url( $url );
+		$host  = $parts['host'];
+		$tls   = 'https' === strtolower( $parts['scheme'] );
+		$port  = $parts['port'] ?? ( $tls ? 443 : 80 );
+		$ip    = false !== strpos( $address, ':' ) ? '[' . $address . ']' : $address;
+		$path  = $parts['path'] ?? '/';
+		$path .= isset( $parts['query'] ) ? '?' . $parts['query'] : '';
+		$lines = array(
+			"{$method} {$path} HTTP/1.1",
+			'Host: ' . $host . ( isset( $parts['port'] ) ? ':' . $port : '' ),
+			'Connection: close',
+		);
+		if ( ! empty( $options['useragent'] ) ) {
+			$lines[] = 'User-Agent: ' . $options['useragent'];
+		}
+		foreach ( $headers as $name => $value ) {
+			if ( ! in_array( strtolower( $name ), array( 'host', 'connection', 'user-agent' ), true ) ) {
+				$lines[] = $name . ': ' . $value;
+			}
+		}
+
+		$ssl = array(
+			'peer_name'        => $host,
+			'verify_peer'      => true,
+			'verify_peer_name' => true,
+		);
+		if ( is_string( $options['verify'] ) ) {
+			$ssl['cafile'] = $options['verify'];
+		}
+		// Proxied requests never reach this transport: request_pinned() leaves them
+		// to WordPress, because a proxy resolves the host itself and cannot be pinned.
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Handle connection failure as a checker error without emitting a PHP warning.
+		$stream = @stream_socket_client(
+			'tcp://' . $ip . ':' . $port,
+			$errno,
+			$error,
+			$options['connect_timeout'],
+			STREAM_CLIENT_CONNECT,
+			stream_context_create( array( 'ssl' => $ssl ) )
+		);
+		if ( false === $stream ) {
+			$failure = 'blc_connection_failed';
+			throw new $exception( 'Could not connect to the approved address.', 'blc.destination' );
+		}
+
+		try {
+			stream_set_timeout( $stream, max( 1, (int) ceil( $options['timeout'] ) ) );
+
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Handle TLS handshake failure as a request error.
+			if ( $tls && ! @stream_socket_enable_crypto( $stream, true, STREAM_CRYPTO_METHOD_TLS_CLIENT ) ) {
+				$failure = 'certificate_verification_failed';
+				throw new $exception( 'Could not establish a verified TLS connection.', 'blc.tls' );
+			}
+
+			// The Local Engine only consumes the status and redirect headers.
+			return $this->exchange_stream_headers( $stream, $lines, $exception );
+		} finally {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close a network socket.
+			fclose( $stream );
+		}
+	}
+
+	/**
+	 * Send a request and read the final header block, skipping interim responses.
+	 *
+	 * @param resource $stream Connected stream.
+	 * @param string[] $lines Request lines.
+	 * @param string   $exception Requests exception class.
+	 * @return string Raw HTTP headers.
+	 * @throws \WpOrg\Requests\Exception|\Requests_Exception If the request fails or the response is incomplete.
+	 */
+	private function exchange_stream_headers( $stream, $lines, $exception ) {
+		$request = implode( "\r\n", $lines ) . "\r\n\r\n";
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Handle a failed write to the network socket as a request error.
+		if ( strlen( $request ) !== @fwrite( $stream, $request ) ) {
+			throw new $exception( 'Could not send the pinned request.', 'blc.destination' );
+		}
+
+		$response  = '';
+		$remaining = 65536;
+		while ( $remaining > 0 ) {
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Handle a failed socket read as an incomplete response.
+			$line = @fgets( $stream, $remaining + 1 );
+			if ( false === $line ) {
+				break;
+			}
+
+			$remaining -= strlen( $line );
+			$response  .= $line;
+			if ( "\r\n" === $line ) {
+				if ( ! preg_match( '#^HTTP/1\\.[01] 1[0-9]{2} #', $response ) ) {
+					return $response;
+				}
+				$response = '';
+			}
+		}
+		throw new $exception( 'Incomplete pinned HTTP response.', 'blc.destination' );
 	}
 
 }

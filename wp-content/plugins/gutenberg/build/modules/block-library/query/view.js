@@ -1,7 +1,7 @@
 import { getContext, getElement, store, withSyncEvent } from "@wordpress/interactivity";
 
 // packages/block-library/build-module/query/view.mjs
-const isValidLink = (ref) => ref && ref instanceof window.HTMLAnchorElement && ref.href && (!ref.target || ref.target === "_self") && ref.origin === window.location.origin;
+const isValidLink = (ref) => !!ref && ref instanceof window.HTMLAnchorElement && !!ref.href && (!ref.target || ref.target === "_self") && ref.origin === window.location.origin;
 const isValidEvent = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.defaultPrevented;
 store("core/query", {
 	actions: {

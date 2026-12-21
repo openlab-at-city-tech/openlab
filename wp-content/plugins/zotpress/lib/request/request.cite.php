@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) )
 function Zotpress_get_cite_AJAX()
 {
 	check_ajax_referer( 'zpCite_nonce_val', 'zpCite_nonce' );
+
+	global $wpdb;
 		
 	// Include WordPress
 	require(dirname(__FILE__) . '/../../../../../wp-load.php');
@@ -21,10 +23,24 @@ function Zotpress_get_cite_AJAX()
 
 	// item key
 	if ( isset($_GET['item_key']) 
-			&& preg_match("/^[a-zA-Z0-9]+$/", sanitize_text_field(wp_unslash($_GET['item_key']))) )
+			&& preg_match("/^[a-zA-Z0-9]+$/", sanitize_text_field(wp_unslash($_GET['item_key']))) ) {
 		$zp_item_key = trim(urldecode(sanitize_text_field(wp_unslash($_GET['item_key']))));
-	else
+
+		// TO-DO 7.4.6: Make sure item_key exists ... but currently, tables don't store by item_key
+		// $zp_check_item_key = $wpdb->get_results(
+		// 	$wpdb->prepare(
+		// 		"
+		// 		SELECT `item_key` FROM `".$wpdb->prefix."zotpress_cache` 
+		// 		WHERE `item_key`=%s
+		// 		",
+		// 		$zp_item_key
+		// 	)
+		// );
+		// var_dump($zp_check_item_key); exit;
+	}
+	else {
 		$zp_xml = "No item key provided.";
+	}
 
 	// Api User ID
 	if ( isset($_GET['api_user_id']) 
@@ -37,7 +53,7 @@ function Zotpress_get_cite_AJAX()
 	if ( $zp_xml === false )
 	{
 		// Access WordPress db and filesystem
-		global $wpdb, $wp_filesystem;
+		global $wp_filesystem;
 
 		if ( ! function_exists( 'WP_Filesystem' ) )
 			require_once __DIR__ . '/wp-admin/includes/file.php';

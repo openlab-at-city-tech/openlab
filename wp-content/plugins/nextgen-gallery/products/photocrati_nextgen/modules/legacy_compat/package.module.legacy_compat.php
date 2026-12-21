@@ -778,14 +778,13 @@ class C_Displayed_Gallery extends C_DataMapper_Model
         }
         $results = $mapper->run_query();
         // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
-        if (!is_admin() && in_array('image', $source_obj->returns)) {
+        if (\Imagely\NGG\Display\I18N::should_translate_entity_text() && in_array('image', $source_obj->returns)) {
             foreach ($results as $entity) {
-                if (!empty($entity->description)) {
-                    $entity->description = \Imagely\NGG\Display\I18N::translate($entity->description, 'pic_' . $entity->pid . '_description');
-                }
-                if (!empty($entity->alttext)) {
-                    $entity->alttext = \Imagely\NGG\Display\I18N::translate($entity->alttext, 'pic_' . $entity->pid . '_alttext');
-                }
+                // Kept in step with \Imagely\NGG\DataTypes\DisplayedGallery::_get_image_entities():
+                // the translation is recorded so a later save of the same row writes the stored
+                // text rather than the translation (GH issue #1264).
+                \Imagely\NGG\Display\I18N::translate_entity_field($entity, 'description', 'pic_' . $entity->pid . '_description');
+                \Imagely\NGG\Display\I18N::translate_entity_field($entity, 'alttext', 'pic_' . $entity->pid . '_alttext');
             }
         }
         return $results;

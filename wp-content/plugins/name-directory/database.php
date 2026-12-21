@@ -22,7 +22,8 @@ function name_directory_db_tables()
 
     $previous_db_version = get_option("name_directory_db_version");
     $legacy_entries_max_id = 0;
-    if(! empty($previous_db_version) && version_compare($previous_db_version, $name_directory_db_version, '<'))
+    /* Only when upgrading from a version without the shortcodes_enabled column (introduced in 1.34.3) */
+    if(! empty($previous_db_version) && version_compare($previous_db_version, '1.34.3', '<'))
     {
         $legacy_entries_max_id = (int)$wpdb->get_var(sprintf("SELECT MAX(`id`) FROM `%s`", $name_directory_table_directory_name));
     }

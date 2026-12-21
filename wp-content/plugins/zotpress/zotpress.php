@@ -6,7 +6,7 @@
     Plugin URI: http://katieseaborn.com/plugins
     Description: Bringing Zotero and scholarly blogging to your WordPress website.
     Author: Katie Seaborn
-    Version: 7.4.5
+    Version: 7.4.7
     Author URI: http://katieseaborn.com
     Text Domain: zotpress
     Domain Path: /languages/
@@ -74,7 +74,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     define('ZOTPRESS_PLUGIN_FILE',  __FILE__ );
     define('ZOTPRESS_PLUGIN_URL', plugin_dir_url( ZOTPRESS_PLUGIN_FILE ));
     define('ZOTPRESS_PLUGIN_DIR', dirname( __FILE__ ));
-    define('ZOTPRESS_VERSION', '7.4.5' );
+    define('ZOTPRESS_VERSION', '7.4.7' );
 
     // NOTE: Remember to set to TRUE after dev and before version release
     define('ZOTPRESS_LIVEMODE', TRUE );
@@ -343,6 +343,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			wp_enqueue_script("jquery-effects-highlight");
 
             wp_enqueue_script( 'zotpress.default'.$minify.'.js', ZOTPRESS_PLUGIN_URL . 'js/zotpress.default'.$minify.'.js', array( 'jquery' ), '7.4', true );
+
+            wp_enqueue_script( 'zotpress.dl'.$minify.'.js' );
+            wp_enqueue_script( 'zotpress.cite'.$minify.'.js' );
         }
     }
     add_action('wp_footer', 'Zotpress_theme_conditional_scripts_footer');
@@ -376,7 +379,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         $minify = ''; if ( ZOTPRESS_LIVEMODE ) $minify = '.min';
 
 		wp_register_script( 'zotpress.dl'.$minify.'.js', plugin_dir_url( __FILE__ ) . 'js/zotpress.dl'.$minify.'.js', array( 'jquery' ), '7.4', true );
-        wp_enqueue_script( 'zotpress.dl'.$minify.'.js' );
+        // wp_enqueue_script( 'zotpress.dl'.$minify.'.js' );
 		wp_localize_script(
 			'zotpress.dl'.$minify.'.js',
 			'zpDLAJAX',
@@ -396,7 +399,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         $minify = ''; if ( ZOTPRESS_LIVEMODE ) $minify = '.min';
 
 		wp_register_script( 'zotpress.cite'.$minify.'.js', plugin_dir_url( __FILE__ ) . 'js/zotpress.cite'.$minify.'.js', array( 'jquery' ), '7.4', true );
-        wp_enqueue_script( 'zotpress.cite'.$minify.'.js' );
+        // wp_enqueue_script( 'zotpress.cite'.$minify.'.js' );
 		wp_localize_script(
 			'zotpress.cite'.$minify.'.js',
 			'zpCiteAJAX',

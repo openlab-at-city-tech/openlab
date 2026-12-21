@@ -148,6 +148,38 @@ class Astra_Accessibility_Configs extends Astra_Customizer_Config_Base {
 			),
 		);
 
+		// Learn More link if Astra Pro is not activated.
+		if ( astra_showcase_upgrade_notices() ) {
+			$_configs[] = array(
+				'name'     => ASTRA_THEME_SETTINGS . '[ast-accessibility-pro-items]',
+				'type'     => 'control',
+				'control'  => 'ast-upgrade',
+				'campaign' => 'accessibility',
+				'choices'  => array(
+					'one'   => array(
+						'title' => __( 'Floating accessibility widget', 'astra' ),
+					),
+					'two'   => array(
+						'title' => __( 'Text size, spacing & line height', 'astra' ),
+					),
+					'three' => array(
+						'title' => __( 'Contrast & dark mode', 'astra' ),
+					),
+					'four'  => array(
+						'title' => __( 'Reading guide & reading mask', 'astra' ),
+					),
+					'five'  => array(
+						'title' => __( 'Readable & dyslexia-friendly fonts', 'astra' ),
+					),
+				),
+				'section'  => 'section-accessibility',
+				'default'  => '',
+				'priority' => 999,
+				'title'    => __( 'Make your website comfortable for every visitor', 'astra' ),
+				'divider'  => array( 'ast_class' => 'ast-top-section-divider' ),
+			);
+		}
+
 		return array_merge( $configurations, $_configs );
 	}
 }

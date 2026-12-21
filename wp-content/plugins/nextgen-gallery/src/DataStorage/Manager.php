@@ -733,7 +733,12 @@ class Manager {
 	 */
 	public function flush_cache( $gallery ) {
 		$fs = Filesystem::get_instance();
-		$fs->flush_directory( $this->get_cache_abspath( $gallery ) );
+		// Flat: flush_directory()'s two branches were the wrong way round, so the default
+		// $recursive = true ran the non-recursive one. Now that they match their names, asking
+		// for flat keeps this call's files behaviour rather than inheriting a recursive tree
+		// delete of cache/ that nothing asked for. The one difference from before is that an
+		// empty subdirectory of cache/ is no longer rmdir'ed, which nothing depends on.
+		$fs->flush_directory( $this->get_cache_abspath( $gallery ), false );
 	}
 
 	/**
@@ -807,6 +812,52 @@ class Manager {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Whether the request's validators already match the image about to be sent.
+	 *
+	 * A non-matching If-None-Match settles it on its own: per RFC 9110 the entity tag wins over
+	 * If-Modified-Since, so a client holding a rebuilt derivative's predecessor is not told 304
+	 * just because the dates happen to line up.
+	 *
+	 * @param string $etag  Entity tag of the file being served, quoted.
+	 * @param int    $mtime Its modification time.
+	 * @return bool
+	 */
+	protected function client_has_current_image( $etag, $mtime ) {
+		$if_none_match = isset( $_SERVER['HTTP_IF_NONE_MATCH'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['HTTP_IF_NONE_MATCH'] ) )
+			: '';
+
+		if ( '' !== $if_none_match ) {
+			foreach ( explode( ',', $if_none_match ) as $candidate ) {
+				$candidate = trim( $candidate );
+				if ( '*' === $candidate ) {
+					return true;
+				}
+				if ( 0 === strpos( $candidate, 'W/' ) ) {
+					$candidate = substr( $candidate, 2 );
+				}
+				if ( $candidate === $etag ) {
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		$if_modified_since = isset( $_SERVER['HTTP_IF_MODIFIED_SINCE'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['HTTP_IF_MODIFIED_SINCE'] ) )
+			: '';
+
+		if ( '' === $if_modified_since ) {
+			return false;
+		}
+
+		$since = strtotime( $if_modified_since );
+
+		return false !== $since && $mtime <= $since;
 	}
 
 	/**
@@ -3487,8 +3538,9 @@ class Manager {
 							$params['height'] = $settings->imgHeight;
 						}
 					}
-				} elseif ( isset( $image->meta_data ) && isset( $image->meta_data[ $size ] ) ) {
-					// Only re-use old sizes as last resort.
+				} elseif ( isset( $image->meta_data ) && isset( $image->meta_data[ $size ] ) && is_array( $image->meta_data[ $size ] ) ) {
+					// Only re-use old sizes as last resort. is_array(): corrupt stored meta (the
+					// literal string "Array") would make the offset reads below fatal on PHP 8.
 					$dimensions = $image->meta_data[ $size ];
 
 					if ( ! isset( $params['width'] ) ) {
@@ -5146,6 +5198,13 @@ class Manager {
 				$abspath = $thumbnail->fileName;
 
 				$thumbnail->destruct();
+
+				// The staleness test above stat()ed this path and the rebuild has just written
+				// over it. Whether that invalidated the stat cache depends on how the image
+				// library lands the file - unlink() and rename() clear it, a plain write does
+				// not - and the validators below must describe the bytes now on disk, not the
+				// ones they replaced. Today's path happens to clear it; this does not rely on it.
+				clearstatcache( true, $abspath );
 			}
 		}
 
@@ -5166,6 +5225,30 @@ class Manager {
 
 			// output image and headers.
 			header( 'Content-type: image/' . $format );
+
+			// Validators, so a proxy or browser holding a copy of a since-rebuilt derivative can
+			// find out rather than keep showing it (#905). No Cache-Control: whatever the install
+			// already does with freshness stays its own decision.
+			$mtime = @filemtime( $abspath ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( $mtime ) {
+				// Built from the file's name and stat, never its absolute path: this route is
+				// public, and everything but the document root is already known to the caller,
+				// so hashing the full path would make the install path brute-forceable offline.
+				$etag          = '"' . md5( basename( $abspath ) . '|' . $mtime . '|' . (int) @filesize( $abspath ) ) . '"'; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				$last_modified = gmdate( 'D, d M Y H:i:s', $mtime ) . ' GMT';
+				header( 'Last-Modified: ' . $last_modified );
+				header( 'ETag: ' . $etag );
+				// Without this, Last-Modified alone hands shared caches a heuristic freshness
+				// lifetime they did not have before, so a proxy could hold a derivative for
+				// longer than it used to - the opposite of the point. Cacheable, but checked.
+				header( 'Cache-Control: public, max-age=0, must-revalidate' );
+
+				if ( $this->client_has_current_image( $etag, $mtime ) ) {
+					status_header( 304 );
+					return true;
+				}
+			}
+
 			readfile( $abspath ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
 
 			return true;
@@ -5197,6 +5280,12 @@ class Manager {
 					if ( @copy( $backup_abspath, $full_abspath ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 						// Backup images are not altered at all; we must re-correct the EXIF/Orientation tag.
 						$this->correct_exif_rotation( $image, true );
+
+						// Dropped rather than re-cloned below: the loop only reaches sizes still in
+						// meta_data, so a dynamic size on disk without one would keep the pre-recovery
+						// picture (#905). They rebuild on their next request. The one caller that
+						// asks for the orphan sweep - recovery is where such a file comes from.
+						$this->delete_dynamic_image_sizes( $image );
 
 						// Re-create non-fullsize image sizes.
 						foreach ( $this->get_image_sizes( $image ) as $named_size ) {
@@ -5567,7 +5656,15 @@ class Manager {
 	 */
 	public function is_animated_webp( $filename ) {
 		$retval = false;
-		$handle = fopen( $filename, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+		// A missing or unreadable file (e.g. replaced mid-upload by a WebP conversion plugin) is not
+		// an animated WebP; fopen() would only warn here, and fseek()/fread() on false fatal on PHP 8.
+		if ( ! is_string( $filename ) || '' === $filename || ! @is_readable( $filename ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			return false;
+		}
+		$handle = @fopen( $filename, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( ! $handle ) {
+			return false;
+		}
 		fseek( $handle, 12 );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
 		if ( fread( $handle, 4 ) === 'VP8X' ) {
@@ -5806,11 +5903,20 @@ class Manager {
 					error_log( 'NextGEN Gallery: could not resize image #' . $image_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 				}
 
+				// Replacing an image rewrites full in place; its dynamic sizes are keyed on the
+				// size parameters, not the content, so nothing else invalidates them (#905).
+				// Before the thumbnail, so 2x copies cloned from the new file survive.
+				if ( null === $post_save_failure && ! $is_new ) {
+					$this->delete_dynamic_image_sizes( $image );
+				}
+
 				// Generate a thumbnail for the image.
 				if ( null === $post_save_failure && ! $this->generate_thumbnail( $image ) ) {
 					error_log( 'NextGEN Gallery: could not generate a thumbnail for image #' . $image_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 				}
-			} catch ( \Exception $e ) {
+			} catch ( \Throwable $e ) {
+				// \Throwable: a PHP Error (TypeError, ValueError) here must roll back the row this
+				// call created, as an exception does, instead of escaping and leaving it behind.
 				// Resolved through Sanitization::exception_message() rather than getMessage():
 				// E_EntityNotFoundException is an empty class thrown bare, so its message is ''
 				// and the exception below would read "Could not finish importing x:" with no
@@ -6325,6 +6431,67 @@ class Manager {
 		return true;
 	}
 
+	/**
+	 * Copies a media-library attachment's own metadata onto the image imported from it.
+	 *
+	 * By this point upload_image() has imported the file's IPTC title into alttext and its IPTC
+	 * caption into description, as a direct upload does. The attachment fields override those only where
+	 * they hold something of their own: alt/title from the Alt text, else the Title unless it is
+	 * just the filename media_handle_upload() falls back to; description from the Description,
+	 * else the Caption. The browser uploader puts the IPTC caption into the Caption, so mapping the
+	 * Caption to alt/title (as both import handlers did, #155) made it a copy of the description.
+	 *
+	 * Mutates the image; the caller is expected to save it.
+	 *
+	 * @param Image|object $image      The freshly imported image.
+	 * @param \WP_Post     $attachment The attachment it was imported from.
+	 * @return Image|object The same image.
+	 */
+	public function apply_attachment_metadata( $image, $attachment ) {
+		if ( ! is_object( $image ) || ! ( $attachment instanceof \WP_Post ) ) {
+			return $image;
+		}
+
+		$alt   = trim( (string) get_post_meta( $attachment->ID, '_wp_attachment_image_alt', true ) );
+		$title = trim( (string) $attachment->post_title );
+		if ( '' !== $alt ) {
+			$image->alttext = $alt;
+		} elseif ( '' !== $title && ! self::is_attachment_filename_title( $title, $attachment->ID ) ) {
+			$image->alttext = $title;
+		}
+
+		if ( '' !== trim( (string) $attachment->post_content ) ) {
+			$image->description = $attachment->post_content;
+		} elseif ( '' !== trim( (string) $attachment->post_excerpt ) ) {
+			$image->description = $attachment->post_excerpt;
+		}
+
+		return $image;
+	}
+
+	/**
+	 * Whether an attachment's Title is only the filename WordPress gave it when the file had no
+	 * title of its own. The stored file may differ from the uploaded name WordPress took the Title
+	 * from: sanitize_file_name() replaces spaces, a duplicate gets a -1 suffix, a downscaled upload
+	 * may only have its -scaled derivative left.
+	 *
+	 * @param string $title         The attachment Title.
+	 * @param int    $attachment_id The attachment.
+	 * @return bool
+	 */
+	private static function is_attachment_filename_title( $title, $attachment_id ) {
+		$abspath = Filesystem::get_attachment_original_abspath( $attachment_id );
+		if ( ! $abspath ) {
+			return false;
+		}
+
+		$filename = pathinfo( I18N::mb_basename( $abspath ), PATHINFO_FILENAME );
+		$stripped = preg_replace( '/(?:-\d+)?(?:-scaled)?$/', '', $filename );
+		$title    = sanitize_title( $title );
+
+		return sanitize_title( $filename ) === $title || sanitize_title( $stripped ) === $title;
+	}
+
 	public function get_backup_dimensions( $image ) {
 		return $this->get_image_dimensions( $image, 'backup' );
 	}
@@ -6362,6 +6529,33 @@ class Manager {
 	 */
 	public function get_image_url( $image, $size = 'full' ) {
 		return apply_filters( 'ngg_get_image_url', $this->resolve_image_url( $image, $size ), $image, $size );
+	}
+
+	/**
+	 * Gets the url of a particular-sized image, generating a missing dynamic size first.
+	 *
+	 * For a dynamic size that is not on disk yet, get_image_url() returns a /nextgen-image/ router
+	 * URL, which renders only when the web server hands that path to WordPress. Servers that serve
+	 * image extensions from a static location (nginx `try_files $uri =404`) answer it with a 404.
+	 * Generating the size first makes get_image_url() return the static file URL instead, the way
+	 * it does with NGG_DISABLE_DYNAMIC_IMG_URLS set. If generation fails, the router URL is kept.
+	 *
+	 * Use it where one image must render whatever the server config, e.g. the legacy thumbnail
+	 * editor's preview (nextgen-gallery-pro#137); listings should keep generating lazily.
+	 *
+	 * @param int|object $image
+	 * @param string     $size
+	 * @return string|null
+	 */
+	public function get_generated_image_url( $image, $size ) {
+		if ( \Imagely\NGG\DynamicThumbnails\Manager::get_instance()->is_size_dynamic( $size ) ) {
+			$abspath = $this->get_image_abspath( $image, $size );
+			if ( ! $abspath || ! @file_exists( $abspath ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				$this->generate_image_size( $image, $size );
+			}
+		}
+
+		return $this->get_image_url( $image, $size );
 	}
 
 	/**

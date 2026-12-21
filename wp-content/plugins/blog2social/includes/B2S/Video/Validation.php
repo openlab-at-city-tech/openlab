@@ -13,25 +13,7 @@ class B2S_Video_Validation {
     }
 
     public function loadNetworkProperties() {
-        $checkUpdateOption = get_option('B2S_PLUGIN_UPDATE_TIME_NETWORK_PROPERTIES');
-        $this->networkProperties = get_option('B2S_PLUGIN_DATA_NETWORK_PROPERTIES');
-        $checkUpdateOption=false;
-        if ($checkUpdateOption == false || $this->networkProperties == false || $checkUpdateOption < time()) {
-            $properties = $this->getNetworkProperties();
-            if ($properties !== false) {
-                $this->networkProperties = $properties;
-                update_option('B2S_PLUGIN_UPDATE_TIME_NETWORK_PROPERTIES', time() + 86400, false);
-                update_option('B2S_PLUGIN_DATA_NETWORK_PROPERTIES', $this->networkProperties, false);
-            }
-        }
-    }
-
-    private function getNetworkProperties() {
-        $result = json_decode(B2S_Api_Post::post(B2S_PLUGIN_API_ENDPOINT, array('action' => 'getNetworkProperties', 'token' => B2S_PLUGIN_TOKEN, 'version' => B2S_PLUGIN_VERSION)));
-        if (isset($result->result) && (int) $result->result == 1 && isset($result->data) && !empty($result->data)) {
-            return $result->data;
-        }
-        return false;
+        $this->networkProperties = B2S_Tools::getNetworkProperties();
     }
 
     public function isValidVideoForNetwork($postId = 0, $networkId = 0, $networkType = 0) {

@@ -1127,6 +1127,7 @@ class TRP_Translation_Render{
                 $current_node_accessor = $node_accessors[$node_manual['type']];
                 $accessor = $current_node_accessor[ 'accessor' ];
                 if ( $current_node_accessor[ 'attribute' ] ){
+                    $translated_strings_manual[$i] = apply_filters( 'trp_translated_attribute_string', $translated_strings_manual[$i], $node_manual['type'], $node_manual['node'], $language_code );
                     $translateable_string_manual = $this->maybe_correct_translatable_string( $translateable_strings_manual[$i], $node_manual['node']->getAttribute( $accessor ) );
                     $node_manual['node']->setAttribute( $accessor, str_replace( $translateable_string_manual, esc_attr( $translated_strings_manual[$i] ), $node_manual['node']->getAttribute( $accessor ) ) );
                     // the translation is passed unescaped, listeners must esc_attr() it ( see the docblock in translate_page() below )
@@ -1192,6 +1193,7 @@ class TRP_Translation_Render{
                 $translateable_string = $translateable_strings[$i];
 
                 if ( $current_node_accessor[ 'attribute' ] ){
+                    $translated_strings[$i] = apply_filters( 'trp_translated_attribute_string', $translated_strings[$i], $nodes[$i]['type'], $nodes[$i]['node'], $language_code );
 	                $translateable_string = $this->maybe_correct_translatable_string( $translateable_string, $nodes[$i]['node']->getAttribute( $accessor ) );
                     $nodes[$i]['node']->setAttribute( $accessor, str_replace( $translateable_string, esc_attr( $translated_strings[$i] ), $nodes[$i]['node']->getAttribute( $accessor ) ) );
                     /**
@@ -2215,7 +2217,7 @@ class TRP_Translation_Render{
                     $chunk_update_strings[] = array(
                         'id'          => $id,
                         'original_id' => isset( $chunk_original_inserts[ $original ] ) ? $chunk_original_inserts[ $original ]->id : 0,
-                        'original'    => trp_sanitize_string( $original, false ),
+                        'original'    => $original,
                         'translated'  => trp_sanitize_string( $translated ),
                         'status'      => $this->trp_query->get_constant_machine_translated() );
                 }

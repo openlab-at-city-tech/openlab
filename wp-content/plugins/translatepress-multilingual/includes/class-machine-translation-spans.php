@@ -77,6 +77,7 @@ class TRP_Machine_Translation_Spans {
      * A match inside a quoted attribute value, where a tag can't go, and every match of a group with
      * 'form' => 'token' becomes a 1TPnT placeholder instead, numbered per request by token_number() so the same
      * text always gets the same number; $tokens receives n => array( 'prefix', 'text', 'attribute' ) for those.
+     * 'form' => 'span_token' puts that placeholder inside the span: <span id="{prefix}N">1TPnT</span>.
      * In an attribute that isn't text (href, class, style...) only %% is protected, other matches there are
      * skipped, like a match that starts or ends elsewhere inside a tag. Overlapping matches
      * are resolved longest first, then by group priority (lower wins). A string that is not valid UTF-8 is
@@ -84,7 +85,7 @@ class TRP_Machine_Translation_Spans {
      * Text that already reads 1TPnT is left as it is and may be restored as the token with that number.
      *
      * @param string $string
-     * @param array  $groups List of array( 'prefix' => span id prefix, 'pattern' => PCRE pattern or list of patterns, 'priority' => int, 'form' => 'span' (default) or 'token' ).
+     * @param array  $groups List of array( 'prefix' => span id prefix, 'pattern' => PCRE pattern or list of patterns, 'priority' => int, 'form' => 'span' (default), 'token' or 'span_token' ).
      * @param array  $tokens Out: the 1TPnT placeholders put in the result.
      * @return string
      */
@@ -132,7 +133,7 @@ class TRP_Machine_Translation_Spans {
             if ( empty( $group['pattern'] ) || empty( $group['prefix'] ) ) {
                 continue;
             }
-            $form = isset( $group['form'] ) && $group['form'] === 'token' ? 'token' : 'span';
+            $form = isset( $group['form'] ) && in_array( $group['form'], array( 'token', 'span_token' ), true ) ? $group['form'] : 'span';
             foreach ( (array) $group['pattern'] as $pattern ) {
                 $count = preg_match_all( $pattern, $subject, $matches, PREG_OFFSET_CAPTURE );
                 if ( $count === false ) {
@@ -200,13 +201,17 @@ class TRP_Machine_Translation_Spans {
         $ids    = array();
         foreach ( $selected as $range ) {
             $text = substr( $string, $range['start'], $range['end'] - $range['start'] );
-            if ( $range['form'] === 'token' ) {
+            $content = $text;
+            if ( $range['form'] !== 'span' ) {
                 $number            = self::token_number( $range['prefix'], $text, $range['attribute'] );
                 $tokens[ $number ] = self::$registry[ $number ];
-                $markup            = '1TP' . $number . 'T';
+                $content           = '1TP' . $number . 'T';
+            }
+            if ( $range['form'] === 'token' ) {
+                $markup = $content;
             } else {
                 $ids[ $range['prefix'] ] = isset( $ids[ $range['prefix'] ] ) ? $ids[ $range['prefix'] ] + 1 : 1;
-                $markup                  = '<span id="' . $range['prefix'] . $ids[ $range['prefix'] ] . '">' . $text . '</span>';
+                $markup                  = '<span id="' . $range['prefix'] . $ids[ $range['prefix'] ] . '">' . $content . '</span>';
             }
             $result .= substr( $string, $cursor, $range['start'] - $cursor ) . $markup;
             $cursor  = $range['end'];
@@ -516,10 +521,40 @@ class TRP_Machine_Translation_Spans {
     }
 
     /**
-     * What to put in place of a span: the replacement when the engine kept the span to the protected text or
-     * left it empty, the engine text with the protected text swapped when it pulled neighbouring words in, the
-     * engine text when it already holds the replacement, null when the span drifted too far to tell or holds part
-     * of the text with the rest right outside it (the caller keeps the engine text).
+     * What to put in place of a glossary span: always the configured translation, whatever the engine wrote
+     * inside the span. A term the engine can't place well can be sent as a placeholder instead (see the
+     * glossary's placeholder option). Punctuation the engine put at the span's edges stays around the term, so a
+     * comma inside the span doesn't glue the term to the previous word.
+     *
+     * @param string $content       Engine text inside the span (only its edge punctuation is kept).
+     * @param string $replacement   Configured translation.
+     * @param string $language_code Target language, no space is added after a comma in languages without spaces.
+     * @return string
+     */
+    public static function restore_span_glossary( $content, $replacement, $language_code = '' ) {
+        // Spaces at the edges are restored by replace_with_edges()
+        if ( !preg_match( '/^\s*([\p{P}\s]*)(.*?)([\p{P}\s]*?)\s*$/su', (string) $content, $edges ) ) {
+            return $replacement;
+        }
+        $before = $edges[1];
+        $after  = $edges[2] === '' ? '' : $edges[3];
+        if ( $before !== '' && strpos( $replacement, $before ) === 0 ) {
+            $before = '';
+        }
+        if ( $after !== '' && substr( $replacement, -strlen( $after ) ) === $after ) {
+            $after = '';
+        }
+        if ( preg_match( '/[,;:!?.]$/u', $before ) && preg_match( '/^[\p{L}\p{N}]/u', $replacement ) && self::uses_word_boundaries( $language_code ) ) {
+            $before .= ' ';
+        }
+        return $before . $replacement . $after;
+    }
+
+    /**
+     * What to put in place of an excluded word's span: the word when the engine kept the span to it, the engine
+     * text with the word swapped in when it pulled neighbouring words in, the engine text when it already holds
+     * the word, null when the span drifted too far to tell or holds part of the text with the rest right outside
+     * it (the caller keeps the engine text).
      *
      * An empty span, or one holding only punctuation, stays as it is when it touches another span tag, or a letter
      * in a language with spaces: the engine marked a spot next to text it wrote itself.
@@ -531,7 +566,7 @@ class TRP_Machine_Translation_Spans {
      * @param array  $neighbours           See span_neighbours(); empty when unknown.
      * @return string|null
      */
-    public static function restore_span( $content, $source, $replacement, $target_language_code, $neighbours = array() ) {
+    public static function restore_span_exclude( $content, $source, $replacement, $target_language_code, $neighbours = array() ) {
         $trimmed = trim( $content );
         if ( $trimmed === '' || preg_match( '/[\p{L}\p{N}]/u', $trimmed ) === 0 ) {
             $touching = !empty( $neighbours['tag'] ) || ( !empty( $neighbours['letter'] ) && self::uses_word_boundaries( $target_language_code ) );
@@ -1011,7 +1046,7 @@ class TRP_Machine_Translation_Spans {
 
     /**
      * Put the excluded words back (verbatim, or what trp_replace_placeholders_with returns for them) in place of
-     * whatever the engine returned inside their spans, unless the span drifted too far from them (see restore_span()),
+     * whatever the engine returned inside their spans, unless the span drifted too far from them (see restore_span_exclude()),
      * and in place of their 1TPnT tokens. printf tokens get their conversion back.
      *
      * Hooked to trp_machine_translation_string_after_receive.
@@ -1112,7 +1147,7 @@ class TRP_Machine_Translation_Spans {
                     unset( $neighbours['tag'], $neighbours['letter'] );
                 }
                 $replacement = self::replacement_for( $word, $replacements );
-                $restored    = self::restore_span( $content, $word, $replacement, $target_language_code, $neighbours );
+                $restored    = self::restore_span_exclude( $content, $word, $replacement, $target_language_code, $neighbours );
                 if ( $restored === null ) {
                     $drifted[ $id ] = $word;
                     return $content;

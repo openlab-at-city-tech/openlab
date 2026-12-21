@@ -35,6 +35,13 @@ class TRP_Glossary {
     protected $terms = null;
 
     /**
+     * Cached terms ticked "send as placeholder", term => true. See get_placeholder_terms().
+     *
+     * @var array|null
+     */
+    protected $placeholder_terms = null;
+
+    /**
      * Per-target-language replacement maps, keyed by target locale.
      * Each map is: lowercase( default_term ) => translation.
      *
@@ -130,6 +137,28 @@ class TRP_Glossary {
         }
 
         return $this->terms;
+    }
+
+    /**
+     * Terms sent to TranslatePress AI as a placeholder instead of the term itself, from the
+     * `trp_glossary_placeholder_terms` option.
+     *
+     * @return array List of default-language terms.
+     */
+    protected function get_placeholder_terms() {
+        $terms = get_option( TRP_Glossary_Queries::PLACEHOLDER_OPTION_NAME, array() );
+        return is_array( $terms ) ? $terms : array();
+    }
+
+    /**
+     * @param string $term
+     * @return bool Whether the term is sent as a placeholder.
+     */
+    public function is_placeholder_term( $term ) {
+        if ( $this->placeholder_terms === null ) {
+            $this->placeholder_terms = array_fill_keys( array_map( 'strval', $this->get_placeholder_terms() ), true );
+        }
+        return isset( $this->placeholder_terms[ (string) $term ] );
     }
 
     /**
@@ -240,7 +269,9 @@ class TRP_Glossary {
      * as <span id="trp-glossary-N">. The model sees the real term (a placeholder leaves a hole it tends to
      * fill with invented words), the server keeps the span around the aligned words and unwrap_terms()
      * overwrites them with the configured translation. A term inside a quoted attribute value, where a tag
-     * can't go, is sent as a 1TPnT placeholder instead (TRP_Machine_Translation_Spans::wrap()).
+     * can't go, is sent as a 1TPnT placeholder instead (TRP_Machine_Translation_Spans::wrap()). A term ticked
+     * "send as placeholder" is sent as <span id="trp-glossary-N">1TPnT</span>: the model doesn't see it, so it
+     * can't merge it with its neighbours.
      *
      * Hooked to trp_machine_translation_span_terms. Only terms with a translation for the target language
      * are added. Priority beats excluded words of the same length; a longer excluded phrase still wins.
@@ -256,27 +287,30 @@ class TRP_Glossary {
             return $groups;
         }
 
-        $terms = array();
+        $terms = array( 'span' => array(), 'span_token' => array() );
         foreach ( $this->get_terms() as $term => $translations ) {
             $term = (string) $term;
             if ( $term === '' || !is_array( $translations ) || !isset( $translations[ $target_language_code ] ) || $translations[ $target_language_code ] === '' ) {
                 continue;
             }
             if ( mb_stripos( $string, $term, 0, 'UTF-8' ) !== false ) {
-                $terms[] = $term;
+                $terms[ $this->is_placeholder_term( $term ) ? 'span_token' : 'span' ][] = $term;
             }
-        }
-        if ( empty( $terms ) ) {
-            return $groups;
         }
 
         $default_language = isset( $this->settings['default-language'] ) ? $this->settings['default-language'] : '';
         $groups           = (array) $groups;
-        $groups[]         = array(
-            'prefix'   => 'trp-glossary-',
-            'pattern'  => TRP_Machine_Translation_Spans::words_pattern( $terms, $default_language === '' || $this->uses_word_boundaries( $default_language ), true, true, true ),
-            'priority' => 10,
-        );
+        foreach ( $terms as $form => $list ) {
+            if ( empty( $list ) ) {
+                continue;
+            }
+            $groups[] = array(
+                'prefix'   => 'trp-glossary-',
+                'pattern'  => TRP_Machine_Translation_Spans::words_pattern( $list, $default_language === '' || $this->uses_word_boundaries( $default_language ), true, true, true ),
+                'priority' => 10,
+                'form'     => $form,
+            );
+        }
 
         return $groups;
     }
@@ -306,6 +340,14 @@ class TRP_Glossary {
         if ( empty( $variants ) && empty( $tokens ) ) {
             return $machine_string;
         }
+        // A term sent as a placeholder inside its span: the span stands for the term behind the token
+        $in_spans = array();
+        foreach ( $variants as $id => $variant ) {
+            if ( preg_match( '/^1TP(\d+)T$/', $variant, $token ) && isset( $tokens[ (int) $token[1] ] ) ) {
+                $variants[ $id ]                = $tokens[ (int) $token[1] ];
+                $in_spans[ (int) $token[1] ] = $id;
+            }
+        }
 
         $terms           = $this->get_terms();
         $map             = $this->get_target_replacements( $target_language_code );
@@ -331,29 +373,28 @@ class TRP_Glossary {
             $missing_tokens = array_diff_key( $tokens, array_flip( $found ) );
         }
 
-        $drifted = array();
-        $found   = array();
+        $found = array();
         if ( !empty( $variants ) ) {
-            list( $result, $found ) = TRP_Machine_Translation_Spans::replace_spans( $result, 'trp-glossary-', function ( $id, $content, $neighbours = array() ) use ( $variants, $translation_for, $target_language_code, &$drifted ) {
+            list( $result, $found ) = TRP_Machine_Translation_Spans::replace_spans( $result, 'trp-glossary-', function ( $id, $content ) use ( $variants, $translation_for, $target_language_code ) {
                 if ( !isset( $variants[ $id ] ) ) {
                     return $content;
                 }
-                $restored = TRP_Machine_Translation_Spans::restore_span( $content, $variants[ $id ], $translation_for( $variants[ $id ] ), $target_language_code, $neighbours );
-                if ( $restored === null ) {
-                    $drifted[ $id ] = $variants[ $id ];
-                    return $content;
-                }
-                return $restored;
+                return TRP_Machine_Translation_Spans::restore_span_glossary( $content, $translation_for( $variants[ $id ] ), $target_language_code );
             } );
         }
 
         if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
             $missing = array_diff_key( $variants, array_flip( $found ) );
+            // A placeholder term is missing only when both its span and its token are
+            foreach ( $in_spans as $number => $id ) {
+                if ( isset( $missing_tokens[ $number ] ) && !isset( $missing[ $id ] ) ) {
+                    unset( $missing_tokens[ $number ] );
+                } elseif ( isset( $missing[ $id ] ) && !isset( $missing_tokens[ $number ] ) ) {
+                    unset( $missing[ $id ] );
+                }
+            }
             if ( !empty( $missing ) ) {
                 error_log( 'TranslatePress glossary: trp-glossary span missing or left unclosed in the ' . $target_language_code . ' translation for "' . implode( '", "', $missing ) . '". Sent: ' . $sent_string . ' Received: ' . $machine_string );
-            }
-            if ( !empty( $drifted ) ) {
-                error_log( 'TranslatePress glossary: trp-glossary span drifted in the ' . $target_language_code . ' translation for "' . implode( '", "', $drifted ) . '", kept the engine text. Sent: ' . $sent_string . ' Received: ' . $machine_string );
             }
             if ( !empty( $missing_tokens ) ) {
                 error_log( 'TranslatePress glossary: glossary placeholder missing in the ' . $target_language_code . ' translation for "' . implode( '", "', $missing_tokens ) . '". Sent: ' . $sent_string . ' Received: ' . $machine_string );

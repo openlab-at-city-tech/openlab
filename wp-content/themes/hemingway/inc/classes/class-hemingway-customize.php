@@ -58,10 +58,10 @@ if ( ! class_exists( 'Hemingway_Customize' ) ) :
 				'sanitize_callback' => 'sanitize_hex_color'
 			) );
 
-			$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'hemingway_accent_color', array(
+			// The control has the setting's ID, so it's tied to it without a settings argument.
+			$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'accent_color', array(
 				'label' 		=> __( 'Accent Color', 'hemingway' ), 
 				'section' 		=> 'colors',
-				'settings' 		=> 'accent_color', 
 				'priority' 		=> 10, 
 			) ) );
 
@@ -88,7 +88,6 @@ if ( ! class_exists( 'Hemingway_Customize' ) ) :
 				$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'hemingway_logo', array(
 					'label'    => __( 'Logo', 'hemingway' ),
 					'section'  => 'hemingway_logo_section',
-					'settings' => 'hemingway_logo',
 				) ) );
 
 			}

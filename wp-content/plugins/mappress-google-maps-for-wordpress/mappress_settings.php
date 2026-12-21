@@ -22,7 +22,9 @@ class Mappress_Options extends Mappress_Obj {
 		$directionsPopup = true,
 		//$directionsServer = 'https://maps.google.com',
 		$directionsText = '',
-		$engine = 'leaflet',
+		$distanceList = false,				// Show each POI's distance from the last search in the POI list
+		$engine = 'maplibre',
+		$engineAuto = '',					// 'switched' = an update moved this site from Leaflet to MapLibre GL, 'reverted' = the site went back
 		$filter = true,	
 		$filterMaps = false,
 		$filters = array('poi' => array(), 'post' => array(), 'user' => array()),
@@ -76,10 +78,13 @@ class Mappress_Options extends Mappress_Obj {
 			array('width' => '100vw', 'height' => '100vh')
 		),
 		$sort,
+		$spiderfy = true,
+		$spiderfyColor,
 		$style,
 		$styles = array(),		// deprecated
 		$stylesGoogle = array(),
 		$stylesMapbox = array(),
+		$stylesNeutral = array(),		// Test-only styler (MAPP_STYLER): engine-neutral styles, kept apart from the engine lists
 		$thumbs = true,			// deprecated
 		$thumbSize = 'medium',
 		$thumbsPopup = 'left',
@@ -90,6 +95,7 @@ class Mappress_Options extends Mappress_Obj {
 		$tooltips = false,
 		$units = 'metric',
 		$userLocation = false,
+		$submissions = array(),				// User-submitted locations: see Mappress_User_Location::options()
 		$wpml = true
 		;
 
@@ -225,10 +231,41 @@ class Mappress_Settings {
 		$setting = ($options->engine == 'google') ? 'stylesGoogle' : 'stylesMapbox';
 		$i = array_search($args->id, array_column($options->$setting, 'id'));
 
-		//unset($options->$setting[$key]);
+		// A styler style lives in its own list
+		if ($i === false && defined('MAPP_STYLER')) {
+			$setting = 'stylesNeutral';
+			$i = array_search($args->id, array_column($options->$setting, 'id'));
+		}
+
+		// Not found: array_splice() would read false as index 0 and delete the FIRST style
+		if ($i === false)
+			Mappress::ajax_response('Style not found');
+
 		array_splice($options->$setting, $i, 1);
 		$options->save();
-		Mappress::ajax_response('OK', $options->$setting);
+		Mappress::$options = $options;
+		Mappress::ajax_response('OK', Mappress::get_user_styles());
+	}
+
+	// ID for a new style: the slug of its name, unique among preset and custom styles.
+	// The ID is set once, so renaming a style doesn't change it.
+	static function get_style_id($name) {
+		$options = Mappress_Options::get();
+		$used = array('streets', 'outdoors', 'light', 'dark', 'satellite', 'satellite-streets', 'standard', 'muted',
+			'standard-light', 'standard-dark', 'standard-satellite', 'liberty', 'bright', 'positron',
+			'roadmap', 'terrain', 'hybrid');
+		foreach(array('stylesGoogle', 'stylesMapbox', 'stylesNeutral') as $setting)
+			$used = array_merge($used, array_column((array) $options->$setting, 'id'));
+
+		// No usable slug: a blank name, or one in a script that sanitize_title() can only percent-encode
+		$slug = sanitize_title((string) $name);
+		if (!$slug || strpos($slug, '%') !== false)
+			return uniqid();
+
+		$id = $slug;
+		for ($n = 2; in_array($id, $used); $n++)
+			$id = "$slug-$n";
+		return $id;
 	}
 
 	// Save map style, for JSON styles will assign an ID if none exists
@@ -247,18 +284,26 @@ class Mappress_Settings {
 		$options = Mappress_Options::get();
 		$setting = ($options->engine == 'google') ? 'stylesGoogle' : 'stylesMapbox';
 
-		// Update if style has an ID, otherwise treat it as new.  New Snazzy styles have an ID, otherwise assign uniqid
+		// Test-only styler styles go to their own list, so they never mix with the engine's
+		if (isset($style->provider) && $style->provider == 'neutral') {
+			if (!defined('MAPP_STYLER'))
+				Mappress::ajax_response('Styler is not enabled');
+			$setting = 'stylesNeutral';
+		}
+
+		// Update if style has an ID, otherwise treat it as new and assign an ID from its name
 		$id = (isset($style->id) && $style->id) ? $style->id : null;        
 		$i = ($id) ? array_search($id, array_column($options->$setting, 'id')) : false;
 
 		if ($i === false) {
-			$style->id = ($id) ? $id : uniqid();
+			$style->id = ($id) ? $id : self::get_style_id(isset($style->name) ? $style->name : '');
 			$options->{$setting}[] = $style;
 		} else {
 			$options->{$setting}[$i] = $style;
 		}
 		$options->save();
-		Mappress::ajax_response('OK', $options->$setting);
+		Mappress::$options = $options;
+		Mappress::ajax_response('OK', Mappress::get_user_styles());
 	}
 
 	// Save one or more options
@@ -307,12 +352,6 @@ class Mappress_Settings {
 		if (isset($settings->license) && $settings->license && $settings->license != Mappress::$options->license)
 			Mappress::$updater->clear_cache();        
 
-		// Update() converts strings to booleans, but it's not recursive, so explicitly convert nested booleans inside arrays
-		if (isset($settings->clusteringOptions['spiderfyOnMaxZoom']))
-			$settings->clusteringOptions['spiderfyOnMaxZoom'] = ($settings->clusteringOptions['spiderfyOnMaxZoom'] == "true") ? true : false;
-		if (isset($settings->clusteringOptions['showCoverageOnHover']))
-			$settings->clusteringOptions['showCoverageOnHover'] = ($settings->clusteringOptions['showCoverageOnHover'] == "true") ? true : false;
-
 		// If all sizes were deleted, add one back in
 		if (!isset($settings->sizes) || empty($settings->sizes))
 		$settings->sizes = array( array('width' => '100%', 'height' => '350px') );
@@ -320,6 +359,10 @@ class Mappress_Settings {
 		// Sanitize POI fields
 		if (isset($settings->poiFields)) 
 			$settings->poiFields = self::sanitize_poi_fields($settings->poiFields);
+
+		// User-submitted locations
+		if (isset($settings->submissions) && class_exists('Mappress_User_Location'))
+			$settings->submissions = Mappress_User_Location::sanitize_options($settings->submissions);
 			
 		// Sanitize dimensions
 		if (isset($settings->sizes)) {
@@ -332,6 +375,10 @@ class Mappress_Settings {
 		// Merge in old values so they're not lost, e.g. stylesMapbox and stylesGoogle
 		$options = Mappress_Options::get();
 		$options->update($settings);
+
+		// A site that was moved to MapLibre GL by an update and picks another engine has gone back by choice
+		if ($options->engineAuto == 'switched' && $options->engine != 'maplibre')
+			$options->engineAuto = 'reverted';
 				
 		// Default icon may be null, in which case update will have skipped it
 		if (isset($settings->defaultIcon))
@@ -435,9 +482,14 @@ class Mappress_Settings {
 		// Settings
 		$state = Mappress::$options;
 
+		// User-submitted locations: send the settings with their defaults filled in
+		if (class_exists('Mappress_User_Location'))
+			$state->submissions = (array) Mappress_User_Location::options();
+
 		// Don't send over styles, they're saved via ajax
 		unset($state->stylesMapbox);
 		unset($state->stylesGoogle);
+		unset($state->stylesNeutral);
 
 		// Convert PHP associative arrays to object arrays for JS
 		self::assoc($state->autoicons['values'], false);
@@ -565,17 +617,58 @@ class Mappress_Settings {
 				$usage->$key = Mappress::$options->$key;
 		}
 		$usage->mp_version = Mappress::VERSION;
+		$usage->engineAuto = (string) Mappress::$options->engineAuto;		// '' | switched | reverted: the automatic move from Leaflet to MapLibre GL
 		$usage->wp_version = get_bloginfo('version');
 		$usage->gutenberg = version_compare( $GLOBALS['wp_version'], '5.0-beta', '>' ) && function_exists('is_plugin_active') && !is_plugin_active( 'classic-editor/classic-editor.php' );
 		$usage->license = (Mappress::$options->license) ? true : false;
-		$usage->filters = (Mappress::$options->filters) ? true : false;
+		$usage->filters = (bool) array_filter((array) Mappress::$options->filters);
 		$usage->mapbox = (Mappress::$options->mapbox) ? true : false;
+		$usage->tileService = Mappress::get_tile_service();			// Tiles actually shown (google, ofm or mapbox), not the raw setting
+		$usage->stylesMapbox = count((array) Mappress::$options->stylesMapbox);
+		$usage->style = (string) Mappress::$options->style;			// Default map style
+		$usage->mapsSatellite = (int) $wpdb->get_var("SELECT count(*) FROM $maps_table WHERE obj LIKE '%\"mapTypeId\":\"satellite%'");		// Maps saved with satellite or satellite-streets
 		$usage->autoicons = Mappress::$options->autoicons && isset(Mappress::$options->autoicons['key']);
 		$usage->multisite = is_multisite();
 		$usage->count1 = $wpdb->get_var("SELECT count(*) from $maps_table");
 		$usage->complianz = Mappress::is_plugin_active('complianz');
-		$usage->amp = Mappress::is_plugin_active('amp');
+		$usage->wpml = class_exists('SitePress');			// Same check as Mappress_WPML::register()
+		$wpgm_table = $wpdb->prefix . 'wpgmza_maps';			// WP Go Maps: their maps, and maps imported from them
+		$usage->wpgm = ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $wpdb->esc_like($wpgm_table))) == $wpgm_table) ? (int) $wpdb->get_var("SELECT count(*) FROM $wpgm_table WHERE active = 0") : 0;
+		$usage->wpgmImported = (int) $wpdb->get_var($wpdb->prepare("SELECT count(*) FROM $maps_table WHERE obj LIKE %s", '%' . $wpdb->esc_like('"source":"wpgm:') . '%'));
+
+		// Pro features in use, as one value so the report counts each combination, e.g. "mashup,search" = mashups with search and nothing else
+		$usage->mashups = (int) $wpdb->get_var("SELECT count(*) FROM $wpdb->posts WHERE post_status = 'publish' AND (post_content LIKE '%[mashup%' OR post_content LIKE '%wp:mappress/mashup%')");
+		$features = array();
+		if ($usage->mashups)
+			$features[] = 'mashup';
+		if ($usage->mashups && Mappress::$options->search)
+			$features[] = 'search';
+		if (array_filter((array) Mappress::$options->filters))
+			$features[] = 'filters';
+		if (array_filter((array) Mappress::$options->metaKeys))
+			$features[] = 'fields';
+		if ($usage->autoicons)
+			$features[] = 'icons';
+		$usage->proFeatures = ($features) ? implode(',', $features) : 'none';
 		return $usage;
+	}
+
+	/**
+	* Bring the review request forward, once, when the site saves a second map with markers (imported
+	* maps count).  It is asked the next day, not straight after the save.  Snoozes are left alone.
+	*/
+	static function review_map_save($map) {
+		if (get_option('mappress_review_success') || empty($map->pois) || $map->status == 'trashed')
+			return;
+		if (count(Mappress_Map::get_list('post', null, 'ids')) < 2)
+			return;
+		update_option('mappress_review_success', 1, false);
+
+		// Only the first wait (14 days from installation) is shortened.  A later date is a snooze ('maybe later'),
+		// and an earlier one means the request is already due
+		$next = (int) get_option('mappress_review');
+		if (!$next || ($next > time() + DAY_IN_SECONDS && $next <= time() + 14 * DAY_IN_SECONDS))
+			update_option('mappress_review', time() + DAY_IN_SECONDS);
 	}
 
 	static function review_admin_notice() {
@@ -615,11 +708,156 @@ class Mappress_Settings {
 		Mappress::$notices['review'] = array('review', $body);
 	}
 
+	// Ask admins of some languages for a translation reviewer.  Text is English on purpose (volunteers must work in English) and not in the POT
+	static function translate_admin_notice() {
+		// Locale prefix => language name.  German was removed once a volunteer started reviewing it
+		$languages = array('it' => 'Italian', 'ja' => 'Japanese');
+
+		$prefix = substr(get_user_locale(), 0, 2);
+		if (!isset($languages[$prefix]))
+			return;
+
+		$screen = get_current_screen();
+		if (!$screen || (!in_array($screen->base, array('dashboard', 'plugins'), true) && strpos($screen->id, 'mappress') === false))
+			return;
+
+		$name = $languages[$prefix];
+		$link = "<a class='button button-primary mapp-dismiss' href='https://mappresspro.com/contact' target='_blank'>I can help</a>";
+		$body = "<p><strong>Help translate MapPress into $name</strong></p>"
+			. "<p>Are you fluent in $name and English? I'm looking for someone to review and maintain the $name translation of MapPress on translate.wordpress.org. "
+			. "In return, you'll get a free MapPress Pro license for as long as you keep the translation up to date.</p>"
+			. "<p>$link</p><p>~ Chris Richardson</p>";
+		Mappress::$notices['translate_' . $prefix] = array('info', $body);
+	}
+
+	/**
+	* The engine that replaces Leaflet for this site, or null if it doesn't use Leaflet:
+	* OpenFreeMap tiles -> MapLibre GL (same tiles, no key), Mapbox tiles -> Mapbox GL (same styles, same token)
+	*/
+	static function engine_switch_target() {
+		if (Mappress::$options->engine != 'leaflet')
+			return null;
+		return (Mappress::get_tile_service() == 'mapbox') ? 'mapboxgl' : 'maplibre';
+	}
+
+	/**
+	* Offer sites that use Leaflet a switch to the engine that replaces it.  Sites on Google are not asked.
+	*/
+	static function engine_admin_notice() {
+		if (!current_user_can('manage_options'))
+			return;
+
+		$screen = get_current_screen();
+		if (!$screen || (!in_array($screen->base, array('dashboard', 'plugins'), true) && strpos($screen->id, 'mappress') === false))
+			return;
+
+		// Result of a switch that was just made
+		$transient = 'mappress_engine_result_' . get_current_user_id();
+		$result = get_transient($transient);
+		if ($result) {
+			delete_transient($transient);
+			if ($result === 'leaflet') {
+				Mappress::$notices['engine_result'] = array('success', __('MapPress is using Leaflet again.  Leaflet will be retired soon; you can change the engine at any time in the MapPress settings, under Mapping API.', 'mappress-google-maps-for-wordpress'));
+				return;
+			}
+			$name = ($result === 'mapboxgl') ? 'Mapbox GL' : 'MapLibre GL';
+			Mappress::$notices['engine_result'] = array('success', sprintf(__('MapPress is now using %s.  You can change this at any time in the MapPress settings, under Mapping API.', 'mappress-google-maps-for-wordpress'), $name));
+			return;
+		}
+
+		// An update moved this site from Leaflet to MapLibre GL: say so, and offer the way back
+		if (Mappress::$options->engineAuto == 'switched' && Mappress::$options->engine == 'maplibre') {
+			$url = wp_nonce_url(admin_url('admin-post.php?action=mapp_engine_revert'), 'mapp_engine_revert');
+			$button = sprintf("<a class='button' href='%s'>%s</a>", esc_url($url), __('Switch back to Leaflet', 'mappress-google-maps-for-wordpress'));
+			$report = sprintf("<a href='%s' target='_blank'>%s</a>", 'https://mappresspro.com/contact', __('tell us what went wrong', 'mappress-google-maps-for-wordpress'));
+			$body = "<p><strong>" . __('Your maps now use MapLibre GL', 'mappress-google-maps-for-wordpress') . "</strong></p>"
+				. "<p>" . __('This update switched MapPress from Leaflet to MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings are unchanged, and no API key is needed.', 'mappress-google-maps-for-wordpress') . "</p>"
+				. "<p>" . sprintf(__('Leaflet will be retired soon.  If something does not look right you can switch back for now - and please %s.', 'mappress-google-maps-for-wordpress'), $report) . "</p>"
+				. "<p>" . $button . "</p>";
+			Mappress::$notices['engine_auto'] = array('info', $body);
+			return;
+		}
+
+		$target = self::engine_switch_target();
+		if (!$target)
+			return;
+
+		// A site that chose to go back to Leaflet after the automatic switch isn't asked again
+		if ($target == 'maplibre' && Mappress::$options->engineAuto == 'reverted')
+			return;
+
+		$url = wp_nonce_url(admin_url('admin-post.php?action=mapp_engine_switch'), 'mapp_engine_switch');
+
+		if ($target == 'mapboxgl') {
+			$button = sprintf("<a class='button button-primary' href='%s'>%s</a>", esc_url($url), __('Switch to Mapbox GL', 'mappress-google-maps-for-wordpress'));
+			$button_free = sprintf("<a class='button' href='%s'>%s</a>", esc_url(add_query_arg('target', 'maplibre', $url)), __('Switch to MapLibre GL', 'mappress-google-maps-for-wordpress'));
+			$body = "<p><strong>" . __('Switch your maps to Mapbox GL', 'mappress-google-maps-for-wordpress') . "</strong></p>"
+				. "<p>" . __('MapPress can now draw your Mapbox maps with Mapbox GL, with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers, map styles and settings stay as they are, your Mapbox access token is used as before, and you can switch back at any time in the MapPress settings.', 'mappress-google-maps-for-wordpress') . "</p>"
+				. "<p>" . __('Leaflet, and Mapbox maps drawn with Leaflet, will be retired soon.', 'mappress-google-maps-for-wordpress') . ' ' . __('Mapbox counts usage for Mapbox GL by map loads instead of by map tiles, so please check the usage in your Mapbox account after switching.', 'mappress-google-maps-for-wordpress') . "</p>"
+				. "<p>" . __('Or switch to MapLibre GL, which is free and needs no access token.  It uses OpenFreeMap maps, so maps that use a Mapbox style, including satellite and custom styles, will show the default OpenFreeMap style.', 'mappress-google-maps-for-wordpress') . "</p>"
+				. "<p>" . $button . " " . $button_free . "</p>";
+			Mappress::$notices['engine_switch_mapbox'] = array('info', $body);
+		} else {
+			$button = sprintf("<a class='button button-primary' href='%s'>%s</a>", esc_url($url), __('Switch to MapLibre GL', 'mappress-google-maps-for-wordpress'));
+			$body = "<p><strong>" . __('Switch your maps to MapLibre GL', 'mappress-google-maps-for-wordpress') . "</strong></p>"
+				. "<p>" . __('MapPress now includes MapLibre GL, a newer way of drawing maps with smooth zooming and maps that stay sharp at every zoom level.  Your maps, markers and settings stay as they are, no API key is needed, and you can switch back at any time in the MapPress settings.', 'mappress-google-maps-for-wordpress') . "</p>"
+				. "<p>" . __('MapLibre GL is replacing Leaflet, which will be retired soon.', 'mappress-google-maps-for-wordpress') . "</p>"
+				. "<p>" . $button . "</p>";
+			Mappress::$notices['engine_switch'] = array('info', $body);
+		}
+	}
+
+	static function admin_post_engine_switch() {
+		check_admin_referer('mapp_engine_switch');
+		if (!current_user_can('manage_options'))
+			wp_die(__('Not authorized', 'mappress-google-maps-for-wordpress'));
+
+		// Same change as picking the engine in the settings: MapLibre GL draws only OpenFreeMap tiles, Mapbox GL only Mapbox tiles
+		$target = self::engine_switch_target();
+
+		// A site with Mapbox tiles can choose MapLibre GL instead of Mapbox GL
+		if ($target == 'mapboxgl' && isset($_GET['target']) && $_GET['target'] == 'maplibre')
+			$target = 'maplibre';
+
+		if ($target) {
+			Mappress::$options->engine = $target;
+			Mappress::$options->tileService = ($target == 'mapboxgl') ? 'mapbox' : 'ofm';
+			Mappress::$options->save();
+
+			// The result notice may have been dismissed after an earlier switch
+			Mappress::admin_notices_dismiss('engine_result', false);
+			set_transient('mappress_engine_result_' . get_current_user_id(), $target, 300);
+		}
+
+		wp_safe_redirect(wp_get_referer() ? wp_get_referer() : admin_url('admin.php?page=mappress'));
+		exit;
+	}
+
+	/**
+	* Undo the automatic switch to MapLibre GL (the 2.98.3 upgrade step in mappress.php)
+	*/
+	static function admin_post_engine_revert() {
+		check_admin_referer('mapp_engine_revert');
+		if (!current_user_can('manage_options'))
+			wp_die(__('Not authorized', 'mappress-google-maps-for-wordpress'));
+
+		if (Mappress::$options->engineAuto == 'switched' && Mappress::$options->engine == 'maplibre') {
+			Mappress::$options->engine = 'leaflet';
+			Mappress::$options->tileService = 'ofm';
+			Mappress::$options->engineAuto = 'reverted';
+			Mappress::$options->save();
+
+			Mappress::admin_notices_dismiss('engine_result', false);
+			set_transient('mappress_engine_result_' . get_current_user_id(), 'leaflet', 300);
+		}
+
+		wp_safe_redirect(wp_get_referer() ? wp_get_referer() : admin_url('admin.php?page=mappress'));
+		exit;
+	}
+
 	static function iframes_required() {
 		if (class_exists('Jetpack') && Jetpack::is_module_active( 'infinite-scroll' ))
 			return 'Jetpack infinite scroll';
-		if (Mappress::is_plugin_active('amp'))
-			return 'Google AMP';
 	}
 
 	static function options_page() {

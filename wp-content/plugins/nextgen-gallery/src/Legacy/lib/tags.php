@@ -302,7 +302,34 @@ class nggTags {
 	 * @return array of images
 	 */
 	public static function find_images_for_tags( $taglist, $mode = "ASC" ) {
-		// return the images based on the tag
+		$picids = self::find_image_ids_for_tags( $taglist );
+
+		if ( $mode == 'RAND' ) {
+			shuffle( $picids );
+		}
+
+		// Now lookup in the database
+		$mapper = \Imagely\NGG\DataMappers\Image::get_instance();
+		$images = array();
+		foreach ( $picids as $image_id ) {
+			$images[] = $mapper->find( $image_id );
+		}
+
+		if ( 'DESC' == $mode ) {
+			$images = array_reverse( $images );
+		}
+
+		return $images;
+	}
+
+	/**
+	 * Get the image IDs tagged with any tag of a comma separated list, without loading the images
+	 *
+	 * @param mixed $taglist
+	 *
+	 * @return int[]
+	 */
+	public static function find_image_ids_for_tags( $taglist ) {
 		global $wpdb;
 
 		// extract it into a array
@@ -324,22 +351,7 @@ class nggTags {
 		$term_ids = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM $wpdb->terms WHERE slug IN (%s) ORDER BY term_id ASC ", $sluglist ) );
 		$picids   = get_objects_in_term( $term_ids, 'ngg_tag' );
 
-		if ( $mode == 'RAND' ) {
-			shuffle( $picids );
-		}
-
-		// Now lookup in the database
-		$mapper = \Imagely\NGG\DataMappers\Image::get_instance();
-		$images = array();
-		foreach ( $picids as $image_id ) {
-			$images[] = $mapper->find( $image_id );
-		}
-
-		if ( 'DESC' == $mode ) {
-			$images = array_reverse( $images );
-		}
-
-		return $images;
+		return is_array( $picids ) ? array_map( 'intval', $picids ) : array();
 	}
 }
 

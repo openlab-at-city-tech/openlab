@@ -46,11 +46,20 @@ class Main {
                 }
             }
             $terms  = array_map(
-                function ( $term ) use ( $colors ) {
-                    return MainModel::convertFormat( $term, $colors );
+                function ( $term ) use ( $colors, $lang ) {
+                    return MainModel::convertFormat( $term, $colors, $lang );
                 },
                 $top_level_terms
             );
+
+            if ( has_filter( 'fbv_folder_name' ) && in_array( $order, array( 'asc', 'desc' ), true ) ) {
+                usort(
+                    $terms,
+                    function ( $a, $b ) use ( $order ) {
+                        return strnatcasecmp( $a->title, $b->title ) * ( 'asc' === $order ? 1 : -1 );
+                    }
+                );
+            }
 
             $tree = array();
             MainModel::sortTerms( $terms, $tree, 0 );

@@ -558,23 +558,32 @@ function bbp_allowed_themes( $themes ) {
 function bbp_map_meta_caps( $caps = array(), $cap = '', $user_id = 0, $args = array() ) {
 
 	// Filter & return
-	return (array) apply_filters( 'bbp_map_meta_caps', $caps, $cap, $user_id, $args );
+	$mapped = (array) apply_filters( 'bbp_map_meta_caps', $caps, $cap, $user_id, $args );
+
+	// Preserve empty WordPress maps, but not emptied capability requirements.
+	if ( $caps && ! $mapped ) {
+		return array( 'do_not_allow' );
+	}
+
+	return $mapped;
 }
 
 /**
- * Filter the arguments used by wp_mail for bbPress specific emails
+ * Filter the arguments used by wp_mail for bbPress specific emails.
  *
  * @since 2.6.0 bbPress (r6919)
  *
- * @param array $args A compacted array of wp_mail() arguments, including the "to" email,
- *                    subject, message, headers, and attachments values.
+ * @param array<string, mixed> $args A compacted array of wp_mail() arguments, including the "to" email,
+ *                                   subject, message, headers, and attachments values.
  *
- * @return array Array of capabilities
+ * @return array<string, mixed> Filtered mail arguments.
  */
 function bbp_mail( $args = array() ) {
 
-	// Bail if headers are missing/malformed
-	if ( empty( $args['headers'] ) || ! is_array( $args['headers'] ) ) {
+	// Read headers without changing the original mail arguments.
+	$headers = $args['headers'] ?? array();
+	$headers = bbp_parse_mail_headers( $headers );
+	if ( empty( $headers ) ) {
 		return $args;
 	}
 
@@ -582,11 +591,17 @@ function bbp_mail( $args = array() ) {
 	$bbp_header = bbp_get_email_header();
 
 	// Bail if no bbPress header found
-	if ( false === array_search( $bbp_header, $args['headers'], true ) ) {
+	if ( false === array_search( $bbp_header, $headers, true ) ) {
 		return $args;
 	}
 
-	// Filter & return
+	/**
+	 * Filters the arguments passed to the bbPress mailer.
+	 *
+	 * @since 2.6.0 bbPress (r6919)
+	 *
+	 * @param array<string, mixed> $args Filtered mail arguments.
+	 */
 	return (array) apply_filters( 'bbp_mail', $args );
 }
 
@@ -681,6 +696,15 @@ function bbp_filter_oembed_request_post_id( $post_id = 0 ) {
  * @return int Canonical redirect post ID, or zero when none was requested.
  */
 function bbp_get_canonical_redirect_post_id( $requested_url = '' ) {
+
+	// Explicitly trust an existing 404 post ID.
+	if ( is_404() ) {
+		$post_id = max( 0, (int) get_query_var( 'p' ), (int) get_query_var( 'page_id' ), (int) get_query_var( 'attachment_id' ) );
+		if ( $post_id ) {
+			return $post_id;
+		}
+	}
+
 	$query = wp_parse_url( $requested_url, PHP_URL_QUERY );
 	if ( empty( $query ) ) {
 		return 0;

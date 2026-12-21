@@ -1,3 +1,7 @@
+### 3.3.2 | 2026-07-28
+- Fixed an issue where conversational forms doesn't recognize a Dropbox field as a filled out field.
+- Fixed a TypeError issue that causes a fatal error when a non-successful API response is returned.
+
 ### 3.3.1 | 2026-02-24
 - Added the [gform_dropbox_enable_custom_app](https://docs.gravityforms.com/gform_dropbox_enable_custom_app/) filter to allow advanced users to connect with a custom app.
 - Updated `GF_Field_Dropbox::get_value_entry_detail()` for compatibility with the change to `GF_Field::get_value_entry_detail()` in Gravity Forms 2.9.29.

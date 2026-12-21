@@ -61,6 +61,8 @@ add_filter( 'rest_request_before_callbacks', 'bbp_filter_rest_password_required_
 add_filter( 'rest_post_search_query',        'bbp_exclude_replies_from_non_public_topics'        );
 add_filter( 'wp_sitemaps_posts_query_args',  'bbp_exclude_replies_from_non_public_topics'        );
 add_filter( 'wp_sitemaps_posts_query_args',  'bbp_exclude_password_protected_sitemap_posts', 10, 2 );
+add_filter( 'rest_attachment_query',        'bbp_filter_rest_attachment_query', PHP_INT_MAX );
+add_filter( 'posts_where',                  'bbp_filter_rest_attachment_collection_where', 10, 2 );
 
 // Filter WordPress post data for forums, pending dates, and anonymous posts
 add_filter( 'wp_insert_post_data', 'bbp_filter_admin_forum_post_data', 20, 2 );
@@ -112,6 +114,21 @@ add_filter( 'signup_user_meta', 'bbp_user_add_role_to_signup_meta', 10 );
  * bbp_get_email_header() to narrow the results to only bbPress emails.
  */
 add_filter( 'bbp_mail', 'bbp_chunk_emails' );
+
+// Strip tags before decoding so encoded tags in code samples survive
+add_filter( 'bbp_get_subscription_mail_content', 'wp_strip_all_tags',        20 );
+add_filter( 'bbp_get_subscription_mail_content', 'bbp_decode_html_entities', 30 );
+
+// Subscription email parts
+add_filter( 'bbp_subscription_email_parts', 'bbp_add_subscription_email_receipt',     10, 4 );
+add_filter( 'bbp_subscription_email_parts', 'bbp_add_subscription_email_unsubscribe', 20, 4 );
+
+/**
+ * Site Health
+ *
+ * WordPress runs these checks in the dashboard and on a schedule.
+ */
+add_filter( 'site_status_tests', 'bbp_subscription_delivery_tests' );
 
 /**
  * Requests

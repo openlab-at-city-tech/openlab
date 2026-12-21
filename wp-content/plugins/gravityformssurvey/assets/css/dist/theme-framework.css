@@ -12,7 +12,7 @@ Theme dependencies:
 - Gravity Forms Theme Foundation for Survey Add-On: theme-foundation.css
 
 Gravity Forms is a Rocketgenius project
-copyright 2008-2025 Rocketgenius Inc.
+copyright 2008-2026 Rocketgenius Inc.
 https://www.rocketgenius.com
 this may not be re-distributed without the
 express written permission of the author.
@@ -80,13 +80,13 @@ AND ANY CHANGES MADE HERE WILL BE OVERWRITTEN.
 				}
 
 .gform-theme--framework table.gsurvey-likert td:first-child {
-				border-bottom-left-radius: min(var(--gf-radius), 15px);
-				border-top-left-radius: min(var(--gf-radius), 15px);
+				border-end-start-radius: min(var(--gf-radius), 15px);
+				border-start-start-radius: min(var(--gf-radius), 15px);
 			}
 
 .gform-theme--framework table.gsurvey-likert td:last-child {
-				border-bottom-right-radius: min(var(--gf-radius), 15px);
-				border-top-right-radius: min(var(--gf-radius), 15px);
+				border-end-end-radius: min(var(--gf-radius), 15px);
+				border-start-end-radius: min(var(--gf-radius), 15px);
 			}
 
 @media only screen and (max-width: 761px), (min-device-width: 768px) and (max-device-width: 1024px) {

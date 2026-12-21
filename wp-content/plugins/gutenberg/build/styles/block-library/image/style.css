@@ -382,6 +382,30 @@
   background-color: rgb(255, 255, 255);
   opacity: 0.9;
 }
+.wp-lightbox-overlay .wp-lightbox-caption-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 2000001;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+}
+.wp-lightbox-overlay .wp-lightbox-caption-scroll[hidden] {
+  display: none;
+}
+.wp-lightbox-overlay .wp-lightbox-caption-spacer {
+  height: calc(50vh + var(--wp--lightbox-container-height, 0px) / 2);
+}
+.wp-lightbox-overlay .wp-lightbox-caption-panel {
+  padding-block: 24px;
+  padding-inline: max(16px, (100% - var(--wp--lightbox-container-width, 100%)) / 2);
+  cursor: default;
+  pointer-events: auto;
+}
+.wp-lightbox-overlay .wp-lightbox-caption {
+  margin: 0 auto;
+  max-width: min(90vw, var(--wp--style--global--content-size, 480px));
+}
 .wp-lightbox-overlay.active {
   visibility: visible;
 }
@@ -418,7 +442,8 @@
     animation: none;
   }
   .wp-lightbox-overlay.zoom.active .scrim {
-    animation: turn-on-visibility 0.4s forwards;
+    opacity: 1;
+    animation: turn-on-visibility 0.4s;
   }
   .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) {
     animation: none;

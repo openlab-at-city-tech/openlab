@@ -320,7 +320,44 @@ function b2sDeactivateManualImage() {
     }
 }
 
-function b2sOpenImagePicker(uploadMode) {
+function b2sCurationAppendModalImage(imageUrl, attachmentId) {
+    var id = 'b2s-curation-image-' + Date.now();
+    var $root = jQuery('#b2s-network-select-image .b2s-image-select--normal');
+    var $existing = $root.find('.checkNetworkImage').filter(function () {
+        return jQuery(this).val() === imageUrl;
+    }).first();
+    if ($existing.length > 0) {
+        $root.find('.checkNetworkImage').prop('checked', false);
+        $existing.prop('checked', true).data('attachment-id', attachmentId || 0).trigger('change');
+        return;
+    }
+    var $item = jQuery('<div class="b2s-image-item b2s-image-item-selected">');
+    var $thumb = jQuery('<div class="b2s-image-item-thumb">');
+    var $caption = jQuery('<div class="b2s-image-item-caption text-center">');
+    var $input = jQuery('<input type="radio" class="checkNetworkImage" name="image_url">').attr('id', id).val(imageUrl).data('attachment-id', attachmentId || 0);
+
+    $thumb.append(jQuery('<label>').attr('for', id).append(jQuery('<img class="img-thumbnail networkImage img-responsive">').attr('alt', '').attr('src', imageUrl)));
+    var editLabel = $root.attr('data-image-editor-label') || 'Edit image';
+    var editorDisabled = $root.attr('data-image-editor-disabled') === '1';
+    var $editButton = jQuery('<button type="button" class="b2s-image-select-cropper"><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></button>')
+        .attr('aria-label', editLabel)
+        .attr('title', editLabel)
+        .prop('disabled', editorDisabled);
+    if (editorDisabled) {
+        $editButton.append(jQuery('<span class="label label-success">').text('PRO'));
+    }
+    $item.append($editButton);
+    $caption.append(jQuery('<div class="b2s-image-item-caption-resolution clearfix small">'), $input);
+    $item.append($thumb, $caption);
+    $root.find('.b2s-choose-image-no-image-info-text').remove();
+    $root.find('.b2s-image-choose-area').append($item);
+    $root.find('.b2s-image-item').removeClass('b2s-image-item-selected');
+    $root.find('.checkNetworkImage').prop('checked', false);
+    $item.addClass('b2s-image-item-selected');
+    $input.prop('checked', true).trigger('change');
+}
+
+function b2sOpenImagePicker(uploadMode, selectInModal) {
     if (typeof wp === 'undefined' || !wp.media) { return; }
     var headline = jQuery('#b2s_wp_media_headline').val()
         || (uploadMode ? 'Upload image' : 'Select image');
@@ -339,6 +376,10 @@ function b2sOpenImagePicker(uploadMode) {
     picker.on('select', function () {
         var att = picker.state().get('selection').first().toJSON();
         if (att && att.url) {
+            if (selectInModal) {
+                b2sCurationAppendModalImage(att.url, att.id || 0);
+                return;
+            }
             b2sCurationManualImage.attachmentId = att.id || 0;
             b2sActivateManualImage(att.url);
         }
@@ -351,6 +392,39 @@ jQuery(document).on('click', '.b2s-compose-direct-upload-btn', function () {
     b2sOpenImagePicker(true);
 });
 
+jQuery(document).on('click', '.b2s-compose-image-select-btn', function () {
+    var imageUrl = jQuery('.b2s-image-url-hidden-field').val() || '';
+    if (window.B2SImageSelectModal && window.B2SImageSelectModal.setImageEditorContext) {
+        window.B2SImageSelectModal.setImageEditorContext(jQuery('#b2s-network-select-image'), {
+            authId: '',
+            networkId: '',
+            networkCount: '-1',
+            mode: 'curation',
+            enableImageEditor: true
+        });
+    }
+    if (imageUrl !== '') {
+        b2sCurationAppendModalImage(imageUrl, jQuery('.b2s-image-id-hidden-field').val());
+    }
+    jQuery('#b2s-network-select-image').modal('show');
+    return false;
+});
+
+jQuery(document).on('click', '#b2s-network-select-image .b2s-image-select--normal .b2s-upload-image', function () {
+    b2sOpenImagePicker(true, true);
+    return false;
+});
+
+jQuery(document).on('click', '#b2s-network-select-image .b2s-image-select--normal[data-apply-mode="external"] .b2s-image-apply-btn', function () {
+    var $selected = jQuery('#b2s-network-select-image .b2s-image-select--normal .checkNetworkImage:checked').first();
+    if ($selected.length === 0) {
+        return false;
+    }
+    b2sCurationManualImage.attachmentId = parseInt($selected.data('attachment-id'), 10) || 0;
+    b2sActivateManualImage($selected.val());
+    jQuery('#b2s-network-select-image').modal('hide');
+    return false;
+});
 
 jQuery(document).on('click', '#b2s-preview-image-remove-btn', function () {
     b2sDeactivateManualImage();

@@ -1186,7 +1186,7 @@ class TRP_Gettext_Tables_Optimization {
         $locale_map_table = $this->get_locale_map_table_name();
 
         $tables = array_values( array_filter( $tables, function ( $table_name ) use ( $locale_map_table ) {
-            return $table_name !== $locale_map_table;
+            return strcasecmp( $table_name, $locale_map_table ) !== 0;
         } ) );
 
         sort( $tables );
@@ -1210,50 +1210,14 @@ class TRP_Gettext_Tables_Optimization {
                 return sprintf( 'Could not validate gettext table ID schema for invalid table name %s.', $table_name );
             }
 
-            $column = $this->db->get_row(
-                $this->db->prepare(
-                    "SELECT IS_NULLABLE, EXTRA
-                    FROM information_schema.COLUMNS
-                    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s AND COLUMN_NAME = 'id'",
-                    $table_name
-                ),
-                ARRAY_A
-            );
+            $problems = $this->trp_query->get_table_id_schema_problems( $table_name );
 
             if ( $this->db->last_error !== '' ) {
                 return sprintf( 'Could not validate the ID column in %1$s: %2$s', $table_name, $this->db->last_error );
             }
 
-            if ( empty( $column ) ) {
+            if ( $problems === false ) {
                 return sprintf( 'Gettext optimization cannot start because table %s is missing its id column.', $table_name );
-            }
-
-            $primary_columns = $this->db->get_col(
-                $this->db->prepare(
-                    "SELECT COLUMN_NAME
-                    FROM information_schema.STATISTICS
-                    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s AND INDEX_NAME = 'PRIMARY'
-                    ORDER BY SEQ_IN_INDEX",
-                    $table_name
-                )
-            );
-
-            if ( $this->db->last_error !== '' ) {
-                return sprintf( 'Could not validate the primary key in %1$s: %2$s', $table_name, $this->db->last_error );
-            }
-
-            $problems = array();
-
-            if ( $column['IS_NULLABLE'] !== 'NO' ) {
-                $problems[] = 'id must be NOT NULL';
-            }
-
-            if ( stripos( $column['EXTRA'], 'auto_increment' ) === false ) {
-                $problems[] = 'AUTO_INCREMENT is missing from id';
-            }
-
-            if ( $primary_columns !== array( 'id' ) ) {
-                $problems[] = 'PRIMARY KEY (id) is missing';
             }
 
             if ( ! empty( $problems ) ) {
@@ -1292,7 +1256,7 @@ class TRP_Gettext_Tables_Optimization {
         $configured_codes = isset( $this->settings['translation-languages'] ) ? $this->settings['translation-languages'] : array();
 
         foreach ( array_unique( array_merge( $configured_codes, $language_codes ) ) as $language_code ) {
-            if ( $this->trp_query->get_gettext_table_name( $language_code ) === $table_name ) {
+            if ( strcasecmp( $this->trp_query->get_gettext_table_name( $language_code ), $table_name ) === 0 ) {
                 return $language_code;
             }
         }
@@ -1314,7 +1278,7 @@ class TRP_Gettext_Tables_Optimization {
             return false;
         }
 
-        if ( strpos( $table_name, $this->db->prefix . 'trp_gettext_' ) !== 0 ) {
+        if ( stripos( $table_name, $this->db->prefix . 'trp_gettext_' ) !== 0 ) {
             return false;
         }
 

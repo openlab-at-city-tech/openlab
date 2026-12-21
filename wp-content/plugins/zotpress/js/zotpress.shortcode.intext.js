@@ -117,21 +117,41 @@ jQuery(document).ready(function()
 				var zp_items = jQuery.parseJSON( data );
 				
 				// 7.4: Major change to passing and parsing bib HTML
-				jQuery.each( zp_items.data, function (i, ic) {
-					var ic_decode = new DOMParser().parseFromString(ic.bib, "text/html");
-					zp_items.data[i].bib = ic_decode.documentElement.textContent;
-				});
+				if ( zp_items.data != 0 ) {
+						
+					jQuery.each( zp_items.data, function (i, ic) {
+						var ic_decode = new DOMParser().parseFromString(ic.bib, "text/html");
+						zp_items.data[i].bib = ic_decode.documentElement.textContent;
+					});
 
-				zp_totalItems += zp_items.data.length;
-				if ( update ) console.log("zp: running update for items:",zp_totalItems,"->",zp_items.data.length);
-				else console.log("zp: adding items:",zp_totalItems,"->",zp_items.data.length);
+					zp_totalItems += zp_items.data.length;
+					if ( update ) console.log("zp: running update for items:",zp_totalItems,"->",zp_items.data.length);
+					else console.log("zp: adding items:",zp_totalItems,"->",zp_items.data.length);
 
-				zp_process_intext ($instance, params.zpItemkey, zp_items, params, update);
+					zp_process_intext ($instance, params.zpItemkey, zp_items, params, update);
+				}
+
+				else { // no items or error
+
+					// 7.4.6: Added friendler errors
+					if ( zp_items.status == 'empty' ) {
+
+						let temp = $instance.attr('class').substring( $instance.attr('class').indexOf('ost-'));
+
+						jQuery(".p" + temp + " .zp-InText-Citation.loading")
+							.removeClass("loading")
+							.html( '<span class="zp-InText-Error">[citation not found]</span>' );
+
+						 $instance
+						 	.removeClass("loading")
+							.html( "<p>There are no citations to display.</p>\n" );
+					}
+				}
 
 			},
 			error: function(errorThrown)
 			{
-				console.log( 'zp: Zotpress Error:' + errorThrown );
+				console.log( 'zp: Zotpress Error:', errorThrown );
 			}
 		});
 
@@ -274,33 +294,34 @@ jQuery(document).ready(function()
 								}).detach().appendTo("#"+zp_items.instance+" .zp-List");
 							}
 
-							// If re-sorting and numbered ...
-							// TODO: Make a function rather than duplicate code
-							else if ( ['author', 'date'].indexOf(sortby) == -1
-									&& jQuery("#"+zp_items.instance+" .zp-List .csl-left-margin").length != 0 )
-							{
-								console.log('zp: re-sorting numbered citations in bibliography');
+							// REVIEW 7.4.6: This was sorting backwards ...?
+							// // If re-sorting and numbered ...
+							// // TODO: Make a function rather than duplicate code
+							// else if ( ['author', 'date'].indexOf(sortby) == -1
+							// 		&& jQuery("#"+zp_items.instance+" .zp-List .csl-left-margin").length != 0 )
+							// {
+							// 	console.log('zp: re-sorting numbered citations in bibliography');
 
-								jQuery("#"+zp_items.instance+" .zp-List div.zp-Entry").sort( function(a,b)
-								{
-									var an = parseInt( jQuery('.csl-left-margin', a).text() ),
-										bn = parseInt( jQuery('.csl-left-margin', b).text() );
+							// 	jQuery("#"+zp_items.instance+" .zp-List div.zp-Entry").sort( function(a,b)
+							// 	{
+							// 		var an = parseInt( jQuery('.csl-left-margin', a).text() ),
+							// 			bn = parseInt( jQuery('.csl-left-margin', b).text() );
 
-									if (an > bn)
-										if ( orderby == "asc" )
-											return 1;
-										else
-											return -1;
-									else if (an < bn)
-										if ( orderby == "asc" )
-											return -1;
-										else
-											return 1;
-									else
-										return 0;
+							// 		if (an > bn)
+							// 			if ( orderby == "asc" )
+							// 				return 1;
+							// 			else
+							// 				return -1;
+							// 		else if (an < bn)
+							// 			if ( orderby == "asc" )
+							// 				return -1;
+							// 			else
+							// 				return 1;
+							// 		else
+							// 			return 0;
 	
-								}).detach().appendTo("#"+zp_items.instance+" .zp-List");
-							}
+							// 	}).detach().appendTo("#"+zp_items.instance+" .zp-List");
+							// }
 
 							console.log("zp: done");
 							console.log("---");
@@ -344,6 +365,7 @@ jQuery(document).ready(function()
 
 		var intext_citations = [];
 
+
 		// Create array for multiple in-text citations -- semicolon
 		if ( item_keys.indexOf(";") != -1 ) 
 			intext_citations = item_keys.split( ";" );
@@ -373,7 +395,7 @@ jQuery(document).ready(function()
 			// REVIEW: Is this the right reformatting for the ID?
 			// var tempId = intext_citation.replace( /{/g, "-" ).replace( /}/g, "-" ).replace( /,/g, "_" ).replace( /\//g, "_" ).replace( /\+/g, "_" ).replace( /&/g, "_" ).replace( / /g, "_" ).replace( /:/g, "--" );
 			var tempId = intext_citation.replace( /{/g, "-" ).replace( /}/g, "-" ).replace( /,/g, "_" ).replace( /:/g, "-" );
-			
+
 			// REVIEW: No longer counting by post
 			// var intext_citation_id = "zp-InText-zp-ID-"+jQuery(".ZP_API_USER_ID", $instance).text()+"-"+tempId+"-"+jQuery(".ZP_POSTID", $instance).text()+"-"+(index+1);
 			var intext_citation_id = "zp-InText-zp-ID-"+tempId+"-wp"+jQuery(".ZP_POSTID", $instance).text();
@@ -398,6 +420,7 @@ jQuery(document).ready(function()
 
 			// Prepare it as an array
 			intext_citation = new Array();
+			let intext_citation_removals = new Array();
 
 			jQuery.each ( intext_citation_split, function ( id, item )
 			{
@@ -418,21 +441,32 @@ jQuery(document).ready(function()
 						item_pages = false;
 				}
 
-				intext_citation[id] =
-				{
-					"api_user_id": item_parts[0].replace( "{", "" ),
-					"key": item_parts[1].replace( "}", "" ),
-					"post_id": jQuery(".ZP_POSTID", $instance).text(),
-					"pages": item_pages,
-					"class": intext_citation_id
-				};
+				var item_key = item_parts[1].replace( "}", "" );
+					
+				if ( item_data.hasOwnProperty(item_key) ) {
+
+					intext_citation[id] =
+					{
+						"api_user_id": item_parts[0].replace( "{", "" ),
+						"key": item_key,
+						"post_id": jQuery(".ZP_POSTID", $instance).text(),
+						"pages": item_pages,
+						"class": intext_citation_id
+					};
+				}
+
+				else {
+					intext_citation_removals.push(item_key);
+				}
 			});
 
 			// Go through each item in the citation; can be one or more items
 			var group_authors = [];
-
+			
 			jQuery.each( intext_citation, function( cindex, item )
 			{
+				if ( intext_citation_removals.includes(item.key) ) return true;
+
 				var item_citation = "";
 				var item_authors = "";
 				var item_year ="";
@@ -456,110 +490,104 @@ jQuery(document).ready(function()
 
 				// Deal with authors and etal
 				////jQuery.each( item_data, function ( kindex, response_item )
-				////{
-				//	if ( response_item.data.key != item.key ) return true;
 
-				if ( item_data.hasOwnProperty(item.key) )
+				// Deal with authors
+				if ( item_data[item.key].data.hasOwnProperty("creators") )
 				{
-					// Deal with authors
-					if ( item_data[item.key].data.hasOwnProperty("creators") )
+					var tempAuthorCount = 0;
+					var tempAuthorTypeExists = false;
+
+					// First, check if there are any Author types
+					jQuery.each( item_data[item.key].data.creators, function( ai, author )
 					{
-						var tempAuthorCount = 0;
-						var tempAuthorTypeExists = false;
-
-						// First, check if there are any Author types
-						jQuery.each( item_data[item.key].data.creators, function( ai, author )
-						{
-							if ( author.creatorType == "author" ) {
-								tempAuthorTypeExists = true;
-								return false;
-							}
-						});
-
-						// Continue, only including non-Author types if no Author types
-						jQuery.each( item_data[item.key].data.creators, function( ai, author )
-						{
-							if ( tempAuthorTypeExists
-									&& author.creatorType != "author" )
-								return true;
-
-							tempAuthorCount++;
-
-							if ( ai != 0 && tempAuthorCount > 1 ) item_authors += ", ";
-							if ( author.hasOwnProperty("name") ) item_authors += author.name;
-							else if ( author.hasOwnProperty("lastName") ) item_authors += author.lastName;
-						});
-
-						// Deal with duplicates in the group
-						if ( group_authors.indexOf(item_authors) == -1 )
-							group_authors[group_authors.length] = item_authors;
-						// TEST: This removes the author names from items with the same name+year combo
-						// TEST: I don't think we want that ...
-						// else
-							// item_authors = "";
-
-						// Create authors array (easier to deal with)
-						item_authors = item_authors.split(", ");
-
-						// Deal with et al for more than two authors
-						if ( jQuery.isArray(item_authors)
-								&& item_authors.length > 2 )
-						{
-							if ( intext_citation_params.etal == ""
-									|| intext_citation_params.etal == "default" )
-							{
-								// if ( update == false
-								// 		&& window.zpIntextCitations["post-"+item.post_id][item.key]["citation_ids"].length > 1 )
-								// 	item_authors = item_authors[0] + " <em>et al.</em>";
-							}
-							else if ( intext_citation_params.etal == "yes" )
-							{
-								item_authors = item_authors[0] + " <em>et al.</em>";
-							}
+						if ( author.creatorType == "author" ) {
+							tempAuthorTypeExists = true;
+							return false;
 						}
+					});
 
-						// Deal with "and" for multiples that are not using "etal"
-						// NOTE: ampersand [default], and, comma, comma-amp, comma-and
-						if ( jQuery.isArray(item_authors)
-								&& item_authors.length > 1
-								&& item_authors.indexOf("et al") == -1 )
+					// Continue, only including non-Author types if no Author types
+					jQuery.each( item_data[item.key].data.creators, function( ai, author )
+					{
+						if ( tempAuthorTypeExists
+								&& author.creatorType != "author" )
+							return true;
+
+						tempAuthorCount++;
+
+						if ( ai != 0 && tempAuthorCount > 1 ) item_authors += ", ";
+						if ( author.hasOwnProperty("name") ) item_authors += author.name;
+						else if ( author.hasOwnProperty("lastName") ) item_authors += author.lastName;
+					});
+
+					// Deal with duplicates in the group
+					if ( group_authors.indexOf(item_authors) == -1 )
+						group_authors[group_authors.length] = item_authors;
+					// TEST: This removes the author names from items with the same name+year combo
+					// TEST: I don't think we want that ...
+					// else
+						// item_authors = "";
+
+					// Create authors array (easier to deal with)
+					item_authors = item_authors.split(", ");
+
+					// Deal with et al for more than two authors
+					if ( jQuery.isArray(item_authors)
+							&& item_authors.length > 2 )
+					{
+						if ( intext_citation_params.etal == ""
+								|| intext_citation_params.etal == "default" )
 						{
-							var temp_and = " &amp; ";
-
-							if ( intext_citation_params.and == "and" )
-								temp_and = " and ";
-							else if ( intext_citation_params.and == "comma-and" )
-								temp_and = ", and ";
-							else if ( intext_citation_params.and == "comma-amp" )
-								temp_and = ", &amp; ";
-							else if ( intext_citation_params.and == "comma" )
-								temp_and = ", ";
-							else
-								temp_and = " &amp; ";
-
-							var temp = item_authors.join().replace( /,/g, ", " );
-							item_authors = temp.substring( 0, temp.lastIndexOf(", ") ) + temp_and +  item_authors[item_authors.length-1];
+							// if ( update == false
+							// 		&& window.zpIntextCitations["post-"+item.post_id][item.key]["citation_ids"].length > 1 )
+							// 	item_authors = item_authors[0] + " <em>et al.</em>";
+						}
+						else if ( intext_citation_params.etal == "yes" )
+						{
+							item_authors = item_authors[0] + " <em>et al.</em>";
 						}
 					}
-					else // Use title if no author
+
+					// Deal with "and" for multiples that are not using "etal"
+					// NOTE: ampersand [default], and, comma, comma-amp, comma-and
+					if ( jQuery.isArray(item_authors)
+							&& item_authors.length > 1
+							&& item_authors.indexOf("et al") == -1 )
 					{
-						item_authors += item_data[item.key].data.title;
+						var temp_and = " &amp; ";
+
+						if ( intext_citation_params.and == "and" )
+							temp_and = " and ";
+						else if ( intext_citation_params.and == "comma-and" )
+							temp_and = ", and ";
+						else if ( intext_citation_params.and == "comma-amp" )
+							temp_and = ", &amp; ";
+						else if ( intext_citation_params.and == "comma" )
+							temp_and = ", ";
+						else
+							temp_and = " &amp; ";
+
+						var temp = item_authors.join().replace( /,/g, ", " );
+						item_authors = temp.substring( 0, temp.lastIndexOf(", ") ) + temp_and +  item_authors[item_authors.length-1];
 					}
+				}
+				else // Use title if no author
+				{
+					item_authors += item_data[item.key].data.title;
+				}
 
-					// Get year or n.d.
-					if ( item_data[item.key].hasOwnProperty("meta")
-							&& item_data[item.key].meta.hasOwnProperty("parsedDate") )
-						item_year = item_data[item.key].meta.parsedDate.substring(0, 4);
-					else
-						item_year = "n.d.";
+				// Get year or n.d.
+				if ( item_data[item.key].hasOwnProperty("meta")
+						&& item_data[item.key].meta.hasOwnProperty("parsedDate") )
+					item_year = item_data[item.key].meta.parsedDate.substring(0, 4);
+				else
+					item_year = "n.d.";
 
-					// Format anchor title attribute
-					// Apostrophe fix by Chris Wentzloff
-					window.zpIntextCitations["post-"+item.post_id][item.key]["intexttitle"] = 
-						"title='"+JSON.stringify(item_authors).replace( "<em>et al.</em>", "et al." ).replace( /\"/g, "" ).replace( "[", "" ).replace( "]", "" ).replace(/’/g,'&#39;').replace(/'/g,'&#39;') + " (" + item_year + "). " + item_data[item.key].data.title + ".' ";
+				// Format anchor title attribute
+				// Apostrophe fix by Chris Wentzloff
+				window.zpIntextCitations["post-"+item.post_id][item.key]["intexttitle"] = 
+					"title='"+JSON.stringify(item_authors).replace( "<em>et al.</em>", "et al." ).replace( /\"/g, "" ).replace( "[", "" ).replace( "]", "" ).replace(/’/g,'&#39;').replace(/'/g,'&#39;') + " (" + item_year + "). " + item_data[item.key].data.title + ".' ";
 
-				} // if item_data.hasOwnProperty(item.key)
-				//}); // each request data item
 
 				// Display with numbers
 				if ( intext_citation_params.format.indexOf("%num%") != -1 )
@@ -660,6 +688,7 @@ jQuery(document).ready(function()
 					}
 				} // non-numerical display
 
+					
 				// Add anchor title and anchors
 				if ( ! window.zpIntextCitations["post-"+item.post_id][item.key].hasOwnProperty("intexttitle"))
 					window.zpIntextCitations["post-"+item.post_id][item.key]["intexttitle"] = "";
@@ -680,6 +709,7 @@ jQuery(document).ready(function()
 				// REVIEW: Assumes abbr. author plus full date is "unique"
 				var tempItemDate = "0000";
 				var tempItemYear = "0000";
+				
 				if ( item_data[item.key].hasOwnProperty("meta") 
 						&& item_data[item.key].meta.hasOwnProperty('parsedDate') )
 				{
@@ -700,38 +730,52 @@ jQuery(document).ready(function()
 			}); // format each item
 
 
-			// Format citation group
-			var intext_citation_pre = ""; if ( intext_citation_params.brackets ) intext_citation_pre = "["; // &#91;
-			var intext_citation_post = ""; if ( intext_citation_params.brackets ) intext_citation_post = "]"; // &#93;
+			// Added 7.4.6: Friendlier citation error messages
+			if ( intext_citation.length == 0 ) {
+				// return true;
 
-			intext_citation_output = intext_citation_pre;
+				jQuery("."+intext_citation_id+":eq("+intext_group_index+")", $postRef )
+					.removeClass("loading")
+					.html( '<span class="zp-InText-Error">[citation not found]</span>' );
 
-			jQuery.each( intext_citation, function(cindex, item)
-			{
-				// Determine separator
-				if ( cindex != 0 )
+			}
+
+			else { 
+
+				// Format citation group
+				var intext_citation_pre = ""; if ( intext_citation_params.brackets ) intext_citation_pre = "["; // &#91;
+				var intext_citation_post = ""; if ( intext_citation_params.brackets ) intext_citation_post = "]"; // &#93;
+
+				intext_citation_output = intext_citation_pre;
+
+				jQuery.each( intext_citation, function(cindex, item)
 				{
-					if ( intext_citation_params.separator == "comma" )
-						intext_citation_output += ", ";
-					else
-						intext_citation_output += "; ";
-				}
-				intext_citation_output += item.intext;
+					// Determine separator
+					if ( cindex != 0 )
+					{
+						if ( intext_citation_params.separator == "comma" )
+							intext_citation_output += ", ";
+						else
+							intext_citation_output += "; ";
+					}
+					intext_citation_output += item.intext;
 
-			}); // display each item
+				}); // display each item
 
-			intext_citation_output += intext_citation_post;
+				intext_citation_output += intext_citation_post;
 
-			// Add to placeholder
-			// REVIEW: Updated ref to class instead of ID
-			// jQuery("#"+intext_citation_id).removeClass("loading").html( intext_citation_output );
-			jQuery("."+intext_citation_id+":eq("+intext_group_index+")", $postRef )
-				.removeClass("loading")
-				.html( intext_citation_output );
+				// Add to placeholder
+				// REVIEW: Updated ref to class instead of ID
+				// jQuery("#"+intext_citation_id).removeClass("loading").html( intext_citation_output );
+				jQuery("."+intext_citation_id+":eq("+intext_group_index+")", $postRef )
+					.removeClass("loading")
+					.html( intext_citation_output );
 
-			// REVIEW: Increase group tracker, if needed
-			if ( intextGroupTracker.hasOwnProperty(intext_citation_id) )
-				intextGroupTracker[intext_citation_id]++;
+				// REVIEW: Increase group tracker, if needed
+				if ( intextGroupTracker.hasOwnProperty(intext_citation_id) )
+					intextGroupTracker[intext_citation_id]++;
+
+			}
 
 		}); // each intext_citation
 
@@ -1030,7 +1074,7 @@ jQuery(document).ready(function()
 			}
 
 			// Add this item to the list; replace or skip duplicates
-			if ( $item_ref.length > 0
+			if ( $item_ref.length > 0 
 					&& update === true )
 			{
 				$item_ref.replaceWith( jQuery( tempItem ) );

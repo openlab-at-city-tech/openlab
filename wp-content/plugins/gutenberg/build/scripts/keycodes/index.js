@@ -299,10 +299,38 @@
 				[COMMAND]: isApple ? "Command" : "Control",
 				[CTRL]: "Control",
 				["alt"]: isApple ? "Option" : "Alt",
-				",": (0, _wordpress_i18n.__)("Comma"),
-				".": (0, _wordpress_i18n.__)("Period"),
-				"`": (0, _wordpress_i18n.__)("Backtick"),
-				"~": (0, _wordpress_i18n.__)("Tilde")
+				",": (0, _wordpress_i18n.__)(
+					/** translators: comma as in the character ',' */
+					"Comma"
+				),
+				".": (0, _wordpress_i18n.__)(
+					/** translators: period as in the character '.' */
+					"Period"
+				),
+				"`": (0, _wordpress_i18n.__)(
+					/** translators: backtick as in the character '`' */
+					"Backtick"
+				),
+				"~": (0, _wordpress_i18n.__)(
+					/** translators: tilde as in the character '~' */
+					"Tilde"
+				),
+				"/": (0, _wordpress_i18n.__)(
+					/** translators: forward slash as in the character '/' */
+					"Forward-slash"
+				),
+				"\\": (0, _wordpress_i18n.__)(
+					/** translators: backslash as in the character '\' */
+					"Backslash"
+				),
+				"+": (0, _wordpress_i18n.__)(
+					/** translators: plus as in the character '+' */
+					"Plus"
+				),
+				"-": (0, _wordpress_i18n.__)(
+					/** translators: minus as in the character '-' */
+					"Minus"
+				)
 			};
 			return [...modifier(_isApple), character].map((key) => capitaliseFirstCharacter(replacementKeyMap[key] ?? key)).join(isApple ? " " : " + ");
 		};

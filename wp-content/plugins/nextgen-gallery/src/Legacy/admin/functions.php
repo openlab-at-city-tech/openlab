@@ -44,6 +44,32 @@ class nggAdmin {
 			closedir( $handle );
 		}
 		sort( $files );
+
+		// Image optimizers (Imagify, EWWW, WebP Express, ShortPixel) write a WebP or AVIF copy next
+		// to each original, as "photo.jpg.webp" or "photo.webp". Importing those duplicates every
+		// image, so leave out a copy whose original sits in the same folder. #145.
+		$names = array_flip( array_map( 'strtolower', $files ) );
+		$files = array_values(
+			array_filter(
+				$files,
+				function ( $file ) use ( $names ) {
+					$info = \Imagely\NGG\Display\I18N::mb_pathinfo( strtolower( $file ) );
+					if ( ! in_array( $info['extension'], [ 'webp', 'avif' ], true ) ) {
+						return true;
+					}
+					if ( isset( $names[ $info['filename'] ] ) ) {
+						return false;
+					}
+					foreach ( [ 'jpg', 'jpeg', 'png', 'gif' ] as $original_extension ) {
+						if ( isset( $names[ $info['filename'] . '.' . $original_extension ] ) ) {
+							return false;
+						}
+					}
+					return true;
+				}
+			)
+		);
+
 		return ( $files );
 	}
 

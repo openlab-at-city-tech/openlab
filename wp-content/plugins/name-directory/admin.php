@@ -60,7 +60,7 @@ function name_directory_options()
     $sub_page = '';
     if( ! empty( $_GET['sub'] ) )
     {
-        $sub_page = sanitize_text_field($_GET['sub']);
+        $sub_page = sanitize_key($_GET['sub']);
     }
 
     switch( $sub_page )
@@ -108,12 +108,12 @@ function name_directory_show_list()
         $wpdb->delete($name_directory_table_directory, array('id' => $delete_dir), array('%d'));
         $wpdb->delete($name_directory_table_directory_name, array('directory' => $delete_dir), array('%d'));
         echo "<div class='updated'><p><strong>"
-            . sprintf(__('Name directory %s and all entries deleted', 'name-directory'), "<i>" . $name . "</i>")
+            . sprintf(__('Name directory %s and all entries deleted', 'name-directory'), "<i>" . esc_html($name) . "</i>")
             . "</strong></p></div>";
     }
 
     $wp_file = admin_url('admin.php');
-    $wp_page = sanitize_text_field($_GET['page']);
+    $wp_page = sanitize_key($_GET['page']);
     $wp_url_path = sprintf("%s?page=%s", $wp_file, $wp_page);
     $wp_new_url = sprintf("%s&sub=%s", $wp_url_path, 'new-directory');
     $wp_nonce = wp_create_nonce('name-directory-action');
@@ -129,8 +129,8 @@ function name_directory_show_list()
         $wpdb->update(
             $name_directory_table_directory,
             array(
-                'name'                          => sanitize_text_field($_POST['name']),
-                'description'                   => sanitize_text_field($_POST['description']),
+                'name'                          => sanitize_text_field(wp_unslash($_POST['name'])),
+                'description'                   => sanitize_text_field(wp_unslash($_POST['description'])),
                 'show_title'                    => (int)$_POST['show_title'],
                 'show_description'              => (int)$_POST['show_description'],
                 'show_submit_form'              => (int)$_POST['show_submit_form'],
@@ -149,23 +149,23 @@ function name_directory_show_list()
                 'nr_most_recent'                => intval($_POST['nr_most_recent']),
                 'nr_words_description'          => intval($_POST['nr_words_description']),
                 'email_for_submission'          => sanitize_email($_POST['email_for_submission']),
-                'name_term'                     => sanitize_text_field($_POST['name_term']),
-                'name_term_singular'            => sanitize_text_field($_POST['name_term_singular']),
-                'submitted_by_term'             => sanitize_text_field($_POST['submitted_by_term']),
+                'name_term'                     => sanitize_text_field(wp_unslash($_POST['name_term'])),
+                'name_term_singular'            => sanitize_text_field(wp_unslash($_POST['name_term_singular'])),
+                'submitted_by_term'             => sanitize_text_field(wp_unslash($_POST['submitted_by_term'])),
                 'check_submitted_names_first'   => intval($_POST['check_submitted_names_first']),
             ),
             array('id' => intval($_POST['dir_id']))
         );
 
         echo "<div class='updated'><p>"
-            . sprintf(__('Directory %s updated.', 'name-directory'), "<i>" . sanitize_text_field($_POST['name']) . "</i>")
+            . sprintf(__('Directory %s updated.', 'name-directory'), "<i>" . esc_html(sanitize_text_field(wp_unslash($_POST['name']))) . "</i>")
             . "</p></div>";
 
         unset($_GET['dir_id']);
     }
     elseif(! empty($_POST['mode']) && $_POST['mode'] == "new" && check_admin_referer( 'name_directory_dirmanagement','name_directory_adminnonce' ))
     {
-        $cleaned_name = sanitize_text_field($_POST['name']);
+        $cleaned_name = sanitize_text_field(wp_unslash($_POST['name']));
 
         if( empty($cleaned_name))
         {
@@ -178,7 +178,7 @@ function name_directory_show_list()
                 $name_directory_table_directory,
                 array(
                     'name'                          => $cleaned_name,
-                    'description'                   => sanitize_text_field($_POST['description']),
+                    'description'                   => sanitize_text_field(wp_unslash($_POST['description'])),
                     'show_title'                    => (int)$_POST['show_title'],
                     'show_description'              => (int)$_POST['show_description'],
                     'show_submit_form'              => (int)$_POST['show_submit_form'],
@@ -196,17 +196,17 @@ function name_directory_show_list()
                     'nr_columns'                    => (int)$_POST['nr_columns'],
                     'nr_most_recent'                => intval($_POST['nr_most_recent']),
                     'nr_words_description'          => intval($_POST['nr_words_description']),
-                    'email_for_submission'          => sanitize_text_field($_POST['email_for_submission']),
-                    'name_term'                     => sanitize_text_field($_POST['name_term']),
-                    'name_term_singular'            => sanitize_text_field($_POST['name_term_singular']),
-                    'submitted_by_term'             => sanitize_text_field($_POST['submitted_by_term']),
+                    'email_for_submission'          => sanitize_email($_POST['email_for_submission']),
+                    'name_term'                     => sanitize_text_field(wp_unslash($_POST['name_term'])),
+                    'name_term_singular'            => sanitize_text_field(wp_unslash($_POST['name_term_singular'])),
+                    'submitted_by_term'             => sanitize_text_field(wp_unslash($_POST['submitted_by_term'])),
                     'check_submitted_names_first'   => (int)$_POST['check_submitted_names_first'],
                 ),
                 array('%s', '%s', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%d', '%s', '%s', '%s', '%s', '%d')
             );
 
             echo "<div class='updated'><p>"
-                . sprintf(__('Directory %s created.', 'name-directory'), "<i>" . $cleaned_name . "</i>")
+                . sprintf(__('Directory %s created.', 'name-directory'), "<i>" . esc_html($cleaned_name) . "</i>")
                 . "</p></div>";
         }
     }
@@ -234,8 +234,16 @@ function name_directory_show_list()
         $alternate = "";
         foreach ( $directories as $directory )
         {
-            $description = substr($directory->description, 0, 70);
-            if(strlen($description) == '70')
+            /* Use a multibyte-safe cut, esc_html() returns an empty string for broken UTF-8 */
+            if(name_directory_is_multibyte_supported())
+            {
+                $description = mb_substr((string)$directory->description, 0, 70);
+            }
+            else
+            {
+                $description = substr((string)$directory->description, 0, 70);
+            }
+            if($description !== (string)$directory->description)
             {
                 $description .= "...";
             }
@@ -258,7 +266,7 @@ function name_directory_show_list()
                              | </span><span><a href='" . $wp_url_path . "&sub=import&dir=%d' title='%s'>%s</a>
                              | </span><span><a href='" . $wp_url_path . "&sub=export&dir=%d' title='%s'>%s</a>
                              | </span><span class='view'><a class='toggle-info' data-id='%s' href='" . $wp_url_path . "&sub=manage-directory&dir=%d#shortcode' title='%s'>%s</a></span>
-                             | </span><span class='trash'><a class='namedirectory_confirmdelete submitdelete' href='" . $wp_url_path . "&delete_dir=%d&secnonce=%s' title=%s'>%s</a>
+                             | </span><span class='trash'><a class='namedirectory_confirmdelete submitdelete' href='" . $wp_url_path . "&delete_dir=%d&secnonce=%s' title='%s'>%s</a>
                         </div>
                     </td>
                     <td>
@@ -269,17 +277,17 @@ function name_directory_show_list()
                     <td>%d</td>
                     </tr>",
 
-                $directory->id, $directory->name, $directory->name,
-                $description,
-                $directory->id, __('Add, edit and remove names', 'name-directory'), __('Manage names', 'name-directory'),
-                $directory->id, __('Go to the add-name-form on the Manage page', 'name-directory'), __('Add name', 'name-directory'),
-                $directory->id, __('Edit name, description and appearance settings', 'name-directory'), __('Settings', 'name-directory'),
-                $directory->id, __('Import entries for this directory by uploading a .csv file', 'name-directory'), __('Import', 'name-directory'),
-                $directory->id, __('Download the contents of this directory as a .csv file', 'name-directory'), __('Export', 'name-directory'),
-                $directory->id, $directory->id, __('Show the copy-paste shortcode for this directory', 'name-directory'), __('Shortcode', 'name-directory'),
-                $directory->id, $wp_nonce, __('Permanently remove this name directory', 'name-directory'), __('Delete', 'name-directory'),
+                $directory->id, esc_attr($directory->name), esc_html($directory->name),
+                esc_html($description),
+                $directory->id, esc_attr__('Add, edit and remove names', 'name-directory'), esc_html__('Manage names', 'name-directory'),
+                $directory->id, esc_attr__('Go to the add-name-form on the Manage page', 'name-directory'), esc_html__('Add name', 'name-directory'),
+                $directory->id, esc_attr__('Edit name, description and appearance settings', 'name-directory'), esc_html__('Settings', 'name-directory'),
+                $directory->id, esc_attr__('Import entries for this directory by uploading a .csv file', 'name-directory'), esc_html__('Import', 'name-directory'),
+                $directory->id, esc_attr__('Download the contents of this directory as a .csv file', 'name-directory'), esc_html__('Export', 'name-directory'),
+                $directory->id, $directory->id, esc_attr__('Show the copy-paste shortcode for this directory', 'name-directory'), esc_html__('Shortcode', 'name-directory'),
+                $directory->id, esc_attr($wp_nonce), esc_attr__('Permanently remove this name directory', 'name-directory'), esc_html__('Delete', 'name-directory'),
 
-                __('Number of names in this directory', 'name-directory'),
+                esc_attr__('Number of names in this directory', 'name-directory'),
                 $entries,
                 ($entries - $unpublished),
                 $unpublished
@@ -323,8 +331,8 @@ function name_directory_edit($mode = 'edit')
     global $name_directory_table_directory;
 
     $wp_file = admin_url('admin.php');
-    $wp_page = sanitize_text_field($_GET['page']);
-    $wp_sub  = sanitize_text_field($_GET['sub']);
+    $wp_page = sanitize_key($_GET['page']);
+    $wp_sub  = sanitize_key($_GET['sub']);
     $overview_url = sprintf("%s?page=%s", $wp_file, $wp_page, $wp_sub);
     $wp_url_path = sprintf("%s?page=%s", $wp_file, $wp_page);
 
@@ -350,7 +358,7 @@ function name_directory_edit($mode = 'edit')
         echo "<h2>" . __('Edit name directory', 'name-directory') . "</h2>";
         echo "<p>"
             . sprintf(__('You are editing the name, description and settings of directory %s', 'name-directory'),
-                $directory['name']);
+                esc_html($directory['name']));
     }
     echo " <a style='float: right;' href='" . $overview_url . "'>" . __('Back to the directory overview', 'name-directory') . "</a></p>";
     ?>
@@ -369,7 +377,7 @@ function name_directory_edit($mode = 'edit')
             <tbody>
             <tr>
                 <th valign="top" width="39%"><?php echo __('Title', 'name-directory'); ?></th>
-                <td width="60%"><input type="text" name="name" autocomplete="off" value="<?php echo (! empty($directory['name']) ? esc_html($directory['name']) : ''); ?>" size="20" class="name_directory_widest"></td>
+                <td width="60%"><input type="text" name="name" autocomplete="off" value="<?php echo (! empty($directory['name']) ? esc_attr($directory['name']) : ''); ?>" size="20" class="name_directory_widest"></td>
             </tr>
             <tr>
                 <th valign="top"><?php echo __('Description', 'name-directory'); ?><br><small><?php echo __('Just for your own administration, it does not show on the front-end', 'name-directory'); ?></small></th>
@@ -481,7 +489,7 @@ function name_directory_edit($mode = 'edit')
             <tr>
                 <th valign="top"><?php echo __('Notification e-mail address', 'name-directory'); ?><br>
                     <small><?php echo __('Which e-mail address should receive notifications? If left blank, the general WordPress admin e-mail address will be used. Keep in mind this person has to have an account on the site and the proper rights to manage Name Directory.', 'name-directory'); ?></small></th>
-                <td><input type="email" autocomplete="email" name="email_for_submission" value="<?php echo (! empty($directory['email_for_submission']) ? $directory['email_for_submission'] : ''); ?>" size="20"></td>
+                <td><input type="email" autocomplete="email" name="email_for_submission" value="<?php echo (! empty($directory['email_for_submission']) ? esc_attr($directory['email_for_submission']) : ''); ?>" size="20"></td>
             </tr>
 
             <?php
@@ -490,7 +498,7 @@ function name_directory_edit($mode = 'edit')
             <tr>
                 <th valign="top"><?php echo __('Name term', 'name-directory'); ?><br>
                     <small><?php echo __('Alternative (plural) term for "names", i.e. movies', 'name-directory'); ?></small></th>
-                <td><input type="text" name="name_term" value="<?php echo (! empty($directory['name_term']) ? $directory['name_term'] : ''); ?>" size="20">
+                <td><input type="text" name="name_term" value="<?php echo (! empty($directory['name_term']) ? esc_attr($directory['name_term']) : ''); ?>" size="20">
                     <br>
                     <small><?php echo __('If you provide an alternative term for name, your website will display:', 'name-directory'); ?>
                         "<i><?php echo sprintf(__('There are currently %d %s in this directory', 'name-directory'), 1337, __('movies', 'name-directory')); ?></i>"<br>
@@ -499,7 +507,7 @@ function name_directory_edit($mode = 'edit')
             <tr>
                 <th valign="top"><?php echo __('Name term (singular)', 'name-directory'); ?><br>
                     <small><?php echo __('The singular term for "names", i.e. movie', 'name-directory'); ?></small></th>
-                <td><input type="text" name="name_term_singular" value="<?php echo (! empty($directory['name_term_singular']) ? $directory['name_term_singular'] : ''); ?>" size="20"></td>
+                <td><input type="text" name="name_term_singular" value="<?php echo (! empty($directory['name_term_singular']) ? esc_attr($directory['name_term_singular']) : ''); ?>" size="20"></td>
             </tr>
             <tr>
                 <th valign="top"><?php echo __('Submitter term', 'name-directory'); ?><br>
@@ -514,7 +522,7 @@ function name_directory_edit($mode = 'edit')
                 </td>
                 <td>
                     <input type="submit" name="submit" class="button button-primary button-large"
-                           value="<?php echo $button_text; ?>" />
+                           value="<?php echo esc_attr($button_text); ?>" />
                     <a class='button button-large' href='<?php echo $overview_url; ?>'>
                         <?php echo __('Cancel', 'name-directory'); ?>
                     </a>
@@ -666,12 +674,12 @@ function name_directory_names()
     }
 
     $wp_file = admin_url('admin.php');
-    $wp_page = sanitize_text_field($_GET['page']);
-    $wp_sub  = sanitize_text_field($_GET['sub']);
+    $wp_page = sanitize_key($_GET['page']);
+    $wp_sub  = sanitize_key($_GET['sub']);
     $overview_url = sprintf("%s?page=%s", $wp_file, $wp_page);
 
     if(! array_key_exists('dir', $_GET)) {
-        echo "<script>window.location.href = '" . $overview_url . "';</script>";
+        echo "<script>window.location.href = '" . esc_js(esc_url_raw($overview_url)) . "';</script>";
         exit;
     }
 
@@ -717,7 +725,7 @@ function name_directory_names()
     }
 
     echo '<div class="wrap">';
-    echo "<h2>" . sprintf(__('Manage names for %s', 'name-directory'), $directory['name']) . "</h2>";
+    echo "<h2>" . sprintf(__('Manage names for %s', 'name-directory'), esc_html($directory['name'])) . "</h2>";
     ?>
 
     <?php
@@ -733,7 +741,7 @@ function name_directory_names()
     {
         $table_heading = __('Add a new name', 'name-directory');
         $save_button_txt = __('Add name', 'name-directory');
-        $name = array('name' => null, 'description' => '', 'submitted_by' => null, 'shortcodes_enabled' => 0);
+        $name = array('name' => null, 'description' => '', 'submitted_by' => null, 'shortcodes_enabled' => 1);
     }
 
     ?>
@@ -763,11 +771,11 @@ function name_directory_names()
                 </th>
                 <th align="right">
 
-                    <label id="input_compact" title="<?php echo __('Show the compact form, showing only the name, always published)', 'name-directory'); ?>">
+                    <label id="input_compact" title="<?php echo esc_attr__('Show the compact form, showing only the name, always published)', 'name-directory'); ?>">
                         <input type="radio" name="input_mode" />
                         <?php echo __('Quick add view', 'name-directory'); ?>
                     </label>
-                    <label id="input_extensive" title="<?php echo __('Show the full form, which allows you to enter a description and submitter', 'name-directory'); ?>">
+                    <label id="input_extensive" title="<?php echo esc_attr__('Show the full form, which allows you to enter a description and submitter', 'name-directory'); ?>">
                         <input type="radio" name="input_mode" />
                         <?php echo __('Full add view', 'name-directory'); ?>
                     </label>
@@ -799,7 +807,7 @@ function name_directory_names()
                         <?php echo __('Allow shortcodes in this description', 'name-directory'); ?>
                     </label>
                     <br>
-                    <small><?php echo __('Disabled by default for new entries. Only enable this for descriptions you trust.', 'name-directory'); ?></small>
+                    <small><?php echo __('Enabled by default for names you add here. Names submitted by visitors never have shortcodes enabled automatically.', 'name-directory'); ?></small>
                     <small><strong><?php echo __('Please be careful!', 'name-directory'); ?></strong>
                         <?php echo __('HTML markup is allowed here, but please be aware it may affect the way Name Directory or a name is displayed. Also, features like "Read more" may behave differently if you use i.e. images or tables in the description of an image.', 'name-directory'); ?></small></td>
             </tr>
@@ -826,7 +834,7 @@ function name_directory_names()
                 <td>&nbsp;</td>
                 <td>
                     <input type="submit" id="add_button" name="Submit" class="button button-primary button-large"
-                           value="<?php echo $save_button_txt; ?>" />
+                           value="<?php echo esc_attr($save_button_txt); ?>" />
                 </td>
             </tr>
             </tbody>
@@ -846,9 +854,9 @@ function name_directory_names()
         ?>
         <hr class="wp-header-end">
         <ul class="subsubsub">
-            <li><a class='s_all' href='<?php echo $wp_url_path; ?>&status=all'><?php _e('all', 'name-directory'); ?></a> |</li>
-            <li><a class='s_published' href='<?php echo $wp_url_path; ?>&status=published'><?php _e('published', 'name-directory'); ?></a> |</li>
-            <li><a class='s_unpublished' href='<?php echo $wp_url_path; ?>&status=unpublished'><?php _e('unpublished', 'name-directory'); ?></a></li>
+            <li><a class='s_all' href='<?php echo $wp_url_path; ?>&status=all'><?php echo esc_html(name_directory_ucfirst(__('all', 'name-directory'))); ?></a> |</li>
+            <li><a class='s_published' href='<?php echo $wp_url_path; ?>&status=published'><?php echo esc_html(name_directory_ucfirst(__('published', 'name-directory'))); ?></a> |</li>
+            <li><a class='s_unpublished' href='<?php echo $wp_url_path; ?>&status=unpublished'><?php echo esc_html(name_directory_ucfirst(__('unpublished', 'name-directory'))); ?></a></li>
         </ul>
 
         <?php
@@ -856,9 +864,9 @@ function name_directory_names()
         $num_names = 0;
 
         $search_value = '';
-        if(! empty($_GET['s']))
+        if(! empty($_GET['s']) && is_string($_GET['s']))
         {
-            $search_value = esc_attr($_GET['s']);
+            $search_value = sanitize_text_field(wp_unslash($_GET['s']));
             $name_filter['containing'] = $_GET['s'];
 
             $names = name_directory_get_directory_names($directory, $name_filter);
@@ -878,14 +886,14 @@ function name_directory_names()
         echo '<p class="search-box">';
         foreach($search_get_url as $key_name=>$value)
         {
-            if($key_name == 'name_directory_startswith')
+            if($key_name == 'name_directory_startswith' || is_array($value))
             {
                 continue;
             }
             echo "<input type='hidden' name='" . esc_attr($key_name) . "' value='" . esc_attr($value) . "' />";
         }
-        echo "<input type='search' class='tagsdiv newtag' name='s' id='name-directory-search-input-box' value='" . $search_value . "' placeholder='" . __('Search', 'name-directory') . "...' />";
-        echo "<input type='submit' id='name-directory-search-input-button' class='button' value='" . __('Search name', 'name-directory') . "' />";
+        echo "<input type='search' class='tagsdiv newtag' name='s' id='name-directory-search-input-box' value='" . esc_attr($search_value) . "' placeholder='" . esc_attr__('Search', 'name-directory') . "...' />";
+        echo "<input type='submit' id='name-directory-search-input-button' class='button' value='" . esc_attr__('Search name', 'name-directory') . "' />";
 
 
         echo '</p>';
@@ -898,7 +906,7 @@ function name_directory_names()
             }
             else
             {
-                echo sprintf(__('There are %d %s in this directory containing the search term %s.', 'name-directory'), $num_names, $directory['name_term'], "<em><strong>" . esc_html($search_value) . "</strong></em>");
+                echo sprintf(__('There are %d %s in this directory containing the search term %s.', 'name-directory'), $num_names, esc_html($directory['name_term']), "<em><strong>" . esc_html($search_value) . "</strong></em>");
             }
             echo ' <a href="' . $wp_ndir_path . '"><strong><em>' . __('Clear results', 'name-directory') . '</em></strong></a>';
             echo "</p>";
@@ -950,7 +958,7 @@ function name_directory_names()
                     $name->id,
                     $name->id,
                     ! empty($name->published)?' checked':'',
-                    __('Toggle published status', 'name-directory'),
+                    esc_attr__('Toggle published status', 'name-directory'),
                     $name->id, __('Edit', 'name-directory'),
                     $name->id, $wp_nonce, __('Delete', 'name-directory'),
                     $name->id);
@@ -988,6 +996,11 @@ function name_directory_names()
  */
 function name_directory_quick_import()
 {
+    if(! name_directory_is_control_allowed() )
+    {
+        wp_die( __('You do not have sufficient permissions to access this page.', 'name-directory') );
+    }
+
     global $wpdb;
     global $name_directory_table_directory;
 
@@ -998,7 +1011,7 @@ function name_directory_quick_import()
 
     if(! empty($_POST['mode']) && $_POST['mode'] == "new" && check_admin_referer('name-directory-quick','quicknonce'))
     {
-        $cleaned_name = sanitize_text_field($_POST['name']);
+        $cleaned_name = sanitize_text_field(wp_unslash($_POST['name']));
         if(empty($cleaned_name)){
             $cleaned_name = __('Quick import', 'name-directory');
         }
@@ -1031,20 +1044,20 @@ function name_directory_quick_import()
             array('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s', '%s', '%s', '%d', '%d')
         );
 
-        $import_url = sprintf("%s?page=%s&sub=%s&dir=%d", admin_url('admin.php'), sanitize_text_field($_GET['page']), 'import', $wpdb->insert_id);
+        $import_url = sprintf("%s?page=%s&sub=%s&dir=%d", admin_url('admin.php'), sanitize_key($_GET['page']), 'import', $wpdb->insert_id);
 
         echo "<div class='updated'><p>"
-            . sprintf(__('Directory %s created.', 'name-directory'), "<i>" . $cleaned_name . "</i>")
+            . sprintf(__('Directory %s created.', 'name-directory'), "<i>" . esc_html($cleaned_name) . "</i>")
             . "</p></div>";
 
         echo __('Loading the import page...', 'name-directory');
-        echo "<script>window.location.href = '" . $import_url . "';</script>";
+        echo "<script>window.location.href = '" . esc_js(esc_url_raw($import_url)) . "';</script>";
     }
 
     $wp_nonce = wp_create_nonce('name-directory-quick');
     ?>
 
-    <form name="add_name" method="post" action="<?php echo sprintf("%s?page=%s&sub=quick-import&quicknonce=%s", admin_url('admin.php'), sanitize_text_field($_GET['page']), $wp_nonce); ?>">
+    <form name="add_name" method="post" action="<?php echo sprintf("%s?page=%s&sub=quick-import&quicknonce=%s", admin_url('admin.php'), sanitize_key($_GET['page']), $wp_nonce); ?>">
         <table class="wp-list-table widefat" cellpadding="0">
             <thead>
             <tr>
@@ -1063,7 +1076,7 @@ function name_directory_quick_import()
                 <td>&nbsp;</td>
                 <td>
                     <input type="submit" name="submit" class="button button-primary button-large"
-                           value="<?php echo __('Next step', 'name-directory') ?>" />
+                           value="<?php echo esc_attr__('Next step', 'name-directory') ?>" />
                 </td>
             </tr>
             </tbody>
@@ -1096,11 +1109,20 @@ function name_directory_import()
     if($_SERVER['REQUEST_METHOD'] == 'POST')
     {
         check_admin_referer('import-upload');
+
+        /* wp_import_handle_upload() does not check the file type, so only accept .csv and .txt files before anything is stored */
+        $upload_name = (isset($_FILES['import']['name']) && is_string($_FILES['import']['name'])) ? $_FILES['import']['name'] : '';
+        if(! preg_match('/\.(csv|txt)$/i', $upload_name))
+        {
+            echo '<div class="error"><p>' . esc_html__('Please upload a .csv file.', 'name-directory') . '</p></div>';
+            return;
+        }
+
         $file = wp_import_handle_upload();
 
         if( isset($file['error']))
         {
-            echo $file['error'];
+            echo '<div class="error"><p>' . esc_html($file['error']) . '</p></div>';
             return;
         }
 
@@ -1114,7 +1136,14 @@ function name_directory_import()
             $use_utf_import = true;
         }
 
-        $csv = array_map( 'str_getcsv', file($file['file']) );
+        $shortcodes_on_import = ! empty($_POST['shortcodes_enabled_on_import']) ? 1 : 0;
+
+        /* Pass all parameters explicitly, PHP 8.4+ deprecates relying on the default $escape value */
+        $csv = array();
+        foreach( file($file['file']) as $csv_line )
+        {
+            $csv[] = str_getcsv( $csv_line, ',', '"', '\\' );
+        }
 
         wp_import_cleanup($file['id']);
         array_shift($csv);
@@ -1142,7 +1171,7 @@ function name_directory_import()
                     'name'          => sanitize_text_field($prepared_row['name']),
                     'letter'        => name_directory_get_first_char($prepared_row['name']),
                     'description'   => ! empty($prepared_row['description']) ? wp_kses_post($prepared_row['description']) : '',
-                    'shortcodes_enabled' => 0,
+                    'shortcodes_enabled' => $shortcodes_on_import,
                     'published'     => ! empty($prepared_row['published']) ? $prepared_row['published'] : '',
                     'submitted_by'  => ! empty($prepared_row['submitted_by']) ? sanitize_text_field($prepared_row['submitted_by']) : '',
                 ),
@@ -1197,8 +1226,8 @@ function name_directory_import()
     }
 
     $wp_file = admin_url('admin.php');
-    $wp_page = sanitize_text_field($_GET['page']);
-    $wp_sub  = sanitize_text_field($_GET['sub']);
+    $wp_page = sanitize_key($_GET['page']);
+    $wp_sub  = sanitize_key($_GET['sub']);
     $overview_url = sprintf("%s?page=%s", $wp_file, $wp_page);
     $wp_url_path = sprintf("%s?page=%s&sub=%s&dir=%d", $wp_file, $wp_page, $wp_sub, $directory_id);
     $wp_ndir_path = sprintf("%s?page=%s&sub=%s&dir=%d", $wp_file, $wp_page, 'manage-directory', $directory_id);
@@ -1206,7 +1235,7 @@ function name_directory_import()
     $directory = $wpdb->get_row("SELECT * FROM " . $name_directory_table_directory . " WHERE `id` = " . $directory_id, ARRAY_A);
 
     echo '<div class="wrap">';
-    echo '<h2>' . sprintf(__('Import names for %s', 'name-directory'), $directory['name']) . '</h2>';
+    echo '<h2>' . sprintf(__('Import names for %s', 'name-directory'), esc_html($directory['name'])) . '</h2>';
     echo '<div class="narrow name_directory_import_page"><p>';
     if(! $import_success && empty($names_duplicate))
     {
@@ -1253,7 +1282,7 @@ function name_directory_import()
         wp_import_upload_form($wp_url_path);
     }
     echo '</div></div>';
-    echo '<a href="' . $wp_ndir_path . '">' . sprintf(__('Back to %s', 'name-directory'), '<i>' . $directory['name'] . '</i>') . '</a>';
+    echo '<a href="' . $wp_ndir_path . '">' . sprintf(__('Back to %s', 'name-directory'), '<i>' . esc_html($directory['name']) . '</i>') . '</a>';
     echo ' | ';
     echo '<a href="' . $overview_url . '">' . __('Go to Name Directory Overview', 'name-directory') . '</a>';
 }
@@ -1294,7 +1323,7 @@ function name_directory_export()
     }
 
     echo '<div class="wrap">';
-    echo '<h2>' . sprintf(__('Export directory %s', 'name-directory'), $directory['name']) . '</h2>';
+    echo '<h2>' . sprintf(__('Export directory %s', 'name-directory'), esc_html($directory['name'])) . '</h2>';
     echo '<div class="narrow name_directory_export"><p>';
     echo __('Click the Export button to download a .csv file with the contents of your directory.', 'name-directory');
     echo '</p><p><a href="#" id="export_name_directory_names_button" class="button button-primary">' . __('Export', 'name-directory') . '</a></p>';
@@ -1336,13 +1365,14 @@ function name_directory_admin_add_resources()
         'delete_question' => __('Are you sure you want to delete this name directory?', 'name-directory'),
         'empty_directory_on_import' => __('Remove all the entries of this directory before starting the import', 'name-directory'),
         'use_utf8_import' => __('Use special import option (use only when importing has failed before and if you are using non-latin characters)', 'name-directory'),
+        'shortcodes_enabled_on_import' => __('Allow shortcodes in the descriptions of the imported names (only for files you trust)', 'name-directory'),
         'ajaxurl' => admin_url('admin-ajax.php'),
         'nd_ajax_nonce' => wp_create_nonce('name_directory_nonce')
     );
 
-    wp_register_script('name_directory_admin', plugins_url('name_directory_admin.js', __FILE__), array('jquery'), '1.1', true);
+    wp_register_script('name_directory_admin', plugins_url('name_directory_admin.js', __FILE__), array('jquery'), '1.4', true);
     wp_localize_script('name_directory_admin', 'name_directory_adminjs', $admin_vars);
     wp_enqueue_script('name_directory_admin');
 
-    wp_enqueue_style('name_directory_admin', plugins_url('name_directory_admin.css', __FILE__), '', '1.0');
+    wp_enqueue_style('name_directory_admin', plugins_url('name_directory_admin.css', __FILE__), '', '1.1');
 }

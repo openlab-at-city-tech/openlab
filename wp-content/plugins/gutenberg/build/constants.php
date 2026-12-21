@@ -8,7 +8,12 @@
  * @package gutenberg
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
-	'version' => '24.4.2',
-	'build_url' => plugin_dir_url( __FILE__ ),
+	'version'          => '24.6.0',
+	'build_url'        => plugin_dir_url( __FILE__ ),
+	'has_debug_assets' => true,
 );

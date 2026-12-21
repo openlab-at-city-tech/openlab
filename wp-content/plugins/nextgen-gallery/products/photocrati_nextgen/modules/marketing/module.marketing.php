@@ -47,6 +47,36 @@ class M_Marketing extends C_Base_Module {
 	 */
 	protected static $display_setting_blocks = [ 'tile', 'mosaic', 'masonry' ];
 
+	/**
+	 * Registers the jQuery Modal script and style under the 'jquery-modal' handle.
+	 *
+	 * The upsell blocks are not the only consumer: the first-run notice depends on it on every
+	 * edition, multisite included, so it is registered on demand rather than only for Lite.
+	 * A handle that is already registered is left alone.
+	 *
+	 * @return void
+	 */
+	public static function register_jquery_modal() {
+		if ( ! wp_script_is( 'jquery-modal', 'registered' ) ) {
+			// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter
+			wp_register_script(
+				'jquery-modal',
+				C_Router::get_instance()->get_static_url( 'photocrati-marketing#jquery.modal.min.js' ),
+				[ 'jquery' ],
+				'0.9.1'
+			);
+		}
+
+		if ( ! wp_style_is( 'jquery-modal', 'registered' ) ) {
+			wp_register_style(
+				'jquery-modal',
+				C_Router::get_instance()->get_static_url( 'photocrati-marketing#jquery.modal.min.css' ),
+				[],
+				'0.9.1'
+			);
+		}
+	}
+
 	public static function is_plus_or_pro_enabled() {
 		return defined( 'NGG_PRO_PLUGIN_BASENAME' )
 			|| defined( 'NGG_PLUS_PLUGIN_BASENAME' )
@@ -206,20 +236,7 @@ class M_Marketing extends C_Base_Module {
 						NGG_SCRIPT_VERSION
 					);
 
-     // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter
-					wp_register_script(
-						'jquery-modal',
-						C_Router::get_instance()->get_static_url( 'photocrati-marketing#jquery.modal.min.js' ),
-						[ 'jquery' ],
-						'0.9.1'
-					);
-
-					wp_register_style(
-						'jquery-modal',
-						C_Router::get_instance()->get_static_url( 'photocrati-marketing#jquery.modal.min.css' ),
-						[],
-						'0.9.1'
-					);
+					self::register_jquery_modal();
 				}
 			);
 

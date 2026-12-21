@@ -4,6 +4,7 @@ namespace Imagely\NGG\DataMappers;
 
 use Imagely\NGG\DataMapper\TableDriver;
 use Imagely\NGG\Display\I18N;
+use Imagely\NGG\Util\Serializable;
 use Imagely\NGG\Util\Transient;
 
 /**
@@ -97,7 +98,20 @@ class Album extends TableDriver {
 	 * @return null|\Imagely\NGG\DataTypes\Album The album entity or null if not found.
 	 */
 	public function get_by_slug( $slug ) {
-		$results = $this->select()->where( [ 'slug = %s', sanitize_title( $slug ) ] )->limit( 1 )->run_query();
+		$sanitized_slug = sanitize_title( $slug );
+
+		$results = $this->select()->where( [ 'slug = %s', $sanitized_slug ] )->limit( 1 )->run_query();
+
+		// Slugs can be stored as raw UTF-8 (imports, legacy data, or a slug supplied to
+		// save_entity(), which only sanitizes an empty one); sanitize_title() percent-encodes
+		// those, so the query above can never match them.
+		if ( empty( $results ) ) {
+			$decoded = rawurldecode( $slug );
+			if ( $decoded !== $sanitized_slug ) {
+				$results = $this->select()->where( [ 'slug = %s', $decoded ] )->limit( 1 )->run_query();
+			}
+		}
+
 		return array_pop( $results );
 	}
 
@@ -134,14 +148,84 @@ class Album extends TableDriver {
 	 * @return bool True if successfully destroyed, false otherwise.
 	 */
 	public function destroy( $entity ) {
-		$retval = parent::destroy( $entity );
+		$album_id = is_object( $entity ) ? (int) $entity->{$this->get_primary_key_column()} : (int) $entity;
+		$retval   = parent::destroy( $entity );
 
 		if ( $retval ) {
+			// A parent album that kept the deleted album's "a{id}" entry counted it as a member forever (#1305).
+			$this->remove_member_from_albums( 'a' . $album_id );
 			Transient::flush( 'displayed_gallery_rendering' );
 			Transient::flush( 'rest_albums' );
 		}
 
 		return $retval;
+	}
+
+	/**
+	 * Removes a deleted gallery or album from the sortorder of every album that lists it.
+	 *
+	 * A dangling entry kept counting as a member, and an album holding only dangling entries never
+	 * finished loading in the album editor (GH issue #1305).
+	 *
+	 * @param int|string $member    Gallery ID, or "a{id}" for a nested album.
+	 * @param int[]      $image_ids Images of the deleted gallery: an album preview image among them is cleared.
+	 * @return int Number of albums updated.
+	 */
+	public function remove_member_from_albums( $member, array $image_ids = [] ) {
+		global $wpdb;
+
+		$member    = (string) $member;
+		$image_ids = array_map( 'intval', $image_ids );
+		$updated   = 0;
+
+		// sortorder is stored base64-encoded, so SQL cannot match the member: read two columns and decode here.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = $wpdb->get_results( "SELECT `id`, `sortorder`, `previewpic` FROM `{$this->get_table_name()}`" );
+
+		// Saving runs set_defaults(), which would otherwise store a translated name outside wp-admin.
+		I18N::suspend_entity_translation();
+		try {
+			foreach ( (array) $rows as $row ) {
+				// The member is already deleted when this runs: one unreadable row must not stop the rest.
+				try {
+					$sortorder = Serializable::unserialize( $row->sortorder );
+				} catch ( \Exception $e ) {
+					continue;
+				}
+				$sortorder = is_array( $sortorder ) ? $sortorder : [];
+				$kept      = array_values(
+					array_filter(
+						$sortorder,
+						function ( $entry ) use ( $member ) {
+							return (string) $entry !== $member;
+						}
+					)
+				);
+
+				$clear_preview = in_array( (int) $row->previewpic, $image_ids, true );
+				if ( count( $kept ) === count( $sortorder ) && ! $clear_preview ) {
+					continue;
+				}
+
+				$album = $this->find( $row->id );
+				if ( ! $album ) {
+					continue;
+				}
+
+				$album->sortorder = $kept;
+				if ( $clear_preview ) {
+					$album->previewpic = 0;
+				}
+
+				if ( $this->save( $album ) ) {
+					++$updated;
+				}
+			}
+		} finally {
+			I18N::resume_entity_translation();
+		}
+
+		return $updated;
 	}
 
 	/**
@@ -228,21 +312,13 @@ class Album extends TableDriver {
 			$entity->slug = \nggdb::get_unique_slug( sanitize_title( $entity->name ), 'album' );
 		}
 
-		if ( ! is_admin() && ! empty( $entity->{$entity->id_field} ) ) {
-			if ( ! empty( $entity->name ) ) {
-				$entity->name = I18N::translate( $entity->name, 'album_' . $entity->{$entity->id_field} . '_name' );
-			}
-			if ( ! empty( $entity->albumdesc ) ) {
-				$entity->albumdesc = I18N::translate( $entity->albumdesc, 'album_' . $entity->{$entity->id_field} . '_description' );
-			}
+		if ( I18N::should_translate_entity_text() && ! empty( $entity->{$entity->id_field} ) ) {
+			I18N::translate_entity_field( $entity, 'name', 'album_' . $entity->{$entity->id_field} . '_name' );
+			I18N::translate_entity_field( $entity, 'albumdesc', 'album_' . $entity->{$entity->id_field} . '_description' );
 
 			// these fields are set when the album is a child to another album.
-			if ( ! empty( $entity->title ) ) {
-				$entity->title = I18N::translate( $entity->title, 'album_' . $entity->{$entity->id_field} . '_name' );
-			}
-			if ( ! empty( $entity->galdesc ) ) {
-				$entity->galdesc = I18N::translate( $entity->galdesc, 'album_' . $entity->{$entity->id_field} . '_description' );
-			}
+			I18N::translate_entity_field( $entity, 'title', 'album_' . $entity->{$entity->id_field} . '_name' );
+			I18N::translate_entity_field( $entity, 'galdesc', 'album_' . $entity->{$entity->id_field} . '_description' );
 		}
 	}
 }

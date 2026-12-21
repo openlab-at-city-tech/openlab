@@ -136,8 +136,7 @@ return array(
 				'__experimentalDefaultControls' => array(
 					'padding' => true
 				),
-				'__experimentalSkipSerialization' => true,
-				'__experimentalSelector' => '.wp-block-accordion-heading__toggle'
+				'__experimentalSkipSerialization' => true
 			),
 			'__experimentalBorder' => array(
 				'color' => true,
@@ -1495,7 +1494,7 @@ return array(
 	'comment-author-avatar' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => 'fse',
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/comment-author-avatar',
 		'title' => 'Comment Author Avatar (deprecated)',
 		'category' => 'theme',
@@ -2433,12 +2432,6 @@ return array(
 			'focalPoint' => array(
 				'type' => 'object'
 			),
-			'minHeight' => array(
-				'type' => 'number'
-			),
-			'minHeightUnit' => array(
-				'type' => 'string'
-			),
 			'gradient' => array(
 				'type' => 'string'
 			),
@@ -2536,7 +2529,11 @@ return array(
 			),
 			'dimensions' => array(
 				'aspectRatio' => true,
-				'minWidth' => true
+				'minHeight' => true,
+				'minWidth' => true,
+				'__experimentalDefaultControls' => array(
+					'minHeight' => true
+				)
 			),
 			'typography' => array(
 				'fontSize' => true,
@@ -3263,6 +3260,11 @@ return array(
 				)
 			),
 			'shadow' => true,
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true
+			),
 			'spacing' => array(
 				'margin' => array(
 					'top',
@@ -3389,6 +3391,12 @@ return array(
 				'minWidth' => true
 			),
 			'shadow' => true,
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true,
+				'fitContent' => true
+			),
 			'spacing' => array(
 				'margin' => true,
 				'padding' => true,
@@ -3790,6 +3798,7 @@ return array(
 			'__experimentalBorder' => array(
 				'color' => true,
 				'radius' => true,
+				'style' => true,
 				'width' => true,
 				'__experimentalSkipSerialization' => true,
 				'__experimentalDefaultControls' => array(
@@ -5405,7 +5414,6 @@ return array(
 					'fontSize' => true
 				)
 			),
-			'__experimentalSelector' => 'p',
 			'__unstablePasteTextInline' => true,
 			'interactivity' => array(
 				'clientNavigation' => true
@@ -5639,7 +5647,8 @@ return array(
 			'interactivity' => array(
 				'clientNavigation' => true
 			),
-			'reusable' => false
+			'reusable' => false,
+			'visibility' => false
 		),
 		'style' => 'wp-block-playlist-track'
 	),
@@ -5890,7 +5899,7 @@ return array(
 	'post-comment' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => 'fse',
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/post-comment',
 		'title' => 'Comment (deprecated)',
 		'category' => 'theme',
@@ -6968,6 +6977,7 @@ return array(
 				'__experimentalTextTransform' => true,
 				'__experimentalTextDecoration' => true,
 				'__experimentalLetterSpacing' => true,
+				'textShadow' => true,
 				'fitText' => true,
 				'__experimentalDefaultControls' => array(
 					'fontSize' => true
@@ -7460,8 +7470,27 @@ return array(
 			),
 			'interactivity' => array(
 				'clientNavigation' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => false
+				)
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
+				'__experimentalDefaultControls' => array(
+					'color' => false,
+					'radius' => false,
+					'style' => false,
+					'width' => false
+				)
 			)
-		)
+		),
+		'style' => 'wp-block-query-pagination-next'
 	),
 	'query-pagination-numbers' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -7590,8 +7619,27 @@ return array(
 			),
 			'interactivity' => array(
 				'clientNavigation' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => false
+				)
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
+				'__experimentalDefaultControls' => array(
+					'color' => false,
+					'radius' => false,
+					'style' => false,
+					'width' => false
+				)
 			)
-		)
+		),
+		'style' => 'wp-block-query-pagination-previous'
 	),
 	'query-title' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -7768,7 +7816,7 @@ return array(
 		'name' => 'core/quote',
 		'title' => 'Quote',
 		'category' => 'text',
-		'description' => 'Give quoted text visual emphasis. "In quoting others, we cite ourselves." — Julio Cortázar',
+		'description' => 'Give quoted text visual emphasis.',
 		'keywords' => array(
 			'blockquote',
 			'cite'
@@ -8132,7 +8180,6 @@ return array(
 			'interactivity' => true,
 			'typography' => array(
 				'__experimentalSkipSerialization' => true,
-				'__experimentalSelector' => '.wp-block-search__label, .wp-block-search__input, .wp-block-search__button',
 				'fontSize' => true,
 				'lineHeight' => true,
 				'__experimentalFontFamily' => true,
@@ -8178,7 +8225,10 @@ return array(
 			'background' => '.wp-block-search .wp-block-search__button, .wp-block-search.wp-block-search__no-button .wp-block-search__input',
 			'border' => '.wp-block-search.wp-block-search__button-outside .wp-block-search__input, .wp-block-search.wp-block-search__button-outside .wp-block-search__button, .wp-block-search.wp-block-search__no-button .wp-block-search__input, .wp-block-search.wp-block-search__button-only .wp-block-search__input, .wp-block-search.wp-block-search__button-only .wp-block-search__button, .wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper',
 			'shadow' => '.wp-block-search.wp-block-search__button-outside .wp-block-search__input, .wp-block-search.wp-block-search__button-outside .wp-block-search__button, .wp-block-search.wp-block-search__no-button .wp-block-search__input, .wp-block-search.wp-block-search__button-only .wp-block-search__input, .wp-block-search.wp-block-search__button-only .wp-block-search__button, .wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper',
-			'dimensions' => '.wp-block-search .wp-block-search__inside-wrapper'
+			'dimensions' => '.wp-block-search .wp-block-search__inside-wrapper',
+			'typography' => array(
+				'textDecoration' => '.wp-block-search .wp-block-search__label, .wp-block-search .wp-block-search__button'
+			)
 		)
 	),
 	'separator' => array(
@@ -8327,6 +8377,16 @@ return array(
 					'padding' => false
 				)
 			),
+			'__experimentalBorder' => array(
+				'__experimentalSkipSerialization' => true,
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'shadow' => array(
+				'__experimentalSkipSerialization' => true
+			),
 			'interactivity' => array(
 				'clientNavigation' => true
 			),
@@ -8346,6 +8406,8 @@ return array(
 			)
 		),
 		'selectors' => array(
+			'border' => '.wp-block-site-logo img, .wp-block-site-logo .components-placeholder',
+			'shadow' => '.wp-block-site-logo img, .wp-block-site-logo .components-placeholder',
 			'filter' => array(
 				'duotone' => '.wp-block-site-logo img, .wp-block-site-logo .components-placeholder__illustration, .wp-block-site-logo .components-placeholder::before'
 			)
@@ -9273,7 +9335,7 @@ return array(
 	'table-of-contents' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => true,
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/table-of-contents',
 		'title' => 'Table of Contents',
 		'category' => 'design',
@@ -10203,14 +10265,27 @@ return array(
 			'shadow' => array(
 				'__experimentalSkipSerialization' => true
 			),
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true
+			),
 			'dimensions' => array(
 				'minWidth' => true,
 				'minHeight' => true,
+				'__experimentalSkipSerialization' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
 				'__experimentalSkipSerialization' => true
 			)
 		),
 		'selectors' => array(
 			'dimensions' => '.wp-block-video video',
+			'border' => '.wp-block-video video, .wp-block-video .components-placeholder',
 			'shadow' => '.wp-block-video video',
 			'filter' => array(
 				'duotone' => '.wp-block-video video'

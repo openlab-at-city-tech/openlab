@@ -139,10 +139,13 @@ class nggMeta {
 			if (count( $exif )) {
 
 				if (!empty( $exif['FNumber'] )) {
-					$meta['aperture'] = 'F ' . round( $this->exif_frac2dec( $exif['FNumber'] ), 2 );
+					$aperture = $this->exif_frac2dec( $exif['FNumber'] );
+					if ( is_numeric( $aperture ) ) {
+						$meta['aperture'] = 'F ' . round( $aperture, 2 );
+					}
 				}
 				if (!empty( $exif['Model'] )) {
-					$meta['camera'] = trim( $exif['Model'] );
+					$meta['camera'] = trim( $this->exif_scalar( $exif['Model'] ) );
 				}
 				if (!empty( $exif['DateTimeDigitized'] )) {
 					$meta['created_timestamp'] = $this->exif_date2ts( $exif['DateTimeDigitized'] );
@@ -159,7 +162,7 @@ class nggMeta {
 				}
 				if (!empty( $exif['ExposureTime'] )) {
 					$meta['shutter_speed']  = $this->exif_frac2dec( $exif['ExposureTime'] );
-					$meta['shutter_speed']  =( $meta['shutter_speed'] > 0.0 and $meta['shutter_speed'] < 1.0 ) ? ( '1/' . round( 1 / $meta['shutter_speed'], -1 ) ) : ( $meta['shutter_speed'] );
+					$meta['shutter_speed']  =( is_numeric( $meta['shutter_speed'] ) && $meta['shutter_speed'] > 0.0 and $meta['shutter_speed'] < 1.0 ) ? ( '1/' . round( 1 / $meta['shutter_speed'], -1 ) ) : ( $meta['shutter_speed'] );
 					$meta['shutter_speed'] .=  __( ' sec', 'nggallery' );
 				}
 
@@ -231,12 +234,29 @@ class nggMeta {
 	 * @return float|string Decimal value or original string if invalid.
 	 */
 	public function exif_frac2dec( $str ) {
-		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@list( $n, $d ) = explode( '/', $str );
-		if ( !empty( $d ) ) {
-			return $n / $d;
+		$str   = $this->exif_scalar( $str );
+		$parts = explode( '/', $str, 2 );
+		if ( 2 === count( $parts ) && is_numeric( $parts[0] ) && is_numeric( $parts[1] ) && 0 != $parts[1] ) {
+			return $parts[0] / $parts[1];
 		}
 		return $str;
+	}
+
+	/**
+	 * Reduce an EXIF tag value to a string.
+	 *
+	 * exif_read_data() returns some tags as arrays on some cameras (older iOS stores Flash that
+	 * way, and rational tags such as FNumber can come back as a list). The string functions the
+	 * tag parsers call throw a TypeError on an array on PHP 8, so take the first scalar entry.
+	 *
+	 * @param mixed $value Raw EXIF tag value.
+	 * @return string
+	 */
+	protected function exif_scalar( $value ) {
+		while ( is_array( $value ) ) {
+			$value = reset( $value );
+		}
+		return is_scalar( $value ) ? (string) $value : '';
 	}
 
 	/**
@@ -246,6 +266,7 @@ class nggMeta {
 	 * @return int|false Unix timestamp or false if conversion fails.
 	 */
 	public function exif_date2ts( $str ) {
+		$str = $this->exif_scalar( $str );
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		$retval = is_numeric( $str ) ? $str : @strtotime( $str );
 		if (!$retval && $str) {
@@ -680,6 +701,11 @@ class nggMeta {
 	 * @return string UTF-8 encoded string.
 	 */
 	public function utf8_encode( $str ) {
+		if ( ! is_string( $str ) ) {
+			// WINXP tags and IPTC entries are strings in practice, but a malformed file can
+			// carry an array; preg_match() throws a TypeError on one on PHP 8.
+			$str = $this->exif_scalar( $str );
+		}
 		$is_utf8 = preg_match(
 			'%^(?:
               [\x09\x0A\x0D\x20-\x7E]            # ASCII

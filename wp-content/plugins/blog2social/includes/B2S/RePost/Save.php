@@ -32,9 +32,10 @@ class B2S_RePost_Save {
     private $allowHtml;
     private $default_template;
     private $setPreFillTextLimit;
-    private $limitHashTag =array(47=>4);
+    private $limitHashTag;
+    private $externalHashTags;
     private $imageAiGeneratedNetworks;
-    private $textIsAiGenerated = array(45);
+    private $textIsAiGenerated;
     private $imageIsAiGenerated = false;
     private $textAiGeneratedChecked = false;
 
@@ -51,12 +52,15 @@ class B2S_RePost_Save {
         $this->notAllowNetwork = array(4, 11, 14, 16);
         $this->allowHtml = array(4, 11, 14, 47);
         $this->allowNetworkOnlyImage = array(6, 7, 12, 20, 21, 36);
-        $this->imageAiGeneratedNetworks = array(1, 6, 12, 45);
+        $this->imageAiGeneratedNetworks = array(6, 12, 45);
         $this->tosCrossPosting = unserialize(B2S_PLUGIN_NETWORK_CROSSPOSTING_LIMIT);
         $this->linkNoCache = B2S_Tools::getNoCacheData(B2S_PLUGIN_BLOG_USER_ID);
         $this->default_template = (defined('B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT')) ? unserialize(B2S_PLUGIN_NETWORK_SETTINGS_TEMPLATE_DEFAULT) : false;
         $this->imageIsAiGenerated = (bool) $imageIsAiGenerated;
         $this->textAiGeneratedChecked = (bool) $textAiGeneratedChecked;
+        $this->externalHashTags = array(4,7,9,11,16,21,47);
+        $this->limitHashTag = array(47=>4);
+        $this->textIsAiGenerated = array(45);
     }
 
     public function setPostData($postId = 0, $title = '', $content = '', $excerpt = '', $url = '', $imageUrl = '', $keywords = '') {
@@ -150,11 +154,28 @@ class B2S_RePost_Save {
     }
 
     private function getTime($time) {
-        $output = array('h' => (int) substr($time, 0, 2), 'm' => (int) substr($time, 3, 2));
-        if (substr($time, -2) == "PM") {
-            $output['h'] += 12;
+        $time = trim((string) $time);
+        if (preg_match('/^(\d{1,2}):(\d{1,2})\s*(AM|PM)?$/i', $time, $matches)) {
+            $hour = (int) $matches[1];
+            $minute = (int) $matches[2];
+            $meridian = isset($matches[3]) ? strtoupper($matches[3]) : '';
+
+            if ($meridian !== '') {
+                $hour %= 12;
+                if ($meridian === 'PM') {
+                    $hour += 12;
+                }
+            } else {
+                $hour %= 24;
+            }
+
+            $hour += (int) ($minute / 60);
+            $minute %= 60;
+
+            return array('h' => $hour, 'm' => $minute);
         }
-        return $output;
+
+        return array('h' => (int) substr($time, 0, 2), 'm' => (int) substr($time, 3, 2));
     }
 
     public function prepareShareData($networkAuthId = 0, $networkId = 0, $networkType = 0, $networkKind = 0) {
@@ -345,36 +366,14 @@ class B2S_RePost_Save {
 
                 if ($networkId == 47) {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
-                    $networkLimitHashTag = isset($this->limitHashTag[$networkId]) ? $this->limitHashTag[$networkId] : false;
-                    $countHashtags= 0;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                                if($networkLimitHashTag !== false){
-                                    $countHashtags++;
-                                    if($countHashtags >= $networkLimitHashTag){
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
                     $postData['content'] = $this->contentHtml;
                 }
             } else {
                 if ($networkId == 4) {
                     $postData['custom_title'] = wp_strip_all_tags($this->title);
                     $postData['content'] = $this->contentHtml;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
                 }
-
+ 
                 if ($networkId == 6 || $networkId == 20) {
                     if ($this->imageUrl !== false) {
                         $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
@@ -386,7 +385,6 @@ class B2S_RePost_Save {
                         return false;
                     }
                 }
-
                 if ($networkId == 7) {
                     if ($this->imageUrl !== false) {
                         $postData['custom_title'] = wp_strip_all_tags($this->title);
@@ -413,13 +411,6 @@ class B2S_RePost_Save {
                 if ($networkId == 9 || $networkId == 16) {
                     $postData['custom_title'] = $this->title;
                     $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (int) $this->setPreFillTextLimit[$networkType][$networkId]) : $this->content;
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
                 }
 
                 if ($networkId == 10 || $networkId == 17 || $networkId == 18) {
@@ -434,16 +425,6 @@ class B2S_RePost_Save {
                     $postData['content'] = $this->contentHtml;
                 }
 
-                if ($networkId == 11) {
-                    if ($this->allowHashTag) {
-                        if (is_array($this->keywords) && !empty($this->keywords)) {
-                            foreach ($this->keywords as $tag) {
-                                $postData['tags'][] = str_replace(" ", "", $tag->name);
-                            }
-                        }
-                    }
-                }
-
                 if ($networkId == 13 || $networkId == 15) {
                     $postData['content'] = wp_strip_all_tags($this->title);
                 }
@@ -452,13 +433,6 @@ class B2S_RePost_Save {
                     if ($this->imageUrl !== false) {
                         $postData['content'] = (isset($this->setPreFillText[$networkType][$networkId])) ? B2S_Util::getExcerpt($this->content, (int) $this->setPreFillText[$networkType][$networkId], (isset($this->setPreFillTextLimit[$networkType][$networkId]) ? (int) $this->setPreFillTextLimit[$networkType][$networkId] : false)) : $this->content;
                         $postData['custom_title'] = wp_strip_all_tags($this->title);
-                        if ($this->allowHashTag) {
-                            if (is_array($this->keywords) && !empty($this->keywords)) {
-                                foreach ($this->keywords as $tag) {
-                                    $postData['tags'][] = str_replace(" ", "", $tag->name);
-                                }
-                            }
-                        }
                     } else {
                         return false;
                     }
@@ -470,6 +444,32 @@ class B2S_RePost_Save {
                 }
             }
 
+            if(in_array($networkId, $this->externalHashTags)) {
+                $networkLimitHashTag = isset($this->limitHashTag[$networkId]) ? $this->limitHashTag[$networkId] : false;
+                $countHashtags= 0;
+                if ($this->allowHashTag) {
+                    if (is_array($this->keywords) && !empty($this->keywords)) {
+                        foreach ($this->keywords as $tag) {
+                            $postData['tags'][] = str_replace(" ", "", $tag->name);
+                            if($networkLimitHashTag !== false){
+                                $countHashtags++;
+                                if($countHashtags >= $networkLimitHashTag){
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            $aiTagProperties = B2S_Tools::getAiTagProperties($networkType);
+            if (isset($aiTagProperties['image_ai_generated_support'])) {
+                $this->imageAiGeneratedNetworks = $aiTagProperties['image_ai_generated_support'];
+            }
+            if (isset($aiTagProperties['text_ai_generated_support'])) {
+                $this->textIsAiGenerated = $aiTagProperties['text_ai_generated_support'];
+            }
+            
             if ($this->imageIsAiGenerated && in_array($networkId, $this->imageAiGeneratedNetworks)) {
                 $postData['image_is_ai_generated'] = 1;
             }

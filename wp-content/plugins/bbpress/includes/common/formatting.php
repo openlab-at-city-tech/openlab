@@ -10,6 +10,32 @@
 // Exit if accessed directly
 defined( 'ABSPATH' ) || exit;
 
+/** Plain Text ****************************************************************/
+
+/**
+ * Make a string value plain text.
+ *
+ * @since 2.6.25 bbPress (r8803)
+ *
+ * @param string $value Value to format.
+ * @return string Plain-text value.
+ */
+function bbp_make_plain_text( $value ) {
+	return wp_specialchars_decode( wp_strip_all_tags( $value ), ENT_QUOTES );
+}
+
+/**
+ * Decode HTML entities in a UTF-8 string.
+ *
+ * @since 2.6.25 bbPress (r8803)
+ *
+ * @param string $value Value to decode.
+ * @return string Decoded value.
+ */
+function bbp_decode_html_entities( $value ) {
+	return html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
 /** WordPress Content *********************************************************/
 
 /**
@@ -386,7 +412,6 @@ function bbp_encode_callback( $matches = array() ) {
 	// Do some replacing
 	$content = htmlspecialchars( $content, ENT_QUOTES );
 	$content = str_replace( array( "\r\n", "\r" ), "\n", $content );
-	$content = preg_replace( "|\n\n\n+|", "\n\n", $content );
 	$content = str_replace( '&amp;amp;', '&amp;', $content );
 	$content = str_replace( '&amp;lt;',  '&lt;',  $content );
 	$content = str_replace( '&amp;gt;',  '&gt;',  $content );

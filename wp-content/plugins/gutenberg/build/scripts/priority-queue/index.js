@@ -6,6 +6,7 @@
 
 // node_modules/.store/requestidlecallback@0.3.0-yuquNN0kRGQuzC4XrCd13g/node_modules/requestidlecallback/index.js
 	var require_requestidlecallback = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		var define;
 		(function(factory) {
 			if (typeof define === "function" && define.amd) define([], factory);
 			else if (typeof module === "object" && module.exports) module.exports = factory();

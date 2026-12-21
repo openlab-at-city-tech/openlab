@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit6192030226a17e12bd803670cb9d49ac
+class ComposerStaticInit7eebf705fa524d237e04bd26842e4108
 {
     public static $files = array (
         '50f1a0479b2a5847c529d784c54cebe2' => __DIR__ . '/..' . '/codeinwp/themeisle-sdk/load.php',
@@ -33,10 +33,14 @@ class ComposerStaticInit6192030226a17e12bd803670cb9d49ac
         'TIOB\\Importers\\Cleanup\\Active_State' => __DIR__ . '/../..' . '/includes/Importers/Cleanup/Active_State.php',
         'TIOB\\Importers\\Cleanup\\Manager' => __DIR__ . '/../..' . '/includes/Importers/Cleanup/Manager.php',
         'TIOB\\Importers\\Content_Importer' => __DIR__ . '/../..' . '/includes/Importers/Content_Importer.php',
+        'TIOB\\Importers\\Helpers\\Address_Pin' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Address_Pin.php',
+        'TIOB\\Importers\\Helpers\\Api_Request' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Api_Request.php',
         'TIOB\\Importers\\Helpers\\Helper' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Helper.php',
         'TIOB\\Importers\\Helpers\\Importer_Alterator' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Importer_Alterator.php',
+        'TIOB\\Importers\\Helpers\\Pinned_Requests' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Pinned_Requests.php',
         'TIOB\\Importers\\Helpers\\Quiet_Skin' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Quiet_Skin.php',
         'TIOB\\Importers\\Helpers\\Quiet_Skin_Legacy' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Quiet_Skin_Legacy.php',
+        'TIOB\\Importers\\Helpers\\Safe_Unserializer' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Safe_Unserializer.php',
         'TIOB\\Importers\\Helpers\\Slug_Mapping' => __DIR__ . '/../..' . '/includes/Importers/Helpers/Slug_Mapping.php',
         'TIOB\\Importers\\Plugin_Importer' => __DIR__ . '/../..' . '/includes/Importers/Plugin_Importer.php',
         'TIOB\\Importers\\Theme_Mods_Importer' => __DIR__ . '/../..' . '/includes/Importers/Theme_Mods_Importer.php',
@@ -64,9 +68,9 @@ class ComposerStaticInit6192030226a17e12bd803670cb9d49ac
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit6192030226a17e12bd803670cb9d49ac::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit6192030226a17e12bd803670cb9d49ac::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit6192030226a17e12bd803670cb9d49ac::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit7eebf705fa524d237e04bd26842e4108::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit7eebf705fa524d237e04bd26842e4108::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit7eebf705fa524d237e04bd26842e4108::$classMap;
 
         }, null, ClassLoader::class);
     }

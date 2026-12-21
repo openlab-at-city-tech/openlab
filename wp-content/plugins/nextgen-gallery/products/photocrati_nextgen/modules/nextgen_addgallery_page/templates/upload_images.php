@@ -116,6 +116,12 @@
 			const uppyCoreSettings = {
 				...NggUppyDashboardSettings,
 				onBeforeUpload: (files) => {
+					// Build the upload URL from the dropdown as it is now. The endpoint was
+					// otherwise only rebuilt by the dropdown's change listener, so a gallery
+					// chosen without a change event reaching it (listeners not bound yet, or the
+					// value set by script) sent gallery_id=0&gallery_name= and the server
+					// refused it with "No gallery name specified". See #1079.
+					set_XHR_endpoint();
 					gallery_select.disabled = true;
 					gallery_name.disabled   = true;
 					gallery_create.disabled = true;
@@ -172,22 +178,20 @@
 					const gallery_url = <?php echo wp_json_encode( admin_url( '/admin.php?page=nggallery-manage-gallery&mode=edit&gid=' ) ); ?> + gallery_select.value;
 					const chosen_name = String(gallery_select.selectedOptions[0].dataset.originalValue);
 
-					let upload_count = result.successful.length;
-
-					// Modify the upload count so we can determine which message base to start with.
-					// file.response is undefined for any file that failed before a parseable HTTP
-					// response - connection reset, proxy 502, timeout, abort. Uppy's XHRUpload
-					// transport-error path emits upload-error with no response argument, so core
-					// stores response: undefined, and getFiles() still returns those files (the
-					// error handler only logs them). Reading .body off that threw a TypeError here,
-					// which aborted the whole complete handler: no toast, and the form left with
-					// gallery_name/gallery_create still disabled.
-					uppy.getFiles().forEach((file) => {
+					// Count the files that uploaded without an error, so we can determine which
+					// message base to start with. result.successful can still hold a file the server
+					// refused (validateStatus accepts any JSON body carrying gallery_id, and the
+					// handler sends one with its error), so those are left out by body.error. A file
+					// Uppy failed is not in result.successful at all; the previous loop walked every
+					// file and subtracted those too, counting each failure twice, which is how one
+					// failed upload toasted "-1 images were uploaded successfully". See #1079.
+					// file.response is undefined for a file that failed before a parseable HTTP
+					// response (connection reset, proxy 502, timeout, abort), so it is read
+					// defensively.
+					let upload_count = result.successful.filter((file) => {
 						const body = (file.response && file.response.body) || {};
-						if ('undefined' !== typeof body.error) {
-							upload_count--;
-						}
-					})
+						return 'undefined' === typeof body.error;
+					}).length;
 
 					// Adjust the upload count for images uploaded inside a zip file.
 					// image_ids is absent when every entry in the ZIP was refused: upload_zip()
@@ -195,9 +199,12 @@
 					// .length off undefined threw here, and this loop runs *before* the message loop
 					// below, so the throw took out the error text and the refused-entry warning with
 					// it - the screen showed nothing at all for a ZIP with no usable pictures.
+					// A ZIP carrying an error was never counted above, so it must not be subtracted
+					// here either (that pushed a fully refused ZIP to -1).
 					result.successful.forEach(function(uploaded_file) {
-						if ('zip' === uploaded_file.extension) {
-							const zip_image_ids = uploaded_file.response.body.image_ids || [];
+						const zip_body = (uploaded_file.response && uploaded_file.response.body) || {};
+						if ('zip' === uploaded_file.extension && 'undefined' === typeof zip_body.error) {
+							const zip_image_ids = zip_body.image_ids || [];
 							upload_count = upload_count - 1;
 							upload_count = upload_count + zip_image_ids.length;
 						}
@@ -267,7 +274,20 @@
 
 			// This is used by the NextGEN wizard to determine when the uploads process is complete
 			window.ngg_uppy = uppy;
-			top.window.ngg_uppy = uppy;
+
+			// The wizard runs in the top window. When this page is framed under a parent it
+			// cannot reach, writing to top throws SecurityError: the legacy block's dialog in
+			// the WordPress 7.1 block editor is one, as the editor's Document-Isolation-Policy
+			// puts this same-origin frame in another agent cluster. Unguarded, that aborted
+			// this handler before the dropdown, gallery-name and "Create & select" listeners
+			// below were bound. See #1079.
+			try {
+				top.window.ngg_uppy = uppy;
+			} catch (error) {
+				if (typeof(console) !== 'undefined') {
+					console.warn('NextGEN: could not expose the uploader to the top window', error);
+				}
+			}
 
 			function adjust_upload_button() {
 				const upload_btn = document.getElementsByClassName('uppy-StatusBar-actionBtn--upload')[0];
@@ -390,12 +410,28 @@
 
 			}
 
-			window.Frame_Event_Publisher.broadcast();
+			// Sync the upload URL with whatever the dropdown already holds (a gallery chosen
+			// before the listeners above were bound), and install validateStatus, which only
+			// set_XHR_endpoint() sets.
+			set_XHR_endpoint();
 
-			let evtJq = $;
-			if (window.top.jQuery)
-				evtJq = window.top.jQuery;
-			evtJq(window.top.document).find('body').trigger('nextgen_event', [ 'uppy_init' ]);
+			if (window.Frame_Event_Publisher) {
+				window.Frame_Event_Publisher.broadcast();
+			}
+
+			// Tells the wizard in the top window that the uploader is ready. Same unreachable
+			// parent as above: reading top.jQuery or top.document throws there.
+			try {
+				let evtJq = $;
+				if (window.top.jQuery) {
+					evtJq = window.top.jQuery;
+				}
+				evtJq(window.top.document).find('body').trigger('nextgen_event', [ 'uppy_init' ]);
+			} catch (error) {
+				if (typeof(console) !== 'undefined') {
+					console.warn('NextGEN: could not notify the top window that the uploader is ready', error);
+				}
+			}
 		});
 	})(jQuery);
 </script>

@@ -16,7 +16,8 @@ die('No direct access.');
                     $inherit_image_title_check, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     array(
                         'autocomplete' => 'off',
-                        'class' => 'js-inherit-from-image' 
+                        'class' => 'js-inherit-from-image',
+                        'aria-label' => esc_attr__( 'Use the image title', 'ml-slider' )
                     ),
                     'mr-0 ml-1'
                 );
@@ -43,7 +44,8 @@ die('No direct access.');
                     $inherit_image_alt_check, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     array(
                         'autocomplete' => 'off',
-                        'class' => 'js-inherit-from-image' 
+                        'class' => 'js-inherit-from-image',
+                        'aria-label' => esc_attr__( 'Use the image alt text', 'ml-slider' )
                     ),
                     'mr-0 ml-1'
                 );

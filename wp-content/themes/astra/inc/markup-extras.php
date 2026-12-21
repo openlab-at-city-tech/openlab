@@ -579,7 +579,7 @@ if ( ! function_exists( 'astra_logo' ) ) {
 		}
 
 		if ( (bool) $logo_svg_icon ) {
-			$html .= "<a href='" . esc_url( home_url() ) . "'><div class='ast-logo-svg-icon'>{$logo_svg_icon}</div></a>";
+			$html .= "<a href='" . esc_url( home_url() ) . "' aria-label='" . esc_attr( get_bloginfo( 'name' ) ) . "'><div class='ast-logo-svg-icon'>{$logo_svg_icon}</div></a>";
 		}
 
 		$html .= astra_get_site_title_tagline( $display_site_title, $display_site_tagline, $device );
@@ -652,7 +652,8 @@ function astra_logo_svg_icon() {
 			break;
 	}
 
-	return $logo_svg_code;
+	// Logo SVGs are decorative; the wrapping link carries the site name.
+	return class_exists( 'Astra_Icons' ) ? Astra_Icons::mark_decorative( $logo_svg_code ) : $logo_svg_code;
 }
 
 /**

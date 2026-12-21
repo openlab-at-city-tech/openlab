@@ -3,7 +3,7 @@
 Plugin Name: Gravity Forms Advanced Post Creation Add-On
 Plugin URI: https://gravityforms.com
 Description: Allows you to create new posts through Gravity Forms.
-Version: 1.6.1.1
+Version: 1.6.2
 Author: Gravity Forms
 Author URI: https://gravityforms.com
 Text Domain: gravityformsadvancedpostcreation
@@ -29,7 +29,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 
 defined( 'ABSPATH' ) || die();
 
-define( 'GF_ADVANCEDPOSTCREATION_VERSION', '1.6.1.1' );
+define( 'GF_ADVANCEDPOSTCREATION_VERSION', '1.6.2' );
 
 // If Gravity Forms is loaded, bootstrap the Advanced Post Creation Add-On.
 add_action( 'gform_loaded', array( 'GF_PostCreation_Bootstrap', 'load' ), 5 );

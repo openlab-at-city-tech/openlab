@@ -22,7 +22,9 @@ jQuery(document).on('click', '.b2s-start-onboarding', function() {
     });
 });
 
-jQuery(document).on('click', '.b2s-stop-onboarding', function() {
+jQuery(document).on('click', '.b2s-stop-onboarding, .b2s-stop-onboarding-link', function(event) {
+    event.preventDefault();
+
     jQuery.ajax({
         url: ajaxurl,
         type: "POST",
@@ -38,7 +40,11 @@ jQuery(document).on('click', '.b2s-stop-onboarding', function() {
             return false;
         },
         success: function (data) {
-            location.reload();
+            if (data && data.result) {
+                window.location.href = 'admin.php?page=blog2social';
+            } else {
+                jQuery('.b2s-server-connection-fail').show();
+            }
         }
     });
 });

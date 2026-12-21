@@ -90,13 +90,6 @@ class B2S_AutoPost_Item {
         $content = '';
         $content .= '<input type="hidden" class="b2s-autopost-m-show-modal" value="' . ((isset($optionAutoPost['active'])) ? '0' : '1') . '">';
         $content .= '<input type="hidden" class="b2s-autopost-a-show-modal" value="' . ((isset($optionAutoPostImport['active'])) ? '0' : '1') . '">';
-        $content .= '<div class="panel panel-group b2s-auto-post-own-general-warning"><div class="panel-body">';
-       
-        $content .= '<span class="glyphicon glyphicon-exclamation-sign glyphicon-warning"></span> ' . sprintf(
-             // translators: %s is a link
-            __('Posts for Facebook Profiles will be shown on your "Site & Blog Content" navigation bar in the "Instant Sharing" tab. To share the post on your Facebook Profile just click on the "Share" button next to your post. More information in the <a href="%s" target="_blank">Instant Sharing guide</a>.', 'blog2social'), esc_url(B2S_Tools::getSupportLink('facebook_instant_sharing')));
-        $content .= '</div>';
-        $content .= '</div>';
         $content .= '<h4 class="b2s-auto-post-header">' . esc_html__('Auto-publish posts created in the WP Editor (your own content)', 'blog2social') . '</h4><a target="_blank" href="' . esc_url(B2S_Tools::getSupportLink('auto_post_manuell')) . '">Info</a>';
 
         if (isset($optionAutoPost['assignBy']) && (int) $optionAutoPost['assignBy'] > 0) {
@@ -237,6 +230,7 @@ class B2S_AutoPost_Item {
             $content .= '<span class="b2s-rp-new-heading">' . esc_html__('Networks', 'blog2social') . '</span>';
             $content .= '</div>';
             $content .= '<p class="b2s-rp-new-card-desc">' . esc_html__('Choose the networks and profiles for autoposting', 'blog2social') . '</p>';
+            $content .= ' <a target="_blank" style="margin-top: 1px;" href="' . esc_url(B2S_Tools::getSupportLink('network_guide_profiles')) . '">Info</a>';
             $content .= '</div>';
             $content .= '<div class="panel-body">';
             $content .= '<div class="' . (!empty($isPremium) ? 'b2s-btn-disabled' : '') . '">';

@@ -86,16 +86,24 @@ $yoast = $this->integrations->plugins->yoast->installed;
 
 		<?php echo $this->rowActions($assigned_pt); ?>
 
-		<?php if ( !$this->post->hierarchical ) : echo $this->post->hierarchical; ?>
+		<?php 
+		$hidden_information = $this->post_type_repo->enabled_post_types[$this->post_type->name]['hide_information'] ?? false;
+		if ( !is_array($hidden_information) ) $hidden_information = [];
+		if ( !$this->post->hierarchical ) : 
+		?>
 		<div class="np-post-columns">
 			<ul class="np-post-info">
+				<?php if ( !array_key_exists('author', $hidden_information) ) : ?>
 				<li><span class="np-author-display"><?php echo apply_filters('nestedpages_post_author', $this->post->author, $this->post); ?></span></li>
+				<?php endif; ?>
+				<?php if ( !array_key_exists('date', $hidden_information) ) : ?>
 				<li><?php echo get_the_date(); ?></li>
+				<?php endif; ?>
 			</ul>
 		</div>
 		<?php endif; ?>
 
-		<?php if ( $yoast ) echo $this->post->score; ?>
+		<?php if ( $yoast && !array_key_exists('yoast', $hidden_information) ) echo $this->post->score; ?>
 
 		<div class="action-buttons">
 			
@@ -225,7 +233,8 @@ $yoast = $this->integrations->plugins->yoast->installed;
 				data-navcss="<?php echo esc_attr($this->post->nav_css); ?>"
 				data-linktarget="<?php echo esc_attr($this->post->link_target); ?>" 
 				data-navtitle="<?php echo esc_attr($this->post->nav_title); ?>"
-				data-author="<?php echo esc_attr($post->post_author); ?>" 
+				data-author="<?php echo esc_attr($post->post_author); ?>"
+				data-parent="<?php echo esc_attr($post->post_parent); ?>"
 				<?php if ( current_user_can('publish_pages') ) : ?>
 				data-password="<?php echo esc_attr($post->post_password); ?>"
 				<?php endif; ?>

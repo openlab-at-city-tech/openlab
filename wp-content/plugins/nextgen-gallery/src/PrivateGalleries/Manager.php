@@ -22,6 +22,9 @@ class Manager {
 		Gate::register_hooks();
 		PageExclusions::register_hooks();
 		CachePurge::register_hooks();
+
+		add_action( 'admin_init', [ Registry::class, 'retry_failed_rebuild' ] );
+		add_action( 'admin_notices', [ Registry::class, 'render_failure_notice' ] );
 	}
 
 	/**

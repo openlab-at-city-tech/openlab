@@ -763,7 +763,19 @@ class Ajax_Get {
             $postData = get_post((int) $_POST['id']);
             if (isset($postData->ID)) {
                 $postUrl = (get_permalink($postData->ID) !== false ? get_permalink($postData->ID) : $postData->guid);
-                include (B2S_PLUGIN_DIR . 'views/b2s/partials/calendar-image-modal.php');
+                $imageSelectModal = array(
+                    'id' => 'b2s-network-select-image',
+                    'post_id' => $postData->ID,
+                    'post_content' => $postData->post_content,
+                    'post_url' => $postUrl,
+                    'user_lang' => substr(B2S_LANGUAGE, 0, 2),
+                    'selected_image' => !empty($_POST['image_url']) ? esc_url_raw(wp_unslash($_POST['image_url'])) : '',
+                    'options' => array('allow_all_networks' => false),
+                    'fade' => true,
+                    'z_index' => 1070,
+                    'include_assistini_context' => true
+                );
+                include (B2S_PLUGIN_DIR . 'views/b2s/partials/image-select-modal.php');
                 wp_die();
             }
         }

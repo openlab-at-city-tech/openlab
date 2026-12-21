@@ -879,6 +879,10 @@ class C_NextGen_First_Run_Notification_Wizard
     }
     public function enqueue_backend_resources()
     {
+        // Lite on a single site registers jquery-modal for its upsells; multisite and the premium tiers do not.
+        if (class_exists('M_Marketing')) {
+            M_Marketing::register_jquery_modal();
+        }
         wp_enqueue_script('nextgen_first_run_wizard', \Imagely\NGG\Util\Router::get_instance()->get_static_url('photocrati-nextgen_admin#first_run_wizard.js'), ['jquery', 'jquery-modal'], NGG_SCRIPT_VERSION, true);
         wp_enqueue_style('jquery-modal');
     }

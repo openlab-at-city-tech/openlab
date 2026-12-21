@@ -84,6 +84,7 @@ class Ajax_Post {
         add_action('wp_ajax_b2s_save_user_onboarding_paused', array($this, 'saveUserOnboardingPaused'));
         add_action('wp_ajax_b2s_ass_auth_save', array($this, 'assAuthSave'));
         add_action('wp_ajax_b2s_ass_generate_text_sm', array($this, 'assGenerateContent'));
+        add_action('wp_ajax_b2s_ass_generate_image', array($this, 'assGenerateImage'));
         add_action('wp_ajax_b2s_ass_settings_save', array($this, 'assSettingsSave'));
         add_action('wp_ajax_b2s_ass_logout', array($this, 'assLogout'));
         add_action('wp_ajax_b2s_delete_post_notice_all', array($this, 'deletePostNoticeAll'));
@@ -91,6 +92,163 @@ class Ajax_Post {
         add_action('wp_ajax_b2s_check_image_size_network_all', array($this, 'checkImageSizeNetworkAll'));
         add_action('wp_ajax_b2s_send_trail_feedback', array($this, 'sendTrailFeedback'));
         add_action('wp_ajax_b2s_debug_connection', array($this, 'debugConnection'));
+    }
+
+    public function assGenerateImage() {
+        if (!check_ajax_referer('b2s_security_nonce', 'b2s_security_nonce', false)) {
+            $this->sendAiImageError('nonce');
+        }
+        if (!current_user_can('read')) {
+            $this->sendAiImageError('read_permission');
+        }
+        if (B2S_PLUGIN_USER_VERSION <= 1 && !current_user_can('upload_files')) {
+            $this->sendAiImageError('upload_permission');
+        }
+        $maxExecutionTime = ini_get('max_execution_time');
+        if ($maxExecutionTime === false || !is_numeric($maxExecutionTime) ||
+            ((int) $maxExecutionTime !== 0 && (int) $maxExecutionTime < 30)) {
+            $this->sendAiImageError('max_execution_time');
+        }
+        $prompt = isset($_POST['user_prompt']) ? sanitize_textarea_field(wp_unslash($_POST['user_prompt'])) : '';
+        $artStyle = isset($_POST['style_id']) ? sanitize_key(wp_unslash($_POST['style_id'])) : 'photorealism';
+        $size = isset($_POST['size']) ? sanitize_key(wp_unslash($_POST['size'])) : 'auto';
+        $requestId = isset($_POST['request_id']) ? sanitize_text_field(wp_unslash($_POST['request_id'])) : uniqid('b2s_ship_', true);
+
+        $contextTitle = '';
+        $contextText = '';
+        if (isset($_POST['include_post_context']) && absint(wp_unslash($_POST['include_post_context'])) === 1) {
+            $postId = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+            if ($postId > 0) {
+                $post = get_post($postId);
+                if ($post && current_user_can('edit_post', $postId)) {
+                    $contextTitle = B2S_Tools::truncateAiImageContext(sanitize_text_field($post->post_title), 200);
+                    $excerpt = sanitize_textarea_field(wp_strip_all_tags(strip_shortcodes($post->post_excerpt)));
+                    $postContent = sanitize_textarea_field(wp_strip_all_tags(strip_shortcodes($post->post_content)));
+                    $contextParts = array();
+                    if ($excerpt !== '') {
+                        $contextParts[] = 'Excerpt: ' . B2S_Tools::truncateAiImageContext($excerpt, 400);
+                    }
+                    if ($postContent !== '') {
+                        $contextParts[] = 'Post content: ' . B2S_Tools::truncateAiImageContext($postContent, 1080);
+                    }
+                    $contextText = B2S_Tools::truncateAiImageContext(implode("\n\n", $contextParts), 1500);
+                }
+            } else {
+                $contextTitle = isset($_POST['context_title'])
+                    ? B2S_Tools::truncateAiImageContext(sanitize_text_field(wp_unslash($_POST['context_title'])), 200)
+                    : '';
+                $contextText = isset($_POST['context_text'])
+                    ? B2S_Tools::truncateAiImageContext(sanitize_textarea_field(wp_unslash($_POST['context_text'])), 1500)
+                    : '';
+            }
+        }
+
+        $result = B2S_Tools::generateAssistiniImage($prompt, $artStyle, $requestId, $size, $contextTitle, $contextText);
+        if (!is_object($result) || empty($result->result) || !isset($result->images) || !is_array($result->images)) {
+            $error = is_object($result) && isset($result->error) ? $result->error : 'assistini_request_failed';
+            $this->sendAiImageError($error);
+        }
+
+        $content = array();
+        $saveErrors = array();
+        foreach ($result->images as $image) {
+            if (!is_array($image) && !is_object($image)) {
+                continue;
+            }
+            $image = (array) $image;
+            if (empty($image['image_base64']) || empty($image['mime_type'])) {
+                continue;
+            }
+            $savedImage = $this->saveGeneratedAiImage($image);
+            if ($savedImage === false) {
+                $saveErrors[] = true;
+                continue;
+            }
+            $content[] = array('image' => $savedImage['image_url'], 'attachment_id' => $savedImage['attachment_id']);
+        }
+        if (empty($content)) {
+            $this->sendAiImageError('image_missing');
+        }
+        $response = array(
+            'result' => true,
+            'content' => $content,
+            'partial' => !empty($saveErrors)
+        );
+        if (isset($result->ass_words_open, $result->ass_words_total)) {
+            require_once B2S_PLUGIN_DIR . 'includes/Options.php';
+            $options = new B2S_Options((int) B2S_PLUGIN_BLOG_USER_ID, 'B2S_PLUGIN_USER_TOOL');
+            $optionData = $options->_getOption(1);
+            if (!is_array($optionData)) {
+                $optionData = array();
+            }
+            if (!isset($optionData['account']) || !is_array($optionData['account'])) {
+                $optionData['account'] = array();
+            }
+            $optionData['account']['words_open'] = (int) $result->ass_words_open;
+            $optionData['account']['words_total'] = (int) $result->ass_words_total;
+            $options->_setOption(1, $optionData);
+            $response['ass_words_open'] = (int) $result->ass_words_open;
+            $response['ass_words_total'] = (int) $result->ass_words_total;
+        }
+        echo wp_json_encode($response);
+        wp_die();
+    }
+
+    private function sendAiImageError($error) {
+        echo wp_json_encode(array(
+            'result' => false,
+            'error' => 'image_generation_failed',
+            'error_message' => B2S_Tools::getAssistiniImageErrorTranslation($error)
+        ));
+        wp_die();
+    }
+
+    private function saveGeneratedAiImage($image) {
+        $image = is_object($image) ? (array) $image : $image;
+        if (!is_array($image) || empty($image['image_base64']) || empty($image['mime_type'])) {
+            return false;
+        }
+        $imageBytes = base64_decode((string) $image['image_base64'], true);
+        if ($imageBytes === false || $imageBytes === '' || strlen($imageBytes) > 20971520) {
+            return false;
+        }
+
+        $imageInfo = getimagesizefromstring($imageBytes);
+        $extensions = array('image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp');
+        if (!is_array($imageInfo) || !isset($imageInfo['mime'], $imageInfo[0], $imageInfo[1]) ||
+            !isset($extensions[$imageInfo['mime']]) || $imageInfo['mime'] !== $image['mime_type'] ||
+            $imageInfo[0] > 4096 || $imageInfo[1] > 4096 || ($imageInfo[0] * $imageInfo[1]) > 16777216) {
+            return false;
+        }
+
+        $fileName = 'blog2social-ai-image-' . wp_generate_uuid4() . '.' . $extensions[$imageInfo['mime']];
+        $upload = wp_upload_bits($fileName, null, $imageBytes);
+        if (!is_array($upload) || !empty($upload['error']) || empty($upload['file'])) {
+            return false;
+        }
+        $attachmentId = wp_insert_attachment(array(
+            'post_mime_type' => $imageInfo['mime'],
+            'post_title' => sanitize_text_field(pathinfo($fileName, PATHINFO_FILENAME)),
+            'post_content' => '',
+            'post_status' => 'inherit'
+        ), $upload['file']);
+        if (!is_numeric($attachmentId) || (int) $attachmentId < 1) {
+            wp_delete_file($upload['file']);
+            return false;
+        }
+        if (!function_exists('wp_generate_attachment_metadata')) {
+            require_once ABSPATH . 'wp-admin/includes/image.php';
+        }
+        $metadata = wp_generate_attachment_metadata((int) $attachmentId, $upload['file']);
+        if (is_array($metadata)) {
+            wp_update_attachment_metadata((int) $attachmentId, $metadata);
+        }
+        $imageUrl = wp_get_attachment_url((int) $attachmentId);
+        if (!is_string($imageUrl) || $imageUrl === '') {
+            wp_delete_attachment((int) $attachmentId, true);
+            return false;
+        }
+        return array('attachment_id' => (int) $attachmentId, 'image_url' => $imageUrl);
     }
 
     public function debugConnection() {
@@ -1010,7 +1168,7 @@ class Ajax_Post {
                     $meta->updateMeta((int) $post['post_id']);
                     global $wpdb;
                     //NO User input in statement
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Network IDs come from the fixed integer list defined in Loader.php.
                     $res = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->prefix}b2s_posts LEFT JOIN {$wpdb->prefix}b2s_posts_sched_details ON {$wpdb->prefix}b2s_posts.sched_details_id = {$wpdb->prefix}b2s_posts_sched_details.id LEFT JOIN {$wpdb->prefix}b2s_posts_network_details ON {$wpdb->prefix}b2s_posts.network_details_id = {$wpdb->prefix}b2s_posts_network_details.id WHERE {$wpdb->prefix}b2s_posts.sched_details_id > 0 AND {$wpdb->prefix}b2s_posts.post_id = %d AND {$wpdb->prefix}b2s_posts_network_details.network_id IN (" . implode(',', json_decode(B2S_PLUGIN_NETWORK_META_TAGS, true)['og']) . ") AND sched_date_utc > %s", $post['post_id'], gmdate('Y-m-d H:i:s')));
                     foreach ($res as $key => $sched) {
                         $schedData = unserialize($sched->sched_data);
@@ -1152,7 +1310,7 @@ class Ajax_Post {
                 $sendData['video_is_ai_generated'] = isset($post['video_is_ai_generated']) ? (int) $post['video_is_ai_generated'] : 0;
             }
             if (isset($post['is_video']) && (int) $post['is_video'] == 0) {
-                if ((isset($data['post_format']) && (int) $data['post_format'] == 1) || (int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) { //Case IG + TK
+                if ((isset($data['post_format']) && (int) $data['post_format'] == 1) || (int) $data['network_id'] == 12) {
                     $multi_images = array();
                     if (isset($data['multi_image_1']) && !empty($data['multi_image_1'])) {
                         array_push($multi_images, $data['multi_image_1']);
@@ -1163,7 +1321,7 @@ class Ajax_Post {
                     if (isset($data['multi_image_3']) && !empty($data['multi_image_3'])) {
                         array_push($multi_images, $data['multi_image_3']);
                     }
-                    if ((int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) {
+                    if ((int) $data['network_id'] == 1 || (int) $data['network_id'] == 3 || (int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) {
                         if (isset($data['multi_image_4']) && !empty($data['multi_image_4'])) {
                             array_push($multi_images, $data['multi_image_4']);
                         }
@@ -1189,7 +1347,7 @@ class Ajax_Post {
                 }
 
                 //add here multi image AI Tags
-                if ((isset($data['post_format']) && (int) $data['post_format'] == 1) || (int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) {
+                if ((isset($data['post_format']) && (int) $data['post_format'] == 1) || (int) $data['network_id'] == 12) {
                     $multi_image_ai_tags = array();
                     if (isset($data['multi_image_ai_tag_1'][-1])) {
                         array_push($multi_image_ai_tags, (int) $data['multi_image_ai_tag_1'][-1]);
@@ -1200,7 +1358,7 @@ class Ajax_Post {
                     if (isset($data['multi_image_ai_tag_3'][-1])) {
                         array_push($multi_image_ai_tags, (int) $data['multi_image_ai_tag_3'][-1]);
                     }
-                    if ((int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) {
+                    if ((int) $data['network_id'] == 1 || (int) $data['network_id'] == 3 || (int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) {
                         if (isset($data['multi_image_ai_tag_4'][-1])) {
                             array_push($multi_image_ai_tags, (int) $data['multi_image_ai_tag_4'][-1]);
                         }
@@ -2760,7 +2918,7 @@ class Ajax_Post {
                         $meta->updateMeta((int) $post['post_id']);
                         global $wpdb;
                         //No User Input
-                        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Network IDs come from the fixed integer list defined in Loader.php.
                         $res = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$wpdb->prefix}b2s_posts LEFT JOIN {$wpdb->prefix}b2s_posts_sched_details ON {$wpdb->prefix}b2s_posts.sched_details_id = {$wpdb->prefix}b2s_posts_sched_details.id LEFT JOIN {$wpdb->prefix}b2s_posts_network_details ON {$wpdb->prefix}b2s_posts.network_details_id = {$wpdb->prefix}b2s_posts_network_details.id WHERE {$wpdb->prefix}b2s_posts.sched_details_id > 0 AND {$wpdb->prefix}b2s_posts.post_id = %d AND {$wpdb->prefix}b2s_posts_network_details.network_id IN (" . implode(',', json_decode(B2S_PLUGIN_NETWORK_META_TAGS, true)['og']) . ") AND sched_date_utc > %s", $post['post_id'], gmdate('Y-m-d H:i:s')));
                         foreach ($res as $key => $sched) {
                             $schedData = unserialize($sched->sched_data);
@@ -2796,6 +2954,19 @@ class Ajax_Post {
                         $comment = isset($data['sched_comment'][-1]) && !empty($data['sched_comment'][-1]) ? sanitize_textarea_field($data['sched_comment'][-1]) : '';
                     }
 
+                    $share_settings = array();
+                    if (isset($data['tiktok_share_mode'])) {
+                        $share_settings['mode'] = (int) $data['tiktok_share_mode'] == 1 ? 1 : 0;
+                        $share_settings['status_privacy'] = isset($data['status_privacy']) ? sanitize_text_field($data['status_privacy']) : '';
+                        $share_settings['allow_comment'] = (isset($data['allow_comment']) && $data['allow_comment'] == 'on') ? 1 : 0;
+                        $share_settings['allow_duet'] = (isset($data['allow_duet']) && $data['allow_duet'] == 'on') ? 1 : 0;
+                        $share_settings['allow_stitch'] = (isset($data['allow_stitch']) && $data['allow_stitch'] == 'on') ? 1 : 0;
+                        $share_settings['promotion_option_organic'] = (isset($data['promotion_option_organic']) && $data['promotion_option_organic'] == 'on') ? 1 : 0;
+                        $share_settings['promotion_option_branded'] = (isset($data['promotion_option_branded']) && $data['promotion_option_branded'] == 'on') ? 1 : 0;
+                    } else {
+                        $share_settings['mode'] = 0;
+                    }
+
                     $sendData = array("board" => isset($data['board']) ? sanitize_text_field($data['board']) : '',
                         "group" => isset($data['group']) ? sanitize_text_field($data['group']) : '',
                         "custom_title" => isset($data['custom_title']) ? sanitize_text_field($data['custom_title']) : '',
@@ -2813,6 +2984,7 @@ class Ajax_Post {
                         'network_display_name' => isset($data['network_display_name']) ? sanitize_text_field($data['network_display_name']) : '',
                         'network_auth_id' => (int) $networkAuthId,
                         'post_format' => isset($data['post_format']) ? (int) $data['post_format'] : '',
+                        'share_settings' => $share_settings,
                         'comment' => $comment,
                         'post_for_approve' => isset($post['post_for_approve']) ? (int) $post['post_for_approve'] : 0,
                         'user_timezone' => isset($post['user_timezone']) ? (int) $post['user_timezone'] : 0,
@@ -2831,33 +3003,35 @@ class Ajax_Post {
                         );
 
                         //Multi Image
-                        if (isset($data['multi_image_1']) && !empty($data['multi_image_1'])) {
-                            $schedData['sched_multi_image_1'][0] = $data['multi_image_1'];
-                        }
-                        if (isset($data['multi_image_2']) && !empty($data['multi_image_2'])) {
-                            $schedData['sched_multi_image_2'][0] = $data['multi_image_2'];
-                        }
-                        if (isset($data['multi_image_3']) && !empty($data['multi_image_3'])) {
-                            $schedData['sched_multi_image_3'][0] = $data['multi_image_3'];
-                        }
-                        if ((int) $data['network_id'] == 12) {
-                            if (isset($data['multi_image_4']) && !empty($data['multi_image_4'])) {
-                                $schedData['sched_multi_image_4'][0] = $data['multi_image_4'];
+                        if ((isset($data['post_format']) && (int) $data['post_format'] == 1) || (int) $data['network_id'] == 12) {
+                            if (isset($data['multi_image_1']) && !empty($data['multi_image_1'])) {
+                                $schedData['sched_multi_image_1'][0] = $data['multi_image_1'];
                             }
-                            if (isset($data['multi_image_5']) && !empty($data['multi_image_5'])) {
-                                $schedData['sched_multi_image_5'][0] = $data['multi_image_5'];
+                            if (isset($data['multi_image_2']) && !empty($data['multi_image_2'])) {
+                                $schedData['sched_multi_image_2'][0] = $data['multi_image_2'];
                             }
-                            if (isset($data['multi_image_6']) && !empty($data['multi_image_6'])) {
-                                $schedData['sched_multi_image_6'][0] = $data['multi_image_6'];
+                            if (isset($data['multi_image_3']) && !empty($data['multi_image_3'])) {
+                                $schedData['sched_multi_image_3'][0] = $data['multi_image_3'];
                             }
-                            if (isset($data['multi_image_7']) && !empty($data['multi_image_7'])) {
-                                $schedData['sched_multi_image_7'][0] = $data['multi_image_7'];
-                            }
-                            if (isset($data['multi_image_8']) && !empty($data['multi_image_8'])) {
-                                $schedData['sched_multi_image_8'][0] = $data['multi_image_8'];
-                            }
-                            if (isset($data['multi_image_9']) && !empty($data['multi_image_9'])) {
-                                $schedData['sched_multi_image_9'][0] = $data['multi_image_9'];
+                            if ((int) $data['network_id'] == 1 || (int) $data['network_id'] == 3 || (int) $data['network_id'] == 12 || (int) $data['network_id'] == 36) {
+                                if (isset($data['multi_image_4']) && !empty($data['multi_image_4'])) {
+                                    $schedData['sched_multi_image_4'][0] = $data['multi_image_4'];
+                                }
+                                if (isset($data['multi_image_5']) && !empty($data['multi_image_5'])) {
+                                    $schedData['sched_multi_image_5'][0] = $data['multi_image_5'];
+                                }
+                                if (isset($data['multi_image_6']) && !empty($data['multi_image_6'])) {
+                                    $schedData['sched_multi_image_6'][0] = $data['multi_image_6'];
+                                }
+                                if (isset($data['multi_image_7']) && !empty($data['multi_image_7'])) {
+                                    $schedData['sched_multi_image_7'][0] = $data['multi_image_7'];
+                                }
+                                if (isset($data['multi_image_8']) && !empty($data['multi_image_8'])) {
+                                    $schedData['sched_multi_image_8'][0] = $data['multi_image_8'];
+                                }
+                                if (isset($data['multi_image_9']) && !empty($data['multi_image_9'])) {
+                                    $schedData['sched_multi_image_9'][0] = $data['multi_image_9'];
+                                }
                             }
                         }
 
@@ -3574,6 +3748,12 @@ class Ajax_Post {
         if (isset($_POST['b2s-re-post-profil-dropdown']) && (int) $_POST['b2s-re-post-profil-dropdown'] >= 0 && isset($_POST['b2s-re-post-profil-data-' . sanitize_text_field(wp_unslash($_POST['b2s-re-post-profil-dropdown']))]) && !empty($_POST['b2s-re-post-profil-data-' . sanitize_text_field(wp_unslash($_POST['b2s-re-post-profil-dropdown']))])) {
             $networkData = json_decode(base64_decode(sanitize_text_field(wp_unslash($_POST['b2s-re-post-profil-data-' . sanitize_text_field(wp_unslash($_POST['b2s-re-post-profil-dropdown']))]))));
             if ($networkData !== false && is_array($networkData) && !empty($networkData)) {
+                $verifiedNetworkData = B2S_Tools::verifyUserAuths($networkData);
+                $networkData = ($verifiedNetworkData !== false) ? $verifiedNetworkData : array();
+                if (empty($networkData)) {
+                    echo wp_json_encode(array('result' => false, 'error' => 'no_network_in_group'));
+                    wp_die();
+                }
 
                 $countSchedPosts = 0;
                 $countSchedNetworkXIntegration = 0;
@@ -3730,7 +3910,7 @@ class Ajax_Post {
                 $sql .= " LIMIT " . $limit;
 
                 //No unescaped User input in statement
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Filters and limits are prepared or integer-cast; post types come from WordPress registrations.
                 $result = $wpdb->get_results($sql);
                 if (!is_array($result) || empty($result)) {
                     echo json_encode(array('result' => false, 'error' => 'no_content'));
@@ -3752,7 +3932,7 @@ class Ajax_Post {
                     $where = "WHERE sched_type = '5' AND hide = '0' AND publish_date = '0000-00-00 00:00:00' AND blog_user_id = " . B2S_PLUGIN_BLOG_USER_ID . " AND post_id IN (" . implode(",", $postIds) . ")";
                     $sql = "SELECT {$wpdb->prefix}b2s_posts.post_id AS post_id, {$wpdb->prefix}b2s_posts_network_details.network_auth_id AS network_auth_id FROM {$wpdb->prefix}b2s_posts LEFT JOIN {$wpdb->prefix}b2s_posts_network_details ON {$wpdb->prefix}b2s_posts.network_details_id={$wpdb->prefix}b2s_posts_network_details.id " . $where;
                     //No User Input
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The post ID list is built from integer-cast database IDs; the user ID is the current WordPress user.
                     $result = $wpdb->get_results($sql);
 
                     if (is_array($result) && !empty($result)) {
@@ -3925,7 +4105,7 @@ class Ajax_Post {
                 }
                 $postIdsString = substr($postIdsString, 0, -1);
                 global $wpdb;
-                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The IN list is built exclusively from integer-cast post IDs; other values use prepared placeholders.
                 $result = $wpdb->get_results($wpdb->prepare("SELECT id FROM {$wpdb->prefix}b2s_posts WHERE sched_type = %d AND hide = %d AND publish_date = %s AND blog_user_id = %d AND post_id IN ($postIdsString)", 5, 0, '0000-00-00 00:00:00', B2S_PLUGIN_BLOG_USER_ID));
                 if (is_array($result) && !empty($result)) {
                     $b2sPostIds = array();
@@ -4583,7 +4763,6 @@ class Ajax_Post {
     }
 
     public function checkImageSizeNetwork() {
-
         if (!current_user_can('edit_posts') || !check_ajax_referer('b2s_security_nonce', 'b2s_security_nonce', false)) {
             echo wp_json_encode(array('result' => false, 'error' => 'nonce'));
             wp_die();
@@ -4607,7 +4786,7 @@ class Ajax_Post {
             $width = (int) $image[1];
             $height = (int) $image[2];
         } else {
-            $image = wp_getimagesize(sanitize_url(wp_unslash($_POST['image_url'])));
+            $image = B2S_Tools::getRemoteImageSize(sanitize_url(wp_unslash($_POST['image_url'])));
             if (!is_array($image) || !isset($image[0]) || empty($image[0]) || !isset($image[1]) || empty($image[1])) {
                 echo json_encode(array('result' => false));
                 wp_die();
@@ -4649,7 +4828,7 @@ class Ajax_Post {
             $width = (int) $image[1];
             $height = (int) $image[2];
         } else {
-            $image = wp_getimagesize(sanitize_url(wp_unslash($_POST['image_url'])));
+            $image = B2S_Tools::getRemoteImageSize(sanitize_url(wp_unslash($_POST['image_url'])));
             if (!is_array($image) || !isset($image[0]) || empty($image[0]) || !isset($image[1]) || empty($image[1])) {
                 echo json_encode(array('result' => false));
                 wp_die();

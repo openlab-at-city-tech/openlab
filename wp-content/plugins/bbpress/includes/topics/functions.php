@@ -1363,7 +1363,7 @@ function bbp_merge_topic_handler( $action = '' ) {
 		array(
 			'post_parent'    => $source_topic->ID,
 			'post_type'      => bbp_get_reply_post_type(),
-			'post_status'    => array_unique( array_merge( bbp_get_public_reply_statuses(), bbp_get_non_public_reply_statuses() ) ),
+			'post_status'    => array_unique( array_merge( bbp_get_public_reply_statuses(), bbp_get_non_public_reply_statuses(), array( 'draft', 'future' ) ) ),
 			'posts_per_page' => -1,
 			'order'          => 'ASC'
 		)
@@ -1643,6 +1643,8 @@ function bbp_split_topic_handler( $action = '' ) {
 					// Shouldn't happen
 					if ( false === $destination_topic_id || is_wp_error( $destination_topic_id ) || empty( $destination_topic ) ) {
 						bbp_add_error( 'bbp_split_topic_destination_reply', __( '<strong>Error</strong>: There was a problem converting the reply into the topic. Please try again.', 'bbpress' ) );
+					} else {
+						bbp_update_topic_forum_id( $from_reply->ID, $source_topic->post_parent );
 					}
 
 				// User cannot publish posts

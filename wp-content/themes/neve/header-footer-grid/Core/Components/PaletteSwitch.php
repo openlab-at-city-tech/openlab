@@ -214,9 +214,12 @@ class PaletteSwitch extends Abstract_Component {
 		}
 
 		$palette_dark = $defined_palettes[ $default_dark ];
-		if ( isset( $defined_palettes[ $active_dark ] ) ) {
+		if ( ( is_string( $active_dark ) || is_int( $active_dark ) ) && isset( $defined_palettes[ $active_dark ] ) ) {
 			$palette_dark = $defined_palettes[ $active_dark ];
 		}
+
+		$palette_light['colors'] = neve_sanitize_palette_colors( $palette_light['colors'] ?? [] );
+		$palette_dark['colors']  = neve_sanitize_palette_colors( $palette_dark['colors'] ?? [] );
 
 		return [ $palette_light, $palette_dark ];
 	}

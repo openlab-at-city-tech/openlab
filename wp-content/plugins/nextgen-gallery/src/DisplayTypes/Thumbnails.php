@@ -278,6 +278,18 @@ class Thumbnails extends ParentController {
 			NGG_SCRIPT_VERSION
 		);
 
+		// The legacy view and the legacy templates end every Nth thumbnail with a <br />. This script keeps
+		// those breaks from splitting rows on narrow screens; with no column count there are none.
+		if ( intval( $displayed_gallery->display_settings['number_of_columns'] ?? 0 ) > 0 ) {
+			\wp_enqueue_script(
+				'nextgen_basic_thumbnails_column_breaks',
+				StaticAssets::get_url( 'Thumbnails/column_breaks.js', 'photocrati-nextgen_basic_gallery#thumbnails/column_breaks.js' ),
+				[],
+				NGG_SCRIPT_VERSION,
+				true
+			);
+		}
+
 		if ( $displayed_gallery->display_settings['ajax_pagination'] ) {
 			// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter
 			\wp_enqueue_script(

@@ -1,0 +1,300 @@
+// The single-item screens: replace (views/screen.php), remove background
+// (views/prepare-remove-background.php), upscale (views/prepare-upscale.php)
+// and the success screen. Compiled to css/single.css, enqueued by
+// EnableMediaReplacePlugin::route() on every action of the EMR page, after
+// css/admin.css and css/remove_background.css.
+//
+// SPIO's palette and header bar, the same collapsible account row as the
+// bulk page, the buttons to the other operations, the preview hint, the
+// checkerboard behind transparent previews and the magnifier lens.
+// Logical properties (inline-start / inline-end) keep it right in RTL.
+@use "sass:color";
+@use 'emr-colors' as *;
+@use 'page-header';
+@use 'shortpixel-account';
+@use 'operation-buttons';
+@use 'option-new';
+
+// The buttons to the other operations (views/operation-buttons.php), under
+// the preview box: two columns like the previews, each button centred under
+// its pane; a single button centred under both. The tile itself is in
+// _operation-buttons.scss.
+.emr-operations {
+	margin-block: 20px 4px;
+
+	.emr-operations-buttons {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+		justify-items: center;
+
+		&.is-single { grid-template-columns: 1fr; }
+
+		@media (max-width: 720px) { grid-template-columns: 1fr; }
+	}
+
+	.emr-operations-option {
+		margin-block: 14px 0;
+		text-align: center;
+	}
+}
+
+// Preview, Replace and Cancel right under the previews of the remove
+// background and upscale screens (views/preview-actions.php), centred, with
+// the hint about the settings below.
+.emr-preview-actions {
+	margin-block: 16px 0;
+	text-align: center;
+
+	.emr-preview-actions-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 8px;
+	}
+
+	.emr-preview-actions-hint {
+		margin-block: 10px 0;
+	}
+}
+
+// Previews: larger panes on the replace screen too (the remove background
+// and upscale screens size them in remove_background.scss).
+.emr_upload_form:not(#remove-background-form) .image_chooser .image_previews {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+
+	.image_placeholder {
+		width: 100%;
+		max-width: none;
+		height: 440px;
+		margin: 0;
+
+		img {
+			max-width: 100%;
+			max-height: 100%;
+			width: auto;
+			height: auto;
+			position: absolute;
+			inset: 0;
+			margin: auto;
+		}
+	}
+
+	@media (max-width: 720px) {
+		grid-template-columns: 1fr;
+
+		.image_placeholder { height: 320px; }
+	}
+}
+
+// A chosen image takes the place of the invitation text in the "New" pane;
+// the layer itself stays, so a click still opens the file dialog.
+.image_previews .image_placeholder.upload-file-action.is_image .drag-and-drop-title span {
+	display: none;
+}
+
+// A chosen file marks the "New" pane (js/emr_admin.js adds is-selected), so
+// that it is clear a file is ready to replace the current one.
+// The selector outweighs admin.css's border of the pane.
+.emr_upload_form .image_chooser.wrapper .image_previews .image_placeholder.upload-file-action.is-selected {
+	border-color: $blue_default;
+	box-shadow: 0 0 0 1px $blue_default;
+}
+
+// Documents (anything that is not an image) on the replace screen: the icon
+// in the middle, the file name under it and the file size under the name.
+// In the "New" pane the invitation text sits under the icon instead of on
+// it, and makes room for the name and size once a file is chosen.
+.emr_upload_form:not(#remove-background-form) .image_chooser .image_previews .image_placeholder.is_document {
+	.textlayer {
+		top: calc(50% + 44px);
+		left: 5%;
+		right: 5%;
+		transform: none;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: $black_default;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.4;
+		text-align: center;
+		overflow-wrap: anywhere;
+		// At most two lines, so that a long name never reaches the size under it.
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		opacity: 1;
+		z-index: 0; // Under the click layer of the "New" pane.
+	}
+
+	.image_size {
+		top: calc(50% + 92px);
+		bottom: auto;
+		color: $emr-text-muted;
+		font-size: 12px;
+	}
+
+	&.upload-file-action {
+		.drag-and-drop-title span {
+			left: 0;
+			top: calc(50% + 56px);
+			transform: none;
+			box-sizing: border-box;
+		}
+
+		&.is-selected .drag-and-drop-title span { display: none; }
+	}
+}
+
+// Replace screen: the image size on the title line, next to "Current" /
+// "New", as on the upscale screen (remove_background.scss), not over the image.
+.emr_upload_form:not(#remove-background-form) .image_chooser .image_previews .image_placeholder.is_image {
+	.upload-title {
+		width: auto;
+		left: auto;
+		right: auto;
+		inset-inline-end: 50%;
+		margin-inline-end: 4px;
+	}
+
+	.textlayer {
+		top: 18px;
+		left: auto;
+		right: auto;
+		inset-inline-start: 50%;
+		margin-inline-start: 4px;
+		transform: translateY(-50%);
+		padding: 3px 8px;
+		border: 0;
+		border-radius: 4px;
+		background-color: rgba(0, 0, 0, .45);
+		color: #fff;
+		font-size: 12px;
+		line-height: 1;
+		white-space: nowrap;
+		opacity: 1;
+
+		&:empty { display: none; }
+	}
+}
+
+// Checkerboard behind the result on the remove background and upscale
+// screens: a transparent result must not look like a white one.
+#remove-background-form .image_previews .image_placeholder.is_image:last-child {
+	background-color: #fff;
+	background-image:
+		linear-gradient(45deg, #e6e7e9 25%, transparent 25%),
+		linear-gradient(-45deg, #e6e7e9 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #e6e7e9 75%),
+		linear-gradient(-45deg, transparent 75%, #e6e7e9 75%);
+	background-size: 20px 20px;
+	background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+// "Click Preview to see the result", in the empty result pane.
+.image_previews .emr-preview-hint {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	text-align: center;
+	font-size: 15px;
+	color: $emr-text-muted;
+}
+
+// Hover magnifier (js/emr-magnifier.js).
+.image_previews .image_placeholder.is_image { cursor: zoom-in; }
+
+.emr-magnifier {
+	position: absolute;
+	z-index: 20;
+	width: 220px;
+	height: 220px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .15);
+	pointer-events: none;
+	background-color: #fff;
+	background-image:
+		linear-gradient(45deg, #e6e7e9 25%, transparent 25%),
+		linear-gradient(-45deg, #e6e7e9 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, #e6e7e9 75%),
+		linear-gradient(-45deg, transparent 75%, #e6e7e9 75%);
+	background-size: 16px 16px;
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+
+	&[hidden] { display: none; }
+
+	.emr-magnifier-image {
+		width: 100%;
+		height: 100%;
+		background-repeat: no-repeat;
+	}
+}
+
+// The account row on the single screens.
+.emr_upload_form .emr-sp-account { margin-block: 24px; }
+
+// Success screen.
+.emr-success-wrap .enable-media-replace.emr-screen {
+	width: auto;
+	max-width: 900px;
+	margin: 20px 0;
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 1px 0 4px 0 rgba(0, 0, 0, .12);
+
+	.content { padding: 30px 36px; }
+
+	h2 {
+		margin-top: 0;
+		font-size: 22px;
+		font-weight: 700;
+		color: #3c434a;
+	}
+
+	.emr-success-cache {
+		padding: 10px 14px;
+		border-inline-start: 4px solid $blue_default;
+		background: $blue_background;
+		border-radius: 4px;
+	}
+}
+
+// States the scripts switch with a class or the `hidden` attribute, never with
+// an inline style. They live here, not in admin.scss or
+// remove_background.scss: this stylesheet carries the plugin version (no stale
+// copy after an update) and is the same file for RTL.
+
+// Upload errors and warnings of the replace screen (js/emr_admin.js): the
+// view prints them with `hidden`, admin.css keeps them at display: none.
+.emr_upload_form .form-error:not([hidden]),
+.emr_upload_form .form-warning:not([hidden]) {
+	display: block;
+}
+
+// The custom date fields, shown with the "Set a custom date" option. The
+// space stays reserved while they are hidden, so the options do not jump.
+.emr_upload_form .options.wrapper .custom_date.is-visible {
+	visibility: visible;
+	opacity: 1;
+}
+
+// A preview pane's text layer (image size or file name) while it has no text.
+// The selector matches the weight of admin.css's rule for a document's layer.
+.emr_upload_form .image_chooser.wrapper .image_previews .image_placeholder .textlayer:empty {
+	display: none;
+}
+
+// The "Removing background…" / "Upscaling…" overlay of the result pane
+// while a preview is requested (js/remove_bg.js).
+#remove-background-form .overlay.is-active {
+	visibility: visible;
+}

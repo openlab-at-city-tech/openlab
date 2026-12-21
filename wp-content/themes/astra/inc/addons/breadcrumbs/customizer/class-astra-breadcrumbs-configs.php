@@ -369,6 +369,8 @@ if ( ! class_exists( 'Astra_Breadcrumbs_Configs' ) ) {
 				);
 			}
 
+			$_configs = array_merge( $_configs, $this->get_surerank_notice_configs( $_section ) );
+
 			if ( $this->is_selected_breadcrumb_active() ) {
 
 				/**
@@ -460,6 +462,96 @@ if ( ! class_exists( 'Astra_Breadcrumbs_Configs' ) ) {
 		}
 
 		/**
+		 * Get the SureRank notice controls shown in the Breadcrumb section.
+		 *
+		 * One notice per state: SureRank selected as the source, SureRank Pro installed but its
+		 * Breadcrumbs module unavailable, and SureRank free without Pro. The last two only show
+		 * next to a visible Breadcrumb Source control that is set to Default.
+		 *
+		 * @param string $section Customizer section id.
+		 * @return array Notice control configurations.
+		 * @since 4.14.4
+		 */
+		public function get_surerank_notice_configs( $section ) {
+
+			if ( ! defined( 'SURERANK_VERSION' ) ) {
+				return array();
+			}
+
+			$settings_url = admin_url( 'admin.php?page=surerank#/advanced/breadcrumbs' );
+			$context      = array(
+				array(
+					'setting'  => ASTRA_THEME_SETTINGS . '[breadcrumb-position]',
+					'operator' => '!=',
+					'value'    => 'none',
+				),
+				Astra_Builder_Helper::$general_tab_config,
+			);
+
+			$is_available = astra_is_surerank_breadcrumbs_available();
+
+			// The enable and upgrade notices describe the Source control, so skip them when it is not shown.
+			if ( ! $is_available && ! $this->is_third_party_breadcrumb_active() ) {
+				return array();
+			}
+
+			$context = array_merge(
+				$context,
+				array(
+					array(
+						'setting'  => ASTRA_THEME_SETTINGS . '[select-breadcrumb-source]',
+						'operator' => '==',
+						'value'    => $is_available ? 'surerank' : 'default',
+					),
+				)
+			);
+
+			if ( $is_available ) {
+				$help = sprintf(
+					/* translators: 1: opening link tag, 2: closing link tag. */
+					__( 'Separator, colors, typography and spacing are controlled here. Options such as home label and prefix can be changed with SureRank\'s shortcode attributes and filters. %1$sView SureRank breadcrumbs docs%2$s.', 'astra' ),
+					'<a href="' . esc_url( 'https://surerank.com/docs/breadcrumbs/' ) . '" target="_blank" rel="noopener">',
+					'</a>'
+				);
+			} elseif ( defined( 'SURERANK_PRO_VERSION' ) ) {
+				$help = sprintf(
+					/* translators: 1: opening link tag, 2: closing link tag. */
+					__( 'SureRank breadcrumbs are not available yet. Enable them in %1$sSureRank settings%2$s to use SureRank as the Breadcrumb Source.', 'astra' ),
+					'<a href="' . esc_url( $settings_url ) . '" target="_blank" rel="noopener">',
+					'</a>'
+				);
+			} else {
+				$upgrade_url = add_query_arg(
+					array(
+						'utm_source'   => 'astra_theme',
+						'utm_medium'   => 'customizer',
+						'utm_campaign' => 'breadcrumb_source',
+					),
+					'https://surerank.com/pricing/'
+				);
+				$help        = sprintf(
+					/* translators: 1: opening link tag, 2: closing link tag. */
+					__( 'You are using the free version of SureRank. %1$sUpgrade to SureRank Pro%2$s to use its breadcrumbs here with additional customization options.', 'astra' ),
+					'<a href="' . esc_url( $upgrade_url ) . '" target="_blank" rel="noopener">',
+					'</a>'
+				);
+			}
+
+			return array(
+				array(
+					'name'     => ASTRA_THEME_SETTINGS . '[breadcrumb-surerank-notice]',
+					'type'     => 'control',
+					'control'  => 'ast-description',
+					'section'  => $section,
+					'priority' => 11,
+					'label'    => '',
+					'help'     => $help,
+					'context'  => $context,
+				),
+			);
+		}
+
+		/**
 		 * Is third-party breadcrumb active.
 		 * Decide if the Source option should be visible depending on third party plugins.
 		 *
@@ -494,6 +586,11 @@ if ( ! class_exists( 'Astra_Breadcrumbs_Configs' ) ) {
 
 			// Check if breadcrumb is turned on from SEOPress plugin.
 			if ( function_exists( 'seopress_display_breadcrumbs' ) ) {
+				return true;
+			}
+
+			// Check if breadcrumb is turned on from SureRank Pro.
+			if ( astra_is_surerank_breadcrumbs_available() ) {
 				return true;
 			}
 

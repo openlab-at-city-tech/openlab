@@ -85,14 +85,14 @@ class PRG_Post_Item {
 		ORDER BY `" . $order . "` " . $sortType . " 
                 LIMIT " . (($this->currentPage - 1) * B2S_PLUGIN_POSTPERPAGE) . "," . B2S_PLUGIN_POSTPERPAGE;
             //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Dynamic fragments are prepared or trusted post-type metadata; the view casts the page number to an integer.
             $this->postData = $wpdb->get_results($sqlPosts);
             $sqlPostsTotal = "SELECT COUNT(*)
 		FROM `$wpdb->posts`
 		WHERE $addSearchType $addSearchAuthorId $addSearchPostTitle $addNotAdmin
                 AND $postTypes";
             //No unprepared User Input
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Dynamic fragments are prepared or trusted post-type metadata.
             $this->postTotal = $wpdb->get_var($sqlPostsTotal);
         }
     }

@@ -70,9 +70,9 @@ var filebirdGallery = {
       figureEl = liEl.querySelector("figure");
       figcaptionEl = figureEl.querySelector("figcaption") || document.createElement("figcaption");
       item = {
-        src: imgEl.getAttribute("src"),
-        w: parseInt(imgEl.getAttribute("width"), 10),
-        h: parseInt(imgEl.getAttribute("height"), 10),
+        src: imgEl.getAttribute("data-full-src") || imgEl.getAttribute("src"),
+        w: parseInt(imgEl.getAttribute("data-full-width") || imgEl.getAttribute("width"), 10),
+        h: parseInt(imgEl.getAttribute("data-full-height") || imgEl.getAttribute("height"), 10),
         title: filebirdGallery.escapeHtml(imgEl.getAttribute("alt")) + ' <div class="fbv-gallery-caption">' + figcaptionEl.innerHTML + '</div>',
         msrc: imgEl.getAttribute("src"),
         el: figureEl,

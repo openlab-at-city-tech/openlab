@@ -18,6 +18,31 @@ Neve is distributed under the terms of the GNU GPLv2 or later
 
 == Changelog ==
 
+##### [Version 4.2.21](https://github.com/Codeinwp/neve/compare/v4.2.20...v4.2.21) (2026-12-11)
+
+- Fixed issue where License deactivation error leaves Deactivate disabled
+- Fixed blog and archive cards ignoring bottom-only content padding.
+- Fixed Deactivate staying disabled after a failed license deactivation.
+- Fixed broken color palettes crashing Customizer saves and site styles.
+- Updated dependencies
+
+
+
+
+##### [Version 4.2.20](https://github.com/Codeinwp/neve/compare/v4.2.19...v4.2.20) (2026-11-26)
+
+- Fixed incomplete border colors falling back to the default color
+- Fixed the mobile menu close button showing without an icon
+- Fixed pages crashing when the logo setting was stored as an array
+- Validated header and footer row text color
+- Enhanced RGBA color validation
+- Updated theme mod keys for WPML compatibility
+- Fixed the Black Friday warning about a missing default setting
+- Updated dependencies
+
+
+
+
 ##### [Version 4.2.19](https://github.com/Codeinwp/neve/compare/v4.2.18...v4.2.19) (2026-11-06)
 
 - Updated dependencies

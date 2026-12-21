@@ -32,6 +32,7 @@
 
             if($key == 3){
                 $tooltip = sprintf( 
+                    /* translators: %s: screen width in pixels */
                     __( 
                         'When enabled this setting will hide the slide on screen widths equal to or greater than %spx', 
                         'ml-slider'
@@ -42,6 +43,7 @@
                 $maxkey = $key + 1;
                 $max_width = $default_sizes[$maxkey] - 1;
                 $tooltip = sprintf( 
+                    /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                     __( 
                         'When enabled this setting will hide the slide on screen widths of %1$spx to %2$spx', 
                         'ml-slider'

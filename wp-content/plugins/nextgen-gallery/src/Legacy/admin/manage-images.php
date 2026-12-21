@@ -40,9 +40,9 @@ function nggallery_picturelist( $controller ) {
 	$gallery_mapper = \Imagely\NGG\DataMappers\Gallery::get_instance();
 
 	if ( $is_search ) {
-		// fetch the imagelist.
+		// fetch the imagelist: search_images() already hydrated only the current page.
 		$picturelist            = $ngg->manage_page->search_result;
-		$total_number_of_images = count( $picturelist );
+		$total_number_of_images = $ngg->manage_page->search_total;
 
 		// we didn't set a gallery or a pagination.
 		$act_gid = 0;

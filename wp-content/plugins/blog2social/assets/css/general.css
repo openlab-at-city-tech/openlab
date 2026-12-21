@@ -3437,6 +3437,7 @@ fieldset[disabled] .btn-link:focus {
     line-height: 1.4;
     border-radius: 3px;
 }
+
 .btn-block {
     display: block;
     width: 100%;
@@ -6959,6 +6960,23 @@ p {
 .nav > li > a {
     padding: 4px 6px;
 }
+@media (min-width: 768px) {
+    .b2s-multi-image-area > .row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .b2s-multi-image-area > .row > [class*="col-sm-"] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .b2s-multi-image-area .b2s-add-multi-image {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
 
 .panel-min-height{
     min-height: 760px;
@@ -7023,6 +7041,24 @@ p {
 .b2s-sidebar-licence-btn-edit, .b2s-sidebar-video-addon-btn-edit{
     padding-left: 5px;
     color: #adadad;
+}
+
+.b2s-sidebar-ass-quota-reload{
+    border: 0;
+    background: transparent;
+    color: #adadad;
+    cursor: pointer;
+    padding: 0 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.b2s-sidebar-ass-quota-reload.is-loading i{
+    animation: b2s-sidebar-ass-quota-reload-spin 1s linear infinite;
+}
+
+@keyframes b2s-sidebar-ass-quota-reload-spin{
+    to { transform: rotate(360deg); }
 }
 
 @media(max-width:1150px){
@@ -7737,6 +7773,12 @@ CSS CheckBOX
 .b2s-margin-bottom-10{
     margin-bottom: 10px;
 }
+
+.b2s-margin-overwrite{
+    margin-top: 7px;
+    margin-bottom: 7px;
+}
+
 
 .margin-bottom-0 {
     margin-bottom: 0px !important;
@@ -8720,7 +8762,6 @@ CSS CheckBOX
     z-index: 0;
 }
 
-
 .b2s-ass-color{
     background-color: #f5365c !important;
 }
@@ -8736,8 +8777,88 @@ CSS CheckBOX
     border-color:rgb(245, 54, 92);
 }
 
+.b2s-ass-button-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.btn-ass.btn-xs:not(.center-block) {
+    display: inline-flex;
+    align-items: center;
+}
+ .b2s-ass-button-icon {
+    margin-bottom: 1px;
+}
+.b2s-image-ai-generate .b2s-ass-button-icon {
+    margin-bottom: 2px !important;
+}
+.btn-ass .b2s-ass-button-icon {
+    margin-bottom: 1px;
+}
+
+.b2s-image-change-ai-button {
+    margin-right: auto;
+    margin-left: auto;
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+.btn-link.b2s-select-multi-image-modal-open,
+.btn-link.b2s-select-multi-image-modal-open:hover,
+.btn-link.b2s-select-multi-image-modal-open:focus {
+    color: rgb(245, 54, 92);
+}
+
 .b2s-sidebar-ass-title{
     font-weight: 600;
+}
+
+.b2s-sidebar-ass-header,
+.b2s-sidebar-ass-actions{
+    display: flex;
+    align-items: center;
+}
+.b2s-sidebar-ass-header{
+    width: 100%;
+}
+.b2s-sidebar-ass-header > img{
+    float: none;
+    margin-bottom: 3px;
+    margin-right: 5px;
+}
+.b2s-sidebar-ass-actions{
+    margin-bottom: 4px;
+    margin-left: auto;
+}
+.b2s-sidebar-ass-icon-btn,
+.b2s-sidebar-ass-quota-reload{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #888;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 0;
+}
+.b2s-sidebar-ass-icon-btn:hover,
+.b2s-sidebar-ass-icon-btn:focus,
+.b2s-sidebar-ass-quota-reload:hover,
+.b2s-sidebar-ass-quota-reload:focus{
+    color: #888;
+    text-decoration: none;
 }
 
 .b2s-d-flex{

@@ -17,7 +17,6 @@ function openlab_get_hidden_plugins() {
 		'achievements/achievements.php',
 		'admin-commenters-comments-count/admin-commenters-comments-count.php', // #3483
 		'advanced-excerpt/advanced-excerpt.php', // #3623
-		'ajax-thumbnail-rebuild/ajax-thumbnail-rebuild.php',
 		'ambrosite-nextprevious-post-link-plus/ambrosite-post-link-plus.php',
 		'an-gradebook/GradeBook.php',
 		'ari-fancy-lightbox/ari-fancy-lightbox.php',
@@ -27,15 +26,12 @@ function openlab_get_hidden_plugins() {
 		'bbpress/bbpress.php',
 		'block-navigation/block-navigation.php', // #3623
 		'blog2social/blog2social.php',
-		'bookly-responsive-appointment-booking-tool/main.php',
 		'bp-avatar-on-register/bp-avatar-on-register.php', // #3483
 		'bp-avatar-on-upload/bp-avatar-on-upload.php',
 		'bp-customizable-group-categories/bp-customizable-group-categories.php',
 		'bp-event-organiser/bp-event-organiser.php',
 		'bp-reply-by-email/loader.php',
 		'breadcrumb/breadcrumb.php', // #3623
-		'bu-learning-blocks/bu-learning-blocks.php', // #3149
-		'bu-navigation/bu-navigation.php', // #3149
 		'cac-featured-content/cac-featured-content.php',
 		'cac-non-cuny-signup/loader.php',
 		'cardboard/cardboard.php',
@@ -46,7 +42,6 @@ function openlab_get_hidden_plugins() {
 		'cubepoints/cubepoints.php',
 		'dco-comment-attachment/dco-comment-attachment.php', // #3623
 		'demo-publication-checklist/plugin.php', // #3594
-		'distributor/distributor.php', // #3279
 		'dk-pdf/dk-pdf.php',
 		'download-media-library/download-media-library.php',
 		'dw-question-answer/dw-question-answer.php',
@@ -54,7 +49,6 @@ function openlab_get_hidden_plugins() {
 		'easy-custom-sidebars/easy-custom-sidebars.php', // #3502
 		'easy-google-fonts/easy-google-fonts.php', // #3623
 		'easy-table/easy-table.php',
-		'echo-knowledge-base/echo-knowledge-base.php', // #3455
 		'edge-suite/edge-suite.php',
 		'elasticpress/elasticpress.php',
 		'elasticpress-buddypress/elasticpress-buddypress.php',
@@ -64,10 +58,8 @@ function openlab_get_hidden_plugins() {
 		'enable-jquery-migrate-helper/enable-jquery-migrate-helper.php',
 		'enhanced-tooltipglossary/enhanced-tooltipglossary.php', // #3301
 		'enigma/enigma.php',
-		'ewww-image-optimizer/ewww-image-optimizer.php',
 		'featured-content-gallery/content-gallery.php',
 		'fix-simplepie-errors/_fix-simplepie-errors.php',
-		'git-it-write/git-it-write.php', // #3511
 		'google-document-embedder/gviewer.php',
 		'google-maps-embed/cets_EmbedGmaps.php',
 		'gp-media-library/gp-media-library.php',
@@ -81,7 +73,6 @@ function openlab_get_hidden_plugins() {
 		'kb-gradebook/kb-gradebook.php',
 		'link-manager/link-manager.php',
 		'mailchimp-for-wp/mailchimp-for-wp.php',
-		'media-cleaner/media-cleaner.php',
 		'openlab-exif-tools/openlab-exif-tools.php', // #3487
 		'openlab-gradebook/GradeBook.php', // #3435
 		'out-of-the-box/out-of-the-box.php',
@@ -91,15 +82,12 @@ function openlab_get_hidden_plugins() {
 		'page-tagger/page-tagger.php',
 		'pager-widget/pager-widget.php', // #3623
 		'papercite/papercite-wp-plugin.php',
-		'password-policy-manager/miniorange-password-policy-setting.php', // #3483
 		'pdf-embedder/pdf_embedder.php',
 		'pdfembedder-premium/mobile_pdf_embedder.php',
 		'post-gallery-widget/post-gallery.php',
 		'publication-checklist/plugin.php', // #3594
-		'publishpress-checklists/publishpress-checklists.php', // #3594
 		'query-monitor/query-monitor.php',
 		'quiz-maker/quiz-maker.php',
-		'rederly.php',
 		'redux-framework/redux-framework.php', // #3526
 		'setmore-plus/setmore-plus.php', // #3438
 		'share-this/sharethis.php', // #3438
@@ -107,7 +95,6 @@ function openlab_get_hidden_plugins() {
 		'simple-pull-quote/simple-pull-quote.php',
 		'slideshare/slideshare.php',
 		'social/social.php',
-		'soliloquy-lite/soliloquy-lite.php', // #3573
 		'static-html-output-plugin/wp2static.php',
 		'stout-google-calendar/stout-google-calendar.php',
 		'syntaxhighlighter/syntaxhighlighter.php', // #3719
@@ -122,7 +109,6 @@ function openlab_get_hidden_plugins() {
 		'titan-framework/titan-framework.php',
 		'tablepress-responsive-tables/tablepress-responsive-tables.php', // #3483
 		'translatepress-multilingual/index.php',
-		'ufhealth-require-image-alt-tags/ufhealth-require-image-alt-tags.php',
 		'watupro/watupro.php',
 		'webwork/webwork.php',
 		'webworkqa/webwork.php',
@@ -169,11 +155,9 @@ function openlab_hide_plugins( $plugins ) {
 	if ( ! is_network_admin() ) {
 		$network_admin_only = array(
 			'achievements/loader.php',
-			'bp-groupblog/loader.php',
 			'buddypress-group-documents/index.php',
 			'bp-include-non-member-comments/bp-include-non-member-comments.php',
 			'bp-mpo-activity-filter/bp-mpo-activity-filter.php',
-			'bp-system-report/bp-system-report.php',
 			'buddypress/bp-loader.php',
 			'buddypress-docs/loader.php',
 			'buddypress-docs-in-group/loader.php',
@@ -190,9 +174,7 @@ function openlab_hide_plugins( $plugins ) {
 			'more-privacy-options/ds_wp3_private_blog.php',
 			'ol-portfolio/ol-portfolio.php',
 			'openlab-badges/openlab-badges.php',
-			'openlab-grade-comments/openlab-grade-comments.php',
 			'u-buddypress-forum-attachment/u-bp-forum-attachment.php',
-			'wds-buddypress-docs/loader.php',
 			'wds-citytech/wds-citytech.php',
 		);
 
@@ -210,9 +192,6 @@ function openlab_hide_plugins( $plugins ) {
 		'elementskit-lite/elementskit-lite.php' => [
 			8100, // bmi - http://redmine.citytech.cuny.edu/issues/3100
 		],
-		'fixed-toc/fixed-toc.php'         => array(
-			12249, // openlabguide - https://redmine.citytech.cuny.edu/issues/2562
-		),
 		'h5p/h5p.php'                     => array(
 			11188, // bio-oer - https://redmine.citytech.cuny.edu/issues/2088
 			11261, // openstax-bio - https://redmine.citytech.cuny.edu/issues/2088
@@ -319,6 +298,13 @@ function openlab_tablepress_stylesheet( $atts ) {
 }
 add_filter( 'tablepress_shortcode_table_default_shortcode_atts', 'openlab_tablepress_stylesheet' );
 
+/*
+ * Hide Enable Media Replace's Bulk Enhance page, its Media Library filter, and its notice.
+ *
+ * Its queue table and cron job are created only from that page.
+ */
+add_filter( 'emr/feature/bulk', '__return_false' );
+
 /** Jetpack **/
 
 /**
@@ -340,6 +326,13 @@ function openlab_jetpack_module_management( $modules ) {
 	return $modules;
 }
 add_filter( 'jetpack_get_available_modules', 'openlab_jetpack_module_management' );
+
+/*
+ * Keep Jetpack's abilities for AI agents unregistered.
+ *
+ * Jetpack Forms registers its abilities without this check.
+ */
+add_filter( 'jetpack_wp_abilities_enabled', '__return_false' );
 
 /**
  * Remove Jetpack adminbar hooks that cause styling and functionality conflicts

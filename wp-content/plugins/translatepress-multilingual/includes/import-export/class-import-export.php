@@ -293,7 +293,7 @@ class TRP_Import_Export {
 
     protected function get_too_large_message() {
         /* translators: %s is a file size, e.g. 64 MB. */
-        return sprintf( __( 'The uploaded file is larger than the maximum upload size allowed on this server (%s).', 'translatepress-multilingual' ), size_format( wp_max_upload_size() ) );
+        return sprintf( __( 'The file is larger than this server\'s upload limit (%s).', 'translatepress-multilingual' ), size_format( wp_max_upload_size() ) );
     }
 
     protected function get_import_failed_message( $job ) {

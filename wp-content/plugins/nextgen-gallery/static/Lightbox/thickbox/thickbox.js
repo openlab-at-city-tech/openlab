@@ -32,7 +32,35 @@ function tb_init(domChunk) {
 		});
 }
 
+// SECURITY (#1312): a link the "apply to all images" context added is a lightbox trigger
+// only for an image file. Any other URL (e.g. a same-origin REST URL that echoes visitor
+// text) would take the ajax branch of tb_show(), which inserts the response as HTML.
+// The extensions are the ones tb_show() itself opens as an image (its urlString below);
+// any other URL, ".tiff" included, would go to its ajax branch. Both the parsed path and
+// tb_show()'s own test (everything before "?", so "a.jpg#x" fails it) must say image.
+function tbIsBlockedContextLink(el, url) {
+	if (
+		typeof nextgen_lightbox_is_context_link !== 'function' ||
+		!nextgen_lightbox_is_context_link(el)
+	) {
+		return false;
+	}
+	var image = /\.(jpe?g|png|gif|bmp|webp)$/;
+	try {
+		var path = new URL(url, document.baseURI).pathname.toLowerCase();
+		var beforeQuery = String(url).split('?')[0].toLowerCase();
+		return !(image.test(path) && image.test(beforeQuery));
+	} catch (e) {
+		return true;
+	}
+}
+
 function tb_click() {
+	if (tbIsBlockedContextLink(this, this.href)) {
+		// Let the browser follow it as a plain link.
+		return true;
+	}
+
 	var t = this.title || this.name || null;
 	var a = this.href || this.alt;
 	var g = this.rel || false;
@@ -270,7 +298,14 @@ function tb_show(caption, url, imageGroup) {
 			TB_imageCount = '';
 			TB_FoundURL = false;
 			if (imageGroup) {
-				TB_TempArray = jQuery('a[rel=' + imageGroup + ']').get();
+				// SECURITY (#1312): Next/Prev call tb_show() with the neighbour's href, so a
+				// context-added non-image link in the same rel group would reach the ajax
+				// branch without a click on it. Leave such links out of the group.
+				TB_TempArray = jQuery('a[rel=' + imageGroup + ']')
+					.get()
+					.filter(function (el) {
+						return !tbIsBlockedContextLink(el, el.href);
+					});
 				for (TB_Counter = 0; TB_Counter < TB_TempArray.length && TB_NextHTML === ''; TB_Counter++) {
 					var urlTypeTemp = TB_TempArray[TB_Counter].href.toLowerCase().match(urlString);
 					if (!(TB_TempArray[TB_Counter].href == url)) {

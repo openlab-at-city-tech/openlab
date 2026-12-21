@@ -2,9 +2,9 @@
   'root' => 
   array (
     'name' => 'the-events-calendar/tribe-common',
-    'pretty_version' => 'dev-release/M26.typhlosion',
-    'version' => 'dev-release/M26.typhlosion',
-    'reference' => '95f4175f01ef13d94303f607a0b889d6124d4eea',
+    'pretty_version' => 'dev-release/M26.umbreon',
+    'version' => 'dev-release/M26.umbreon',
+    'reference' => '4606af0111c18a4e7f7fc9942f61d36a022503a9',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 
@@ -64,9 +64,9 @@
     ),
     'nyholm/psr7' => 
     array (
-      'pretty_version' => '1.8.2',
-      'version' => '1.8.2.0',
-      'reference' => 'a71f2b11690f4b24d099d6b16690a90ae14fc6f3',
+      'pretty_version' => '1.8.3',
+      'version' => '1.8.3.0',
+      'reference' => '26c1581611614447a5ff753a450390a23f3e323e',
       'type' => 'library',
       'install_path' => __DIR__ . '/../nyholm/psr7',
       'aliases' => 

@@ -73,13 +73,20 @@ a.zp-DownloadURL:after {
     height: 1em;
 }
 
+.zp-InText-Citation .zp-InText-Error {
+    color: gray;
+    font-size: smaller;
+    vertical-align: middle;
+}
+
 /* END OF BASIC SHORTCODES */
 
 
 
 /* START OF BROWSE LIB */
 
-.ZP_ATTR {
+.ZP_ATTR,
+.zp-Hidden-Meta {
     display: none;
 }
 

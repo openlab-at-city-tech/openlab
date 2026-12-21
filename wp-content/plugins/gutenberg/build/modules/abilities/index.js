@@ -6,27 +6,27 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) {
 		__defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
 	}
-	if (!no_symbols) {
+	if (!(flags & 1)) {
 		__defProp(target, Symbol.toStringTag, { value: "Module" });
 	}
-	return target;
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -2319,11 +2319,11 @@ var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function countKeys(schema) {
 		let count = 0;
 		for (const key in schema) {
-			if (key === "$ref") return Infinity;
+			if (key === "$ref") return 1e400;
 			count++;
 			if (SIMPLE_INLINED.has(key)) continue;
 			if (typeof schema[key] == "object") (0, util_1.eachItem)(schema[key], (sch) => count += countKeys(sch));
-			if (count === Infinity) return Infinity;
+			if (count === 1e400) return 1e400;
 		}
 		return count;
 	}
@@ -7343,14 +7343,43 @@ const ajv = new import_dist.default({
 	allowUnionTypes: true
 });
 (0, import_dist$1.default)(ajv, [
-	"date-time",
 	"email",
 	"hostname",
 	"ipv4",
 	"ipv6",
-	"uri",
 	"uuid"
 ]);
+ajv.addFormat("date-time", import_dist$1.default.get("iso-date-time"));
+/**
+* Checks whether a value is an absolute URL, as the `uri` format requires.
+*
+* The URL parser of the platform decides, instead of the `uri` check of
+* ajv-formats. That check follows RFC 3986 to the letter and is ASCII only, so
+* it rejects URLs that WordPress serves and browsers open: a permalink under a
+* permalink structure or a post type slug with non-ASCII characters, the URL of
+* a file with a non-ASCII name, or any URL of a site whose address is an
+* internationalized domain name saved as typed.
+*
+* WordPress declares `format: uri` on such values, for example the `link` of a
+* post or a user in the output of the core abilities, and does not check that
+* format when it validates on the server. A stricter check here would fail a
+* call the server completed. Values that are not absolute URLs, such as an empty
+* string or a relative URL, are still rejected.
+*
+* @see https://url.spec.whatwg.org/#valid-url-string
+*
+* @param value The string to check.
+* @return Whether the value is an absolute URL.
+*/
+function isAbsoluteUrl(value) {
+	try {
+		new URL(value);
+		return true;
+	} catch {
+		return false;
+	}
+}
+ajv.addFormat("uri", isAbsoluteUrl);
 /**
 * Formats AJV errors into a simple error message.
 * The Abilities API will wrap this with ability_invalid_input/output to match the server side format.

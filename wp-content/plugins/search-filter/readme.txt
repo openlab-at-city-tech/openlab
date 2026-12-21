@@ -2,9 +2,9 @@
 Contributors: DesignsAndCode, codeamp
 Donate link:
 Tags: category, filter, taxonomy, search, tag
-Requires at least: 3.5
-Tested up to: 6.8
-Stable tag: 1.2.18
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,17 @@ The documentation has been updated to include examples almost all configurable o
 4. Example of Search & Filter using a post type filter
 
 == Changelog ==
+
+= 1.2.19 =
+* Security enhancement - the empty search URL only redirects to another site when the form signed it.
+* Security enhancement - searches only include public post types, plus the other post types ticked under Search & Filter > Post types in searches. The post types your existing search forms use are ticked automatically.
+* Changed - requires WordPress 6.5 or later.
+* Fixed - issues with caching and the form nonce, instead we sign the requests.
+* Fixed - a fatal error when the date in the URL isn't a valid date.
+* Fixed - errors when the URL or form sends a list where a single value is expected.
+* Fixed - the stylesheet no longer sets `display: block` on the page body, which broke some themes' layouts.
+* Fixed - `SEARCHANDFILTER_VERSION_NUM` constant not matching the plugin version.
+* Bump - tested up to WordPress 7.2.
 
 = 1.2.18 =
 * Security enhancement - prevent unauthorised redirects when submitting the form.
@@ -161,6 +172,9 @@ The documentation has been updated to include examples almost all configurable o
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.2.19 =
+* Security update. Your existing search forms keep working. If you use a page cache, clear it after updating.
 
 = 1.1.0 =
 * This update includes some major changes to shortcode construction,  do not upgrade until you have read the changelog and how this will affect your setup - updating should be easy.

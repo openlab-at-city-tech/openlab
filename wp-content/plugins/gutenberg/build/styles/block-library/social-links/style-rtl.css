@@ -18,16 +18,16 @@
   font-size: 0.65em;
 }
 .wp-block-social-links.has-small-icon-size {
-  font-size: 16px;
+  font-size: var(--wp--social-icons--size--small, 16px);
 }
 .wp-block-social-links, .wp-block-social-links.has-normal-icon-size {
-  font-size: 24px;
+  font-size: var(--wp--social-icons--size--normal, 24px);
 }
 .wp-block-social-links.has-large-icon-size {
-  font-size: 36px;
+  font-size: var(--wp--social-icons--size--large, 36px);
 }
 .wp-block-social-links.has-huge-icon-size {
-  font-size: 48px;
+  font-size: var(--wp--social-icons--size--huge, 48px);
 }
 .wp-block-social-links.aligncenter {
   justify-content: center;

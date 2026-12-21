@@ -9,6 +9,8 @@
  * A name can then be used in an admin page path as {{gallery.basic}}.
  */
 
+defined('ABSPATH') || exit;
+
 // Create demo content here, for example:
 // $post_id = wp_insert_post(['post_title' => 'Demo post', 'post_status' => 'publish']);
 // $refs['post.basic'] = $post_id;

@@ -31,8 +31,8 @@
     // Slide types with no caption of their own (e.g. Livid video) set this to false
     $show_hide_caption = !isset($show_hide_caption) || $show_hide_caption;
 ?>
-<div class="row flex-setting" style="<?php echo esc_attr($hide_css); ?>">
-    <label style="margin-right: 20px;"><?php esc_html_e("Hide slide on:", "ml-slider"); ?></label>
+<div class="row flex-setting" style="<?php echo esc_attr($hide_css); ?>" role="group" aria-labelledby="<?php echo esc_attr('ms-hide-slide-on-' . $slide_id); ?>">
+    <label id="<?php echo esc_attr('ms-hide-slide-on-' . $slide_id); ?>" style="margin-right: 20px;"><?php esc_html_e("Hide slide on:", "ml-slider"); ?></label>
     <?php
         $checked_slide = '';
         foreach ($screen as $key => $value) {
@@ -45,6 +45,7 @@
 
             if($key == 3){
                 $tooltip = sprintf( 
+                    /* translators: %s: screen width in pixels */
                     __( 
                         'When enabled this setting will hide the slide on screen widths equal to or greater than %spx', 
                         'ml-slider'
@@ -55,6 +56,7 @@
                 $maxkey = $key + 1;
                 $max_width = $default_sizes[$maxkey] - 1;
                 $tooltip = sprintf( 
+                    /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                     __( 
                         'When enabled this setting will hide the slide on screen widths of %1$spx to %2$spx', 
                         'ml-slider'
@@ -71,8 +73,8 @@
     <?php } ?>
 </div>
 <?php if ($show_hide_caption) { ?>
-<div class="row">
-    <label style="margin-right: 4px;"><?php esc_html_e("Hide caption on:", "ml-slider"); ?></label>
+<div class="row" role="group" aria-labelledby="<?php echo esc_attr('ms-hide-caption-on-' . $slide_id); ?>">
+    <label id="<?php echo esc_attr('ms-hide-caption-on-' . $slide_id); ?>" style="margin-right: 4px;"><?php esc_html_e("Hide caption on:", "ml-slider"); ?></label>
     <?php
         $checked_caption = '';
         foreach ($screen as $key => $value) {
@@ -85,6 +87,7 @@
             
             if($key == 3){
                 $tooltip = sprintf( 
+                    /* translators: %s: screen width in pixels */
                     __( 
                         'When enabled this setting will hide the caption on screen widths equal to or greater than %spx', 
                         'ml-slider'
@@ -95,6 +98,7 @@
                 $maxkey = $key + 1;
                 $max_width = $default_sizes[$maxkey] - 1;
                 $tooltip = sprintf( 
+                    /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                     __( 
                         'When enabled this setting will hide the caption on screen widths of %1$spx to %2$spx', 
                         'ml-slider'

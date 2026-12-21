@@ -1,3 +1,12 @@
+### 4.3.1 | 2026-06-30
+- Added security enhancements.
+- Added missing Alt attributes to answer indicator icons to improve accessibility.
+- Fixed an issue where the results page is not displaying the charts correctly in RTL languages.
+- Fixed improper rendering of results chart for fields with lengthy labels.
+- Fixed an issue where the instant feedback styling is not applied when selecting the wrong answer in Orbital.
+- Fixed Non-canonical deprecated notice when add-on is activated using PHP 8.5.3.
+- Removed the ability to place a quiz field inside of a repeater field.
+
 ### 4.3.0 | 2025-06-12
 - Added support for displaying instant feedback on more than one form on the same page.
 - Fixed an issue where the 'Randomize order of choices' and 'Enable answer explanation' settings are not displaying in the sidebar.

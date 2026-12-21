@@ -649,15 +649,21 @@ class DisplayedGallery extends Model {
 
 		$results = $mapper->run_query();
 
-  // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
-		if ( ! is_admin() && in_array( 'image', $source_obj->returns ) ) {
+		/*
+		 * These rows come from run_query() without a model, so the Image mapper's set_defaults()
+		 * never ran for them and this is where their text is translated. It is also the entity
+		 * the renderer hands to render_image() and on to generate_image_size(), which saves the
+		 * whole row back after adding a generated size -- so the translation has to be recorded
+		 * here too, or the save writes it over the stored original (GH issue #1264).
+		 *
+		 * The guard is should_translate_entity_text() rather than a bare ! is_admin(), so the
+		 * authoring surfaces #1257 enumerated are excluded here as they are in the mappers.
+		 */
+		// phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
+		if ( I18N::should_translate_entity_text() && in_array( 'image', $source_obj->returns ) ) {
 			foreach ( $results as $entity ) {
-				if ( ! empty( $entity->description ) ) {
-					$entity->description = I18N::translate( $entity->description, 'pic_' . $entity->pid . '_description' );
-				}
-				if ( ! empty( $entity->alttext ) ) {
-					$entity->alttext = I18N::translate( $entity->alttext, 'pic_' . $entity->pid . '_alttext' );
-				}
+				I18N::translate_entity_field( $entity, 'description', 'pic_' . $entity->pid . '_description' );
+				I18N::translate_entity_field( $entity, 'alttext', 'pic_' . $entity->pid . '_alttext' );
 			}
 		}
 
@@ -885,7 +891,7 @@ class DisplayedGallery extends Model {
 			->order_by( 'ordered_by', 'DESC' )
 			->run_query();
 
-		if ( ! $id_only && ! is_admin() ) {
+		if ( ! $id_only && I18N::should_translate_entity_text() ) {
 			$galleries = $this->_translate_album_children( $galleries, 'gallery' );
 			$albums    = $this->_translate_album_children( $albums, 'album' );
 		}
@@ -975,9 +981,7 @@ class DisplayedGallery extends Model {
 					'galdesc' => '_description',
 				];
 			foreach ( $fields as $field => $suffix ) {
-				if ( ! empty( $entity->$field ) ) {
-					$entity->$field = I18N::translate( $entity->$field, $type . '_' . $id . $suffix );
-				}
+				I18N::translate_entity_field( $entity, $field, $type . '_' . $id . $suffix );
 			}
 			$retval[] = $entity;
 		}
@@ -1211,7 +1215,7 @@ class DisplayedGallery extends Model {
 				$retval = $mapper->run_query();
 
 				// Same run_query() gap as the album children: these rows feed the root breadcrumb.
-				if ( ! is_admin() ) {
+				if ( I18N::should_translate_entity_text() ) {
 					$retval = $this->_translate_album_children( $retval, 'album' );
 				}
 			}

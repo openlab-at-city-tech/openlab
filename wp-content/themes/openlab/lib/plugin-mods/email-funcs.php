@@ -64,12 +64,12 @@ function openlab_ass_admin_notice_form() {
 
                         <p class="ass-welcome-email-field<?php if ($welcome_email_enabled != 'yes') echo ' hide-if-js'; ?>">
                             <label for="ass-welcome-email-subject"><?php _e('Email Subject:', 'bp-ass'); ?></label>
-                            <input value="<?php echo isset($welcome_email['subject']) ? $welcome_email['subject'] : ''; ?>" type="text" name="ass_welcome_email[subject]" id="ass-welcome-email-subject" class="form-control" />
+                            <input value="<?php echo isset( $welcome_email['subject'] ) ? esc_attr( $welcome_email['subject'] ) : ''; ?>" type="text" name="ass_welcome_email[subject]" id="ass-welcome-email-subject" class="form-control" />
                         </p>
 
                         <p class="ass-welcome-email-field<?php if ($welcome_email_enabled != 'yes') echo ' hide-if-js'; ?>">
                             <label for="ass-welcome-email-content"><?php _e('Email Content:', 'bp-ass'); ?></label>
-                            <textarea name="ass_welcome_email[content]" id="ass-welcome-email-content" class="form-control"><?php echo isset($welcome_email['content']) ? $welcome_email['content'] : ''; ?></textarea>
+                            <textarea name="ass_welcome_email[content]" id="ass-welcome-email-content" class="form-control"><?php echo isset( $welcome_email['content'] ) ? esc_textarea( $welcome_email['content'] ) : ''; ?></textarea>
                         </p>
                     </div>
                 </div>
@@ -159,8 +159,8 @@ function openlab_ass_add_notice_to_notifications_page() {
                                                             <li>Select "Your Email Options"</li>
                                                         </ol>
 
-							<?php if ( get_option( 'ass-global-unsubscribe-link' ) == 'yes' ) : ?>
-								<p><a href="<?php echo wp_nonce_url( add_query_arg( 'ass_unsubscribe', 'all' ), 'ass_unsubscribe_all' ); ?>"><?php _e( "Or set all your group's email options to No Email", 'bp-ass' ); ?></a></p>
+							<?php if ( 'yes' === bp_get_option( 'ass-global-unsubscribe-link' ) ) : ?>
+								<p><a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'ass_unsubscribe', 'all' ), 'ass_unsubscribe_all_' . bp_displayed_user_id() ) ); ?>"><?php _e( "Or set all your group's email options to No Email", 'bp-ass' ); ?></a></p>
 							<?php endif; ?>
 						</td>
 					</tr>

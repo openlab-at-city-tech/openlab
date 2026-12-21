@@ -7,6 +7,7 @@ use Imagely\NGG\DataMappers\Album as AlbumMapper;
 use Imagely\NGG\DataMappers\Gallery as GalleryMapper;
 use Imagely\NGG\DataMappers\Image as ImageMapper;
 use Imagely\NGG\DataStorage\Manager as StorageManager;
+use Imagely\NGG\Display\I18N;
 use Imagely\NGG\PrivateGalleries\ClientPage;
 use Imagely\NGG\REST\DataMappers\AlbumREST;
 
@@ -49,6 +50,14 @@ class Controller {
 
 	public static function run() {
 		define( 'DOING_AJAX', true );
+
+		// Lightroom loads galleries, albums and images in order to edit and save them, so it must
+		// see the stored default-language text, not a WPML translation of it (GH issue #1257). It
+		// cannot be recognised from the request the way REST and XML-RPC can: it is dispatched
+		// over the same front-end AJAX entry point that display requests use. Not paired with a
+		// resume(): run() owns the whole request and ends it with wp_die()/exit.
+		I18N::suspend_entity_translation();
+
 		ob_start();
 
 		$self   = new Controller();

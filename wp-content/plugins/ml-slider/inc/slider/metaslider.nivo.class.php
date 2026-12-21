@@ -14,6 +14,19 @@ class MetaNivoSlider extends MetaSlider
     protected $css_path = 'sliders/nivoslider/nivo-slider.css';
 
     /**
+     * Nivo writes captions as HTML, so it scopes its init to its own wrapper to
+     * avoid binding to a look-alike element elsewhere on the page.
+     *
+     * @since 3.115.0
+     *
+     * @return bool
+     */
+    protected function scope_init_to_wrapper()
+    {
+        return true;
+    }
+
+    /**
      * Constructor
      *
      * @param int   $id                 ID

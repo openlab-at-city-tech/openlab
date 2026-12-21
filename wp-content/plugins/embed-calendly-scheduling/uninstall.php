@@ -29,6 +29,9 @@ function emcs_uninstall()
     delete_option('emcs_promotion_delay');
     delete_option('emcs_promotion_last_displayed');
     delete_option('emcs_ui_rebrand_notice');
+    delete_option('emcs_connection');
+    delete_transient('emcs_availability_cache');
+    delete_transient('emcs_event_types_empty_fetch');
 }
 
 emcs_uninstall();

@@ -103,15 +103,33 @@ class BPGES_Async_Request_Send_Queue extends BPGES_Async_Request {
 
 		$run = true;
 
+		/**
+		 * Filters the maximum batch size for immediate notifications.
+		 *
+		 * @since 4.3.0
+		 *
+		 * @param int $batch_size The batch size. Default null. If null, no limit is applied.
+		 */
+		$batch_size = apply_filters( 'bpges_immediate_queue_batch_size', null );
+
 		$total_for_batch = 0;
+
 		do {
-			$query = new BPGES_Queued_Item_Query(
+			/**
+			 * Filters the query args used to fetch queued items.
+			 *
+			 * @param array $query_args Query args.
+			 */
+			$query_args = apply_filters(
+				'bpges_immediate_queue_queued_items_query_args',
 				[
 					'activity_id' => $activity_id,
 					'per_page'    => 1,
 					'type'        => 'immediate',
 				]
 			);
+
+			$query = new BPGES_Queued_Item_Query( $query_args );
 
 			$items = $query->get_results();
 
@@ -129,6 +147,10 @@ class BPGES_Async_Request_Send_Queue extends BPGES_Async_Request {
 				$item->delete();
 				++$total_for_batch;
 				++$total_for_activity;
+			}
+
+			if ( ! is_null( $batch_size ) && $total_for_batch >= $batch_size ) {
+				$run = false;
 			}
 
 			if ( $this->time_exceeded() || $this->memory_exceeded() ) {

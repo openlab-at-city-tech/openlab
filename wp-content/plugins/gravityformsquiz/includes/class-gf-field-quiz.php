@@ -60,6 +60,14 @@ class GF_Field_Quiz extends GF_Field {
 		);
 	}
 
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 4.3.1
+	 *
+	 * @var bool
+	 */
+	public $repeatable = false;
 }
 
 GF_Fields::register( new GF_Field_Quiz() );

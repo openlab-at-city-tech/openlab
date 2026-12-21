@@ -30,6 +30,11 @@ class TRP_Glossary_Queries {
     const OPTION_NAME = 'trp_glossary';
 
     /**
+     * Option holding the terms sent to TranslatePress AI as a placeholder: a list of default-language terms.
+     */
+    const PLACEHOLDER_OPTION_NAME = 'trp_glossary_placeholder_terms';
+
+    /**
      * Ajax action / nonce names.
      */
     const GET_TERMS_ACTION   = 'trp_glossary_get_terms';
@@ -167,6 +172,8 @@ class TRP_Glossary_Queries {
                 /* translators: %s is the "search & replace tool" link. */
                 'found_message'  => __( 'The inserted term was found in your existing translations, use the %s to make changes there.', 'translatepress-multilingual' ),
                 'replace_link'   => __( 'search & replace tool', 'translatepress-multilingual' ),
+                'placeholder'    => __( 'Send as placeholder', 'translatepress-multilingual' ),
+                'placeholder_on' => __( 'Sent as placeholder', 'translatepress-multilingual' ),
             ),
         ) );
     }
@@ -316,6 +323,40 @@ class TRP_Glossary_Queries {
     }
 
     /**
+     * The terms ticked "send as placeholder".
+     *
+     * @return array List of default-language terms.
+     */
+    private function get_placeholder_terms() {
+        $terms = get_option( self::PLACEHOLDER_OPTION_NAME, array() );
+        return is_array( $terms ) ? array_values( array_map( 'strval', $terms ) ) : array();
+    }
+
+    /**
+     * Whether the submitted term is ticked "send as placeholder".
+     *
+     * @return bool
+     */
+    private function submitted_placeholder() {
+        return isset( $_POST['placeholder'] ) && wp_unslash( $_POST['placeholder'] ) === '1'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared to a literal.
+    }
+
+    /**
+     * Tick or untick "send as placeholder" for a term, dropping the old key when the term was renamed or deleted.
+     *
+     * @param string      $term
+     * @param bool        $placeholder
+     * @param string|null $previous_term
+     */
+    private function set_placeholder( $term, $placeholder, $previous_term = null ) {
+        $terms = array_diff( $this->get_placeholder_terms(), array( $term, (string) $previous_term ) );
+        if ( $placeholder ) {
+            $terms[] = $term;
+        }
+        update_option( self::PLACEHOLDER_OPTION_NAME, array_values( $terms ), false );
+    }
+
+    /**
      * Ajax handler: return the glossary terms for populating the table.
      *
      * Returns an ordered list of { term, translations } (empty translations
@@ -326,7 +367,8 @@ class TRP_Glossary_Queries {
     public function ajax_get_terms() {
         $this->verify_request( self::GET_TERMS_ACTION );
 
-        $terms = array();
+        $terms       = array();
+        $placeholder = array_fill_keys( $this->get_placeholder_terms(), true );
         foreach ( $this->get_glossary() as $term => $translations ) {
             $clean = array();
             if ( is_array( $translations ) ) {
@@ -339,6 +381,7 @@ class TRP_Glossary_Queries {
             $terms[] = array(
                 'term'         => (string) $term,
                 'translations' => $clean,
+                'placeholder'  => isset( $placeholder[ (string) $term ] ),
             );
         }
 
@@ -367,12 +410,15 @@ class TRP_Glossary_Queries {
 
         $glossary[ $default_term ] = $translations;
         update_option( self::OPTION_NAME, $glossary, false );
+        $placeholder = $this->submitted_placeholder();
+        $this->set_placeholder( $default_term, $placeholder );
 
         $found_in_dictionary = $this->term_exists_in_dictionaries( $default_term );
 
         wp_send_json_success( array(
             'term'                => $default_term,
             'translations'        => $translations,
+            'placeholder'         => $placeholder,
             'found_in_dictionary' => $found_in_dictionary,
             'replace_url'         => $found_in_dictionary ? add_query_arg(
                 array(
@@ -484,11 +530,14 @@ class TRP_Glossary_Queries {
         }
 
         update_option( self::OPTION_NAME, $updated, false );
+        $placeholder = $this->submitted_placeholder();
+        $this->set_placeholder( $default_term, $placeholder, $original_term );
 
         wp_send_json_success( array(
             'original_term' => $original_term,
             'term'          => $default_term,
             'translations'  => $translations,
+            'placeholder'   => $placeholder,
         ) );
     }
 
@@ -510,6 +559,7 @@ class TRP_Glossary_Queries {
 
         unset( $glossary[ $term ] );
         update_option( self::OPTION_NAME, $glossary, false );
+        $this->set_placeholder( $term, false );
 
         wp_send_json_success( array( 'term' => $term ) );
     }

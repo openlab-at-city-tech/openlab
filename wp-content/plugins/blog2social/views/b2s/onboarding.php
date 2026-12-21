@@ -13,7 +13,7 @@ require_once(B2S_PLUGIN_DIR . 'includes/B2S/Onboarding/Item.php');
 $onboarding = new B2S_Onboarding_Item();
 $onboarding->startOnboarding();
  
-$step = (isset($_GET['step']) && !empty($_GET['step'])) ? (int) $_GET['step'] : $onboarding->getStep() - 1;
+$step = (isset($_GET['step']) && $_GET['step'] !== '') ? (int) $_GET['step'] : $onboarding->getStep() - 1;
 
 ?>
  

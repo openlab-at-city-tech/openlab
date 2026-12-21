@@ -14,6 +14,18 @@ abstract class PluginImporter {
 
     abstract public function get_taxonomy( $post_type );
 
+    /** How many folders the plugin has for these post types, without loading them. */
+    public function count_folders() {
+        global $wpdb;
+        $taxonomies = array_map( array( $this, 'get_taxonomy' ), $this->post_types );
+        if ( empty( $taxonomies ) ) {
+            return 0;
+        }
+        return (int) $wpdb->get_var(
+            "SELECT COUNT(*) FROM $wpdb->term_taxonomy WHERE taxonomy IN (" . Helpers::array_to_in_clause( $taxonomies ) . ')'
+        );
+    }
+
     public function get_folders() {
         return array_reduce(
             $this->post_types,

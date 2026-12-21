@@ -29,7 +29,7 @@ class FolderController extends Controller {
 		$lang    = sanitize_key( $request->get_param( 'language' ) );
 		$search  = sanitize_text_field( $request->get_param( 'search' ) );
 
-		$tree = ( new Tree( $orderby, $order, $search ) )->get();
+		$tree = ( new Tree( $orderby, $order, $search ) )->get( false, $lang );
 
 		return rest_ensure_response(
 			array(

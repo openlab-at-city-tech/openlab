@@ -61,6 +61,13 @@ class nggManageGallery {
 	public $search_result = false;
 
 	/**
+	 * Number of images matching the search, across all pages.
+	 *
+	 * @var int
+	 */
+	public $search_total = 0;
+
+	/**
 	 * Gallery ID => author ID, memoized for the search-results branch of
 	 * image_belongs_to_gallery(). Per-request only.
 	 *
@@ -1556,24 +1563,47 @@ class nggManageGallery {
 		set_query_var( 's', isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '' );
 		$request = get_search_query();
 
-		// look now for the images.
-		$search_for_images = (array) $nggdb->search_for_images( $request );
-		$search_for_tags   = (array) nggTags::find_images_for_tags( $request, 'ASC' );
+		// Work on image IDs until the page is known: hydrating every match exhausts memory on large libraries.
+		$pids = array_merge(
+			$nggdb->search_for_image_ids( $request ),
+			nggTags::find_image_ids_for_tags( $request )
+		);
+		$pids = array_values( array_unique( $pids ) );
 
-		// Merge the two arrays and deduplicate.
-		$merged              = array_merge( $search_for_images, $search_for_tags );
+		$this->search_total = count( $pids );
+
+		// Same page size and page parameters as the picture list (manage-images.php).
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only GET parameter for items per page
+		$items_per_page = ( ! empty( $_GET['items'] ) ? sanitize_text_field( wp_unslash( $_GET['items'] ) ) : apply_filters( 'ngg_manage_images_items_per_page', 50 ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only GET parameter for pagination
+		$paged = isset( $_GET['paged'] ) && ( $_GET['paged'] > 0 ) ? absint( $_GET['paged'] ) : 1;
+
+		if ( 'all' === $items_per_page ) {
+			$page_pids = $pids;
+			$per_page  = $this->search_total;
+		} else {
+			$per_page  = max( 1, (int) $items_per_page );
+			$page_pids = array_slice( $pids, ( $paged - 1 ) * $per_page, $per_page );
+		}
+
+		// Hydrate only the current page, in one query, keeping the match order.
 		$this->search_result = [];
-		foreach ( $merged as $result ) {
-			// phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict
-			if ( ! in_array( $result, $this->search_result ) ) {
-				$this->search_result[] = $result;
+		if ( $page_pids ) {
+			$image_mapper = \Imagely\NGG\DataMappers\Image::get_instance();
+			$by_pid       = [];
+			foreach ( $image_mapper->select()->where( [ 'pid IN %s', $page_pids ] )->run_query() as $image ) {
+				$by_pid[ (int) $image->pid ] = $image;
+			}
+			foreach ( $page_pids as $pid ) {
+				if ( isset( $by_pid[ $pid ] ) ) {
+					$this->search_result[] = $by_pid[ $pid ];
+				}
 			}
 		}
 
-		// TODO: Currently we didn't support a proper pagination.
-		$nggdb->paged['objects_per_page']     = count( $this->search_result );
-		$nggdb->paged['total_objects']        = $nggdb->paged['objects_per_page'];
-		$nggdb->paged['max_objects_per_page'] = 1;
+		$nggdb->paged['objects_per_page']     = $per_page;
+		$nggdb->paged['total_objects']        = $this->search_total;
+		$nggdb->paged['max_objects_per_page'] = max( 1, (int) ceil( $this->search_total / max( 1, $per_page ) ) );
 
 		// show pictures page.
 		$this->mode = 'edit';

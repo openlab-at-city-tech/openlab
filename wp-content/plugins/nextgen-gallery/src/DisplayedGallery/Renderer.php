@@ -8,6 +8,7 @@ use Imagely\NGG\DataTypes\DisplayedGallery;
 use Imagely\NGG\DisplayType\ControllerFactory;
 use Imagely\NGG\Display\DisplayManager;
 use Imagely\NGG\Display\PreviewAssets;
+use Imagely\NGG\Display\SlideshowInstance;
 use Imagely\NGG\Settings\Settings;
 use Imagely\NGG\Util\Router;
 use Imagely\NGG\Util\Transient;
@@ -491,7 +492,9 @@ class Renderer {
 			}
 		}
 
-		$retval .= $html;
+		// Fresh slideshow instance tokens on every render, after the cache read and write: the cached
+		// HTML stays token-free (#1299).
+		$retval .= SlideshowInstance::apply( $html );
 
 		if ( null !== $preview_assets ) {
 			$retval .= PreviewAssets::render( $preview_assets );

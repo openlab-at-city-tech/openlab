@@ -17,6 +17,7 @@
 <script>
 import he from 'he'
 import autosize from 'autosize'
+import { markRaw } from 'vue'
 import utils from '../utils'
 
 export default{
@@ -94,13 +95,16 @@ export default{
             // Create a new media frame
             let self = this
 
-            this.uploadMediaFrame = wp.media({
+            // markRaw keeps Vue from wrapping the Backbone frame in reactive proxies. Proxied models
+            // fail Backbone's identity checks (collection.indexOf() returns -1), so the Media Library
+            // grid dropped every attachment on the first open and showed up empty.
+            this.uploadMediaFrame = markRaw( wp.media({
                 title: self.editorStrings.select_or_upload,
                 button: {
                     text: self.editorStrings.use_this_media
                 },
                 multiple: false  // Set to true to allow multiple files to be selected
-            })
+            }) )
 
             // When an image is selected in the media frame...
             this.uploadMediaFrame.on( 'select', function() {

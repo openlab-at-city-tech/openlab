@@ -3,7 +3,7 @@
  * Plugin Name:   		FileBird Document Library (Lite)
  * Plugin URI:    		https://ninjateam.org/wordpress-media-library-folders/
  * Description:   		Display your documents and files in customizable list and grid gallery.
- * Version:       		3.1.1
+ * Version:       		3.1.2
  * Author:        		Ninja Team
  * Author URI:    		https://ninjateam.org
  * Text Domain:   		filebird-dl
@@ -21,7 +21,7 @@ if ( ! defined( 'FBV_DL_URL' ) ) {
 }
 
 if ( ! defined( 'FBV_DL_VERSION' ) ) {
-	define( 'FBV_DL_VERSION', '3.1.1' );
+	define( 'FBV_DL_VERSION', '3.1.2' );
 }
 
 function fbv_dl_init() {

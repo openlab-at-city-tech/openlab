@@ -4,6 +4,7 @@
 
 <div class="metaslider-ui metaslider metaslider_themeEditor">
     <div class="wrap">
+        <h1 class="screen-reader-text"><?php esc_html_e('Theme Editor', 'ml-slider'); ?></h1>
         <div class="metaslider-start mt-16">
             <div class="metaslider-welcome">
                 <div class="welcome-panel-content items-center">

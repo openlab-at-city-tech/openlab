@@ -23,42 +23,42 @@
 
 
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Line Height */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Line Height */
 	astra_font_extras_css( 'breadcrumb-font-extras', '.ast-breadcrumbs-wrapper, .ast-breadcrumbs-wrapper .ast-breadcrumbs-name, .ast-breadcrumbs-wrapper .ast-breadcrumbs-item, .ast-breadcrumbs-wrapper .ast-breadcrumbs .separator, .ast-breadcrumbs-wrapper a, .ast-breadcrumbs-wrapper .breadcrumb_last, .ast-breadcrumbs-wrapper span, .ast-breadcrumbs-wrapper a, .ast-breadcrumbs-wrapper .breadcrumbs, .ast-breadcrumbs-wrapper .current-item, .ast-breadcrumbs-wrapper a, .ast-breadcrumbs-wrapper .last, .ast-breadcrumbs-wrapper .separator, .ast-breadcrumbs-wrapper .breadcrumb-item, .ast-breadcrumbs-wrapper .breadcrumb-item.active, .ast-breadcrumbs-wrapper .breadcrumb-item:after, .ast-breadcrumbs-inner nav, .ast-breadcrumbs-inner nav .breadcrumb-item, .ast-breadcrumbs-inner nav .breadcrumb-item:after' );
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Text Color */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Text Color */
 	astra_color_responsive_css(
 		'breadcrumb',
 		'astra-settings[breadcrumb-active-color-responsive]',
 		'color',
-		'.ast-breadcrumbs-wrapper .trail-items .trail-end, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast .breadcrumb_last, .ast-breadcrumbs-wrapper .current-item, .ast-breadcrumbs-wrapper .last, .ast-breadcrumbs-inner, .ast-breadcrumbs-wrapper .breadcrumb-item.active'
+		'.ast-breadcrumbs-wrapper .trail-items .trail-end, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast .breadcrumb_last, .ast-breadcrumbs-wrapper .current-item, .ast-breadcrumbs-wrapper .last, .ast-breadcrumbs-inner, .ast-breadcrumbs-wrapper .breadcrumb-item.active, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .last, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .label'
 	);
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Link Color */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Link Color */
 	astra_color_responsive_css(
 		'breadcrumb',
 		'astra-settings[breadcrumb-text-color-responsive]',
 		'color',
-		'.ast-breadcrumbs-wrapper .trail-items a, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast a, .ast-breadcrumbs-wrapper .breadcrumbs a, .ast-breadcrumbs-wrapper .rank-math-breadcrumb a, .ast-breadcrumbs-wrapper .breadcrumb-item a'
+		'.ast-breadcrumbs-wrapper .trail-items a, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast a, .ast-breadcrumbs-wrapper .breadcrumbs a, .ast-breadcrumbs-wrapper .rank-math-breadcrumb a, .ast-breadcrumbs-wrapper .breadcrumb-item a, .ast-breadcrumbs-wrapper .surerank-breadcrumbs a'
 	);
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Hover Color */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Hover Color */
 	astra_color_responsive_css(
 		'breadcrumb',
 		'astra-settings[breadcrumb-hover-color-responsive]',
 		'color',
-		'.ast-breadcrumbs-wrapper .trail-items a:hover, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast a:hover, .ast-breadcrumbs-wrapper .breadcrumbs a:hover, .ast-breadcrumbs-wrapper .rank-math-breadcrumb a:hover, .ast-breadcrumbs-wrapper .breadcrumb-item a:hover'
+		'.ast-breadcrumbs-wrapper .trail-items a:hover, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast a:hover, .ast-breadcrumbs-wrapper .breadcrumbs a:hover, .ast-breadcrumbs-wrapper .rank-math-breadcrumb a:hover, .ast-breadcrumbs-wrapper .breadcrumb-item a:hover, .ast-breadcrumbs-wrapper .surerank-breadcrumbs a:hover'
 	);
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Separator Color */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Separator Color */
 	astra_color_responsive_css(
 		'breadcrumb',
 		'astra-settings[breadcrumb-separator-color]',
 		'color',
-		'.ast-breadcrumbs-wrapper .trail-items li::after, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast, .ast-breadcrumbs-wrapper .breadcrumbs, .ast-breadcrumbs-wrapper .rank-math-breadcrumb .separator, .ast-breadcrumbs-wrapper .breadcrumb-item:after'
+		'.ast-breadcrumbs-wrapper .trail-items li::after, .ast-breadcrumbs-wrapper #ast-breadcrumbs-yoast, .ast-breadcrumbs-wrapper .breadcrumbs, .ast-breadcrumbs-wrapper .rank-math-breadcrumb .separator, .ast-breadcrumbs-wrapper .breadcrumb-item:after, .ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator'
 	);
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Background Color */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Background Color */
 	astra_color_responsive_css(
 		'breadcrumb',
 		'astra-settings[breadcrumb-bg-color]',
@@ -66,7 +66,7 @@
 		'.ast-breadcrumbs-wrapper, .main-header-bar.ast-header-breadcrumb, .ast-primary-sticky-header-active .main-header-bar.ast-header-breadcrumb'
 	);
 
-	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb - Alignment */
+	/* Breadcrumb default, Yoast SEO Breadcrumb, Breadcrumb NavXT, Ran Math Breadcrumb, SEOPress Breadcrumb, SureRank Breadcrumb - Alignment */
 	astra_css(
 		'astra-settings[breadcrumb-alignment]',
 		'text-align',
@@ -102,6 +102,7 @@
 				dynamicStyle += 'content: "' + currentSelectedSeparator + '";';
 				dynamicStyle += '} ';
 				astra_add_dynamic_css( 'breadcrumb-separator-selector', dynamicStyle );
+				astraUpdateSureRankSeparator( currentSelectedSeparator );
 		} );
 	} );
 
@@ -112,7 +113,33 @@
                 dynamicStyle += 'content: "' + value + '";';
                 dynamicStyle += '} ';
 				astra_add_dynamic_css( 'breadcrumb-separator', dynamicStyle );
+				if ( 'unicode' === wp.customize.value( 'astra-settings[breadcrumb-separator-selector]' )() ) {
+					astraUpdateSureRankSeparator( value );
+				}
 		} );
 	} );
+
+	/**
+	 * Update the SureRank breadcrumb separator text, which SureRank prints as markup instead of CSS content.
+	 *
+	 * @param {string} separator Separator as a CSS escape (for example \00BB) or plain text.
+	 */
+	function astraUpdateSureRankSeparator( separator ) {
+		const text = String( separator ).replace( /\\([0-9a-fA-F]{1,6})\s?/g, function( match, hex ) {
+			const codePoint = parseInt( hex, 16 );
+
+			// Keep escapes that are not valid characters as typed, matching the PHP side.
+			if ( 0 === codePoint || codePoint > 0x10FFFF || ( codePoint >= 0xD800 && codePoint <= 0xDFFF ) ) {
+				return match;
+			}
+
+			return String.fromCodePoint( codePoint );
+		} );
+
+		// Only Astra's own SureRank trail uses the Astra separator.
+		document.querySelectorAll( '.ast-breadcrumbs-wrapper .surerank-breadcrumbs .separator' ).forEach( function( element ) {
+			element.textContent = ' ' + text + ' ';
+		} );
+	}
 
 } )( jQuery );

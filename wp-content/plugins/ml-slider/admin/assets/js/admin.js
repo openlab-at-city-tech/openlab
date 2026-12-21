@@ -1028,6 +1028,17 @@ window.jQuery(function ($) {
     }
 
     /**
+     * Announce a status message to screen readers
+     *
+     * @since 3.114.1
+     */
+    var speakA11y = function (message) {
+        if (window.wp && wp.a11y && wp.a11y.speak && message) {
+            wp.a11y.speak(message);
+        }
+    };
+
+    /**
      * delete a slide using ajax (avoid losing changes)
      */
     $(".metaslider").on('click', '.delete-slide', function (event) {
@@ -1070,9 +1081,11 @@ window.jQuery(function ($) {
                     $slide.addClass('ms-deleted')
                         .removeClass('ms-deleting')
                         .find('.metaslider-ui-controls').append(
-                        '<button class="undo-delete-slide" title="' + metaslider.restore_language + '" data-slide-id="' + $this.data('slideId') + '">' + metaslider.restore_language + '</button>'
+                        '<button type="button" class="undo-delete-slide" title="' + metaslider.restore_language + '" data-slide-id="' + $this.data('slideId') + '">' + metaslider.restore_language + '</button>'
                     );
                     $slide.find('.ms-delete-overlay').remove();
+                    speakA11y(metaslider.trashed_language);
+                    $slide.find('.undo-delete-slide').trigger('focus');
 
                     // Grab the image from the slide
                     var img = $slide.find('.thumb').css('background-image')
@@ -1155,6 +1168,7 @@ window.jQuery(function ($) {
                     .find('.undo-delete-slide, .trash-view-restore').remove();
                 $slide.find('.ms-delete-overlay').remove();
                 $('#slide-' + $this.data('slideId') + ' .slide-details').after('<span class="ms-delete-status is-success">' + metaslider.restored_language + '</span>');
+                speakA11y(metaslider.restored_language);
 
                 // We can try to remove the buton actions too (trashed view)
                 $('#slide-' + $this.data('slideId')).find('.row-actions.trash-btns').html('');
@@ -1221,7 +1235,7 @@ window.jQuery(function ($) {
                     $slide.addClass('ms-deleted')
                         .removeClass('ms-deleting')
                         .find('.metaslider-ui-controls').append(
-                        '<button class="undo-delete-slide" title="' + metaslider.restore_language + '" data-slide-id="' + $this.data('slideId') + '">' + metaslider.restore_language + '</button>'
+                        '<button type="button" class="undo-delete-slide" title="' + metaslider.restore_language + '" data-slide-id="' + $this.data('slideId') + '">' + metaslider.restore_language + '</button>'
                     );
                     $slide.find('.ms-delete-overlay').remove();
 
@@ -1232,6 +1246,8 @@ window.jQuery(function ($) {
 
                     // If the image is the same as the URL then it's empty (external slide type)
                     img = (window.location.href === img) ? '' : img;
+
+                    speakA11y(metaslider.deleted_language);
 
                     // If the trash link isn't there, add it in (without counter)
                     if ('none' == $('.restore-slide-link').css('display')) {
@@ -1410,8 +1426,61 @@ window.jQuery(function ($) {
         $('#add-first-slide-notice').hide();
     }
 
+    var a11yTooltipCount = 0;
+    /**
+     * Tipsy removes the title attribute, so give its text to keyboard and screen reader users
+     *
+     * @since 3.114.1
+     */
+    var a11yTooltips = function () {
+        $('.tipsy-tooltip, .tipsy-tooltip-top, .tipsy-tooltip-bottom, .tipsy-tooltip-bottom-toolbar').each(function () {
+            var $el = $(this);
+            var raw = $el.attr('title') || $el.attr('original-title') || '';
+            var text = $.trim(new DOMParser().parseFromString(raw, 'text/html').body.textContent || '');
+            // The flag and hint span guard against a second run, e.g. after Vue re-renders the markup
+            if (!text || $el.is('td') || $el.attr('aria-describedby') || $el.data('msA11yTip') || $el.children('.ms-a11y-tip').length) {
+                return;
+            }
+            $el.data('msA11yTip', true);
+            var ownText = $.trim($el.text());
+            if ($el.is('input, select, textarea')) {
+                // Describe the field; the span lives in body so sibling CSS selectors are untouched
+                if ($el.attr('aria-label') !== text) {
+                    var tipId = 'ms-tip-' + (++a11yTooltipCount);
+                    $('body').append($('<span class="screen-reader-text"></span>').attr('id', tipId).text(text));
+                    $el.attr('aria-describedby', tipId);
+                }
+            } else if ($el.attr('aria-label')) {
+                return;
+            } else if ($el.is('button, a, [role="button"]')) {
+                if (!ownText) {
+                    $el.attr('aria-label', text);
+                } else if (ownText !== text) {
+                    $el.append($('<span class="screen-reader-text ms-a11y-tip"></span>').text(' ' + text));
+                }
+            } else if ($el.parents('a, button, label').length || $el.find('input, select, textarea, button, a').length) {
+                // Inside or around a control: just add the text, a second tab stop would be confusing
+                if (ownText !== text) {
+                    $el.append($('<span class="screen-reader-text ms-a11y-tip"></span>').text(' ' + text));
+                }
+            } else if (!ownText) {
+                $el.attr({tabindex: '0', role: 'img', 'aria-label': text});
+            } else if (ownText !== text) {
+                $el.append($('<span class="screen-reader-text ms-a11y-tip"></span>').text(' ' + text));
+            }
+        });
+    }
+
+    // Close open tooltips with Escape
+    $(document).on('keydown', function (e) {
+        if ('Escape' === e.key && $('.tipsy').length) {
+            $('.tipsy').remove();
+        }
+    });
+
     // helptext tooltips
     var addTooltips = function () {
+        a11yTooltips();
         $('.tipsy-tooltip').tipsy({className: 'msTipsy', live: false, delayIn: 500, html: true, gravity: 'e'});
         $('.tipsy-tooltip-top').tipsy({live: false, delayIn: 500, html: true, gravity: 's'});
         $('.tipsy-tooltip-bottom').tipsy({live: false, delayIn: 500, html: true, gravity: 'n'});
@@ -1501,8 +1570,15 @@ window.jQuery(function ($) {
     });
 
     /* Copy to clipboard on Dashboard Page*/
+    $('.copy-shortcode').on('keydown', function (e) {
+        if ('Enter' === e.key || ' ' === e.key) {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
+    });
     $('.copy-shortcode').click(function() {
-        var textToCopy = $(this).text();
+        // Read the shortcode only, not the screen reader hint added after it
+        var textToCopy = $(this).children('div').first().text() || $(this).text();
         if (window.isSecureContext) {
             navigator.clipboard.writeText(textToCopy);
         } else {
@@ -1513,6 +1589,7 @@ window.jQuery(function ($) {
             $tempElement.remove();
         }
         $(this).next('.copy-message').fadeIn().delay(1000).fadeOut();
+        speakA11y(metaslider.shortcode_copied_language);
     });
 
     /**
@@ -1654,9 +1731,11 @@ window.jQuery(function ($) {
     }
 
     /* Dashboard modal */
-    $(".open-modal").on("click", function () {
+    var modalOpener = null;
+    $(".open-modal").on("click", function (event) {
         event.preventDefault(); 
         let id = $(this).data("id");
+        modalOpener = this;
         $("#modal-" + id).fadeIn();
         $("#overlay-" + id).fadeIn();
 
@@ -1679,12 +1758,46 @@ window.jQuery(function ($) {
                 $results.text(metaslider.usage_error).data('failed', true);
             });
         }
+        $("#modal-" + id).find('.close-modal').trigger('focus');
     });
 
-    $(".close-modal, .modal-overlay").on("click", function () {
-        let id = $(this).data("id") || $(this).attr("id").replace("overlay-", "");
+    /**
+     * Close the View Usage dialog and give focus back
+     *
+     * @since 3.114.1
+     */
+    var closeModal = function (id) {
         $("#modal-" + id).fadeOut();
         $("#overlay-" + id).fadeOut();
+        if (modalOpener) {
+            $(modalOpener).trigger('focus');
+            modalOpener = null;
+        }
+    };
+
+    $(".close-modal, .modal-overlay").on("click", function () {
+        closeModal($(this).data("id") || $(this).attr("id").replace("overlay-", ""));
+    });
+
+    // Escape closes the dialog and Tab stays inside it
+    $(".shortcode-modal").on("keydown", function (e) {
+        var id = $(this).attr("id").replace("modal-", "");
+        if ('Escape' === e.key) {
+            e.preventDefault();
+            closeModal(id);
+            return;
+        }
+        if ('Tab' === e.key) {
+            var focusable = $(this).find('a[href], button').filter(':visible');
+            if (!focusable.length) return;
+            if (e.shiftKey && document.activeElement === focusable[0]) {
+                e.preventDefault();
+                focusable.last().trigger('focus');
+            } else if (!e.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+                e.preventDefault();
+                focusable.first().trigger('focus');
+            }
+        }
     }); 
     
     /**
@@ -1699,6 +1812,7 @@ window.jQuery(function ($) {
         e.stopPropagation();
         $(this).find('input[type=checkbox]').trigger('click');
         $(this).closest('tr.slide').toggleClass('slide-is-hidden', $(this).find('input[type=checkbox]').is(':checked'));
+        $(this).attr('aria-pressed', $(this).find('input[type=checkbox]').is(':checked') ? 'true' : 'false');
     });
 
     /**
@@ -1727,6 +1841,9 @@ window.jQuery(function ($) {
         // Show current instance
         el.parents('li').find('.quickstart-confirm-wrapper').addClass('block').removeClass('hidden');
         el.parents('li').find('.quickstart-title-wrapper').addClass('hidden').removeClass('block');
+
+        // Move focus into the confirm box so keyboard users can answer it
+        el.parents('li').find('.quickstart-confirm-wrapper').find('button, a[href]').filter(':visible').first().trigger('focus');
     });
 
     /**
@@ -1765,6 +1882,9 @@ window.jQuery(function ($) {
         // Hide current instance
         target.addClass('hidden').removeClass('block');
         target.parents('li').find('.quickstart-title-wrapper').addClass('block').removeClass('hidden');
+
+        // Return focus to the demo the confirm box belongs to
+        target.parents('li').find('a').first().trigger('focus');
     });
 
     /**
@@ -1811,6 +1931,40 @@ window.jQuery(function ($) {
         $('.ms-settings-table').fadeIn();
     }
     toggleSettingsBoxes();
+
+    /**
+     * Expose each settings section as a heading with an expand/collapse button
+     *
+     * @since 3.114.1
+     */
+    var syncSettingsBoxToggle = function (box) {
+        box.find('> .ms-highlight .ms-toggle-static').first()
+            .attr('aria-expanded', box.hasClass('ms-on') ? 'true' : 'false');
+    };
+    $('.ms-settings-box').each(function (i) {
+        var box = $(this);
+        var inner = box.find('> .ms-settings-box-inner').first();
+        var toggle = box.find('> .ms-highlight .ms-toggle-static').first();
+        if (!inner.attr('id')) {
+            inner.attr('id', 'ms-settings-box-' + i);
+        }
+        box.find('> .ms-highlight').first().attr({role: 'heading', 'aria-level': '2'});
+        toggle.attr({role: 'button', 'aria-controls': inner.attr('id')});
+        toggle.find('.dashicons').attr('aria-hidden', 'true');
+        syncSettingsBoxToggle(box);
+        // Other code (e.g. the settings search) also opens and closes sections
+        if (window.MutationObserver) {
+            new MutationObserver(function () {
+                syncSettingsBoxToggle(box);
+            }).observe(this, {attributes: true, attributeFilter: ['class']});
+        }
+    });
+    $('.ms-toggle-static').on('keydown', function (e) {
+        if (' ' === e.key) {
+            e.preventDefault();
+            $(this).trigger('click');
+        }
+    });
 
     /**
      * Event trigger to show/hide a settings box
@@ -1926,6 +2080,16 @@ window.jQuery(function ($) {
         });
     }
     $('#ms-qs-filters select').on('change', quickstartFilters);
+
+    // Announce the number of matching demos after the filters change
+    $('#ms-qs-filters select').on('change', function () {
+        var noResults = $('#ms-quickstart-no-results');
+        if (noResults.is(':visible')) {
+            speakA11y($.trim(noResults.text()));
+        } else if (metaslider.quickstart_results_language) {
+            speakA11y(metaslider.quickstart_results_language.replace('%d', $('ul.ms-quickstart-selector > li:visible').length));
+        }
+    });
 
     /**
      * Quickstart reset filters

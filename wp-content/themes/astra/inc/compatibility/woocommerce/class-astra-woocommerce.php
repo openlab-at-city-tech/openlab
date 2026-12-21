@@ -65,6 +65,7 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 			add_action( 'woocommerce_before_main_content', array( $this, 'before_main_content_start' ) );
 			add_action( 'woocommerce_after_main_content', array( $this, 'before_main_content_end' ) );
 			add_action( 'wp_enqueue_scripts', array( $this, 'add_scripts_styles' ) );
+			add_filter( 'woocommerce_single_product_video_thumbnail_html', array( $this, 'add_gallery_video_ratio' ), 10, 2 );
 			add_action( 'wp', array( $this, 'shop_customization' ), 5 );
 			add_action( 'wp_head', array( $this, 'single_product_customization' ), 5 );
 			add_action( 'wp', array( $this, 'woocommerce_init' ), 1 );
@@ -286,7 +287,7 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 
 				$html = apply_filters( 'astra_addon_shop_cards_buttons_html', $markup, $product );
 
-				echo do_shortcode( $html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-escaped markup; do_shortcode() intentionally omitted so a shortcode in the request-derived card link cannot be executed.
 			}
 		}
 
@@ -1533,6 +1534,37 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 		}
 
 		/**
+		 * Add a gallery video's own aspect ratio to its video tag.
+		 *
+		 * WooCommerce pauses inactive gallery videos, and a paused video is sized by its poster until it plays,
+		 * so a poster of a different shape gives the gallery slider the wrong slide height. The ratio feeds
+		 * `--ast-gallery-video-ratio` in the WooCommerce stylesheet; without stored dimensions the video keeps `aspect-ratio: auto`.
+		 *
+		 * @since 4.14.5
+		 * @param mixed $html          Product video slide HTML. Other filters may hand on a non-string, which is returned untouched.
+		 * @param int   $attachment_id Video attachment ID.
+		 * @return mixed
+		 */
+		public function add_gallery_video_ratio( $html, $attachment_id ) {
+			$metadata = wp_get_attachment_metadata( $attachment_id );
+
+			if ( ! is_string( $html ) || empty( $metadata['width'] ) || empty( $metadata['height'] ) ) {
+				return $html;
+			}
+
+			$video_style = esc_attr( '--ast-gallery-video-ratio: ' . absint( $metadata['width'] ) . ' / ' . absint( $metadata['height'] ) );
+
+			return preg_replace_callback(
+				'/<video\b/',
+				static function () use ( $video_style ) {
+					return '<video style="' . $video_style . '"';
+				},
+				$html,
+				1
+			);
+		}
+
+		/**
 		 * Enqueue styles
 		 *
 		 * @since 1.0.31
@@ -2548,6 +2580,17 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 					);
 					$css_output            .= astra_parse_css( $woo_free_shipping_text );
 				}
+			}
+
+			// Flex ignores Astra Pro's text-align: right on the modern Thank You page, so right-align the order action buttons here.
+			if ( astra_has_pro_woocommerce_addon() && ! defined( 'CARTFLOWS_VER' ) && astra_get_option( 'checkout-modern-order-received' ) && is_order_received_page() ) {
+				$css_output .= astra_parse_css(
+					array(
+						'.woocommerce-checkout.woocommerce-order-received .woocommerce-order .woocommerce-order-details .order-actions--heading + td' => array(
+							'justify-content' => 'flex-end',
+						),
+					)
+				);
 			}
 
 			if ( ! is_shop() && ! is_product() ) {
@@ -3639,9 +3682,6 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 
 				/** @psalm-suppress PossiblyFalseOperand */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 				$current_url = substr( $customize_link, strpos( $customize_link, '?url=' ) + 1 );
-				/** @psalm-suppress PossiblyFalseOperand */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
-
-				$wp_admin_bar->remove_node( 'customize' );
 
 				if ( is_product() ) {
 					$customize_link = admin_url( 'customize.php' ) . '?autofocus[section]=section-woo-shop-single&' . $current_url;
@@ -3659,18 +3699,13 @@ if ( ! class_exists( 'Astra_Woocommerce' ) ) {
 					$customize_link = admin_url( 'customize.php' ) . '?autofocus[section]=woocommerce_product_catalog&' . $current_url;
 				}
 
-				$customize_node = array(
-					'id'    => 'customize',
-					'title' => __( 'Customize', 'astra' ),
-					'href'  => $customize_link,
-					'meta'  => array(
-						'class' => 'hide-if-no-customize',
-					),
+				// Update only the link of the existing node, so core's title, meta and icon (WP 7.2+) are kept.
+				$wp_admin_bar->add_node(
+					array(
+						'id'   => 'customize',
+						'href' => (string) $customize_link,
+					)
 				);
-
-				/** @psalm-suppress InvalidArgument */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
-				$wp_admin_bar->add_node( $customize_node );
-				/** @psalm-suppress InvalidArgument */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 			}
 		}
 

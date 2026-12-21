@@ -457,6 +457,10 @@ if ( ! class_exists( 'GFForms' ) ) {
 			'gf_list_height_150',
 		];
 
+		if ( typeof field.cssClass === 'undefined' || ! field.cssClass ) {
+			return;
+		}
+
 		var classes = field.cssClass.split(/\s+/);
 		var deprecatedClass = deprecatedClasses.filter( function( className ) {
 			return classes.indexOf( className ) !== - 1;
@@ -490,7 +494,6 @@ if ( ! class_exists( 'GFForms' ) ) {
 		jQuery( '#gfield-warning-deprecated' ).remove();
 	}
 
-
 	function SetProductField(field) {
 		var field_settings = getAllFieldSettings( field );
 
@@ -498,15 +501,19 @@ if ( ! class_exists( 'GFForms' ) ) {
 		if ( field_settings.indexOf('product_field_setting') === -1 )
 			return;
 
-		var productFields = new Array();
-		for (var i = 0; i < form["fields"].length; i++) {
-			if (form["fields"][i]["type"] == "product")
-				productFields.push(form["fields"][i]);
+		const parent = getOptionContainer( field );
+		const productFields = GetProductFieldsForField( field, parent );
+		const isRepeaterOption = field.type === 'option' && parent.type === 'repeater';
+		const productFieldIsNotAllowed = ! productFields.some( ( product ) => product.id == field.productField )
+
+		if ( field.type === 'option' && field.productField && GetFieldById( field.productField ) && productFieldIsNotAllowed ) {
+			field.productField = '';
 		}
 
 		jQuery("#gform_no_product_field_message").remove();
 		if (productFields.length < 1) {
-			jQuery("#product_field").hide().after('<div id="gform_no_product_field_message" class="gform-alert gform-alert--error gform-alert--inline"><span class="gform-alert__icon gform-icon gform-icon--circle-error-fine" aria-hidden="true"></span><div class="gform-alert__message-wrap"><p class="gform-alert__message">' + <?php echo json_encode( esc_html__( 'This field is not associated with a product. Please add a Product Field to the form.', 'gravityforms' ) ); ?> + '</p></div></div>');
+			const message = isRepeaterOption ? <?php echo json_encode( esc_html__( 'Add a Product field to this Repeater to use an Option field.', 'gravityforms' ) ); ?> : <?php echo json_encode( esc_html__( 'This field is not associated with a product. Please add a Product Field to the form.', 'gravityforms' ) ); ?>;
+			jQuery("#product_field").empty().hide().after('<div id="gform_no_product_field_message" class="gform-alert gform-alert--error gform-alert--inline"><span class="gform-alert__icon gform-icon gform-icon--circle-error-fine" aria-hidden="true"></span><div class="gform-alert__message-wrap"><p class="gform-alert__message">' + message + '</p></div></div>');
 		}
 		else {
 			var product_field = jQuery("#product_field");
@@ -523,7 +530,9 @@ if ( ! class_exists( 'GFForms' ) ) {
 			}
 
 			//Adds existing product field if it is not found in the list (to prevent confusion)
-			if (!is_selected && field["productField"] != "") {
+			if ( ! is_selected && ( isRepeaterOption || ( field.type === 'option' && ! field.productField ) ) ) {
+				product_field.prepend( jQuery( '<option>', { value: '', text: isRepeaterOption ? <?php echo json_encode( esc_html__( 'Select a Product field in this Repeater', 'gravityforms' ) ); ?> : <?php echo json_encode( esc_html__( 'Select a Product field', 'gravityforms' ) ); ?>, disabled: true, selected: true } ) );
+			} else if (!is_selected && field["productField"] != "") {
 				product_field.append("<option value='" + field["productField"] + "' selected='selected'>[" + <?php echo json_encode( esc_html__( 'Deleted Field', 'gravityforms' ) ); ?> + "]</option>");
 			}
 
@@ -584,6 +593,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 			var last_page_break = -1;
 			var has_option = false;
 			var has_product = false;
+console.log( form['fields'] );
 			for (var i = 0; i < form["fields"].length; i++) {
 				var field = form["fields"][i];
 				switch (field["type"]) {
@@ -724,6 +734,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 				field.id = parseFloat(field.id);
 				field.nameFormat = "advanced";
 				field.inputs = GetAdvancedNameFieldInputs(field, true, true, true);
+				field.validateState = true;
 
 				break;
 
@@ -819,9 +830,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 				if (!field.label)
 					field.label = <?php echo json_encode( esc_html__( 'Untitled', 'gravityforms' ) ); ?>;
 
-				if (inputType === 'select') {
-					field.validateState = true;
-				}
+				field.validateState = true;
 
 				field.inputs = null;
 				if (!field.choices) {
@@ -838,6 +847,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 				if (!field.label)
 					field.label = <?php echo json_encode( esc_html__( 'Address', 'gravityforms' ) ); ?>;
 				field.addressType = <?php echo json_encode( GF_Fields::get( 'address' )->get_default_address_type( rgget( 'id' ) ) ) ?>;
+				field.validateState = true;
 				field.inputs = [
 					new Input(
 						field.id + 0.1,
@@ -908,15 +918,13 @@ if ( ! class_exists( 'GFForms' ) ) {
 				field.inputs = null;
 				if (!field.label)
 					field.label = <?php echo json_encode( esc_html__( 'Phone', 'gravityforms' ) ); ?>;
-				field.phoneFormat = "international";
+				field.phoneFormat = "formatted";
 				field.autocompleteAttribute = "tel";
 				break;
 			case "date" :
+				field.dateType = 'datefield';
 				field.inputs = GetDateFieldInputs(field);
-				field.dateType = 'datepicker';
-				field.dateFormat = 'mdy';
-				field.dateFormatPlacement = 'below';
-				field.calendarIconType = 'none';
+
 				if (!field.label)
 					field.label = <?php echo json_encode( esc_html__( 'Date', 'gravityforms' ) ); ?>;
 				break;
@@ -946,6 +954,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 					field.label = <?php echo json_encode( esc_html__( 'File', 'gravityforms' ) ); ?>;
 				break;
 			case "hidden" :
+				field.validateState = true;
 				field.inputs = null;
 				if (!field.label)
 					field.label = <?php echo json_encode( esc_html__( 'Hidden Field', 'gravityforms' ) ); ?>;
@@ -985,6 +994,9 @@ if ( ! class_exists( 'GFForms' ) ) {
 
 				field.label = <?php echo json_encode( esc_html__( 'CAPTCHA', 'gravityforms' ) ); ?>;
 
+				const stateCaptchaTypes = [ 'math', 'simple_captcha' ];
+				field.validateState = stateCaptchaTypes.includes( field.captchaType );
+
 				break;
 			case "calculation" :
 				field.enableCalculation = true;
@@ -1006,9 +1018,17 @@ if ( ! class_exists( 'GFForms' ) ) {
 				}
 
 				productDependentFields = GetFieldsByType(["option", "quantity"]);
+				const productParent = getOptionContainer( field );
+
 				for (var i = 0; i < productDependentFields.length; i++) {
-					if (!productDependentFields[i]["productField"])
-						productDependentFields[i]["productField"] = field.id;
+					const dependent = productDependentFields[i];
+
+					if ( dependent.type === 'option' && getOptionContainer( dependent ) !== productParent ) {
+						continue;
+					}
+
+					if ( ! dependent["productField"] )
+						dependent["productField"] = field.id;
 				}
 				break;
 			case "singleshipping" :
@@ -1041,7 +1061,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 				}
 				field["enablePrice"] = true;
 
-				productFields = GetFieldsByType(["product"]);
+				productFields = GetProductFieldsForField( field );
 				if (productFields.length > 0)
 					field["productField"] = productFields[0]["id"];
 
@@ -1101,6 +1121,13 @@ if ( ! class_exists( 'GFForms' ) ) {
 					field.choices = new Array(new Choice(<?php echo json_encode( esc_html__( 'Checked', 'gravityforms' ) ); ?>, '1'));
 				break;
 
+			case "repeater" :
+				field.label = <?php echo json_encode( esc_html__( 'Repeater', 'gravityforms' ) ); ?>;
+				field.repeaterRowLabel = <?php echo json_encode( esc_html__( 'Row', 'gravityforms' ) ); ?>;
+				field.showRepeaterRowLabel = true;
+				field.fields = [];
+				break;
+
 			<?php do_action( 'gform_editor_js_set_default_values' ); ?>
 
 			default :
@@ -1117,6 +1144,12 @@ if ( ! class_exists( 'GFForms' ) ) {
 
 		if (window["SetDefaultValues_" + inputType])
 			field = window["SetDefaultValues_" + inputType](field);
+
+		// Same defaults as the range settings: min 0, max 100. Clearing both labels hides them.
+		if ( inputType === 'slider' ) {
+			field.startLabel = '0';
+			field.endLabel = '100';
+		}
 	}
 
 	function GetAdvancedNameFieldInputs(field, prefixHidden, middleHidden, suffixHidden) {
@@ -1267,6 +1300,7 @@ if ( ! class_exists( 'GFForms' ) ) {
 			if ( class_exists( 'ReallySimpleCaptcha' ) && ( ( empty( $publickey ) || empty( $privatekey ) ) && ( empty( $site_key ) || empty( $secret_key ) ) ) ){
 				?>
 			field.captchaType = "simple_captcha";
+			field.validateState = true;
 			<?php
 		}
 		?>
@@ -1276,45 +1310,25 @@ if ( ! class_exists( 'GFForms' ) ) {
 
 	function CanFieldBeAdded(type) {
 
+		var button = jQuery('button[data-type="' + type + '"]');
+		var duplicatable = button.data('duplicatable');
+		if (typeof duplicatable === 'undefined') {
+			duplicatable = true;
+				}
+
+		if( ! duplicatable) {
+			if (GetFieldsByType([type]).length > 0) {
+				var title = button.attr('value');
+				if( typeof title === 'undefined' ) {
+					title = type;
+				}
+				var message = gf_vars.fieldCanBeAddedMessage.replace( '{field_type}', title );
+				gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, message );
+					return false;
+				}
+		}
+
 		switch (type) {
-			case "captcha" :
-				if (GetFieldsByType(["captcha"]).length > 0) {
-		                    gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, gf_vars.fieldCanBeAddedCaptcha );
-		                    return false;
-				}
-				break;
-
-			case "shipping" :
-				if (GetFieldsByType(["shipping"]).length > 0) {
-                    			gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, gf_vars.fieldCanBeAddedShipping );
-					return false;
-				}
-				break;
-
-			case "post_content" :
-				if (GetFieldsByType(["post_content"]).length > 0) {
-                    			gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, gf_vars.fieldCanBeAddedPostContent );
-					return false;
-				}
-				break;
-			case "post_title" :
-				if (GetFieldsByType(["post_title"]).length > 0) {
-                    			gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, gf_vars.fieldCanBeAddedPostTitle );
-					return false;
-				}
-				break;
-			case "post_excerpt" :
-				if (GetFieldsByType(["post_excerpt"]).length > 0) {
-                    			gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, gf_vars.fieldCanBeAddedPostExcerpt );
-					return false;
-				}
-				break;
-			case "creditcard" :
-				if (GetFieldsByType(["creditcard"]).length > 0) {
-                    			gform.instances.dialogAlert( gf_vars.fieldCanBeAddedTitle, gf_vars.fieldCanBeAddedCreditCard );
-					return false;
-				}
-				break;
 			case "quantity" :
 			case "option" :
 				if (GetFieldsByType(["product"]).length <= 0) {
@@ -1398,18 +1412,18 @@ if ( ! class_exists( 'GFForms' ) ) {
 		return true;
 	}
 
-	function DuplicateField(field, sourceFieldId) {
-
+	function DuplicateField(field, sourceFieldId, repeaterId = null ) {
 		jQuery.post(ajaxurl, {
 				action: "rg_duplicate_field",
 				rg_duplicate_field: "<?php echo wp_create_nonce( 'rg_duplicate_field' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>",
 				field: jQuery.toJSON(field),
 				source_field_id: sourceFieldId,
-				form_id: form.id
+				form_id: form.id,
+				repeaterId: repeaterId,
 			},
 			function (data) {
 				data = jQuery.evalJSON(data);
-				EndDuplicateField(data["field"], data["fieldString"], data["sourceFieldId"]);
+				EndDuplicateField(data["field"], data["fieldString"], data["sourceFieldId"], repeaterId );
 			}
 		);
 
@@ -1442,9 +1456,8 @@ if ( ! class_exists( 'GFForms' ) ) {
 	function RefreshSelectedFieldPreview(callback) {
 		if (!field)
 			field = GetSelectedField();
-		var fieldId = field.id,
-			data = {'action': 'rg_refresh_field_preview', 'rg_refresh_field_preview': '<?php echo wp_create_nonce( 'rg_refresh_field_preview' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>', 'field': jQuery.toJSON(field), 'formId': form.id};
-
+		var fieldId = field.id;
+		var data = {'action': 'rg_refresh_field_preview', 'rg_refresh_field_preview': '<?php echo wp_create_nonce( 'rg_refresh_field_preview' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>', 'field': jQuery.toJSON(field), 'formId': form.id};
         /**
 		 * Do something before a field's preview has been refreshed.
 		 *
@@ -1582,7 +1595,12 @@ if ( ! class_exists( 'GFForms' ) ) {
 			str += '<i class="field-choice-handle gform-choice__handle gform-icon gform-icon--drag" focusable="true"></i>';
 			str += "<input type='" + type + "' class='" + elementNames.choiceTypeInput + "' name='choice_selected' id='" + inputType + "_choice_selected_" + i + "' " + checked
 					+ " onclick=\"SetFieldChoice('" + inputType + "', " + i + ");\" onkeypress=\"SetFieldChoice('" + inputType + "', " + i + ");\" /> ";
-			str += "<label class='" + elementNames.labelClass + "' for='" + inputType + "_choice_selected_" + i + "'><i class='gform-choice__selected-icon gform-icon gform-icon--check' /></i></label>";
+
+			// Prevent default choice selector being output for List field multiple columns setting.
+			if ( inputType !== 'list' ) {
+				str += "<label class='" + elementNames.labelClass + "' for='" + inputType + "_choice_selected_" + i + "'><i class='gform-choice__selected-icon gform-icon gform-icon--check' /></i></label>";
+			}
+
 			str += "<input type='text' id='" + elementNames.textInput + "' value=\"" + text.replace(/"/g, "&quot;") + "\" class='field-choice-input field-choice-text field-choice-text--" + inputType + " gform-choice__input gform-choice__input--label gform-input gform-input--text' />";
 			str += "<input type='text' id='" + elementNames.valueInput + "' value=\"" + value.replace(/"/g, "&quot;") + "\" class='field-choice-input field-choice-value field-choice-value--" + inputType + " gform-choice__input gform-choice__input--value gform-input gform-input--text' />";
 			str += "<input type='text' id='" + elementNames.priceInput + "' value=\"" + price.replace(/"/g, "&quot;") + "\" class='field-choice-input field-choice-price field-choice-price--" + inputType + " gform-choice__input gform-choice__input--price gform-input gform-input--text' />";
@@ -1674,11 +1692,6 @@ if ( ! class_exists( 'GFForms' ) ) {
 	}
 
 	function SetFieldPhoneFormat(phoneFormat) {
-		var instruction = phoneFormat == "standard" ? <?php echo json_encode( esc_html__( 'Phone format:', 'gravityforms' ) ); ?> + " (###) ###-####" : "";
-		var display = phoneFormat == "standard" ? "block" : "none";
-
-		jQuery(".field_selected .instruction").css('display', display).html(instruction);
-
 		SetFieldProperty('phoneFormat', phoneFormat);
 	}
 
@@ -1704,12 +1717,17 @@ if ( ! class_exists( 'GFForms' ) ) {
 		var predefinedMessages = {
 			post_category_field_type_setting: <?php echo json_encode( esc_html__( 'The Multi Select field type is hard to use for people who cannot use a mouse. Please select a different field type to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
 			date_format_placement_setting: <?php echo json_encode( esc_html__( 'Users can enter a date in the field without using the date picker. Display the date format so they know what is the specified format.', 'gravityforms' ) ); ?>,
-			date_input_type_setting: <?php echo json_encode( esc_html__( 'The datepicker is not accessible for users who rely on the keyboard or screen reader. Please select a different input type to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
 			enable_enhanced_ui_setting: <?php echo json_encode( esc_html__( 'The Enhanced User Interface is not accessible for screen reader users and people who cannot use a mouse.', 'gravityforms' ) ); ?>,
 			label_placement_setting: <?php echo json_encode( esc_html__( 'Hiding the label can make it difficult for users to fill out your form. Please keep the label visible to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
+			hide_slider_value_setting: <?php echo json_encode( esc_html__( 'Hiding the slider value can make it difficult for users to fill out your form.  Please keep the slider value visible to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
 			image_choice_ui_show_label_setting: <?php echo json_encode( esc_html__( 'Hiding the choice labels can make it difficult for users to fill out your form. Please keep the choice labels visible to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
-			submit_type_setting: <?php echo json_encode( esc_html__( 'The image button is not accessible for users who rely on a screen reader. Please use a text button to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
+			submit_type_setting: <?php echo json_encode( esc_html__( 'Image buttons may introduce accessibility problems. If setting an image button, ensure that all text in the image passes color contrast and define alternative text that matches text in the image. If no alternative text is entered, it will default to \'Submit\'.', 'gravityforms' ) ); ?>,
+			next_button_setting: <?php echo json_encode( esc_html__( 'Image buttons may introduce accessibility problems. If setting an image button, ensure that all text in the image passes color contrast and define alternative text that matches text in the image. If no alternative text is entered, it will default to \'Next\'.', 'gravityforms' ) ); ?>,
+			previous_button_setting: <?php echo json_encode( esc_html__( 'Image buttons may introduce accessibility problems. If setting an image button, ensure that all text in the image passes color contrast and define alternative text that matches text in the image. If no alternative text is entered, it will default to \'Previous\'.', 'gravityforms' ) ); ?>,
+			last_page_button_setting: <?php echo json_encode( esc_html__( 'Image buttons may introduce accessibility problems. If setting an image button, ensure that all text in the image passes color contrast and define alternative text that matches text in the image. If no alternative text is entered, it will default to \'Previous\'.', 'gravityforms' ) ); ?>,
 			rich_text_editor_setting: <?php echo json_encode( esc_html__( 'The Rich Text Editor is not accessible for users who rely on a screen reader. Please disable the Rich Text Editor to improve the accessibility of your form.', 'gravityforms' ) ); ?>,
+			input_mask_phone_international: <?php echo json_encode( esc_html__( 'The phone input mask is not accessible for all users.  The Phone Field with International (formatted) format is easier to use for all users.', 'gravityforms' ) ); ?>,
+			input_mask_date: <?php echo json_encode( esc_html__( 'The date format input mask is not accessible for all users. The Date field is easier to use for all users.', 'gravityforms' ) ); ?>,
 			label_setting:
 			<?php
 			/* translators: 1. Open abbr tag 2. Close abbr tag */
@@ -1738,6 +1756,12 @@ if ( ! class_exists( 'GFForms' ) ) {
 		var fieldTypes = [ 'captcha', 'multiselect' ];
 		if ( fieldTypes.includes( fieldSetting ) ) {
 			fieldSetting = 'label_setting';
+		}
+
+		// Map input mask accessibility warnings to the input_mask_setting container.
+		var inputMaskFieldTypes = [ 'input_mask_phone_international', 'input_mask_date' ];
+		if ( inputMaskFieldTypes.includes( fieldSetting ) ) {
+			fieldSetting = 'input_mask_setting';
 		}
 
 		var warningDiv = '<div class="gform-alert gform-alert--accessibility gform-alert--inline" data-field-setting="' + fieldSetting + '">';
@@ -1796,8 +1820,11 @@ if ( ! class_exists( 'GFForms' ) ) {
 	 */
 	function SetFieldNotification( fieldSetting, position, message ) {
 		var predefinedMessages = {
-			submit_location_setting: <?php echo json_encode( esc_html__( 'The submit button can\'t be placed inline on multi-page forms.', 'gravityforms' ) ); ?>,
-			submit_image_setting: <?php echo json_encode( esc_html__( 'If a valid image url is not present a text-only submit button will be used.', 'gravityforms' ) ); ?>
+			submit_width_setting: <?php echo json_encode( esc_html__( 'The submit button must be auto width and at the end of the form on multi-page forms.', 'gravityforms' ) ); ?>,
+			submit_image_setting: <?php echo json_encode( esc_html__( 'If a valid image url is not present a text-only submit button will be used.', 'gravityforms' ) ); ?>,
+			next_image_setting: <?php echo json_encode( esc_html__( 'If a valid image url is not present a text-only next button will be used.', 'gravityforms' ) ); ?>,
+			previous_image_setting: <?php echo json_encode( esc_html__( 'If a valid image url is not present a text-only previous button will be used.', 'gravityforms' ) ); ?>,
+			last_page_image_setting: <?php echo json_encode( esc_html__( 'If a valid image url is not present a text-only last button will be used.', 'gravityforms' ) ); ?>,
 		};
 
 		var notificationMessage = message !== undefined ? message : '';

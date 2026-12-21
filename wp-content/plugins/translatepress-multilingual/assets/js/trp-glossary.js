@@ -26,7 +26,8 @@
     var $paginationPages = $tablenavs.find( '.tablenav-pages' );
 
     var PER_PAGE = 20;
-    var allTerms = [];   // [{ term, translations }]
+    var allTerms = [];   // [{ term, translations, placeholder }]
+    var $addPlaceholder = $( '#trp-glossary-placeholder' );
     var query    = '';
     var page     = 1;
 
@@ -68,15 +69,19 @@
     }
 
     /**
-     * Build a full term row, matching the server-rendered markup.
+     * Build a full term row, matching the server-rendered markup. A term sent as a placeholder gets a state label.
      */
-    function buildRow( term, translations ) {
+    function buildRow( term, translations, placeholder ) {
         var $row = $( '<tr/>' )
             .attr( 'data-term', term )
-            .attr( 'data-translations', JSON.stringify( translations || {} ) );
+            .attr( 'data-translations', JSON.stringify( translations || {} ) )
+            .attr( 'data-placeholder', placeholder ? '1' : '0' );
 
         var $termCell = $( '<td class="column-primary"/>' ).attr( 'data-colname', data.columns.term );
         $( '<span class="trp-glossary-term-text"/>' ).text( term ).appendTo( $termCell );
+        if ( placeholder ) {
+            $( '<span class="post-state trp-glossary-placeholder-state"/>' ).text( ' — ' + data.i18n.placeholder_on ).appendTo( $termCell );
+        }
         $(
             '<div class="row-actions">' +
             '<span class="edit"><button type="button" class="button-link trp-glossary-edit"></button> | </span>' +
@@ -162,7 +167,7 @@
         } else {
             var start = ( page - 1 ) * PER_PAGE;
             filtered.slice( start, start + PER_PAGE ).forEach( function ( item ) {
-                $tableBody.append( buildRow( item.term, item.translations ) );
+                $tableBody.append( buildRow( item.term, item.translations, item.placeholder ) );
             } );
         }
 
@@ -253,6 +258,14 @@
             $wrap.append( buildEditField( lang.code, lang.name, translations[ lang.code ] || '' ) );
         } );
 
+        var $placeholderLine = $( '<div class="trp-glossary-quick-edit-field trp-glossary-quick-edit-placeholder"/>' );
+        var $placeholderLabel = $( '<label/>' ).appendTo( $placeholderLine );
+        $( '<input type="checkbox" class="trp-glossary-edit-placeholder" value="1"/>' )
+            .prop( 'checked', $row.attr( 'data-placeholder' ) === '1' )
+            .appendTo( $placeholderLabel );
+        $placeholderLabel.append( document.createTextNode( ' ' + data.i18n.placeholder ) );
+        $wrap.append( $placeholderLine );
+
         var $actions = $( '<div class="trp-glossary-quick-edit-actions"/>' );
         var $update  = $( '<button type="button" class="button button-primary trp-glossary-update"/>' ).text( data.i18n.update );
         var $cancel  = $( '<button type="button" class="button trp-glossary-cancel"/>' ).text( data.i18n.cancel );
@@ -299,10 +312,11 @@
         $.post( data.admin_ajax, {
             action: 'trp_glossary_add_term',
             nonce: data.add_term_nonce,
-            term: collectAddTerm()
+            term: collectAddTerm(),
+            placeholder: $addPlaceholder.is( ':checked' ) ? '1' : '0'
         } ).done( function ( response ) {
             if ( response && response.success && response.data ) {
-                allTerms.unshift( { term: response.data.term, translations: response.data.translations } );
+                allTerms.unshift( { term: response.data.term, translations: response.data.translations, placeholder: !! response.data.placeholder } );
                 // Clear any active search + go to the first page so the new term is visible.
                 query = '';
                 $searchInput.val( '' );
@@ -321,6 +335,7 @@
                 }
 
                 $( 'input[name^="trp_glossary_settings[term]"]' ).val( '' );
+                $addPlaceholder.prop( 'checked', false );
             } else {
                 showNotice( 'error', ( response && response.data && response.data.message ) || data.i18n.generic_error );
             }
@@ -359,12 +374,13 @@
             action: 'trp_glossary_edit_term',
             nonce: data.edit_term_nonce,
             original_term: $row.attr( 'data-term' ),
-            term: collectEditTerm( $editRow )
+            term: collectEditTerm( $editRow ),
+            placeholder: $editRow.find( '.trp-glossary-edit-placeholder' ).is( ':checked' ) ? '1' : '0'
         } ).done( function ( response ) {
             if ( response && response.success && response.data ) {
                 var idx = indexOfTerm( response.data.original_term );
                 if ( idx !== -1 ) {
-                    allTerms[ idx ] = { term: response.data.term, translations: response.data.translations };
+                    allTerms[ idx ] = { term: response.data.term, translations: response.data.translations, placeholder: !! response.data.placeholder };
                 }
                 render();
                 showNotice( 'success', data.i18n.term_updated );

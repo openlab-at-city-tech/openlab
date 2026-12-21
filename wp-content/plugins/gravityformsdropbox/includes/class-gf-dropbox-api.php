@@ -1031,7 +1031,8 @@ class GF_Dropbox_API {
 
 		// If response is an error, throw exception.
 		if ( is_wp_error( $result ) ) {
-			throw new Exception( $result->get_error_message(), $result->get_error_code() );
+			$code = $result->get_error_code();
+			throw new Exception( $result->get_error_message(), is_int( $code ) ? $code : 0 );
 		}
 
 		// If an error status code was returned, throw exception.

@@ -403,6 +403,7 @@ class B2S_RePost_Item {
         $content .= '<span class="b2s-rp-new-heading">' . esc_html__('Where?', 'blog2social') . '</span>';
         $content .= '</div>';
         $content .= '<p class="b2s-rp-new-card-desc">' . esc_html__('Choose the networks and profiles for your posts', 'blog2social') . '</p>';
+        $content .= ' <a target="_blank" style="margin-top: 1px;" href="' . esc_url(B2S_Tools::getSupportLink('network_guide_profiles')) . '">Info</a>';
         $content .= '</div>';
         $content .= '<div class="panel-body">';
         $content .= $this->getMandantSelect();

@@ -79,6 +79,9 @@
                                 <h3 class="trp-settings-primary-heading"><?php esc_html_e( 'Add Glossary Term', 'translatepress-multilingual' ); ?></h3>
                                 <div class="trp-settings-separator"></div>
 
+                                <p class="trp-description-text trp-settings-warning" style="width: 100%;">
+                                    <?php esc_html_e( 'Warning: a glossary term always replaces what the AI wrote for that term, exactly as you entered it. It does not adapt to the sentence (plural, case, gender). Works best for names and technical terms, less well in running text.', 'translatepress-multilingual' ); ?>
+                                </p>
                                 <p class="trp-description-text">
                                     <?php esc_html_e( 'Define words or phrases that should not be translated automatically, and optionally provide replacements per language.', 'translatepress-multilingual' ); ?>
                                 </p>
@@ -105,6 +108,15 @@
                                             <input name="trp_glossary_settings[term][<?php echo esc_attr( $language_code ); ?>]" id="trp-glossary-term-<?php echo esc_attr( $language_code ); ?>" type="text" value="" size="40" />
                                         </div>
                                     <?php endforeach; ?>
+
+                                    <div class="form-field trp-glossary-placeholder-field">
+                                        <label for="trp-glossary-placeholder">
+                                            <input id="trp-glossary-placeholder" type="checkbox" value="1" />
+                                            <?php esc_html_e( 'Send as placeholder', 'translatepress-multilingual' ); ?>
+                                        </label>
+                                        <p><?php esc_html_e( 'TranslatePress AI gets a placeholder instead of the term. Useful for terms with multiple words, which the model can split.', 'translatepress-multilingual' ); ?></p>
+                                        <p><?php esc_html_e( 'Try it if a term comes out split or doubled. The sentence around it may read less naturally.', 'translatepress-multilingual' ); ?></p>
+                                    </div>
 
                                     <p class="submit">
                                         <button type="button" id="trp-glossary-add-term" class="button button-primary">

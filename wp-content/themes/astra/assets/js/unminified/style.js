@@ -73,7 +73,7 @@ var astraTriggerEvent = function astraTriggerEvent( el, typeArg ) {
 /**
  * Scroll to ID/Top with smooth scroll behavior.
  *
- * @since x.x.x
+ * @since 4.0.0
  *
  * @param {Event} e Event which is been fired.
  * @param {String} top offset from top.
@@ -90,7 +90,7 @@ var astraTriggerEvent = function astraTriggerEvent( el, typeArg ) {
 /**
  * Scroll to Top trigger visibility adjustments.
  *
- * @since x.x.x
+ * @since 4.0.0
  *
  * @param {Node} masthead Page header.
  * @param {Node} astScrollTop Scroll to Top selector.
@@ -580,7 +580,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	/**
 	 * Scroll to specific hash link.
 	 *
-	 * @since x.x.x
+	 * @since 4.0.0
 	 */
 	if ( astra.is_scroll_to_id ) {
 		// Calculate the offset top of an element, accounting for nested elements.
@@ -592,6 +592,26 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 			}
 			return offsetTop;
 		}
+
+		// Resolve a URL hash to its target element. Uses getElementById instead of querySelector so
+		// hashes that are not valid CSS selectors (e.g. "#foo=bar/baz" or "#123") never throw a SyntaxError.
+		// Like native fragment navigation, the raw id is tried first and the percent-decoded id second.
+		const getScrollTarget = ( hash ) => {
+			if ( ! hash || '#' === hash ) {
+				return null;
+			}
+			const id = hash.slice( 1 );
+			const target = document.getElementById( id );
+			if ( target ) {
+				return target;
+			}
+			try {
+				return document.getElementById( decodeURIComponent( id ) );
+			} catch ( err ) {
+				// Malformed percent-encoding cannot be decoded, so there is no second id to try.
+				return null;
+			}
+		};
 
 		const scrollToIDHandler = ( e, hash = null ) => {
 
@@ -622,7 +642,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 
 				const href = hash ? hash : e.target?.closest( 'a' ).hash;
 				if (href) {
-					const scrollId = document.querySelector(href);
+					const scrollId = getScrollTarget( href );
 					if (scrollId) {
 						const elementOffsetTop = getOffsetTop( scrollId );
 						if ( typeof astraAddon !== 'undefined' && Number( astraAddon.sticky_hide_on_scroll ) && window?.scrollY  < elementOffsetTop ) {
@@ -670,7 +690,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 						});
 					}
 
-					const scrollId = document.querySelector(link.hash);
+					const scrollId = getScrollTarget( link.hash );
 					if (scrollId) {
 						const scrollOffsetTop = getOffsetTop(scrollId) - offset;
 						if (scrollOffsetTop) {
@@ -690,7 +710,7 @@ astScrollToTopHandler = function ( masthead, astScrollTop ) {
 	/**
 	 * Scroll to top.
 	 *
-	 * @since x.x.x
+	 * @since 4.0.0
 	 */
 	if ( astra.is_scroll_to_top ) {
 		var masthead     = document.querySelector( '#page header' );

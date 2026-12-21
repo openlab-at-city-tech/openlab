@@ -950,13 +950,18 @@ function openlab_get_group_mobile_anchor_items() {
  * @param string $title     Title for the drawer panel.
  */
 function openlab_register_archive_mobile_drawer( $drawer_id, $title ) {
+	global $openlab_directory_filter_id_prefix;
+
 	// Capture the sidebar content NOW (at registration time) while we're
 	// still in the correct template context with proper query vars.
 	// Note: We use locate_template with $load_once=false because get_sidebar()
 	// defaults to require_once, which would prevent the desktop sidebar from rendering.
+	// The desktop sidebar prints the same form, so the drawer copy prefixes its IDs.
+	$openlab_directory_filter_id_prefix = 'drawer-';
 	ob_start();
 	locate_template( 'sidebar-group-archive.php', true, false );
 	$sidebar_content = ob_get_clean();
+	$openlab_directory_filter_id_prefix = '';
 
 	if ( empty( trim( $sidebar_content ) ) ) {
 		return;
@@ -965,6 +970,22 @@ function openlab_register_archive_mobile_drawer( $drawer_id, $title ) {
 	openlab_register_drawer( $drawer_id, function() use ( $drawer_id, $title, $sidebar_content ) {
 		return openlab_render_archive_mobile_drawer( $drawer_id, $title, $sidebar_content );
 	} );
+}
+
+/**
+ * Get an element ID for the directory filter form.
+ *
+ * Directory pages print the filter form twice: in the desktop sidebar and in
+ * the mobile drawer. The drawer copy gets a 'drawer-' prefix, so that IDs stay
+ * unique and each label points at the control in its own copy of the form.
+ *
+ * @param string $id Element ID used by the desktop sidebar.
+ * @return string
+ */
+function openlab_directory_filter_id( $id ) {
+	global $openlab_directory_filter_id_prefix;
+
+	return (string) $openlab_directory_filter_id_prefix . $id;
 }
 
 /**

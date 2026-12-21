@@ -5,8 +5,8 @@ License:           GNU General Public License v2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP:      7.2
 Requires at least: 6.0
-Tested up to:      7.1
-Stable tag:        2.6.22
+Tested up to:      7.2
+Stable tag:        2.6.25
 
 bbPress is forum software for WordPress.
 
@@ -44,6 +44,20 @@ bbPress is intentionally simple yet infinitely powerful forum software, built by
 * bbPress also comes with built-in support for Akismet and BuddyPress, two very popular and very powerful WordPress plugins. If you're using either, visit your Forum Settings page and ensure that integration appears correct.
 
 == Developer Notes ==
+
+= Subscription emails in 2.6.25 =
+
+Existing sites default to group emails (Bcc) without an unsubscribe link. To keep sending one email per subscriber as in 2.6.24, go to Settings > Forums > Subscriptions and set Email delivery to Individually. New installations default to individual emails with personal unsubscribe links.
+
+The mailbox in the Group “To” address setting gets a copy of each group email. bbPress uses this setting only for public discussions without a password. For other discussions, bbPress sends individual emails. Mail providers may count every recipient toward your sending limit.
+
+Group and individual emails can include a shared link to manage subscriptions after signing in. Only individual emails can include a personal unsubscribe link that works without signing in.
+
+Use `bbp_get_bcc_chunk_limit` to limit the number of Bcc addresses per group email. If you enable background delivery, `bbp_subscription_worker_limit` controls how many subscribers each job processes for either delivery method. Both limits default to 40.
+
+The `bbp_subscription_mail_headers` filter still receives the subscriber list in Bcc headers. Plugins that set a custom To address through `bbp_subscription_to_email` still request shared delivery, even when Individually is selected.
+
+Use `bbp_subscription_email_parts` to customize the message and headers. At priority 15, plugins can replace `$parts['footer']['receipt']` or set `$parts['unsubscribe_url']` before bbPress adds a personal link to the message and the `List-Unsubscribe` header.
 
 = Count updates in 2.6.17 =
 
@@ -86,6 +100,18 @@ The upgrade does not synchronously recount every forum. Sites with known stale m
 Check out the [releases page](https://codex.bbpress.org/releases/)
 
 == Upgrade Notice ==
+
+= 2.6.25 =
+
+Existing sites now send subscription emails in groups (Bcc) without an unsubscribe link by default. To keep sending one email per subscriber as in 2.6.24, go to Settings > Forums > Subscriptions and set Email delivery to Individually. No database upgrade is required.
+
+= 2.6.24 =
+
+Restores subscription emails for mailers that require a To address and strengthens permission checks. Each subscriber now receives a separate email by default. WordPress 6.0 and PHP 7.2 remain the minimum requirements. No database upgrade is required.
+
+= 2.6.23 =
+
+Strengthens forum visibility and inherited password checks, and improves subscriptions, code formatting, moderation, BuddyPress profile links, and reply relationships. REST media collections no longer list attachments to bbPress content; direct media access retains its parent permission checks. When an extension changes bbPress parent classification, collections list only unattached media. WordPress 6.0, PHP 7.2, and database version 264 requirements are unchanged; no database upgrade is required.
 
 = 2.6.22 =
 

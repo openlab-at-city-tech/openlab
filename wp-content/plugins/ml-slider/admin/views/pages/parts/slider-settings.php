@@ -34,7 +34,7 @@ $breakpoints      = array(
             <span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
         </button>
     </div>
-    <p class="ms-settings-search-empty" style="display:none;">
+    <p class="ms-settings-search-empty" style="display:none;" role="status">
         <?php esc_html_e('No settings found.', 'ml-slider'); ?>
     </p>
 </div>
@@ -60,7 +60,7 @@ $aFields = apply_filters('metaslider_slider_libraries_settings', $aFields, $this
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo $this->build_settings_rows($aFields);
 ?>
-<div class="ms-loading-settings flex mb-3" style="min-height:500px;">
+<div class="ms-loading-settings flex mb-3" style="min-height:500px;" role="status">
     <span style="background-image: url(<?php echo esc_url(admin_url( '/images/loading.gif' )); ?>);">
         <?php esc_html_e( 'Loading...', 'ml-slider' ); ?>
     </span>
@@ -262,6 +262,7 @@ echo $this->build_settings_rows($aFields);
                                 'smartphone' => array(
                                     'checked' => $this->slider->get_setting('mobileArrows_smartphone') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the arrows on screen widths less than %spx.', 
                                             'ml-slider'
@@ -272,6 +273,7 @@ echo $this->build_settings_rows($aFields);
                                 'tablet' => array(
                                     'checked' => $this->slider->get_setting('mobileArrows_tablet') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the arrows on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -283,6 +285,7 @@ echo $this->build_settings_rows($aFields);
                                 'laptop' => array(
                                     'checked' => $this->slider->get_setting('mobileArrows_laptop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the arrows on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -294,6 +297,7 @@ echo $this->build_settings_rows($aFields);
                                 'desktop' => array(
                                     'checked' => $this->slider->get_setting('mobileArrows_desktop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the arrows on screen widths equal to or greater than %spx.', 
                                             'ml-slider'
@@ -311,6 +315,7 @@ echo $this->build_settings_rows($aFields);
                                 'smartphone' => array(
                                     'checked' => $this->slider->get_setting('mobileNavigation_smartphone') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the navigation on screen widths less than %spx.', 
                                             'ml-slider'
@@ -321,6 +326,7 @@ echo $this->build_settings_rows($aFields);
                                 'tablet' => array(
                                     'checked' => $this->slider->get_setting('mobileNavigation_tablet') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the navigation on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -332,6 +338,7 @@ echo $this->build_settings_rows($aFields);
                                 'laptop' => array(
                                     'checked' => $this->slider->get_setting('mobileNavigation_laptop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the navigation on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -343,6 +350,7 @@ echo $this->build_settings_rows($aFields);
                                 'desktop' => array(
                                     'checked' => $this->slider->get_setting('mobileNavigation_desktop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the navigation on screen widths equal to or greater than %spx.', 
                                             'ml-slider'
@@ -360,6 +368,7 @@ echo $this->build_settings_rows($aFields);
                                 'smartphone' => array(
                                     'checked' => $this->slider->get_setting('mobileCaption_smartphone') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the captions on screen widths less than %spx.', 
                                             'ml-slider'
@@ -370,6 +379,7 @@ echo $this->build_settings_rows($aFields);
                                 'tablet' => array(
                                     'checked' => $this->slider->get_setting('mobileCaption_tablet') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the captions on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -381,6 +391,7 @@ echo $this->build_settings_rows($aFields);
                                 'laptop' => array(
                                     'checked' => $this->slider->get_setting('mobileCaption_laptop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the captions on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -392,6 +403,7 @@ echo $this->build_settings_rows($aFields);
                                 'desktop' => array(
                                     'checked' => $this->slider->get_setting('mobileCaption_desktop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the captions on screen widths equal to or greater than %spx.', 
                                             'ml-slider'
@@ -409,6 +421,7 @@ echo $this->build_settings_rows($aFields);
                                 'smartphone' => array(
                                     'checked' => $this->slider->get_setting('mobileSlideshow_smartphone') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the slideshow on screen widths less than %spx.', 
                                             'ml-slider'
@@ -419,6 +432,7 @@ echo $this->build_settings_rows($aFields);
                                 'tablet' => array(
                                     'checked' => $this->slider->get_setting('mobileSlideshow_tablet') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the slideshow on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -430,6 +444,7 @@ echo $this->build_settings_rows($aFields);
                                 'laptop' => array(
                                     'checked' => $this->slider->get_setting('mobileSlideshow_laptop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the slideshow on screen widths of %1$spx to %2$spx.', 
                                             'ml-slider'
@@ -441,6 +456,7 @@ echo $this->build_settings_rows($aFields);
                                 'desktop' => array(
                                     'checked' => $this->slider->get_setting('mobileSlideshow_desktop') == 'true' ? 'checked' : '',
                                     'helptext' => sprintf( 
+                                        /* translators: %s: screen width in pixels */
                                         __( 
                                             'When enabled this setting will hide the slideshow on screen widths equal to or greater than %spx.', 
                                             'ml-slider'
@@ -965,6 +981,7 @@ echo $this->build_settings_rows($aFields);
                         'smartphone' => array(
                             'value' => $this->slider->get_setting('carouselItems_smartphone'),
                             'helptext' => sprintf(
+                                /* translators: %s: screen width in pixels */
                                 __(
                                     'Exact number of slides to show on screen widths less than %spx. Set to 0 to use Display Minimum/Maximum instead.',
                                     'ml-slider'
@@ -975,6 +992,7 @@ echo $this->build_settings_rows($aFields);
                         'tablet' => array(
                             'value' => $this->slider->get_setting('carouselItems_tablet'),
                             'helptext' => sprintf(
+                                /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                 __(
                                     'Exact number of slides to show on screen widths of %1$spx to %2$spx. Set to 0 to use Display Minimum/Maximum instead.',
                                     'ml-slider'
@@ -986,6 +1004,7 @@ echo $this->build_settings_rows($aFields);
                         'laptop' => array(
                             'value' => $this->slider->get_setting('carouselItems_laptop'),
                             'helptext' => sprintf(
+                                /* translators: %1$s: minimum screen width in pixels, %2$s: maximum screen width in pixels */
                                 __(
                                     'Exact number of slides to show on screen widths of %1$spx to %2$spx. Set to 0 to use Display Minimum/Maximum instead.',
                                     'ml-slider'
@@ -997,6 +1016,7 @@ echo $this->build_settings_rows($aFields);
                         'desktop' => array(
                             'value' => $this->slider->get_setting('carouselItems_desktop'),
                             'helptext' => sprintf(
+                                /* translators: %s: screen width in pixels */
                                 __(
                                     'Exact number of slides to show on screen widths equal to or greater than %spx. Set to 0 to use Display Minimum/Maximum instead.',
                                     'ml-slider'

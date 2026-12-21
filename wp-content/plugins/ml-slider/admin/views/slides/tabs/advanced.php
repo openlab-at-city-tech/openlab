@@ -9,7 +9,7 @@ $unsupported_advanced_rows = isset($unsupported_advanced_rows) ? (array) $unsupp
 <div class="row delay advanced-setting">
     <div class="ms-switch-button">
         <label>
-            <input type="checkbox" class="delay-slide mr-0" disabled> <span class="opacity-50"></span>
+            <input type="checkbox" class="delay-slide mr-0" aria-label="<?php esc_attr_e('Custom delay for this slide', 'ml-slider'); ?>" disabled> <span class="opacity-50"></span>
         </label>
     </div>
     <label class="delay-slide">
@@ -30,7 +30,7 @@ $unsupported_advanced_rows = isset($unsupported_advanced_rows) ? (array) $unsupp
 <div class="row repeat advanced-setting">
     <div class="ms-switch-button">
         <label>
-            <input type="checkbox" class="repeat-slide mr-0" disabled> <span class="opacity-50"></span>
+            <input type="checkbox" class="repeat-slide mr-0" aria-label="<?php esc_attr_e('Repeat this slide', 'ml-slider'); ?>" disabled> <span class="opacity-50"></span>
         </label>
     </div>
     <label class="repeat-slide">
@@ -51,7 +51,7 @@ $unsupported_advanced_rows = isset($unsupported_advanced_rows) ? (array) $unsupp
 <div class="row first_loop advanced-setting">
     <div class="ms-switch-button">
         <label>
-            <input type="checkbox" class="first-loop-slide mr-0" disabled> <span class="opacity-50"></span>
+            <input type="checkbox" class="first-loop-slide mr-0" aria-label="<?php esc_attr_e('Show only in the first loop', 'ml-slider'); ?>" disabled> <span class="opacity-50"></span>
         </label>
     </div>
     <label class="first-loop-slide">
@@ -72,7 +72,7 @@ $unsupported_advanced_rows = isset($unsupported_advanced_rows) ? (array) $unsupp
 <div class="row thumbnail advanced-setting">
     <div class="ms-switch-button">
         <label>
-            <input type="checkbox" class="thumbnail-slide mr-0" disabled> <span class="opacity-50"></span>
+            <input type="checkbox" class="thumbnail-slide mr-0" aria-label="<?php esc_attr_e('Custom thumbnail', 'ml-slider'); ?>" disabled> <span class="opacity-50"></span>
         </label>
     </div>
     <label class="thumbnail-slide">
@@ -93,7 +93,7 @@ $unsupported_advanced_rows = isset($unsupported_advanced_rows) ? (array) $unsupp
 <div class="row classes advanced-setting">
     <div class="ms-switch-button">
         <label>
-            <input type="checkbox" class="classes-slide mr-0" disabled> <span class="opacity-50"></span>
+            <input type="checkbox" class="classes-slide mr-0" aria-label="<?php esc_attr_e('Custom CSS classes', 'ml-slider'); ?>" disabled> <span class="opacity-50"></span>
         </label>
     </div>
     <label class="classes-slide">

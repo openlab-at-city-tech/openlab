@@ -230,6 +230,183 @@ function bbp_password_protected_search_where( $where = '', $posts_query = null )
 	return $where;
 }
 
+/** Password Protection *******************************************************/
+
+/**
+ * Return posts whose passwords may restrict a bbPress object.
+ *
+ * The post path includes the object, its containing topic and forum, and forum
+ * ancestors. Other object types may add related posts through a filter.
+ *
+ * @since 2.6.23 bbPress (r8582)
+ *
+ * @param int|WP_Post|array<int|WP_Post> $object_id Optional. One or more objects. Defaults to the current post.
+ * @param string $object_type Optional. Object type. Defaults to 'post'.
+ * @return int[] Post IDs to inspect, from the object outward.
+ */
+function bbp_get_password_protected_object_ids( $object_id = 0, $object_type = 'post' ) {
+	$post_ids        = array();
+	$objects         = array();
+	$seen_object_ids = array();
+	$seen_forum_ids  = array();
+
+	if ( 'post' === $object_type ) {
+		if ( is_array( $object_id ) ) {
+			$objects = array_filter( $object_id );
+		} else {
+			$objects[] = $object_id;
+		}
+	}
+
+	/**
+	 * Add post roots that may restrict another object type.
+	 *
+	 * These roots are appended to the built-in bbPress roots, then each root's
+	 * bbPress ancestry is traversed. Extensions cannot remove built-in roots.
+	 *
+	 * @since 2.6.23 bbPress (r8582)
+	 *
+	 * @param int[] $additional_ids Related bbPress post IDs.
+	 * @param int|WP_Post|array<int|WP_Post> $object_id Source object or objects.
+	 * @param string $object_type Source object type.
+	 */
+	$additional_ids = (array) apply_filters( 'bbp_get_additional_password_protected_object_ids', array(), $object_id, $object_type );
+	$objects        = array_merge( $objects, array_filter( $additional_ids ) );
+
+	foreach ( $objects as $object ) {
+		$post     = get_post( $object );
+		$forum_id = 0;
+
+		if ( ! empty( $post ) && bbp_is_custom_post_type( $post ) ) {
+			$post_id = $post->ID;
+			if ( isset( $seen_object_ids[ $post_id ] ) ) {
+				continue;
+			}
+
+			$seen_object_ids[ $post_id ] = true;
+			$post_ids[] = $post_id;
+
+			if ( bbp_is_reply( $post_id ) ) {
+				$post_ids[] = bbp_get_reply_topic_id( $post_id );
+				$forum_id   = bbp_get_reply_forum_id( $post_id );
+			} elseif ( bbp_is_topic( $post_id ) ) {
+				$forum_id = bbp_get_topic_forum_id( $post_id );
+			} elseif ( bbp_is_forum( $post_id ) ) {
+				$forum_id = $post_id;
+			}
+
+			if ( ! empty( $forum_id ) && ! isset( $seen_forum_ids[ $forum_id ] ) ) {
+				$seen_forum_ids[ $forum_id ] = true;
+				$post_ids[] = $forum_id;
+				$post_ids   = array_merge( $post_ids, bbp_get_forum_ancestors( $forum_id ) );
+			}
+		}
+	}
+
+	$post_ids = wp_parse_id_list( $post_ids );
+	$post_ids = array_filter( $post_ids );
+
+	return array_values( $post_ids );
+}
+
+/**
+ * Check if a bbPress object or any of its parents is password protected.
+ *
+ * @since 2.6.17 bbPress (r7502)
+ * @since 2.6.23 bbPress (r8582) Accept multiple post IDs.
+ *
+ * @param int|WP_Post|array<int|WP_Post> $object_id Optional. One or more objects. Defaults to the current post.
+ * @param string $object_type Optional. Object type. Defaults to 'post'.
+ * @return bool True if the object is password protected, otherwise false.
+ */
+function bbp_is_password_protected( $object_id = 0, $object_type = 'post' ) {
+	$retval   = false;
+	$post_ids = bbp_get_password_protected_object_ids( $object_id, $object_type );
+
+	// Preserve the normalized ID passed to the existing result filter.
+	if ( ( 'post' === $object_type ) && ! is_array( $object_id ) && ! empty( $post_ids ) ) {
+		$post = get_post( $object_id );
+		if ( ! empty( $post ) && bbp_is_custom_post_type( $post ) ) {
+			$object_id = $post->ID;
+		}
+	}
+
+	foreach ( $post_ids as $post_id ) {
+		if ( ! empty( get_post_field( 'post_password', $post_id ) ) ) {
+			$retval = true;
+			break;
+		}
+	}
+
+	// Filter & return
+	return (bool) apply_filters( 'bbp_is_password_protected', $retval, $object_id, $object_type );
+}
+
+/**
+ * Get the bbPress object or ancestor whose password is still required.
+ *
+ * @since 2.6.19 bbPress (r7669)
+ * @since 2.6.23 bbPress (r8582) Accept multiple objects and object types.
+ *
+ * @param int|WP_Post|array<int|WP_Post> $object_id Optional. One or more objects. Defaults to the current post.
+ * @param string $object_type Optional. Object type. Defaults to 'post'.
+ * @return int Protected post ID, or zero if all passwords are satisfied.
+ */
+function bbp_get_password_required_id( $object_id = 0, $object_type = 'post' ) {
+	static $checking_ids = array();
+
+	$post = null;
+	if ( ( 'post' === $object_type ) && ! is_array( $object_id ) ) {
+		$post = get_post( $object_id );
+	}
+
+	// Avoid recursion while checking this post's own password.
+	if ( ! empty( $post ) && isset( $checking_ids[ $post->ID ] ) ) {
+		return 0;
+	}
+
+	// Check the object and its parents
+	foreach ( bbp_get_password_protected_object_ids( $object_id, $object_type ) as $post_id ) {
+		if ( isset( $checking_ids[ $post_id ] ) ) {
+			continue;
+		}
+		$checking_ids[ $post_id ] = true;
+
+		try {
+			$required = post_password_required( $post_id );
+		} finally {
+			unset( $checking_ids[ $post_id ] );
+		}
+
+		if ( $required ) {
+			return $post_id;
+		}
+	}
+
+	return 0;
+}
+
+/**
+ * Require passwords inherited from bbPress parent topics and forums.
+ *
+ * WordPress checks only the current post. Extend that check for bbPress posts
+ * so Core content and excerpt rendering preserves the same password boundary
+ * as bbPress templates.
+ *
+ * @since 2.6.21 bbPress (r8058)
+ *
+ * @param bool         $required Whether the current post requires a password.
+ * @param WP_Post|null $post     Post object.
+ * @return bool Whether the post or a bbPress ancestor requires a password.
+ */
+function bbp_filter_post_password_required( $required, $post = null ) {
+	if ( $required || ! ( $post instanceof WP_Post ) || ! bbp_is_custom_post_type( $post ) ) {
+		return $required;
+	}
+
+	return ( 0 !== bbp_get_password_required_id( $post ) );
+}
+
 /** URLs **********************************************************************/
 
 /**
@@ -379,7 +556,7 @@ function bbp_get_unique_array_values( $array = array() ) {
  *
  * @param mixed $arr Value or array to get string values of
  *
- * @return array
+ * @return list<non-empty-string> Non-empty string values.
  */
 function bbp_get_string_array_values( $arr = array() ) {
 	$retval = array();
@@ -1578,856 +1755,6 @@ function bbp_check_for_blacklist( $anonymous_data = array(), $author_id = 0, $ti
 	return bbp_check_for_moderation( $anonymous_data, $author_id, $title, $content, true );
 }
 
-/** Subscriptions *************************************************************/
-
-/**
- * Return post statuses that defer subscription notifications.
- *
- * @since 2.6.20 bbPress (r7900)
- *
- * @return array Post statuses that defer subscription notifications.
- */
-function bbp_get_deferred_subscription_statuses() {
-	$statuses = array(
-		bbp_get_pending_status_id(),
-		bbp_get_spam_status_id()
-	);
-
-	// Filter & return.
-	return (array) apply_filters( 'bbp_get_deferred_subscription_statuses', $statuses );
-}
-
-/**
- * Mark a subscription notification for later delivery.
- *
- * New topics and replies may initially be held for moderation or marked as
- * spam. Remember those posts so their subscription notifications can be sent
- * if they are later approved or unspammed.
- *
- * @since 2.6.20 bbPress (r7900)
- *
- * @param int $post_id Topic or reply ID.
- * @return bool True when a notification was deferred, false otherwise.
- */
-function bbp_defer_subscription_notification( $post_id = 0 ) {
-	$post_id = absint( $post_id );
-	$status  = get_post_status( $post_id );
-	$defer   = in_array( $status, bbp_get_deferred_subscription_statuses(), true );
-
-	if ( bbp_is_topic( $post_id ) ) {
-		$hook     = 'bbp_new_topic';
-		$notifier = 'bbp_notify_forum_subscribers';
-	} elseif ( bbp_is_reply( $post_id ) ) {
-		$hook     = 'bbp_new_reply';
-		$notifier = 'bbp_notify_topic_subscribers';
-	} else {
-		return false;
-	}
-
-	// Preserve the established way to disable subscription notifications.
-	if ( ! bbp_is_subscriptions_active() || ( false === has_action( $hook, $notifier ) ) || empty( $defer ) ) {
-		return false;
-	}
-
-	if ( metadata_exists( 'post', $post_id, '_bbp_subscription_notification_pending' ) ) {
-		return true;
-	}
-
-	return (bool) add_post_meta( $post_id, '_bbp_subscription_notification_pending', 1, true );
-}
-
-/**
- * Send a deferred forum subscription notification when a topic becomes public.
- *
- * The pending marker is atomically claimed before notification callbacks run,
- * so repeated or concurrent status transitions cannot send the same
- * notification again.
- *
- * @since 2.6.20 bbPress (r7900)
- *
- * @param string  $new_status New post status.
- * @param string  $old_status Old post status.
- * @param WP_Post $post       Post object.
- * @return bool True when the deferred publication action ran, false otherwise.
- */
-function bbp_notify_forum_subscribers_on_topic_publication( $new_status = '', $old_status = '', $post = false ) {
-	if ( ! ( $post instanceof WP_Post ) || ( bbp_get_topic_post_type() !== $post->post_type ) || ( $new_status === $old_status ) ) {
-		return false;
-	}
-
-	$post_id = absint( $post->ID );
-	$is_public = in_array( $new_status, bbp_get_public_topic_statuses(), true );
-	$has_marker = metadata_exists( 'post', $post_id, '_bbp_subscription_notification_pending' );
-
-	if ( empty( $is_public ) || empty( $has_marker ) ) {
-		return false;
-	}
-
-	// Only one request may claim the deferred notification marker.
-	if ( ! delete_post_meta( $post_id, '_bbp_subscription_notification_pending' ) ) {
-		return false;
-	}
-
-	$was_deferred = in_array( $old_status, bbp_get_deferred_subscription_statuses(), true );
-	if ( empty( $was_deferred ) ) {
-		return false;
-	}
-
-	// Respect sites that disabled the normal new-topic notification.
-	if ( false === has_action( 'bbp_new_topic', 'bbp_notify_forum_subscribers' ) ) {
-		return false;
-	}
-
-	/**
-	 * Fires when a deferred topic first becomes public.
-	 *
-	 * This action only fires while the normal new-topic subscription notifier
-	 * remains registered. Anonymous author data is not persisted for later
-	 * reconstruction, so an empty array is passed.
-	 *
-	 * @since 2.6.20 bbPress (r7900)
-	 *
-	 * @param int   $topic_id      Topic ID.
-	 * @param int   $forum_id      Forum ID.
-	 * @param array $anonymous_data Anonymous author data.
-	 * @param int   $topic_author  Topic author ID.
-	 */
-	do_action( 'bbp_deferred_topic_published', $post_id, bbp_get_topic_forum_id( $post_id ), array(), bbp_get_topic_author_id( $post_id ) );
-
-	return true;
-}
-
-/**
- * Send a deferred topic subscription notification when a reply becomes public.
- *
- * The pending marker is atomically claimed before notification callbacks run,
- * so repeated or concurrent status transitions cannot send the same
- * notification again.
- *
- * @since 2.6.20 bbPress (r7900)
- *
- * @param string  $new_status New post status.
- * @param string  $old_status Old post status.
- * @param WP_Post $post       Post object.
- * @return bool True when the deferred publication action ran, false otherwise.
- */
-function bbp_notify_topic_subscribers_on_reply_publication( $new_status = '', $old_status = '', $post = false ) {
-	if ( ! ( $post instanceof WP_Post ) || ( bbp_get_reply_post_type() !== $post->post_type ) || ( $new_status === $old_status ) ) {
-		return false;
-	}
-
-	$post_id = absint( $post->ID );
-	$is_public = in_array( $new_status, bbp_get_public_reply_statuses(), true );
-	$has_marker = metadata_exists( 'post', $post_id, '_bbp_subscription_notification_pending' );
-
-	if ( empty( $is_public ) || empty( $has_marker ) ) {
-		return false;
-	}
-
-	// Only one request may claim the deferred notification marker.
-	if ( ! delete_post_meta( $post_id, '_bbp_subscription_notification_pending' ) ) {
-		return false;
-	}
-
-	$was_deferred = in_array( $old_status, bbp_get_deferred_subscription_statuses(), true );
-	if ( empty( $was_deferred ) ) {
-		return false;
-	}
-
-	$topic_id = bbp_get_reply_topic_id( $post_id );
-
-	// A reply published before its topic cannot be usefully announced later.
-	if ( ! bbp_is_topic_public( $topic_id ) ) {
-		return false;
-	}
-
-	// Respect sites that disabled the normal new-reply notification.
-	if ( false === has_action( 'bbp_new_reply', 'bbp_notify_topic_subscribers' ) ) {
-		return false;
-	}
-
-	/**
-	 * Fires when a deferred reply first becomes public.
-	 *
-	 * This action only fires while the normal new-reply subscription notifier
-	 * remains registered. Anonymous author data is not persisted for later
-	 * reconstruction, so an empty array is passed.
-	 *
-	 * @since 2.6.20 bbPress (r7900)
-	 *
-	 * @param int   $reply_id      Reply ID.
-	 * @param int   $topic_id      Topic ID.
-	 * @param int   $forum_id      Forum ID.
-	 * @param array $anonymous_data Anonymous author data.
-	 * @param int   $reply_author  Reply author ID.
-	 */
-	do_action( 'bbp_deferred_reply_published', $post_id, $topic_id, bbp_get_reply_forum_id( $post_id ), array(), bbp_get_reply_author_id( $post_id ) );
-
-	return true;
-}
-
-/**
- * Get the "Do Not Reply" email address to use when sending subscription emails.
- *
- * We make some educated guesses here based on the home URL. Filters are
- * available to customize this address further. In the future, we may consider
- * using `admin_email` instead, though this is not normally publicized.
- *
- * Use the parsed home URL host to preserve mapped domains without including
- * paths or relying on a request-supplied server name.
- *
- * @since 2.6.0 bbPress (r5409)
- *
- * @see  wp_mail
- * @see  wp_notify_postauthor
- * @link https://bbpress.trac.wordpress.org/ticket/2618
- *
- * @return string
- */
-function bbp_get_do_not_reply_address() {
-	$sitename = wp_parse_url( home_url(), PHP_URL_HOST );
-	if ( empty( $sitename ) ) {
-		$sitename = wp_parse_url( site_url(), PHP_URL_HOST );
-	}
-	$sitename = strtolower( (string) $sitename );
-	if ( substr( $sitename, 0, 4 ) === 'www.' ) {
-		$sitename = substr( $sitename, 4 );
-	}
-
-	// Filter & return
-	return apply_filters( 'bbp_get_do_not_reply_address', 'noreply@' . $sitename );
-}
-
-/**
- * Remove subscribers who cannot read notification content.
- *
- * Subscription relationships can outlive a user's access to a forum. Check
- * current access immediately before preparing a notification so restricted
- * content is not sent to former participants.
- *
- * @since 2.6.17 bbPress (r7494)
- *
- * @param array $user_ids Subscriber user IDs.
- * @param int   $forum_id Forum ID.
- * @param int   $topic_id Topic ID.
- * @param int   $reply_id Reply ID.
- * @return array User IDs that can read the notification content.
- */
-function bbp_filter_subscription_user_ids( $user_ids = array(), $forum_id = 0, $topic_id = 0, $reply_id = 0 ) {
-	$forum_id = bbp_get_forum_id( $forum_id );
-	$topic_id = bbp_get_topic_id( $topic_id );
-	$reply_id = bbp_get_reply_id( $reply_id );
-
-	foreach ( $user_ids as $key => $user_id ) {
-		$can_view_forum = user_can( $user_id, 'read_forum', $forum_id );
-
-		/**
-		 * Filters whether a subscription recipient can view a forum.
-		 *
-		 * @since 2.6.17 bbPress (r7494)
-		 *
-		 * @param bool $can_view Whether the user can view the forum.
-		 * @param int  $user_id  User ID.
-		 * @param int  $forum_id Forum ID.
-		 * @param int  $topic_id Topic ID.
-		 * @param int  $reply_id Reply ID.
-		 */
-		$can_view_forum = (bool) apply_filters( 'bbp_subscription_user_can_view_forum', $can_view_forum, $user_id, $forum_id, $topic_id, $reply_id );
-
-		$can_view = user_can( $user_id, 'spectate' ) && $can_view_forum;
-
-		if ( ! empty( $topic_id ) ) {
-			$can_view = $can_view && user_can( $user_id, 'read_topic', $topic_id );
-		}
-
-		if ( ! empty( $reply_id ) ) {
-			$can_view = $can_view && user_can( $user_id, 'read_reply', $reply_id );
-		}
-
-		if ( false === $can_view ) {
-			unset( $user_ids[ $key ] );
-		}
-	}
-
-	return $user_ids;
-}
-
-/**
- * Sends notification emails for new replies to subscribed topics
- *
- * Gets new post ID and check if there are subscribed users to that topic, and
- * if there are, send notifications
- *
- * Note: in bbPress 2.6, we've moved away from 1 email per subscriber to 1 email
- * with everyone BCC'd. This may have negative repercussions for email services
- * that limit the number of addresses in a BCC field (often to around 500.) In
- * those cases, we recommend unhooking this function and creating your own
- * custom email script.
- *
- * @since 2.6.0 bbPress (r5413)
- *
- * @param int $reply_id ID of the newly made reply
- * @param int $topic_id ID of the topic of the reply
- * @param int $forum_id ID of the forum of the reply
- * @param array $anonymous_data Optional - if it's an anonymous post. Do not
- *                              supply if supplying $author_id. Should be
- *                              sanitized (see {@link bbp_filter_anonymous_post_data()}
- * @param int $reply_author ID of the topic author ID
- * @return bool True on success, false on failure
- */
-function bbp_notify_topic_subscribers( $reply_id = 0, $topic_id = 0, $forum_id = 0, $anonymous_data = array(), $reply_author = 0 ) {
-
-	// Bail if subscriptions are turned off
-	if ( ! bbp_is_subscriptions_active() ) {
-		return false;
-	}
-
-	// Bail if importing
-	if ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) {
-		return false;
-	}
-
-	/** Validation ************************************************************/
-
-	$reply_id = bbp_get_reply_id( $reply_id );
-	$topic_id = bbp_get_topic_id( $topic_id );
-	$forum_id = bbp_get_forum_id( $forum_id );
-	$password_protected = bbp_is_password_protected( $reply_id );
-
-	/** Topic *****************************************************************/
-
-	// Bail if topic is not public (includes closed)
-	if ( ! bbp_is_topic_public( $topic_id ) ) {
-		return false;
-	}
-
-	/** Reply *****************************************************************/
-
-	// Bail if reply is not published
-	if ( ! bbp_is_reply_published( $reply_id ) ) {
-		return false;
-	}
-
-	// Poster name
-	$reply_author_name = bbp_get_reply_author_display_name( $reply_id );
-
-	/** Users *****************************************************************/
-
-	// Get topic subscribers and bail if empty
-	$user_ids = bbp_get_subscribers( $topic_id );
-
-	// Remove the reply author from the list.
-	$reply_author_key = array_search( (int) $reply_author, $user_ids, true );
-	if ( false !== $reply_author_key ) {
-		unset( $user_ids[ $reply_author_key ] );
-	}
-
-	// Dedicated filter to manipulate user ID's to send emails to
-	$user_ids = (array) apply_filters( 'bbp_topic_subscription_user_ids', $user_ids, $reply_id, $topic_id );
-
-	// Remove subscribers who cannot read the notification content
-	$user_ids = bbp_filter_subscription_user_ids( $user_ids, $forum_id, $topic_id, $reply_id );
-
-	// Bail of the reply author was the only one subscribed.
-	if ( empty( $user_ids ) ) {
-		return false;
-	}
-
-	// Get email addresses, bail if empty
-	$email_addresses = bbp_get_email_addresses_from_user_ids( $user_ids );
-	if ( empty( $email_addresses ) ) {
-		return false;
-	}
-
-	/** Mail ******************************************************************/
-
-	// Remove filters from reply content and topic title to prevent content
-	// from being encoded with HTML entities, wrapped in paragraph tags, etc...
-	bbp_remove_all_filters( 'bbp_get_reply_content' );
-	bbp_remove_all_filters( 'bbp_get_topic_title'   );
-	bbp_remove_all_filters( 'the_title'             );
-
-	// Strip tags from text and setup mail data
-	$forum_title       = wp_specialchars_decode( strip_tags( bbp_get_forum_title( $forum_id ) ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-	$topic_title       = wp_specialchars_decode( strip_tags( bbp_get_topic_title( $topic_id ) ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-	$reply_url         = bbp_get_reply_url( $reply_id );
-
-	// Do not include protected content in subscription emails
-	if ( ! empty( $password_protected ) ) {
-		$message = sprintf(
-
-			/* translators: %s: Reply URL */
-			esc_html__(
-				'A new reply was posted in a password-protected discussion.
-
-Post Link: %s
-
------------
-
-You are receiving this email because you subscribed to a forum topic.
-
-Login and visit the topic to unsubscribe from these emails.',
-				'bbpress'
-			),
-			$reply_url
-		);
-
-	// Include the reply details in normal subscription emails
-	} else {
-		$reply_author_name = wp_specialchars_decode( strip_tags( $reply_author_name ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-		$reply_content     = wp_specialchars_decode( strip_tags( bbp_get_reply_content( $reply_id ) ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-		$message           = sprintf(
-
-			/* translators: 1: Reply author name, 2: Reply content, 3: Reply URL */
-			esc_html__(
-				'%1$s wrote:
-
-%2$s
-
-Post Link: %3$s
-
------------
-
-You are receiving this email because you subscribed to a forum topic.
-
-Login and visit the topic to unsubscribe from these emails.',
-				'bbpress'
-			),
-			$reply_author_name,
-			$reply_content,
-			$reply_url
-		);
-	}
-
-	// For plugins to filter messages per reply/topic/user
-	$message = apply_filters( 'bbp_subscription_mail_message', $message, $reply_id, $topic_id );
-	if ( empty( $message ) ) {
-		bbp_restore_all_filters( 'bbp_get_reply_content' );
-		bbp_restore_all_filters( 'bbp_get_topic_title'   );
-		bbp_restore_all_filters( 'the_title'             );
-		return;
-	}
-
-	// For plugins to filter titles per reply/topic/user
-	$subject = apply_filters( 'bbp_subscription_mail_title', '[' . $forum_title . '] ' . $topic_title, $reply_id, $topic_id );
-	if ( empty( $subject ) ) {
-		bbp_restore_all_filters( 'bbp_get_reply_content' );
-		bbp_restore_all_filters( 'bbp_get_topic_title'   );
-		bbp_restore_all_filters( 'the_title'             );
-		return;
-	}
-
-	/** Headers ***************************************************************/
-
-	// Default bbPress X-header
-	$headers    = array( bbp_get_email_header() );
-
-	// Get the noreply@ address
-	$no_reply   = bbp_get_do_not_reply_address();
-
-	// Setup "From" email address
-	$from_email = apply_filters( 'bbp_subscription_from_email', $no_reply );
-
-	// Setup the From header
-	$headers[]  = 'From: ' . get_bloginfo( 'name' ) . ' <' . $from_email . '>';
-
-	// Loop through addresses
-	foreach ( (array) $email_addresses as $address ) {
-		$headers[] = 'Bcc: ' . $address;
-	}
-
-	/** Send it ***************************************************************/
-
-	// Custom headers
-	$headers  = apply_filters( 'bbp_subscription_mail_headers', $headers  );
-	$to_email = apply_filters( 'bbp_subscription_to_email',     $no_reply );
-
-	// Before
-	do_action( 'bbp_pre_notify_subscribers', $reply_id, $topic_id, $user_ids );
-
-	// Send notification email
-	wp_mail( $to_email, $subject, $message, $headers );
-
-	// After
-	do_action( 'bbp_post_notify_subscribers', $reply_id, $topic_id, $user_ids );
-
-	// Restore previously removed filters
-	bbp_restore_all_filters( 'bbp_get_reply_content' );
-	bbp_restore_all_filters( 'bbp_get_topic_title'   );
-	bbp_restore_all_filters( 'the_title'             );
-
-	return true;
-}
-
-/**
- * Sends notification emails for new topics to subscribed forums
- *
- * Gets new post ID and check if there are subscribed users to that forum, and
- * if there are, send notifications
- *
- * Note: in bbPress 2.6, we've moved away from 1 email per subscriber to 1 email
- * with everyone BCC'd. This may have negative repercussions for email services
- * that limit the number of addresses in a BCC field (often to around 500.) In
- * those cases, we recommend unhooking this function and creating your own
- * custom email script.
- *
- * @since 2.5.0 bbPress (r5156)
- *
- * @param int $topic_id ID of the newly made reply
- * @param int $forum_id ID of the forum for the topic
- * @param array $anonymous_data Optional - if it's an anonymous post. Do not
- *                              supply if supplying $author_id. Should be
- *                              sanitized (see {@link bbp_filter_anonymous_post_data()}
- * @param int $topic_author ID of the topic author ID
- * @return bool True on success, false on failure
- */
-function bbp_notify_forum_subscribers( $topic_id = 0, $forum_id = 0, $anonymous_data = array(), $topic_author = 0 ) {
-
-	// Bail if subscriptions are turned off
-	if ( ! bbp_is_subscriptions_active() ) {
-		return false;
-	}
-
-	// Bail if importing
-	if ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) {
-		return false;
-	}
-
-	/** Validation ************************************************************/
-
-	$topic_id = bbp_get_topic_id( $topic_id );
-	$forum_id = bbp_get_forum_id( $forum_id );
-	$password_protected = bbp_is_password_protected( $topic_id );
-
-	/**
-	 * Necessary for backwards compatibility
-	 *
-	 * @see https://bbpress.trac.wordpress.org/ticket/2620
-	 */
-	$user_id  = 0;
-
-	/** Topic *****************************************************************/
-
-	// Bail if topic is not public (includes closed)
-	if ( ! bbp_is_topic_public( $topic_id ) ) {
-		return false;
-	}
-
-	// Poster name
-	$topic_author_name = bbp_get_topic_author_display_name( $topic_id );
-
-	/** Users *****************************************************************/
-
-	// Get topic subscribers and bail if empty
-	$user_ids = bbp_get_subscribers( $forum_id );
-
-	// Remove the topic author from the list.
-	$topic_author_key = array_search( (int) $topic_author, $user_ids, true );
-	if ( false !== $topic_author_key ) {
-		unset( $user_ids[ $topic_author_key ] );
-	}
-
-	// Dedicated filter to manipulate user ID's to send emails to
-	$user_ids = (array) apply_filters( 'bbp_forum_subscription_user_ids', $user_ids, $topic_id, $forum_id );
-
-	// Remove subscribers who cannot read the notification content
-	$user_ids = bbp_filter_subscription_user_ids( $user_ids, $forum_id, $topic_id );
-
-	// Bail of the reply author was the only one subscribed.
-	if ( empty( $user_ids ) ) {
-		return false;
-	}
-
-	// Get email addresses, bail if empty
-	$email_addresses = bbp_get_email_addresses_from_user_ids( $user_ids );
-	if ( empty( $email_addresses ) ) {
-		return false;
-	}
-
-	/** Mail ******************************************************************/
-
-	// Remove filters from reply content and topic title to prevent content
-	// from being encoded with HTML entities, wrapped in paragraph tags, etc...
-	bbp_remove_all_filters( 'bbp_get_topic_content' );
-	bbp_remove_all_filters( 'bbp_get_topic_title'   );
-	bbp_remove_all_filters( 'the_title'             );
-
-	// Strip tags from text and setup mail data
-	$forum_title       = wp_specialchars_decode( strip_tags( bbp_get_forum_title( $forum_id ) ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-	$topic_title       = wp_specialchars_decode( strip_tags( bbp_get_topic_title( $topic_id ) ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-	$topic_url         = get_permalink( $topic_id );
-
-	// Do not include protected content in subscription emails
-	if ( ! empty( $password_protected ) ) {
-		$message = sprintf(
-
-			/* translators: %s: Topic URL */
-			esc_html__(
-				'A new topic was posted in a password-protected discussion.
-
-Topic Link: %s
-
------------
-
-You are receiving this email because you subscribed to a forum.
-
-Login and visit the topic to unsubscribe from these emails.',
-				'bbpress'
-			),
-			$topic_url
-		);
-
-	// Include the topic details in normal subscription emails
-	} else {
-		$topic_author_name = wp_specialchars_decode( strip_tags( $topic_author_name ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-		$topic_content     = wp_specialchars_decode( strip_tags( bbp_get_topic_content( $topic_id ) ), ENT_QUOTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-		$message           = sprintf(
-
-			/* translators: 1: Topic author name, 2: Topic content, 3: Topic URL */
-			esc_html__(
-				'%1$s wrote:
-
-%2$s
-
-Topic Link: %3$s
-
------------
-
-You are receiving this email because you subscribed to a forum.
-
-Login and visit the topic to unsubscribe from these emails.',
-				'bbpress'
-			),
-			$topic_author_name,
-			$topic_content,
-			$topic_url
-		);
-	}
-
-	// For plugins to filter messages per reply/topic/user
-	$message = apply_filters( 'bbp_forum_subscription_mail_message', $message, $topic_id, $forum_id, $user_id );
-	if ( empty( $message ) ) {
-		bbp_restore_all_filters( 'bbp_get_topic_content' );
-		bbp_restore_all_filters( 'bbp_get_topic_title'   );
-		bbp_restore_all_filters( 'the_title'             );
-		return;
-	}
-
-	// For plugins to filter titles per reply/topic/user
-	$subject = apply_filters( 'bbp_forum_subscription_mail_title', '[' . $forum_title . '] ' . $topic_title, $topic_id, $forum_id, $user_id );
-	if ( empty( $subject ) ) {
-		bbp_restore_all_filters( 'bbp_get_topic_content' );
-		bbp_restore_all_filters( 'bbp_get_topic_title'   );
-		bbp_restore_all_filters( 'the_title'             );
-		return;
-	}
-
-	/** Headers ***************************************************************/
-
-	// Default bbPress X-header
-	$headers    = array( bbp_get_email_header() );
-
-	// Get the noreply@ address
-	$no_reply   = bbp_get_do_not_reply_address();
-
-	// Setup "From" email address
-	$from_email = apply_filters( 'bbp_subscription_from_email', $no_reply );
-
-	// Setup the From header
-	$headers[] = 'From: ' . get_bloginfo( 'name' ) . ' <' . $from_email . '>';
-
-	// Loop through addresses
-	foreach ( (array) $email_addresses as $address ) {
-		$headers[] = 'Bcc: ' . $address;
-	}
-
-	/** Send it ***************************************************************/
-
-	// Custom headers
-	$headers  = apply_filters( 'bbp_subscription_mail_headers', $headers  );
-	$to_email = apply_filters( 'bbp_subscription_to_email',     $no_reply );
-
-	// Before
-	do_action( 'bbp_pre_notify_forum_subscribers', $topic_id, $forum_id, $user_ids );
-
-	// Send notification email
-	wp_mail( $to_email, $subject, $message, $headers );
-
-	// After
-	do_action( 'bbp_post_notify_forum_subscribers', $topic_id, $forum_id, $user_ids );
-
-	// Restore previously removed filters
-	bbp_restore_all_filters( 'bbp_get_topic_content' );
-	bbp_restore_all_filters( 'bbp_get_topic_title'   );
-	bbp_restore_all_filters( 'the_title'             );
-
-	return true;
-}
-
-/**
- * Sends notification emails for new replies to subscribed topics
- *
- * This function is deprecated. Please use: bbp_notify_topic_subscribers()
- *
- * @since 2.0.0 bbPress (r2668)
- *
- * @deprecated 2.6.0 bbPress (r5412)
- *
- * @param int $reply_id ID of the newly made reply
- * @param int $topic_id ID of the topic of the reply
- * @param int $forum_id ID of the forum of the reply
- * @param array $anonymous_data Optional - if it's an anonymous post. Do not
- *                              supply if supplying $author_id. Should be
- *                              sanitized (see {@link bbp_filter_anonymous_post_data()}
- * @param int $reply_author ID of the topic author ID
- *
- * @return bool True on success, false on failure
- */
-function bbp_notify_subscribers( $reply_id = 0, $topic_id = 0, $forum_id = 0, $anonymous_data = array(), $reply_author = 0 ) {
-	return bbp_notify_topic_subscribers( $reply_id, $topic_id, $forum_id, $anonymous_data, $reply_author );
-}
-
-/**
- * Return an array of user email addresses from an array of user IDs
- *
- * @since 2.6.0 bbPress (r6725)
- *
- * @param array $user_ids
- * @return array
- */
-function bbp_get_email_addresses_from_user_ids( $user_ids = array() ) {
-
-	// Default return value
-	$retval = array();
-
-	// Maximum number of users to get per database query
-	$limit = apply_filters( 'bbp_get_users_chunk_limit', 100 );
-
-	// Only do the work if there are user IDs to query for
-	if ( ! empty( $user_ids ) ) {
-
-		// Get total number of sets
-		$steps = ceil( count( $user_ids ) / $limit );
-		$range = array_map( 'intval', range( 1, $steps ) );
-
-		// Loop through users
-		foreach ( $range as $loop ) {
-
-			// Initial loop has no offset
-			$offset = $limit * ( $loop - 1 );
-
-			// Calculate user IDs to include
-			$loop_ids = array_slice( $user_ids, $offset, $limit );
-
-			// Skip if something went wrong
-			if ( empty( $loop_ids ) ) {
-				continue;
-			}
-
-			// Call get_users() in a way that users are cached
-			$loop_users = get_users(
-				array(
-					'blog_id' => 0,
-					'fields'  => 'all_with_meta',
-					'include' => $loop_ids
-				)
-			);
-
-			// Pluck emails from users
-			$loop_emails = wp_list_pluck( $loop_users, 'user_email' );
-
-			// Clean-up memory, for big user sets
-			unset( $loop_users );
-
-			// Merge users into return value
-			if ( ! empty( $loop_emails ) ) {
-				$retval = array_merge( $retval, $loop_emails );
-			}
-		}
-
-		// No duplicates
-		$retval = bbp_get_unique_array_values( $retval );
-	}
-
-	// Filter & return
-	return apply_filters( 'bbp_get_email_addresses_from_user_ids', $retval, $user_ids, $limit );
-}
-
-/**
- * Automatically splits bbPress emails with many Bcc recipients into chunks.
- *
- * This middleware is useful because topics and forums with many subscribers
- * run into problems with Bcc limits, and many hosting companies & third-party
- * services limit the size of a Bcc audience to prevent spamming.
- *
- * The default "chunk" size is 40 users per iteration, and can be filtered if
- * desired. A future version of bbPress will introduce a setting to more easily
- * tune this.
- *
- * @since 2.6.0 bbPress (r6919)
- *
- * @param array $args Original arguments passed to wp_mail().
- * @return array
- */
-function bbp_chunk_emails( $args = array() ) {
-
-	// Get the maximum number of Bcc's per chunk
-	$max_num = apply_filters( 'bbp_get_bcc_chunk_limit', 40, $args );
-
-	// Look for "bcc: " in a case-insensitive way, and split into 2 sets
-	$match       = '/^bcc: (\w+)/i';
-	$old_headers = preg_grep( $match, $args['headers'], PREG_GREP_INVERT );
-	$bcc_headers = preg_grep( $match, $args['headers'] );
-
-	// Bail if less than $max_num recipients
-	if ( empty( $bcc_headers ) || ( count( $bcc_headers ) < $max_num ) ) {
-		return $args;
-	}
-
-	// Reindex the headers arrays
-	$old_headers = array_values( $old_headers );
-	$bcc_headers = array_values( $bcc_headers );
-
-	// Break the Bcc emails into chunks
-	foreach ( array_chunk( $bcc_headers, $max_num ) as $i => $chunk ) {
-
-		// Skip the first chunk (it will get used in the original wp_mail() call)
-		if ( 0 === $i ) {
-			$first_chunk = $chunk;
-			continue;
-		}
-
-		// Send out the chunk
-		$chunk_headers = array_merge( $old_headers, $chunk );
-
-		// Recursion alert, but should be OK!
-		wp_mail(
-			$args['to'],
-			$args['subject'],
-			$args['message'],
-			$chunk_headers,
-			$args['attachments']
-		);
-	}
-
-	// Set headers to old headers + the $first_chunk of Bcc's
-	$args['headers'] = array_merge( $old_headers, $first_chunk );
-
-	// Return the reduced args, with the first chunk of Bcc's
-	return $args;
-}
-
-/**
- * Return the string used for the bbPress specific X-header.
- *
- * @since 2.6.0 bbPress (r6919)
- *
- * @return string
- */
-function bbp_get_email_header() {
-	return apply_filters( 'bbp_get_email_header', 'X-bbPress: ' . bbp_get_version() );
-}
-
 /** Login *********************************************************************/
 
 /**
@@ -3432,6 +2759,7 @@ function bbp_request_feed_trap( $query_vars = array() ) {
 									$select_query_vars
 								)
 							);
+							bbp_reset_post_query_flags( bbp_get_wp_query() );
 
 							// Restrict to specific forum ID
 							$meta_query = array(
@@ -3522,6 +2850,7 @@ function bbp_request_feed_trap( $query_vars = array() ) {
 									$select_query_vars
 								)
 							);
+							bbp_reset_post_query_flags( bbp_get_wp_query() );
 
 							// Output the feed
 							bbp_display_replies_feed_rss2( array( 'feed' => true ) );
@@ -3673,12 +3002,13 @@ function bbp_do_not_guess_404_permalink( $do_redirect_guess = true ) {
 }
 
 /**
- * Sets the 404 status.
+ * Sets the 404 status and resets the query.
  *
- * Used primarily with topics/replies inside hidden forums.
+ * Used for denied bbPress content and custom 404 routes.
  *
  * @since 2.0.0 bbPress (r3051)
  * @since 2.6.0 bbPress (r6583) Use status_header() & nocache_headers()
+ * @since 2.6.23 bbPress (r8644) Reset query state and correct feed headers.
  *
  * @param WP_Query $query  The query being checked
  *
@@ -3691,12 +3021,96 @@ function bbp_set_404( $query = null ) {
 		$query = bbp_get_wp_query();
 	}
 
+	$is_main_feed =
+		( $query instanceof WP_Query ) &&
+		$query->is_feed &&
+		isset( $GLOBALS['wp'], $GLOBALS['wp_query'] ) &&
+		( $GLOBALS['wp'] instanceof WP ) &&
+		( $query === $GLOBALS['wp_query'] );
+
 	// Setup environment
 	$query->set_404();
+	bbp_reset_404_query( $query );
+
+	// WordPress may still send feed headers after handling this 404.
+	if ( $is_main_feed ) {
+		$GLOBALS['wp']->query_vars['feed'] = '';
+	}
 
 	// Setup request
 	status_header( 404 );
 	nocache_headers();
+
+	// Replace feed headers if WordPress sent them before this 404.
+	if ( $is_main_feed && ! headers_sent() ) {
+		header( 'Content-Type: ' . get_option( 'html_type' ) . '; charset=' . get_option( 'blog_charset' ) );
+		header_remove( 'ETag' );
+	}
+}
+
+/**
+ * Reset a query after setting its 404 status.
+ * Also clear the matching global post copied by WordPress before template redirect.
+ *
+ * @since 2.6.23 bbPress (r8644)
+ *
+ * @param WP_Query $query Query to reset.
+ * @return void
+ */
+function bbp_reset_404_query( $query ) {
+	if ( ! ( $query instanceof WP_Query ) ) {
+		return;
+	}
+
+	if (
+		isset( $GLOBALS['wp_query'], $GLOBALS['post'] ) &&
+		( $query === $GLOBALS['wp_query'] ) &&
+		( $query->post instanceof WP_Post ) &&
+		( $GLOBALS['post'] instanceof WP_Post ) &&
+		( (int) $query->post->ID === (int) $GLOBALS['post']->ID )
+	) {
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$GLOBALS['post'] = null;
+	}
+
+	$query->is_feed           = false;
+	$query->is_embed          = false;
+	$query->posts             = array();
+	$query->post              = null;
+	$query->post_count        = 0;
+	$query->found_posts       = 0;
+	$query->max_num_pages     = 0;
+	$query->queried_object    = null;
+	$query->queried_object_id = 0;
+
+	$query->bbp_is_edit             = false;
+	$query->bbp_is_forum_edit       = false;
+	$query->bbp_is_topic_edit       = false;
+	$query->bbp_is_reply_edit       = false;
+	$query->bbp_is_topic_tag_edit   = false;
+	$query->bbp_is_single_user_edit = false;
+}
+
+/**
+ * Reset post-specific flags when a singular query has no posts.
+ *
+ * @since 2.6.23 bbPress (r8665)
+ *
+ * @param WP_Query $query Query to reset.
+ * @return void
+ */
+function bbp_reset_post_query_flags( $query ) {
+	if ( ! ( $query instanceof WP_Query ) || ! empty( $query->posts ) || ! $query->is_singular ) {
+		return;
+	}
+
+	$query->is_single       = false;
+	$query->is_page         = false;
+	$query->is_attachment   = false;
+	$query->is_singular     = false;
+	$query->is_preview      = false;
+	$query->is_embed        = false;
+	$query->is_comment_feed = false;
 }
 
 /**
@@ -3730,6 +3144,7 @@ function bbp_pre_handle_404( $override = false, $wp_query = false ) {
 		if ( true === $wp_query->bbp_is_404 ) {
 			bbp_set_404( $wp_query );
 		} else {
+			bbp_reset_post_query_flags( $wp_query );
 			bbp_set_200();
 		}
 

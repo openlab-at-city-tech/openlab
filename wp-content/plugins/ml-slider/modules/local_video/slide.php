@@ -347,7 +347,7 @@ class MetaLocalVideoSlide extends MetaSlide
         $row = "<tr id='slide-" . esc_attr( $this->slide->ID ) . "' class='slide {$this->identifier}_slide flex' data-slide-type='" . esc_attr($this->identifier) . "'>";
         $row .= "    <td class='col-1'>";
         $row .= "       <div class='metaslider-ui-controls ui-sortable-handle'>";
-        $row .= "           <h4 class='slide-details'>";
+        $row .= "           <h4 class='slide-details' aria-level='2'>";
         $row .= apply_filters( 'metaslider_slide_details', '', $this->slide->ID ); // @since 2.45
         $row .= esc_html__( 'Local Video Slide', 'ml-slider' ) . " | ID: ". esc_html( $this->slide->ID );
         $row .= "           </h4>";
@@ -673,9 +673,9 @@ class MetaLocalVideoSlide extends MetaSlide
         $attributes['data-track-lang']          = ! empty( $track['lang'] ) 
                                                 ? $track['lang']  : 'en';
         $attributes['data-track-label']         = ! empty( $track['label'] ) 
-                                                ? $track['label'] : esc_attr__( 'English' );
+                                                ? $track['label'] : esc_attr__( 'English', 'ml-slider' );
         $attributes['data-track-kind']          = ! empty( $track['kind'] ) 
-                                                ? $track['kind'] : esc_attr__( 'captions' );
+                                                ? $track['kind'] : 'captions';
 
         return $attributes;
     }

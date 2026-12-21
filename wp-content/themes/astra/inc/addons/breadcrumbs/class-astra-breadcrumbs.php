@@ -94,6 +94,10 @@ if ( ! class_exists( 'Astra_Breadcrumbs' ) ) {
 				$options['seopress'] = 'SEOPress';
 			}
 
+			if ( astra_is_surerank_breadcrumbs_available() ) {
+				$options['surerank'] = 'SureRank';
+			}
+
 			return $options;
 		}
 	}

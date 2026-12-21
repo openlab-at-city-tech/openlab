@@ -17,6 +17,7 @@ $blc_module_manager = blcModuleManager::getInstance(
 		'http',             //Link checker for the HTTP(s) protocol
 		'link',             //HTML link parser
 		'image',            //HTML image parser
+		'divi',             //Divi shortcode link parser
 		'metadata',         //Metadata (custom field) parser
 		'url_field',        //URL field parser
 		'comment',          //Comment container

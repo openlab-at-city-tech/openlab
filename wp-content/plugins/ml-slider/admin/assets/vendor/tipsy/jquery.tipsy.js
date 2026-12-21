@@ -178,6 +178,10 @@
                 eventIn  = options.trigger == 'hover' ? 'mouseenter' : 'focus',
                 eventOut = options.trigger == 'hover' ? 'mouseleave' : 'blur';
             this[binder](eventIn, enter)[binder](eventOut, leave);
+            // Show hover tooltips on keyboard focus too
+            if (options.trigger == 'hover') {
+                this[binder]('focus', enter)[binder]('blur', leave);
+            }
         }
         
         return this;

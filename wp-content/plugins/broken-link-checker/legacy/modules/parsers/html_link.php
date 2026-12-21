@@ -274,6 +274,8 @@ class blcHTMLLink extends blcParser {
 
 			//Massage the found link into a form required for the callback function
 			$param = $link['attributes'];
+			// Only edit callbacks may supply a raw replacement.
+			unset( $param['#new_raw'] );
 			$param = array_merge(
 				$param,
 				array(
@@ -336,6 +338,11 @@ class blcHTMLLink extends blcParser {
 						continue;
 					}
 
+					// Only values are escaped below, so the name itself must be safe.
+					if ( ! $this->is_safe_attribute_name( $name ) ) {
+						continue;
+					}
+
 					$new_html .= sprintf( ' %s="%s"', $name, esc_attr( $value ) );
 				}
 				$new_html .= '>' . $link['#link_text'] . '</a>';
@@ -349,6 +356,24 @@ class blcHTMLLink extends blcParser {
 		$content = apply_filters( 'blc_parser_html_link_post_content', $content );
 
 		return $content;
+	}
+
+	/**
+	 * Check whether an attribute name can be written into a rebuilt tag.
+	 *
+	 * Attribute values are escaped with esc_attr(), but names are written
+	 * as-is. Reject malformed names and event handlers so a parsed name can
+	 * never turn into executable markup.
+	 *
+	 * @param string $name Attribute name.
+	 * @return bool
+	 */
+	private function is_safe_attribute_name( $name ) {
+		if ( ! is_string( $name ) || ! preg_match( '/^[a-zA-Z_:][a-zA-Z0-9_.:-]*$/', $name ) ) {
+			return false;
+		}
+
+		return ! preg_match( '/^on[a-z]+$/i', $name );
 	}
 
 	/**

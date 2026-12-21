@@ -84,7 +84,8 @@ return;
         $max_input_vars = ini_get('max_input_vars'); // phpcs:ignore PHPCompatibility.IniDirectives.NewIniDirectives.max_input_varsFound
 
         $error = sprintf(
-            __('Your settings might not be saving properly due to a configuration on your server. %s is currently set to %s, but we recommend a setting of 4000. Please see %s for more information. The php.ini file is being loaded from here: %s', 'ml-slider'),
+            /* translators: %1$s: setting name, %2$s: current value, %3$s: help link, %4$s: php.ini path */
+            __('Your settings might not be saving properly due to a configuration on your server. %1$s is currently set to %2$s, but we recommend a setting of 4000. Please see %3$s for more information. The php.ini file is being loaded from here: %4$s', 'ml-slider'),
             '<code>max_input_vars</code>',
             $max_input_vars,
             sprintf('<a target="_blank" href="https://www.metaslider.com/faqs/settings-on-my-slideshow-are-not-saving/" class="text-blue underline">%s</a>', __('this article', 'ml-slider')),

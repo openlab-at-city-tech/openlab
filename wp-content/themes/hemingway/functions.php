@@ -466,13 +466,13 @@ if ( ! function_exists( 'hemingway_the_featured_media' ) ) :
 				
 				// Legacy output of video
 				if ( $video_url ) :
-					if ( strpos( $videourl, '.mp4' ) !== false ) : ?>
+					if ( strpos( $video_url, '.mp4' ) !== false ) : ?>
 						<video controls>
-							<source src="<?php echo esc_url( $videourl ); ?>" type="video/mp4">
+							<source src="<?php echo esc_url( $video_url ); ?>" type="video/mp4">
 						</video>			
 						<?php 
 					else : 
-						echo wp_oembed_get( $videourl ); 
+						echo wp_oembed_get( $video_url ); 
 					endif; 
 
 				// Output of post thumbnail
