@@ -1,0 +1,186 @@
+/*
+ * Buttons: .btn with .btn-default, .btn-primary, or .btn-link, sized with
+ * .btn-xs or stretched with .btn-block.
+ */
+.btn {
+	position: relative;
+	display: inline-block;
+	padding: var(--openlab-control-padding-y) var(--openlab-control-padding-x);
+	margin-bottom: 0;
+	font-size: var(--openlab-font-size-base);
+	font-weight: normal;
+	line-height: var(--openlab-line-height-base);
+	text-align: center;
+	white-space: nowrap;
+	vertical-align: middle;
+	cursor: pointer;
+	user-select: none;
+	background-image: none;
+	border: 1px solid transparent;
+	border-radius: var(--openlab-radius);
+}
+
+.btn:focus-visible::after {
+	content: "";
+	position: absolute;
+	inset: calc(var(--openlab-space-1) * -1);
+	pointer-events: none;
+	border: 2px solid var(--openlab-color-focus);
+	border-radius: 0;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn.active:focus {
+	outline: var(--openlab-focus-outline);
+	outline-offset: 2px;
+}
+
+.btn:hover,
+.btn:focus {
+	color: var(--openlab-color-text);
+	text-decoration: none;
+}
+
+.btn:active,
+.btn.active {
+	outline: 0;
+	background-image: none;
+	box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+}
+
+.btn.disabled,
+.btn[disabled],
+fieldset[disabled] .btn {
+	cursor: not-allowed;
+	pointer-events: none;
+	opacity: 0.65;
+	box-shadow: none;
+}
+
+.btn-default {
+	color: var(--openlab-color-text);
+	background-color: var(--openlab-color-surface);
+	border-color: var(--openlab-color-border-input);
+}
+
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active,
+.btn-default.active {
+	color: var(--openlab-color-accent);
+	background-color: var(--openlab-color-surface-muted);
+	border-color: var(--openlab-color-gray-40);
+}
+
+.btn-default.disabled,
+.btn-default[disabled],
+fieldset[disabled] .btn-default,
+.btn-default.disabled:hover,
+.btn-default[disabled]:hover,
+fieldset[disabled] .btn-default:hover,
+.btn-default.disabled:focus,
+.btn-default[disabled]:focus,
+fieldset[disabled] .btn-default:focus,
+.btn-default.disabled:active,
+.btn-default[disabled]:active,
+fieldset[disabled] .btn-default:active,
+.btn-default.disabled.active,
+.btn-default[disabled].active,
+fieldset[disabled] .btn-default.active {
+	background-color: var(--openlab-color-surface);
+	border-color: var(--openlab-color-border-input);
+}
+
+.btn-primary {
+	color: var(--openlab-color-white);
+	background-color: var(--openlab-color-button-primary);
+	border-color: var(--openlab-color-gray-80);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
+	color: var(--openlab-color-accent);
+	background-color: var(--openlab-color-gray-90);
+	border-color: var(--openlab-color-black);
+}
+
+.btn-primary.disabled,
+.btn-primary[disabled],
+fieldset[disabled] .btn-primary,
+.btn-primary.disabled:hover,
+.btn-primary[disabled]:hover,
+fieldset[disabled] .btn-primary:hover,
+.btn-primary.disabled:focus,
+.btn-primary[disabled]:focus,
+fieldset[disabled] .btn-primary:focus,
+.btn-primary.disabled:active,
+.btn-primary[disabled]:active,
+fieldset[disabled] .btn-primary:active,
+.btn-primary.disabled.active,
+.btn-primary[disabled].active,
+fieldset[disabled] .btn-primary.active {
+	background-color: var(--openlab-color-button-primary);
+	border-color: var(--openlab-color-gray-80);
+}
+
+.btn-link {
+	font-weight: normal;
+	color: var(--openlab-color-text);
+	cursor: pointer;
+	border-radius: 0;
+}
+
+.btn-link,
+.btn-link:active,
+.btn-link[disabled],
+fieldset[disabled] .btn-link {
+	background-color: transparent;
+	box-shadow: none;
+}
+
+.btn-link,
+.btn-link:hover,
+.btn-link:focus,
+.btn-link:active {
+	border-color: transparent;
+}
+
+.btn-link:hover,
+.btn-link:focus {
+	color: var(--openlab-color-link-hover);
+	text-decoration: underline;
+	background-color: transparent;
+}
+
+.btn-link[disabled]:hover,
+fieldset[disabled] .btn-link:hover,
+.btn-link[disabled]:focus,
+fieldset[disabled] .btn-link:focus {
+	color: var(--openlab-color-text-muted);
+	text-decoration: none;
+}
+
+.btn-xs {
+	padding: 1px var(--openlab-space-1);
+	font-size: var(--openlab-font-size-x-small);
+	line-height: var(--openlab-line-height-base);
+	border-radius: var(--openlab-radius-small);
+}
+
+.btn-block {
+	display: block;
+	width: 100%;
+}
+
+.btn-block + .btn-block {
+	margin-top: var(--openlab-space-1);
+}
+
+input[type="submit"].btn-block,
+input[type="reset"].btn-block,
+input[type="button"].btn-block {
+	width: 100%;
+}

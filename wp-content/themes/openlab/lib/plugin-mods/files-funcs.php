@@ -2,7 +2,7 @@
 /**
  * Buddypress Group Documents functions
  * These functions are clones of those found in the BuddyPress Group Documents plugin
- * They are duplicated here so that Bootstrap markup can be injected for uniform styling
+ * They are duplicated here so that OpenLab markup can be used for uniform styling
  */
 
 // Plugin must set up nav late. See http://redmine.citytech.cuny.edu/issues/2335

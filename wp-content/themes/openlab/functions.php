@@ -72,10 +72,6 @@ function openlab_load_scripts() {
         wp_register_script( 'wicg-inert', $stylesheet_dir_uri . '/js/inert.min.js', array( 'inert-dependencies' ), '3.1.2', false );
         wp_enqueue_script( 'wicg-inert' );
 
-        //google fonts
-        wp_register_style('google-open-sans', set_url_scheme('http://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic'), array(), '2014', 'all');
-        wp_enqueue_style('google-open-sans');
-
         wp_register_style('camera-js-styles', $stylesheet_dir_uri . '/css/camera.css', array(), '20130604', 'all');
         wp_enqueue_style('camera-js-styles');
 
@@ -87,7 +83,7 @@ function openlab_load_scripts() {
             wp_enqueue_script('less-js');
         }
 
-        wp_register_script('vendor-js', $stylesheet_dir_uri . '/js/dist/vendor.js', array('jquery'), '1.6.8', true);
+        wp_register_script('vendor-js', $stylesheet_dir_uri . '/js/dist/vendor.js', array('jquery'), '1.8.0', true);
         wp_enqueue_script('vendor-js');
 
         wp_register_script( 'openlab-academic-units', $stylesheet_dir_uri . '/js/academic-units.js', array( 'jquery' ) );
@@ -98,7 +94,7 @@ function openlab_load_scripts() {
         } else {
             $utility_deps[] = 'openlab-smoothscroll';
         }
-        wp_register_script('utility', $stylesheet_dir_uri . '/js/utility.js', $utility_deps, '1.7.0.2', true);
+        wp_register_script('utility', $stylesheet_dir_uri . '/js/utility.js', $utility_deps, filemtime( get_stylesheet_directory() . '/js/utility.js' ), true);
         wp_enqueue_script('utility');
         wp_localize_script('utility', 'localVars', array(
             'nonce' => wp_create_nonce('request-nonce'),
@@ -185,14 +181,22 @@ function openlab_load_scripts_high_priority() {
     $stylesheet_dir_uri = get_stylesheet_directory_uri();
 
     global $post;
+	// style.css builds on these rules, so they load first.
+	wp_register_style(
+		'openlab-styles',
+		$stylesheet_dir_uri . '/build/openlab.css',
+		array(),
+		filemtime( get_stylesheet_directory() . '/build/openlab.css' )
+	);
+
     //less compliation via js so we can check styles in firebug via fireless - local dev only
     //@to-do: way to enqueue as last item?
     if (CSS_DEBUG) {
-        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.less', array(), '1.7.0.5', 'all');
+        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.less', array( 'openlab-styles' ), filemtime( get_stylesheet_directory() . '/style.less' ), 'all');
         wp_enqueue_style('main-styles');
     } else {
 
-        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.css', array(), '1.7.0.5', 'all');
+        wp_register_style('main-styles', $stylesheet_dir_uri . '/style.css', array( 'openlab-styles' ), filemtime( get_stylesheet_directory() . '/style.css' ), 'all');
         wp_enqueue_style('main-styles');
     }
 
@@ -216,7 +220,7 @@ add_action('wp_enqueue_scripts', 'openlab_load_scripts_high_priority', 999);
  * Custom image sizes
  */
 //front page slider
-add_image_size('front-page-slider', 735, 295, true);
+add_image_size('front-page-slider', 1000, 400, true);
 
 //custom widgets for OpenLab
 function cuny_widgets_init() {

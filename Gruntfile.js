@@ -67,28 +67,8 @@ module.exports = function (grunt) {
                 ],
                 dest: 'wp-content/css/root-blog-styles.css'
             }
-        },
-        less: {
-            production: {
-                files: {
-                    'wp-content/mu-plugins/css/openlab-toolbar.css': 'wp-content/mu-plugins/css/openlab-toolbar.less'
-                }
-            }
-        },
-        cssmin: {
-            options: {
-
-            },
-            production: {
-                files: {
-                    'wp-content/mu-plugins/css/openlab-toolbar.css': 'wp-content/mu-plugins/css/openlab-toolbar.css'
-                }
-            }
         }
-
     });
     grunt.loadNpmTasks('grunt-contrib-concat');
-    grunt.loadNpmTasks('grunt-contrib-less');
-    grunt.loadNpmTasks('grunt-contrib-cssmin');
-    grunt.registerTask('default', ['concat', 'less', 'cssmin']);
+    grunt.registerTask('default', ['concat']);
 };

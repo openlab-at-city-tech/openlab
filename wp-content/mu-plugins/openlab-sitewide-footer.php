@@ -69,6 +69,10 @@ function cuny_site_wide_navi_styles() {
 
     $sw_navi_styles = set_url_scheme(WPMU_PLUGIN_URL . '/css/sw-navi.css');
 
+	// The version is null because Google Fonts gets the URL as written.
+	wp_enqueue_style( 'google-inclusive-sans', 'https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap', array(), null );
+
+	// Some member site themes and plugins use Open Sans without loading it.
 	wp_register_style( 'google-open-sans', 'https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic', array(), '2014', 'all' );
 	wp_enqueue_style( 'google-open-sans' );
 

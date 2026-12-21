@@ -1,0 +1,82 @@
+/*
+ * Panels: a bordered box with an optional .panel-heading and a .panel-body.
+ * A .table placed directly in a panel follows its rounded corners.
+ */
+.panel {
+	margin-bottom: var(--openlab-space-5);
+	background-color: var(--openlab-color-surface);
+	border: 1px solid transparent;
+	border-radius: var(--openlab-radius);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.panel-body {
+	padding: var(--openlab-space-4);
+}
+
+.panel-heading {
+	padding: var(--openlab-space-3) var(--openlab-space-4);
+	border-top-left-radius: var(--openlab-radius-small);
+	border-top-right-radius: var(--openlab-radius-small);
+}
+
+.panel > .table {
+	margin-bottom: 0;
+}
+
+.panel > .table:first-child {
+	border-top-left-radius: var(--openlab-radius-small);
+	border-top-right-radius: var(--openlab-radius-small);
+}
+
+.panel > .table:first-child > thead:first-child > tr:first-child td:first-child,
+.panel > .table:first-child > tbody:first-child > tr:first-child td:first-child,
+.panel > .table:first-child > thead:first-child > tr:first-child th:first-child,
+.panel > .table:first-child > tbody:first-child > tr:first-child th:first-child {
+	border-top-left-radius: var(--openlab-radius-small);
+}
+
+.panel > .table:first-child > thead:first-child > tr:first-child td:last-child,
+.panel > .table:first-child > tbody:first-child > tr:first-child td:last-child,
+.panel > .table:first-child > thead:first-child > tr:first-child th:last-child,
+.panel > .table:first-child > tbody:first-child > tr:first-child th:last-child {
+	border-top-right-radius: var(--openlab-radius-small);
+}
+
+.panel > .table:last-child {
+	border-bottom-right-radius: var(--openlab-radius-small);
+	border-bottom-left-radius: var(--openlab-radius-small);
+}
+
+.panel > .table:last-child > tbody:last-child > tr:last-child td:first-child,
+.panel > .table:last-child > tfoot:last-child > tr:last-child td:first-child,
+.panel > .table:last-child > tbody:last-child > tr:last-child th:first-child,
+.panel > .table:last-child > tfoot:last-child > tr:last-child th:first-child {
+	border-bottom-left-radius: var(--openlab-radius-small);
+}
+
+.panel > .table:last-child > tbody:last-child > tr:last-child td:last-child,
+.panel > .table:last-child > tfoot:last-child > tr:last-child td:last-child,
+.panel > .table:last-child > tbody:last-child > tr:last-child th:last-child,
+.panel > .table:last-child > tfoot:last-child > tr:last-child th:last-child {
+	border-bottom-right-radius: var(--openlab-radius-small);
+}
+
+.panel > .panel-body + .table {
+	border-top: 1px solid var(--openlab-color-border);
+}
+
+.panel > .table > tbody:first-child > tr:first-child th,
+.panel > .table > tbody:first-child > tr:first-child td {
+	border-top: 0;
+}
+
+.panel-default {
+	border-color: var(--openlab-color-border);
+}
+
+.panel-default > .panel-heading {
+	color: var(--openlab-color-text);
+	background-color: var(--openlab-color-surface-muted);
+	border-color: var(--openlab-color-border);
+}

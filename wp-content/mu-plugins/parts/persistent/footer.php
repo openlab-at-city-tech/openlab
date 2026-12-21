@@ -82,7 +82,7 @@
         })();
 		<?php endif; ?>
 
-        //detection of bootstrap breakpoints
+        // Reads the breakpoint divs that mu-enqueues.php adds.
         function isBreakpoint(alias) {
             return jQuery('.device-' + alias).is(':visible');
         }

@@ -2,7 +2,7 @@
 /**
  * Invite only functions
  * These functions are clones of those found in the Invite Anyone plugin
- * They are duplicated here so that Bootstrap markup can be injected for uniform styling
+ * They are duplicated here so that OpenLab markup can be used for uniform styling
  * See also: openlab/buddypress/members/single/invite-anyone.php for template overrides
  */
 

@@ -1,0 +1,236 @@
+/*
+ * Base styles for the markup inside .oplb-bs: the sitewide footer and the
+ * breakpoint divs that OpenLab.nav.isBreakpoint() reads.
+ *
+ * The .oplb-bs prefix keeps these rules off the rest of the page and lets
+ * them win over a member site theme's element styles.
+ *
+ * Member sites don't load the theme's tokens, so give each token a px
+ * fallback. Don't use rem: member site themes set the root font size
+ * anywhere from 10px to 22px.
+ */
+.oplb-bs *,
+.oplb-bs *::before,
+.oplb-bs *::after {
+	box-sizing: border-box;
+}
+
+.oplb-bs footer {
+	display: block;
+}
+
+.oplb-bs a {
+	color: #333;
+	text-decoration: none;
+	background: transparent;
+}
+
+.oplb-bs a:active,
+.oplb-bs a:hover {
+	outline: 0;
+}
+
+.oplb-bs a:hover,
+.oplb-bs a:focus {
+	color: #0d0d0d;
+	text-decoration: underline;
+}
+
+.oplb-bs img {
+	vertical-align: middle;
+	border: 0;
+}
+
+.oplb-bs h2,
+.oplb-bs h3 {
+	margin-top: 20px;
+	margin-bottom: 10px;
+	font-family: inherit;
+	font-weight: 600;
+	line-height: 1.1em;
+	color: inherit;
+}
+
+.oplb-bs h2 {
+	font-size: var(--openlab-font-size-h2, 20px);
+}
+
+.oplb-bs h3 {
+	font-size: var(--openlab-font-size-h3, 18px);
+}
+
+.oplb-bs p {
+	margin: 0 0 10px;
+}
+
+.oplb-bs ul {
+	margin-top: 0;
+	margin-bottom: 10px;
+}
+
+.oplb-bs .container-fluid {
+	margin-right: auto;
+	margin-left: auto;
+	padding-right: 7.5px;
+	padding-left: 7.5px;
+}
+
+.oplb-bs .col-sm-3,
+.oplb-bs .col-sm-8,
+.oplb-bs .col-sm-12,
+.oplb-bs .col-sm-24 {
+	position: relative;
+	min-height: 1px;
+	padding-right: 7.5px;
+	padding-left: 7.5px;
+}
+
+@media (min-width: 768px) {
+	.oplb-bs .col-sm-3,
+	.oplb-bs .col-sm-8,
+	.oplb-bs .col-sm-12,
+	.oplb-bs .col-sm-24 {
+		float: left;
+	}
+
+	.oplb-bs .col-sm-24 { width: 100%; }
+	.oplb-bs .col-sm-12 { width: 50%; }
+	.oplb-bs .col-sm-8 { width: calc(100% * 8 / 24); }
+	.oplb-bs .col-sm-3 { width: calc(100% * 3 / 24); }
+}
+
+.oplb-bs .clearfix::before,
+.oplb-bs .clearfix::after,
+.oplb-bs .container-fluid::before,
+.oplb-bs .container-fluid::after {
+	content: " ";
+	display: table;
+}
+
+.oplb-bs .clearfix::after,
+.oplb-bs .container-fluid::after {
+	clear: both;
+}
+
+.oplb-bs .pull-left {
+	float: left !important;
+}
+
+.oplb-bs .img-responsive {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/*
+ * Breakpoints: xs below 768px, sm 768px to 991px, md 992px to 1199px, lg
+ * 1200px and up.
+ */
+.oplb-bs .visible-xs,
+.oplb-bs .visible-sm,
+.oplb-bs .visible-md,
+.oplb-bs .visible-lg {
+	display: none !important;
+}
+
+@media (max-width: 767px) {
+	.oplb-bs .visible-xs {
+		display: block !important;
+	}
+
+	.oplb-bs .hidden-xs {
+		display: none !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+	.oplb-bs .visible-sm {
+		display: block !important;
+	}
+
+	.oplb-bs .hidden-sm {
+		display: none !important;
+	}
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+	.oplb-bs .visible-md {
+		display: block !important;
+	}
+
+	.oplb-bs .hidden-md {
+		display: none !important;
+	}
+}
+
+@media (min-width: 1200px) {
+	.oplb-bs .visible-lg {
+		display: block !important;
+	}
+
+	.oplb-bs .hidden-lg {
+		display: none !important;
+	}
+}
+
+/*
+ * The breakpoint divs split xs at 480px: .device-xxs shows below it and
+ * .device-xs from it to 767px. These rules come after .visible-xs, which
+ * the .device-xs div also has.
+ */
+.oplb-bs .device-xxs,
+.oplb-bs .device-xs {
+	display: none !important;
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+	.oplb-bs .device-xs {
+		display: block !important;
+	}
+}
+
+@media (max-width: 479px) {
+	.oplb-bs .device-xxs {
+		display: block !important;
+	}
+}
+
+@media print {
+	.oplb-bs * {
+		color: #000 !important;
+		text-shadow: none !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+
+	.oplb-bs a,
+	.oplb-bs a:visited {
+		text-decoration: underline;
+	}
+
+	.oplb-bs a[href]::after {
+		content: " (" attr(href) ")";
+	}
+
+	.oplb-bs a[href^="javascript:"]::after,
+	.oplb-bs a[href^="#"]::after {
+		content: "";
+	}
+
+	.oplb-bs img {
+		max-width: 100% !important;
+		break-inside: avoid;
+	}
+
+	.oplb-bs p,
+	.oplb-bs h2,
+	.oplb-bs h3 {
+		orphans: 3;
+		widows: 3;
+	}
+
+	.oplb-bs h2,
+	.oplb-bs h3 {
+		break-after: avoid;
+	}
+}
