@@ -19,8 +19,7 @@ foreach ( $type_slugs as $type_slug ) {
 ?>
 
 <div class="styled-select">
-	<label for="<?php echo esc_attr( openlab_directory_filter_id( 'portfolio-user-member-type-select' ) ); ?>" class="sr-only">Select Member Type</label>
-	<select name="member_type" class="last-select" id="<?php echo esc_attr( openlab_directory_filter_id( 'portfolio-user-member-type-select' ) ); ?>">
+	<select aria-label="Select Member Type" name="member_type" class="last-select" id="<?php echo esc_attr( openlab_directory_filter_id( 'portfolio-user-member-type-select' ) ); ?>">
 		<option value='' <?php selected( '', $current_member_type ) ?>>Select Member Type</option>
 		<?php foreach ( $member_types as $member_type_slug => $member_type_label ) : ?>
 			<option value='<?php echo esc_attr( $member_type_slug ); ?>' <?php selected( $current_member_type, $member_type_slug ) ?>><?php echo esc_html( $member_type_label ); ?></option>
