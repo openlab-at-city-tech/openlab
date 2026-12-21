@@ -2874,9 +2874,12 @@ add_action(
 
 /**
  * Decrease priority of wp-accessibility Content Summary meta box.
+ *
+ * Adding the plugin's own box ID again at low priority moves it. A box with
+ * another ID is a second copy of the form, and the copy posted last wins.
  */
 add_action(
-	'admin_menu',
+	'add_meta_boxes',
 	function() {
 		if ( ! function_exists( 'wpa_add_inner_box' ) ) {
 			return;
@@ -2885,8 +2888,7 @@ add_action(
 		$allowed = get_option( 'wpa_post_types', array() );
 		if ( is_array( $allowed ) ) {
 			foreach ( $allowed as $post_type ) {
-				remove_meta_box( 'wpa_content_summary', $post_type, 'normal' );
-				add_meta_box( 'wpa_content_summary', __( 'Content Summary', 'wp-accessibility' ), 'wpa_add_inner_box', $post_type, 'normal', 'low' );
+				add_meta_box( 'wpa_content_summary_container', __( 'Content Summary', 'wp-accessibility' ), 'wpa_add_inner_box', $post_type, 'normal', 'low' );
 			}
 		}
 	},
@@ -2899,7 +2901,7 @@ add_action(
 add_action(
 	'get_user_option_closedpostboxes_post',
 	function( $closed ) {
-		$closed[] = 'wpa_content_summary';
+		$closed[] = 'wpa_content_summary_container';
 		return $closed;
 	}
 );
