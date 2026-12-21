@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: JOHN JAMES JACOBY <jjj@bbpress.org>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T10:15:45+00:00\n"
-"Project-Id-Version: bbPress 2.6.24\n"
+"POT-Creation-Date: 2026-12-19T05:31:15+00:00\n"
+"Project-Id-Version: bbPress 2.6.25\n"
 "Report-Msgid-Bugs-To: https://bbpress.trac.wordpress.org\n"
 "X-Domain: bbpress\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,30 +37,30 @@ msgstr ""
 msgid "The bbPress Contributors"
 msgstr ""
 
-#: bbpress.php:151
-#: bbpress.php:160
+#: bbpress.php:156
+#: bbpress.php:165
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: bbpress.php:544
+#: bbpress.php:577
 msgid "bbPress Forums"
 msgstr ""
 
-#: bbpress.php:574
+#: bbpress.php:607
 msgid "bbPress Topics"
 msgstr ""
 
-#: bbpress.php:604
+#: bbpress.php:637
 msgid "bbPress Replies"
 msgstr ""
 
-#: bbpress.php:640
+#: bbpress.php:673
 msgctxt "post"
 msgid "Closed"
 msgstr ""
 
 #. translators: %s: Number of closed items
-#: bbpress.php:642
+#: bbpress.php:675
 #, php-format
 msgctxt "post"
 msgid "Closed <span class=\"count\">(%s)</span>"
@@ -68,13 +68,13 @@ msgid_plural "Closed <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bbpress.php:657
+#: bbpress.php:690
 msgctxt "post"
 msgid "Spam"
 msgstr ""
 
 #. translators: %s: Number of spammed items
-#: bbpress.php:659
+#: bbpress.php:692
 #, php-format
 msgctxt "post"
 msgid "Spam <span class=\"count\">(%s)</span>"
@@ -82,13 +82,13 @@ msgid_plural "Spam <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bbpress.php:675
+#: bbpress.php:708
 msgctxt "post"
 msgid "Orphan"
 msgstr ""
 
 #. translators: %s: Number of orphaned items
-#: bbpress.php:677
+#: bbpress.php:710
 #, php-format
 msgctxt "post"
 msgid "Orphan <span class=\"count\">(%s)</span>"
@@ -96,13 +96,13 @@ msgid_plural "Orphans <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bbpress.php:693
+#: bbpress.php:726
 msgctxt "post"
 msgid "Hidden"
 msgstr ""
 
 #. translators: %s: Number of hidden items
-#: bbpress.php:695
+#: bbpress.php:728
 #, php-format
 msgctxt "post"
 msgid "Hidden <span class=\"count\">(%s)</span>"
@@ -110,26 +110,26 @@ msgid_plural "Hidden <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: bbpress.php:769
+#: bbpress.php:802
 msgid "Most popular topics"
 msgstr ""
 
-#: bbpress.php:785
+#: bbpress.php:818
 msgid "Topics with no replies"
 msgstr ""
 
-#: bbpress.php:825
+#: bbpress.php:858
 msgid "bbPress Item Count"
 msgstr ""
 
-#: bbpress.php:878
+#: bbpress.php:911
 msgid "bbPress User Activity"
 msgstr ""
 
-#: includes/admin/actions.php:183
+#: includes/admin/actions.php:184
 #: includes/admin/forums.php:592
-#: includes/admin/settings.php:302
-#: includes/admin/settings.php:323
+#: includes/admin/settings.php:362
+#: includes/admin/settings.php:383
 #: includes/admin/tools/common.php:440
 #: includes/admin/topics.php:995
 #: includes/extend/buddypress/activity.php:557
@@ -141,11 +141,11 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: includes/admin/actions.php:188
-#: includes/admin/actions.php:200
+#: includes/admin/actions.php:189
+#: includes/admin/actions.php:201
 #: includes/admin/forums.php:593
-#: includes/admin/settings.php:310
-#: includes/admin/settings.php:331
+#: includes/admin/settings.php:370
+#: includes/admin/settings.php:391
 #: includes/admin/tools/common.php:443
 #: includes/admin/topics.php:417
 #: includes/admin/topics.php:997
@@ -162,15 +162,15 @@ msgstr ""
 msgid "Replies"
 msgstr ""
 
-#: includes/admin/actions.php:195
-#: includes/admin/actions.php:207
+#: includes/admin/actions.php:196
+#: includes/admin/actions.php:208
 #: includes/admin/forums.php:591
 #: includes/admin/icons.php:61
 #: includes/admin/metaboxes.php:132
 #: includes/admin/metaboxes.php:474
 #: includes/admin/metaboxes.php:548
 #: includes/admin/replies.php:797
-#: includes/admin/settings.php:373
+#: includes/admin/settings.php:433
 #: includes/admin/topics.php:996
 #: includes/extend/buddypress/groups.php:67
 #: includes/extend/buddypress/groups.php:68
@@ -181,12 +181,12 @@ msgid_plural "Forums"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/actions.php:212
+#: includes/admin/actions.php:213
 #: includes/admin/icons.php:62
 #: includes/admin/metaboxes.php:149
 #: includes/admin/metaboxes.php:566
 #: includes/admin/replies.php:798
-#: includes/admin/settings.php:381
+#: includes/admin/settings.php:441
 #: includes/topics/template.php:51
 #: templates/default/bbpress/content-single-topic-lead.php:23
 #: templates/default/bbpress/content-single-topic-lead.php:91
@@ -237,8 +237,8 @@ msgid "Welcome to bbPress"
 msgstr ""
 
 #: includes/admin/classes/class-bbp-admin.php:530
-#: includes/admin/classes/class-bbp-admin.php:1114
-#: includes/admin/classes/class-bbp-admin.php:1188
+#: includes/admin/classes/class-bbp-admin.php:1125
+#: includes/admin/classes/class-bbp-admin.php:1199
 msgid "Credits"
 msgstr ""
 
@@ -246,191 +246,191 @@ msgstr ""
 #: includes/admin/classes/class-bbp-admin.php:545
 #: includes/admin/classes/class-bbp-admin.php:566
 #: includes/admin/classes/class-bbp-admin.php:567
-#: includes/admin/classes/class-bbp-admin.php:1368
-#: includes/admin/classes/class-bbp-admin.php:1467
+#: includes/admin/classes/class-bbp-admin.php:1379
+#: includes/admin/classes/class-bbp-admin.php:1478
 msgid "Update Forums"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:765
+#: includes/admin/classes/class-bbp-admin.php:775
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:770
+#: includes/admin/classes/class-bbp-admin.php:780
 msgid "About"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:872
+#: includes/admin/classes/class-bbp-admin.php:882
 msgctxt "admin color scheme"
 msgid "Mint"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:885
+#: includes/admin/classes/class-bbp-admin.php:895
 msgctxt "admin color scheme"
 msgid "Evergreen"
 msgstr ""
 
 #. translators: 1: Reply ID, 2: Reply title
-#: includes/admin/classes/class-bbp-admin.php:986
-#: includes/admin/classes/class-bbp-admin.php:1066
+#: includes/admin/classes/class-bbp-admin.php:997
+#: includes/admin/classes/class-bbp-admin.php:1077
 #: includes/common/classes.php:496
 #: includes/replies/template.php:2748
 #, php-format
 msgid "%1$s - %2$s"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1084
+#: includes/admin/classes/class-bbp-admin.php:1095
 #, php-format
 msgid "Welcome to bbPress %s"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1086
+#: includes/admin/classes/class-bbp-admin.php:1097
 msgid "bbPress is fun to use, contains no artificial colors or preservatives, and is absolutely wonderful in every environment. Your community is going to love using it."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1112
-#: includes/admin/classes/class-bbp-admin.php:1186
+#: includes/admin/classes/class-bbp-admin.php:1123
+#: includes/admin/classes/class-bbp-admin.php:1197
 msgid "What&#8217;s New"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1119
+#: includes/admin/classes/class-bbp-admin.php:1130
 msgid "Forum Subscriptions"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1123
+#: includes/admin/classes/class-bbp-admin.php:1134
 msgid "Subscribe to Forums"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1124
+#: includes/admin/classes/class-bbp-admin.php:1135
 msgid "Now your users can subscribe to new topics in specific forums."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1128
+#: includes/admin/classes/class-bbp-admin.php:1139
 msgid "Manage Subscriptions"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1129
+#: includes/admin/classes/class-bbp-admin.php:1140
 msgid "Your users can manage all of their subscriptions in one convenient location."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1135
+#: includes/admin/classes/class-bbp-admin.php:1146
 msgid "Converters"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1139
+#: includes/admin/classes/class-bbp-admin.php:1150
 msgid "We&#8217;re all abuzz about the hive of new importers, AEF, Drupal, FluxBB, Kunena Forums for Joomla, MyBB, Phorum, PHPFox, PHPWind, PunBB, SMF, Xenforo and XMB. Existing importers are now sweeter than honey with improved importing stickies, topic tags, forum categories and the sting is now gone if you need to remove imported users."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1145
+#: includes/admin/classes/class-bbp-admin.php:1156
 msgid "Theme Compatibility"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1146
+#: includes/admin/classes/class-bbp-admin.php:1157
 msgid "Better handling of styles and scripts in the template stack."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1150
+#: includes/admin/classes/class-bbp-admin.php:1161
 msgid "Polyglot support"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1151
+#: includes/admin/classes/class-bbp-admin.php:1162
 msgid "bbPress fully supports automatic translation updates."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1155
+#: includes/admin/classes/class-bbp-admin.php:1166
 msgid "User capabilities"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1156
+#: includes/admin/classes/class-bbp-admin.php:1167
 msgid "Roles and capabilities have been swept through, cleaned up, and simplified."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1162
-#: includes/admin/classes/class-bbp-admin.php:1302
+#: includes/admin/classes/class-bbp-admin.php:1173
+#: includes/admin/classes/class-bbp-admin.php:1313
 msgid "Go to Forum Settings"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1192
+#: includes/admin/classes/class-bbp-admin.php:1203
 msgid "bbPress is created by a worldwide swarm of busy, busy bees."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1194
+#: includes/admin/classes/class-bbp-admin.php:1205
 msgid "Project Leaders"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1198
+#: includes/admin/classes/class-bbp-admin.php:1209
 msgid "Founding Developer"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1202
+#: includes/admin/classes/class-bbp-admin.php:1213
 msgid "Lead Developer"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1206
+#: includes/admin/classes/class-bbp-admin.php:1217
 msgid "Feature Virtuoso"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1210
+#: includes/admin/classes/class-bbp-admin.php:1221
 msgid "Tool Maven"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1214
+#: includes/admin/classes/class-bbp-admin.php:1225
 msgid "Contributing Developers"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1218
-#: includes/admin/classes/class-bbp-admin.php:1222
+#: includes/admin/classes/class-bbp-admin.php:1229
+#: includes/admin/classes/class-bbp-admin.php:1233
 msgid "Core Developer"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1226
+#: includes/admin/classes/class-bbp-admin.php:1237
 msgid "Project Emeriti"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1230
+#: includes/admin/classes/class-bbp-admin.php:1241
 msgid "Feature Developer"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1234
+#: includes/admin/classes/class-bbp-admin.php:1245
 msgid "Integration Testing"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1238
+#: includes/admin/classes/class-bbp-admin.php:1249
 msgid "Contributors to bbPress 2.6"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1323
-#: includes/admin/classes/class-bbp-admin.php:1347
+#: includes/admin/classes/class-bbp-admin.php:1334
+#: includes/admin/classes/class-bbp-admin.php:1358
 msgid "Update Forum"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1336
-#: includes/admin/classes/class-bbp-admin.php:1387
+#: includes/admin/classes/class-bbp-admin.php:1347
+#: includes/admin/classes/class-bbp-admin.php:1398
 msgid "All done!"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1337
-#: includes/admin/classes/class-bbp-admin.php:1388
+#: includes/admin/classes/class-bbp-admin.php:1348
+#: includes/admin/classes/class-bbp-admin.php:1399
 msgid "Go Back"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1346
+#: includes/admin/classes/class-bbp-admin.php:1357
 msgid "You can update your forum through this page. Hit the link below to update."
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1422
+#: includes/admin/classes/class-bbp-admin.php:1433
 #, php-format
 msgid "Warning! Problem updating %1$s. Your server may not be able to connect to sites running on it. Error message: %2$s"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1447
+#: includes/admin/classes/class-bbp-admin.php:1458
 msgid "If your browser doesn&#8217;t start loading the next page automatically, click this link:"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1448
+#: includes/admin/classes/class-bbp-admin.php:1459
 msgid "Next Forums"
 msgstr ""
 
-#: includes/admin/classes/class-bbp-admin.php:1466
+#: includes/admin/classes/class-bbp-admin.php:1477
 msgid "You can update all the forums on your network through this page. It works by calling the update script of each site automatically. Hit the link below to update."
 msgstr ""
 
@@ -439,7 +439,7 @@ msgid "Database connection failed."
 msgstr ""
 
 #: includes/admin/classes/class-bbp-converter.php:178
-#: includes/admin/settings.php:1969
+#: includes/admin/settings.php:2309
 msgid "Start"
 msgstr ""
 
@@ -802,7 +802,7 @@ msgid "View"
 msgstr ""
 
 #: includes/admin/classes/class-bbp-topic-replies-list-table.php:154
-#: includes/admin/settings.php:413
+#: includes/admin/settings.php:473
 #: includes/common/template.php:2419
 #: includes/forums/template.php:56
 #: includes/replies/template.php:57
@@ -819,7 +819,7 @@ msgstr ""
 
 #: includes/admin/forums.php:102
 #: includes/admin/replies.php:119
-#: includes/admin/settings.php:2048
+#: includes/admin/settings.php:2388
 #: includes/admin/tools/help.php:101
 #: includes/admin/topics.php:123
 msgid "Overview"
@@ -901,7 +901,7 @@ msgstr ""
 #: includes/admin/forums.php:216
 #: includes/admin/replies.php:172
 #: includes/admin/replies.php:234
-#: includes/admin/settings.php:2143
+#: includes/admin/settings.php:2499
 #: includes/admin/tools/help.php:46
 #: includes/admin/tools/help.php:77
 #: includes/admin/tools/help.php:144
@@ -914,7 +914,7 @@ msgstr ""
 #: includes/admin/forums.php:217
 #: includes/admin/replies.php:173
 #: includes/admin/replies.php:235
-#: includes/admin/settings.php:2144
+#: includes/admin/settings.php:2500
 #: includes/admin/tools/help.php:47
 #: includes/admin/tools/help.php:78
 #: includes/admin/tools/help.php:145
@@ -927,7 +927,7 @@ msgstr ""
 #: includes/admin/forums.php:218
 #: includes/admin/replies.php:174
 #: includes/admin/replies.php:236
-#: includes/admin/settings.php:2145
+#: includes/admin/settings.php:2501
 #: includes/admin/tools/help.php:48
 #: includes/admin/tools/help.php:79
 #: includes/admin/tools/help.php:146
@@ -1008,8 +1008,9 @@ msgid "Forum Moderators"
 msgstr ""
 
 #: includes/admin/forums.php:289
-#: includes/admin/settings.php:227
-#: includes/admin/settings.php:466
+#: includes/admin/settings.php:46
+#: includes/admin/settings.php:526
+#: includes/admin/settings.php:2436
 #: includes/admin/tools/common.php:455
 #: includes/admin/topics.php:507
 #: includes/extend/buddypress/loader.php:278
@@ -1218,7 +1219,7 @@ msgid "Discussion"
 msgstr ""
 
 #: includes/admin/metaboxes.php:185
-#: includes/admin/settings.php:389
+#: includes/admin/settings.php:449
 #: includes/topics/template.php:3654
 msgid "Topic Tag"
 msgid_plural "Topic Tags"
@@ -1288,7 +1289,7 @@ msgid "Forum Parent"
 msgstr ""
 
 #: includes/admin/metaboxes.php:404
-#: includes/admin/settings.php:1590
+#: includes/admin/settings.php:1930
 #: templates/default/bbpress/form-forum.php:144
 msgid "&mdash; No parent &mdash;"
 msgstr ""
@@ -1766,7 +1767,7 @@ msgid "You cannot move this reply."
 msgstr ""
 
 #: includes/admin/settings.php:31
-#: includes/admin/settings.php:2059
+#: includes/admin/settings.php:2399
 msgid "Forum Status"
 msgstr ""
 
@@ -1778,82 +1779,82 @@ msgstr ""
 msgid "Forum Features"
 msgstr ""
 
-#: includes/admin/settings.php:46
+#: includes/admin/settings.php:51
 msgid "Forum Theme Packages"
 msgstr ""
 
-#: includes/admin/settings.php:51
+#: includes/admin/settings.php:56
 msgid "Topics and Replies Per Page"
 msgstr ""
 
-#: includes/admin/settings.php:56
+#: includes/admin/settings.php:61
 msgid "Topics and Replies Per RSS Page"
 msgstr ""
 
-#: includes/admin/settings.php:61
+#: includes/admin/settings.php:66
 msgid "Forum Root Slug"
 msgstr ""
 
-#: includes/admin/settings.php:66
+#: includes/admin/settings.php:71
 msgid "Forum Single Slugs"
 msgstr ""
 
-#: includes/admin/settings.php:71
+#: includes/admin/settings.php:76
 msgid "Forum User Slugs"
 msgstr ""
 
-#: includes/admin/settings.php:78
+#: includes/admin/settings.php:83
 msgid "Forum Integration for BuddyPress"
 msgstr ""
 
-#: includes/admin/settings.php:83
+#: includes/admin/settings.php:88
 msgid "Forum Integration for Akismet"
 msgstr ""
 
-#: includes/admin/settings.php:90
+#: includes/admin/settings.php:95
 #: includes/admin/tools/help.php:113
 msgid "Database Settings"
 msgstr ""
 
-#: includes/admin/settings.php:95
+#: includes/admin/settings.php:100
 msgid "Options"
 msgstr ""
 
-#: includes/admin/settings.php:121
+#: includes/admin/settings.php:126
 msgid "Status"
 msgstr ""
 
-#: includes/admin/settings.php:140
+#: includes/admin/settings.php:145
 msgid "Roles"
 msgstr ""
 
-#: includes/admin/settings.php:154
+#: includes/admin/settings.php:159
 msgid "Flooding"
 msgstr ""
 
-#: includes/admin/settings.php:168
+#: includes/admin/settings.php:173
 msgid "Editing"
 msgstr ""
 
-#: includes/admin/settings.php:176
+#: includes/admin/settings.php:181
 #: includes/users/template.php:860
 msgid "Anonymous"
 msgstr ""
 
-#: includes/admin/settings.php:189
+#: includes/admin/settings.php:194
 msgid "Auto-embed links"
 msgstr ""
 
-#: includes/admin/settings.php:197
+#: includes/admin/settings.php:202
 msgid "Reply Threading"
 msgstr ""
 
-#: includes/admin/settings.php:211
-#: includes/admin/settings.php:2243
+#: includes/admin/settings.php:216
+#: includes/admin/settings.php:2599
 msgid "Revisions"
 msgstr ""
 
-#: includes/admin/settings.php:219
+#: includes/admin/settings.php:224
 #: includes/admin/tools/common.php:452
 #: includes/admin/topics.php:477
 #: includes/extend/buddypress/loader.php:265
@@ -1861,8 +1862,8 @@ msgstr ""
 msgid "Favorites"
 msgstr ""
 
-#: includes/admin/settings.php:235
-#: includes/admin/settings.php:474
+#: includes/admin/settings.php:232
+#: includes/admin/settings.php:534
 #: includes/admin/tools/common.php:458
 #: includes/admin/topics.php:447
 #: includes/extend/buddypress/loader.php:252
@@ -1871,12 +1872,12 @@ msgstr ""
 msgid "Engagements"
 msgstr ""
 
-#: includes/admin/settings.php:243
+#: includes/admin/settings.php:240
 msgid "Topic tags"
 msgstr ""
 
-#: includes/admin/settings.php:251
-#: includes/admin/settings.php:421
+#: includes/admin/settings.php:248
+#: includes/admin/settings.php:481
 #: includes/common/template.php:2539
 #: includes/search/template.php:177
 #: templates/default/bbpress/form-reply-search.php:20
@@ -1885,611 +1886,874 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: includes/admin/settings.php:259
+#: includes/admin/settings.php:256
 msgid "Post Formatting"
 msgstr ""
 
-#: includes/admin/settings.php:267
+#: includes/admin/settings.php:264
 msgid "Per-Forum Moderators"
 msgstr ""
 
-#: includes/admin/settings.php:275
+#: includes/admin/settings.php:272
 msgid "Super Moderators"
 msgstr ""
 
-#: includes/admin/settings.php:289
+#: includes/admin/settings.php:286
+msgid "Allow subscriptions"
+msgstr ""
+
+#: includes/admin/settings.php:294
+msgid "Email delivery"
+msgstr ""
+
+#: includes/admin/settings.php:301
+msgid "Group “To” address"
+msgstr ""
+
+#: includes/admin/settings.php:311
+msgid "Unsubscribe link"
+msgstr ""
+
+#: includes/admin/settings.php:318
+msgid "Timing"
+msgstr ""
+
+#: includes/admin/settings.php:325
+msgid "What to expect"
+msgstr ""
+
+#: includes/admin/settings.php:332
+msgid "Test recipient"
+msgstr ""
+
+#: includes/admin/settings.php:349
 msgid "Current Package"
 msgstr ""
 
-#: includes/admin/settings.php:344
+#: includes/admin/settings.php:404
 msgid "Forum Root"
 msgstr ""
 
-#: includes/admin/settings.php:352
+#: includes/admin/settings.php:412
 msgid "Forum Prefix"
 msgstr ""
 
-#: includes/admin/settings.php:360
+#: includes/admin/settings.php:420
 msgid "Forum root should show"
 msgstr ""
 
-#: includes/admin/settings.php:397
+#: includes/admin/settings.php:457
 msgid "Topic View"
 msgstr ""
 
-#: includes/admin/settings.php:405
+#: includes/admin/settings.php:465
 #: includes/replies/template.php:53
 msgctxt "noun"
 msgid "Reply"
 msgstr ""
 
-#: includes/admin/settings.php:434
+#: includes/admin/settings.php:494
 msgid "User Base"
 msgstr ""
 
-#: includes/admin/settings.php:442
+#: includes/admin/settings.php:502
 #: includes/extend/buddypress/loader.php:229
 #: includes/extend/buddypress/loader.php:337
 #: templates/default/bbpress/user-details.php:51
 msgid "Topics Started"
 msgstr ""
 
-#: includes/admin/settings.php:450
+#: includes/admin/settings.php:510
 #: includes/extend/buddypress/loader.php:240
 #: includes/extend/buddypress/loader.php:345
 #: templates/default/bbpress/user-details.php:65
 msgid "Replies Created"
 msgstr ""
 
-#: includes/admin/settings.php:458
+#: includes/admin/settings.php:518
 #: includes/extend/buddypress/loader.php:364
 msgid "Favorite Topics"
 msgstr ""
 
-#: includes/admin/settings.php:487
+#: includes/admin/settings.php:547
 #: includes/admin/tools/upgrade.php:399
 #: includes/extend/buddypress/functions.php:368
 msgid "Group Forums"
 msgstr ""
 
-#: includes/admin/settings.php:495
+#: includes/admin/settings.php:555
 msgid "Primary Forum"
 msgstr ""
 
-#: includes/admin/settings.php:508
+#: includes/admin/settings.php:568
 msgid "Use Akismet"
 msgstr ""
 
-#: includes/admin/settings.php:522
+#: includes/admin/settings.php:582
 msgid "Select Platform"
 msgstr ""
 
-#: includes/admin/settings.php:530
+#: includes/admin/settings.php:590
 msgid "Database Server"
 msgstr ""
 
-#: includes/admin/settings.php:538
+#: includes/admin/settings.php:598
 msgid "Database Port"
 msgstr ""
 
-#: includes/admin/settings.php:546
+#: includes/admin/settings.php:606
 msgid "Database Name"
 msgstr ""
 
-#: includes/admin/settings.php:554
+#: includes/admin/settings.php:614
 msgid "Database User"
 msgstr ""
 
-#: includes/admin/settings.php:562
+#: includes/admin/settings.php:622
 msgid "Database Password"
 msgstr ""
 
-#: includes/admin/settings.php:570
+#: includes/admin/settings.php:630
 msgid "Table Prefix"
 msgstr ""
 
-#: includes/admin/settings.php:582
+#: includes/admin/settings.php:642
 msgid "Rows Limit"
 msgstr ""
 
-#: includes/admin/settings.php:590
+#: includes/admin/settings.php:650
 msgid "Delay Time"
 msgstr ""
 
-#: includes/admin/settings.php:598
+#: includes/admin/settings.php:658
 msgid "Convert Users"
 msgstr ""
 
-#: includes/admin/settings.php:606
+#: includes/admin/settings.php:666
 msgid "Stop on Error"
 msgstr ""
 
-#: includes/admin/settings.php:614
+#: includes/admin/settings.php:674
 msgid "Start Over"
 msgstr ""
 
-#: includes/admin/settings.php:622
+#: includes/admin/settings.php:682
 msgid "Helper Data"
 msgstr ""
 
-#: includes/admin/settings.php:737
+#: includes/admin/settings.php:797
 msgid "Control posting and editing across all forums."
 msgstr ""
 
-#: includes/admin/settings.php:754
+#: includes/admin/settings.php:814
 msgid "Set how forums handle new topics, replies, and edits."
 msgstr ""
 
-#: includes/admin/settings.php:768
+#: includes/admin/settings.php:828
 msgid "Setting time limits and other user posting capabilities"
 msgstr ""
 
 #. translators: %s: Total minutes to edit a post
-#: includes/admin/settings.php:795
+#: includes/admin/settings.php:855
 #, php-format
 msgid "Allow users to edit their content for %s minutes after posting"
 msgstr ""
 
-#: includes/admin/settings.php:800
+#: includes/admin/settings.php:860
 msgid "If checked, setting to \"0 minutes\" allows editing forever."
 msgstr ""
 
 #. translators: %s: Total seconds to throttle a user
-#: includes/admin/settings.php:826
+#: includes/admin/settings.php:886
 #, php-format
 msgid "Allow flood protection by throttling users for %s seconds after posting"
 msgstr ""
 
-#: includes/admin/settings.php:831
+#: includes/admin/settings.php:891
 msgid "Use this to discourage users from spamming your forums."
 msgstr ""
 
-#: includes/admin/settings.php:845
+#: includes/admin/settings.php:905
 msgid "Allow guest users without accounts to create topics and replies"
 msgstr ""
 
-#: includes/admin/settings.php:846
+#: includes/admin/settings.php:906
 msgid "Works best on intranets or paired with antispam measures like Akismet."
 msgstr ""
 
 #. translators: %s: Default role name
-#: includes/admin/settings.php:882
+#: includes/admin/settings.php:942
 #, php-format
 msgid "Automatically give registered visitors the %s forum role"
 msgstr ""
 
-#: includes/admin/settings.php:887
+#: includes/admin/settings.php:947
 msgid "Uncheck this to manually assign all user access to your forums."
 msgstr ""
 
-#: includes/admin/settings.php:902
+#: includes/admin/settings.php:962
 msgid "Forum features that can be toggled on and off"
 msgstr ""
 
-#: includes/admin/settings.php:916
+#: includes/admin/settings.php:976
 msgid "Allow users to mark topics as favorites"
 msgstr ""
 
-#: includes/admin/settings.php:930
-msgid "Allow users to subscribe to forums and topics"
+#: includes/admin/settings.php:991
+msgid "Choose how members receive email updates about new topics and replies."
 msgstr ""
 
-#: includes/admin/settings.php:944
+#: includes/admin/settings.php:994
+msgid "A plugin or theme is overriding some of these settings. Your choices will still be saved."
+msgstr ""
+
+#: includes/admin/settings.php:1009
+msgid "Let members subscribe to forums and topics"
+msgstr ""
+
+#: includes/admin/settings.php:1043
+msgid "Enter a valid group address or leave it blank. Your email settings are unchanged."
+msgstr ""
+
+#: includes/admin/settings.php:1071
+msgid "Example email to a subscriber"
+msgstr ""
+
+#. translators: “alot” is intentional. See WordPress Core Trac ticket #13237.
+#: includes/admin/settings.php:1077
+msgid "[bbPress] We have alot of emails"
+msgstr ""
+
+#: includes/admin/settings.php:1081
+msgid "From"
+msgstr ""
+
+#: includes/admin/settings.php:1083
+msgid "To"
+msgstr ""
+
+#. translators: Alot is the name of the person replying.
+#: includes/admin/settings.php:1091
+msgid "Alot wrote:"
+msgstr ""
+
+#: includes/admin/settings.php:1094
+msgid "I can reproduce this. Every time I reply to this topic, 800 people get an email."
+msgstr ""
+
+#. translators: The author just realized that this reply also emailed all 800 subscribers.
+#: includes/admin/settings.php:1098
+msgid "Oh."
+msgstr ""
+
+#: includes/admin/settings.php:1101
+msgid "Post Link:"
+msgstr ""
+
+#: includes/admin/settings.php:1103
+#: includes/common/mail.php:1046
+msgid "You are receiving this email because you subscribed to a forum topic."
+msgstr ""
+
+#: includes/admin/settings.php:1106
+#: includes/common/mail.php:962
+msgid "Sign in to manage your subscriptions:"
+msgstr ""
+
+#: includes/admin/settings.php:1110
+#: includes/common/mail.php:1086
+msgid "Unsubscribe from this subscription:"
+msgstr ""
+
+#: includes/admin/settings.php:1115
+msgid "Subscribers receive a blind copy (Bcc). They see the group address above, and no other subscribers’ addresses."
+msgstr ""
+
+#: includes/admin/settings.php:1116
+msgid "Each subscriber sees their own email address in the To field."
+msgstr ""
+
+#: includes/admin/settings.php:1138
+msgid "How should subscribers receive emails?"
+msgstr ""
+
+#: includes/admin/settings.php:1140
+msgid "In groups"
+msgstr ""
+
+#: includes/admin/settings.php:1140
+msgid "Send one email to several people at a time."
+msgstr ""
+
+#: includes/admin/settings.php:1140
+msgid "Subscribers can’t see each other’s addresses."
+msgstr ""
+
+#: includes/admin/settings.php:1141
+msgid "Individually"
+msgstr ""
+
+#: includes/admin/settings.php:1141
+msgid "Send a separate email to each subscriber."
+msgstr ""
+
+#: includes/admin/settings.php:1141
+msgid "Large lists can take longer to send."
+msgstr ""
+
+#: includes/admin/settings.php:1146
+msgid "How can subscribers unsubscribe?"
+msgstr ""
+
+#: includes/admin/settings.php:1148
+msgid "No link"
+msgstr ""
+
+#: includes/admin/settings.php:1148
+msgid "Members sign in and find the discussion under Subscriptions in their profile."
+msgstr ""
+
+#: includes/admin/settings.php:1149
+msgid "Link to subscriptions"
+msgstr ""
+
+#: includes/admin/settings.php:1149
+msgid "Members go straight to their subscriptions after signing in."
+msgstr ""
+
+#: includes/admin/settings.php:1150
+msgid "Personal link"
+msgstr ""
+
+#: includes/admin/settings.php:1150
+msgid "Members can unsubscribe without signing in. Requires individual emails."
+msgstr ""
+
+#: includes/admin/settings.php:1157
+msgid "Optional. Subscribers see this address, and it gets a copy of each group email. Leave it blank to use the default."
+msgstr ""
+
+#: includes/admin/settings.php:1164
+msgid "Send in the background"
+msgstr ""
+
+#: includes/admin/settings.php:1166
+msgid "Members can publish topics and replies without waiting for emails to send. Notifications may arrive later on quieter sites."
+msgstr ""
+
+#. translators: “alot” is intentional. See WordPress Core Trac ticket #13237.
+#: includes/admin/settings.php:1175
+msgid "Imagine 800 people subscribe to a public topic called “We have alot of emails”."
+msgstr ""
+
+#: includes/admin/settings.php:1179
+msgid "One reply sends 20 emails to groups of 40 subscribers."
+msgstr ""
+
+#: includes/admin/settings.php:1180
+msgid "One reply sends 800 emails, one per subscriber."
+msgstr ""
+
+#: includes/admin/settings.php:1181
+msgid "Publishing topics and replies may take longer while emails are sent."
+msgstr ""
+
+#: includes/admin/settings.php:1182
+msgid "Members can post without waiting. Sending all the emails can take several minutes."
+msgstr ""
+
+#: includes/admin/settings.php:1183
+msgid "The group mailbox gets a copy of each group email."
+msgstr ""
+
+#: includes/admin/settings.php:1184
+msgid "The group mailbox receives no copies."
+msgstr ""
+
+#: includes/admin/settings.php:1185
+msgid "bbPress uses the group address set here only for public discussions without a password."
+msgstr ""
+
+#: includes/admin/settings.php:1186
+msgid "Your provider may count each recipient toward your sending limit."
+msgstr ""
+
+#: includes/admin/settings.php:1196
+msgid "The test could not be completed. Please try again."
+msgstr ""
+
+#: includes/admin/settings.php:1196
+msgid "Send a Test Email"
+msgstr ""
+
+#: includes/admin/settings.php:1198
+msgid "Send one sample now to this address only. It won’t change your settings or anyone’s subscriptions."
+msgstr ""
+
+#: includes/admin/settings.php:1254
+msgid "You cannot send a test email."
+msgstr ""
+
+#: includes/admin/settings.php:1259
+msgid "Enter one valid email address for the test."
+msgstr ""
+
+#: includes/admin/settings.php:1262
+msgid "This is a sample forum notification. Your subscriptions have not changed."
+msgstr ""
+
+#: includes/admin/settings.php:1265
+msgid "A real notification would include a personal unsubscribe link here."
+msgstr ""
+
+#: includes/admin/settings.php:1268
+msgid "Forum notification test"
+msgstr ""
+
+#: includes/admin/settings.php:1269
+msgid "WordPress accepted the test email. Check the recipient’s inbox and spam folder."
+msgstr ""
+
+#: includes/admin/settings.php:1272
+msgid "WordPress could not send the test email. Check your email settings."
+msgstr ""
+
+#: includes/admin/settings.php:1284
 msgid "Allow tracking of topics each user engages in"
 msgstr ""
 
-#: includes/admin/settings.php:958
+#: includes/admin/settings.php:1298
 msgid "Allow topics to have tags"
 msgstr ""
 
-#: includes/admin/settings.php:972
+#: includes/admin/settings.php:1312
 msgid "Allow forums to have dedicated moderators"
 msgstr ""
 
-#: includes/admin/settings.php:973
+#: includes/admin/settings.php:1313
 msgid "This does not include the ability to edit users."
 msgstr ""
 
-#: includes/admin/settings.php:987
+#: includes/admin/settings.php:1327
 msgid "Allow Moderators and Keymasters to edit users"
 msgstr ""
 
-#: includes/admin/settings.php:988
+#: includes/admin/settings.php:1328
 msgid "In forum profiles, this includes: names, contact info, about, and forum roles."
 msgstr ""
 
-#: includes/admin/settings.php:1002
+#: includes/admin/settings.php:1342
 msgid "Allow forum wide search"
 msgstr ""
 
 #. translators: %s: Depth level input field HTML
-#: includes/admin/settings.php:1040
+#: includes/admin/settings.php:1380
 #, php-format
 msgid "Enable threaded (nested) replies %s levels deep"
 msgstr ""
 
-#: includes/admin/settings.php:1058
+#: includes/admin/settings.php:1398
 msgid "Allow topic and reply revision logging"
 msgstr ""
 
-#: includes/admin/settings.php:1072
+#: includes/admin/settings.php:1412
 msgid "Add toolbar & buttons to textareas to help with HTML formatting"
 msgstr ""
 
-#: includes/admin/settings.php:1085
+#: includes/admin/settings.php:1425
 msgid "How your forum content is displayed within your existing theme."
 msgstr ""
 
-#: includes/admin/settings.php:1113
+#: includes/admin/settings.php:1453
 msgid "will serve all bbPress templates"
 msgstr ""
 
-#: includes/admin/settings.php:1117
+#: includes/admin/settings.php:1457
 msgid "No template packages available."
 msgstr ""
 
-#: includes/admin/settings.php:1131
+#: includes/admin/settings.php:1471
 msgid "Embed media (YouTube, Twitter, Flickr, etc...) directly into topics and replies"
 msgstr ""
 
-#: includes/admin/settings.php:1146
+#: includes/admin/settings.php:1486
 msgid "How many topics and replies to show per page"
 msgstr ""
 
-#: includes/admin/settings.php:1160
-#: includes/admin/settings.php:1174
-#: includes/admin/settings.php:1203
-#: includes/admin/settings.php:1217
+#: includes/admin/settings.php:1500
+#: includes/admin/settings.php:1514
+#: includes/admin/settings.php:1543
+#: includes/admin/settings.php:1557
 msgid "per page"
 msgstr ""
 
-#: includes/admin/settings.php:1189
+#: includes/admin/settings.php:1529
 msgid "How many topics and replies to show per RSS page"
 msgstr ""
 
-#: includes/admin/settings.php:1236
+#: includes/admin/settings.php:1576
 msgid "Customize your Forums root. Partner with a WordPress Page and use Shortcodes for more flexibility."
 msgstr ""
 
-#: includes/admin/settings.php:1265
+#: includes/admin/settings.php:1605
 msgid "Prefix all forum content with the Forum Root slug (Recommended)"
 msgstr ""
 
-#: includes/admin/settings.php:1283
+#: includes/admin/settings.php:1623
 msgid "Forum Index"
 msgstr ""
 
-#: includes/admin/settings.php:1286
+#: includes/admin/settings.php:1626
 msgid "Topics by Last Post"
 msgstr ""
 
 #. translators: %s: Forum archive template file path
-#: includes/admin/settings.php:1310
+#: includes/admin/settings.php:1650
 #, php-format
 msgid "This setting will be ignored because %s was found in your theme."
 msgstr ""
 
-#: includes/admin/settings.php:1327
+#: includes/admin/settings.php:1667
 msgid "Customize your user profile slugs."
 msgstr ""
 
-#: includes/admin/settings.php:1432
+#: includes/admin/settings.php:1772
 msgid "Custom slugs for single forums, topics, replies, tags, views, edit, and search."
 msgstr ""
 
-#: includes/admin/settings.php:1553
+#: includes/admin/settings.php:1893
 msgid "Forum settings for BuddyPress"
 msgstr ""
 
-#: includes/admin/settings.php:1567
+#: includes/admin/settings.php:1907
 msgid "Allow BuddyPress Groups to have their own forums"
 msgstr ""
 
-#: includes/admin/settings.php:1619
+#: includes/admin/settings.php:1959
 msgid "create a new one"
 msgstr ""
 
-#: includes/admin/settings.php:1620
+#: includes/admin/settings.php:1960
 #, php-format
 msgid "Use %s to contain your group forums, or %s"
 msgstr ""
 
 #. translators: %s: Forum select dropdown HTML
-#: includes/admin/settings.php:1623
+#: includes/admin/settings.php:1963
 #, php-format
 msgid "Use %s to contain your group forums"
 msgstr ""
 
-#: includes/admin/settings.php:1628
+#: includes/admin/settings.php:1968
 msgid "Changing this will not move existing forums."
 msgstr ""
 
-#: includes/admin/settings.php:1643
+#: includes/admin/settings.php:1983
 msgid "Forum settings for Akismet"
 msgstr ""
 
-#: includes/admin/settings.php:1658
+#: includes/admin/settings.php:1998
 msgid "Allow Akismet to actively prevent forum spam."
 msgstr ""
 
-#: includes/admin/settings.php:1674
+#: includes/admin/settings.php:2014
 msgid "Forums Settings"
 msgstr ""
 
-#: includes/admin/settings.php:1684
+#: includes/admin/settings.php:2024
 #: templates/default/bbpress/form-user-edit.php:162
 msgid "Save Changes"
 msgstr ""
 
-#: includes/admin/settings.php:1702
+#: includes/admin/settings.php:2042
 msgid "Information about the database for your previous forums so they can be converted."
 msgstr ""
 
-#: includes/admin/settings.php:1725
+#: includes/admin/settings.php:2065
 msgid "The previous forum software"
 msgstr ""
 
 #. translators: %s: Default value wrapped in code tags
-#: includes/admin/settings.php:1741
+#: includes/admin/settings.php:2081
 #, php-format
 msgid "Use default %s if same server, or IP or hostname"
 msgstr ""
 
 #. translators: %s: Default port number wrapped in code tags
-#: includes/admin/settings.php:1760
+#: includes/admin/settings.php:2100
 #, php-format
 msgid "Use default %s if unsure"
 msgstr ""
 
-#: includes/admin/settings.php:1776
+#: includes/admin/settings.php:2116
 msgid "User to access the database"
 msgstr ""
 
-#: includes/admin/settings.php:1793
+#: includes/admin/settings.php:2133
 msgid "Toggle"
 msgstr ""
 
-#: includes/admin/settings.php:1797
+#: includes/admin/settings.php:2137
 msgid "Leave blank to keep the saved password."
 msgstr ""
 
-#: includes/admin/settings.php:1800
+#: includes/admin/settings.php:2140
 msgid "Clear the saved password to use no password."
 msgstr ""
 
-#: includes/admin/settings.php:1815
+#: includes/admin/settings.php:2155
 msgid "Name of the database with your old forum data"
 msgstr ""
 
-#: includes/admin/settings.php:1828
+#: includes/admin/settings.php:2168
 msgid "Some optional parameters to help tune the conversion process."
 msgstr ""
 
 #. translators: %s: Database prefix example wrapped in code tags
-#: includes/admin/settings.php:1844
+#: includes/admin/settings.php:2184
 #, php-format
 msgid "Use %s if converting from BuddyPress Legacy"
 msgstr ""
 
-#: includes/admin/settings.php:1860
+#: includes/admin/settings.php:2200
 msgid "entry maximum when querying for data to convert"
 msgstr ""
 
-#: includes/admin/settings.php:1861
+#: includes/admin/settings.php:2201
 msgid "Keep this low if you experience out-of-memory issues."
 msgstr ""
 
-#: includes/admin/settings.php:1875
+#: includes/admin/settings.php:2215
 msgid "second delay between each query of rows above"
 msgstr ""
 
-#: includes/admin/settings.php:1876
+#: includes/admin/settings.php:2216
 msgid "Keep this high to prevent too-many-connection issues."
 msgstr ""
 
-#: includes/admin/settings.php:1890
+#: includes/admin/settings.php:2230
 msgid "Halt the conversion if an error occurs"
 msgstr ""
 
-#: includes/admin/settings.php:1891
+#: includes/admin/settings.php:2231
 msgid "This is helpful if you want to debug problems."
 msgstr ""
 
-#: includes/admin/settings.php:1906
+#: includes/admin/settings.php:2246
 msgid "Restart the converter from the beginning"
 msgstr ""
 
-#: includes/admin/settings.php:1907
+#: includes/admin/settings.php:2247
 msgid "This forces all steps back to 0. Avoid duplicate data by purging or resetting first."
 msgstr ""
 
-#: includes/admin/settings.php:1921
+#: includes/admin/settings.php:2261
 msgid "Purge all meta-data from a previous import"
 msgstr ""
 
-#: includes/admin/settings.php:1922
+#: includes/admin/settings.php:2262
 msgid "Use this if an import failed, or you just want to remove the relationship data."
 msgstr ""
 
-#: includes/admin/settings.php:1937
+#: includes/admin/settings.php:2277
 msgid "Import user accounts from previous forums"
 msgstr ""
 
-#: includes/admin/settings.php:1939
+#: includes/admin/settings.php:2279
 msgid "A network administrator is required to import user accounts."
 msgstr ""
 
-#: includes/admin/settings.php:1941
+#: includes/admin/settings.php:2281
 msgid "Passwords remain encrypted, and are converted as individual users log in."
 msgstr ""
 
-#: includes/admin/settings.php:1963
+#: includes/admin/settings.php:2303
 #, php-format
 msgid "Up next: step %s"
 msgstr ""
 
-#: includes/admin/settings.php:1964
+#: includes/admin/settings.php:2304
 msgid "Ready"
 msgstr ""
 
-#: includes/admin/settings.php:1968
+#: includes/admin/settings.php:2308
 msgid "Resume"
 msgstr ""
 
-#: includes/admin/settings.php:1974
+#: includes/admin/settings.php:2314
 #, php-format
 msgid "Previously stopped at step %1$d of %2$d"
 msgstr ""
 
-#: includes/admin/settings.php:1975
+#: includes/admin/settings.php:2315
 msgid "Ready to go."
 msgstr ""
 
-#: includes/admin/settings.php:1978
+#: includes/admin/settings.php:2318
 #: includes/admin/tools/repair.php:65
 #: includes/admin/tools/reset.php:23
 #: includes/admin/tools/upgrade.php:40
 msgid "Forum Tools"
 msgstr ""
 
-#: includes/admin/settings.php:1989
+#: includes/admin/settings.php:2329
 msgid "Toggle panel: Import Status"
 msgstr ""
 
-#: includes/admin/settings.php:1993
+#: includes/admin/settings.php:2333
 msgid "Import Monitor"
 msgstr ""
 
-#: includes/admin/settings.php:2005
+#: includes/admin/settings.php:2345
 msgid "Pause"
 msgstr ""
 
-#: includes/admin/settings.php:2050
+#: includes/admin/settings.php:2390
 msgid "This screen provides access to all of the Forums settings."
 msgstr ""
 
-#: includes/admin/settings.php:2051
+#: includes/admin/settings.php:2391
 #: includes/admin/tools/help.php:104
 msgid "Please see the additional help tabs for more information on each individual section."
 msgstr ""
 
-#: includes/admin/settings.php:2062
+#: includes/admin/settings.php:2402
 msgid "Open follows the permissions of each forum and topic."
 msgstr ""
 
-#: includes/admin/settings.php:2063
+#: includes/admin/settings.php:2403
 msgid "Closed allows Keymasters and Moderators to add topics and replies."
 msgstr ""
 
-#: includes/admin/settings.php:2064
+#: includes/admin/settings.php:2404
 msgid "Frozen stops new topics and replies, and new forums other than BuddyPress Group Forums. Only Keymasters and Moderators may edit existing content."
 msgstr ""
 
-#: includes/admin/settings.php:2066
+#: includes/admin/settings.php:2406
 msgid "Forum creation in Open and Closed follows existing permissions."
 msgstr ""
 
-#: includes/admin/settings.php:2074
+#: includes/admin/settings.php:2414
 msgid "Main Settings"
 msgstr ""
 
-#: includes/admin/settings.php:2076
+#: includes/admin/settings.php:2416
 msgid "The \"Main Settings\" section includes a number of options:"
 msgstr ""
 
-#: includes/admin/settings.php:2079
+#: includes/admin/settings.php:2419
 msgid "You can choose to lock a post after a certain number of minutes. \"Locking post editing\" will prevent the author from editing some amount of time after saving a post."
 msgstr ""
 
-#: includes/admin/settings.php:2080
+#: includes/admin/settings.php:2420
 msgid "\"Throttle time\" is the amount of time required between posts from a single author. The higher the throttle time, the longer a user will need to wait between posting to the forum."
 msgstr ""
 
-#: includes/admin/settings.php:2081
+#: includes/admin/settings.php:2421
 msgid "Favorites are a way for users to save and later return to topics they favor. This is enabled by default."
 msgstr ""
 
-#: includes/admin/settings.php:2082
-msgid "Subscriptions allow users to subscribe for notifications to topics that interest them. This is enabled by default."
-msgstr ""
-
-#: includes/admin/settings.php:2083
+#: includes/admin/settings.php:2422
 msgid "Topic-Tags allow users to filter topics between forums. This is enabled by default."
 msgstr ""
 
-#: includes/admin/settings.php:2084
+#: includes/admin/settings.php:2423
 msgid "\"Anonymous Posting\" allows guest users who do not have accounts on your site to both create topics as well as replies."
 msgstr ""
 
-#: includes/admin/settings.php:2085
+#: includes/admin/settings.php:2424
 msgid "The Fancy Editor brings the luxury of the Visual editor and HTML editor from the traditional WordPress dashboard into your theme."
 msgstr ""
 
-#: includes/admin/settings.php:2086
+#: includes/admin/settings.php:2425
 msgid "Auto-embed will embed the media content from a URL directly into the replies. For example: links to Flickr and YouTube."
 msgstr ""
 
-#: includes/admin/settings.php:2089
+#: includes/admin/settings.php:2428
 msgid "You must click the Save Changes button at the bottom of the screen for new settings to take effect."
 msgstr ""
 
-#: includes/admin/settings.php:2097
+#: includes/admin/settings.php:2438
+msgid "Members can subscribe to forums for new topics and to topics for new replies."
+msgstr ""
+
+#: includes/admin/settings.php:2440
+msgid "Group emails hide subscriber addresses using Bcc. The group “To” address gets a copy of every group email, so use a mailbox that can receive them."
+msgstr ""
+
+#: includes/admin/settings.php:2441
+msgid "Individual emails go to one subscriber at a time. bbPress uses the group address set here only for public discussions without a password."
+msgstr ""
+
+#: includes/admin/settings.php:2442
+msgid "With no link, members manage subscriptions in their profiles. A shared link takes them there after sign-in. A personal link lets them unsubscribe without signing in and requires individual delivery."
+msgstr ""
+
+#: includes/admin/settings.php:2443
+msgid "Background delivery lets members post without waiting for email. Large lists and quieter sites can take longer."
+msgstr ""
+
+#: includes/admin/settings.php:2445
+msgid "A test email goes only to the test recipient. It does not change any subscriptions."
+msgstr ""
+
+#: includes/admin/settings.php:2453
 msgid "Theme Packages"
 msgstr ""
 
-#: includes/admin/settings.php:2099
+#: includes/admin/settings.php:2455
 msgid "The \"Theme Packages\" section allows you to choose which theme package should be used."
 msgstr ""
 
-#: includes/admin/settings.php:2102
+#: includes/admin/settings.php:2458
 msgid "The \"bbPress Default\" package is installed by default."
 msgstr ""
 
-#: includes/admin/settings.php:2103
+#: includes/admin/settings.php:2459
 msgid "Some themes may choose to ignore this setting entirely."
 msgstr ""
 
-#: includes/admin/settings.php:2104
+#: includes/admin/settings.php:2460
 msgid "Packages can be stacked to allow for intelligent fallbacks."
 msgstr ""
 
-#: includes/admin/settings.php:2114
+#: includes/admin/settings.php:2470
 msgid "Per Page"
 msgstr ""
 
-#: includes/admin/settings.php:2116
+#: includes/admin/settings.php:2472
 msgid "The \"Per Page\" section allows you to control the number of topics and replies appear on each page."
 msgstr ""
 
-#: includes/admin/settings.php:2118
+#: includes/admin/settings.php:2474
 msgid "This is comparable to the WordPress \"Reading Settings\" page, where you can set the number of posts that should show on blog pages and in feeds."
 msgstr ""
 
-#: includes/admin/settings.php:2119
+#: includes/admin/settings.php:2475
 msgid "These are broken up into two separate groups: one for what appears in your theme, another for RSS feeds."
 msgstr ""
 
-#: includes/admin/settings.php:2129
+#: includes/admin/settings.php:2485
 msgid "Slugs"
 msgstr ""
 
-#: includes/admin/settings.php:2131
+#: includes/admin/settings.php:2487
 msgid "The \"Slugs\" section allows you to control the permalink structure for your forums."
 msgstr ""
 
-#: includes/admin/settings.php:2133
+#: includes/admin/settings.php:2489
 msgid "\"Archive Slugs\" are used as the \"root\" for your forums and topics. If you combine these values with existing page slugs, bbPress will attempt to output the most correct title and content."
 msgstr ""
 
-#: includes/admin/settings.php:2134
+#: includes/admin/settings.php:2490
 msgid "\"Single Slugs\" are used as a prefix when viewing an individual forum, topic, reply, user, or view."
 msgstr ""
 
-#: includes/admin/settings.php:2135
+#: includes/admin/settings.php:2491
 msgid "In the event of a slug collision with WordPress or BuddyPress, a warning will appear next to the problem slug(s)."
 msgstr ""
 
-#: includes/admin/settings.php:2233
+#: includes/admin/settings.php:2589
 #: templates/default/bbpress/loop-forums.php:24
 #: templates/default/bbpress/loop-replies.php:21
 #: templates/default/bbpress/loop-replies.php:47
@@ -2497,70 +2761,70 @@ msgstr ""
 msgid "Posts"
 msgstr ""
 
-#: includes/admin/settings.php:2238
+#: includes/admin/settings.php:2594
 msgid "Pages"
 msgstr ""
 
-#: includes/admin/settings.php:2248
+#: includes/admin/settings.php:2604
 msgid "Attachments"
 msgstr ""
 
-#: includes/admin/settings.php:2253
+#: includes/admin/settings.php:2609
 msgid "Menus"
 msgstr ""
 
-#: includes/admin/settings.php:2260
+#: includes/admin/settings.php:2616
 msgid "Tag base"
 msgstr ""
 
-#: includes/admin/settings.php:2267
+#: includes/admin/settings.php:2623
 msgid "Category base"
 msgstr ""
 
-#: includes/admin/settings.php:2276
+#: includes/admin/settings.php:2632
 msgid "Forums base"
 msgstr ""
 
-#: includes/admin/settings.php:2283
+#: includes/admin/settings.php:2639
 msgid "Topics base"
 msgstr ""
 
-#: includes/admin/settings.php:2290
+#: includes/admin/settings.php:2646
 msgid "Forum slug"
 msgstr ""
 
-#: includes/admin/settings.php:2297
+#: includes/admin/settings.php:2653
 msgid "Topic slug"
 msgstr ""
 
-#: includes/admin/settings.php:2304
+#: includes/admin/settings.php:2660
 msgid "Reply slug"
 msgstr ""
 
-#: includes/admin/settings.php:2311
+#: includes/admin/settings.php:2667
 msgid "Edit slug"
 msgstr ""
 
-#: includes/admin/settings.php:2318
+#: includes/admin/settings.php:2674
 msgid "User base"
 msgstr ""
 
-#: includes/admin/settings.php:2325
+#: includes/admin/settings.php:2681
 msgid "View base"
 msgstr ""
 
-#: includes/admin/settings.php:2332
+#: includes/admin/settings.php:2688
 msgid "Topic tag slug"
 msgstr ""
 
 #. translators: %s: BuddyPress page title
-#: includes/admin/settings.php:2349
+#: includes/admin/settings.php:2705
 #, php-format
 msgid "%s page"
 msgstr ""
 
 #. translators: 1: Context (e.g., "BuddyPress"), 2: Name of the conflicting item
-#: includes/admin/settings.php:2375
+#: includes/admin/settings.php:2731
 #, php-format
 msgid "Possible %1$s conflict: %2$s"
 msgstr ""
@@ -3915,22 +4179,22 @@ msgstr ""
 msgid "You are not allowed to attach media to this forum content."
 msgstr ""
 
-#: includes/common/formatting.php:832
+#: includes/common/formatting.php:858
 msgid "sometime"
 msgstr ""
 
-#: includes/common/formatting.php:833
+#: includes/common/formatting.php:859
 msgid "right now"
 msgstr ""
 
 #. translators: %s: Time period
-#: includes/common/formatting.php:835
+#: includes/common/formatting.php:861
 #, php-format
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: Number of years
-#: includes/common/formatting.php:840
+#: includes/common/formatting.php:866
 #, php-format
 msgid "%s year"
 msgid_plural "%s years"
@@ -3938,7 +4202,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of months
-#: includes/common/formatting.php:843
+#: includes/common/formatting.php:869
 #, php-format
 msgid "%s month"
 msgid_plural "%s months"
@@ -3946,7 +4210,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of weeks
-#: includes/common/formatting.php:846
+#: includes/common/formatting.php:872
 #, php-format
 msgid "%s week"
 msgid_plural "%s weeks"
@@ -3954,7 +4218,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of days
-#: includes/common/formatting.php:849
+#: includes/common/formatting.php:875
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -3962,7 +4226,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of hours
-#: includes/common/formatting.php:852
+#: includes/common/formatting.php:878
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
@@ -3970,7 +4234,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of minutes
-#: includes/common/formatting.php:855
+#: includes/common/formatting.php:881
 #, php-format
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -3978,14 +4242,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of seconds
-#: includes/common/formatting.php:858
+#: includes/common/formatting.php:884
 #, php-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/common/formatting.php:928
+#: includes/common/formatting.php:954
 msgctxt "Separator in time since"
 msgid ","
 msgstr ""
@@ -4038,70 +4302,6 @@ msgstr ""
 msgid "<strong>Error</strong>: Invalid email address."
 msgstr ""
 
-#. translators: %s: Reply URL
-#: includes/common/functions.php:2282
-#, php-format
-msgid ""
-"A new reply was posted in a password-protected discussion.\n"
-"\n"
-"Post Link: %s\n"
-"\n"
-"-----------\n"
-"\n"
-"You are receiving this email because you subscribed to a forum topic.\n"
-"\n"
-"Login and visit the topic to unsubscribe from these emails."
-msgstr ""
-
-#. translators: 1: Reply author name, 2: Reply content, 3: Reply URL
-#: includes/common/functions.php:2304
-#, php-format
-msgid ""
-"%1$s wrote:\n"
-"\n"
-"%2$s\n"
-"\n"
-"Post Link: %3$s\n"
-"\n"
-"-----------\n"
-"\n"
-"You are receiving this email because you subscribed to a forum topic.\n"
-"\n"
-"Login and visit the topic to unsubscribe from these emails."
-msgstr ""
-
-#. translators: %s: Topic URL
-#: includes/common/functions.php:2465
-#, php-format
-msgid ""
-"A new topic was posted in a password-protected discussion.\n"
-"\n"
-"Topic Link: %s\n"
-"\n"
-"-----------\n"
-"\n"
-"You are receiving this email because you subscribed to a forum.\n"
-"\n"
-"Login and visit the topic to unsubscribe from these emails."
-msgstr ""
-
-#. translators: 1: Topic author name, 2: Topic content, 3: Topic URL
-#: includes/common/functions.php:2487
-#, php-format
-msgid ""
-"%1$s wrote:\n"
-"\n"
-"%2$s\n"
-"\n"
-"Topic Link: %3$s\n"
-"\n"
-"-----------\n"
-"\n"
-"You are receiving this email because you subscribed to a forum.\n"
-"\n"
-"Login and visit the topic to unsubscribe from these emails."
-msgstr ""
-
 #. translators: user role
 #: includes/common/locale.php:44
 msgctxt "User role"
@@ -4130,6 +4330,104 @@ msgstr ""
 #: includes/common/locale.php:56
 msgctxt "User role"
 msgid "Blocked"
+msgstr ""
+
+#. translators: %s: Reply URL
+#: includes/common/mail.php:504
+#, php-format
+msgid ""
+"A new reply was posted in a password-protected discussion.\n"
+"\n"
+"Post Link: %s\n"
+"\n"
+"-----------"
+msgstr ""
+
+#. translators: 1: Reply author name, 2: Reply content, 3: Reply URL
+#: includes/common/mail.php:534
+#, php-format
+msgid ""
+"%1$s wrote:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Post Link: %3$s\n"
+"\n"
+"-----------"
+msgstr ""
+
+#: includes/common/mail.php:550
+#: includes/common/mail.php:804
+msgid "To reply, visit the above link and log in."
+msgstr ""
+
+#: includes/common/mail.php:551
+#: includes/common/mail.php:805
+msgid "Replies to this email will be ignored."
+msgstr ""
+
+#. translators: %s: Topic URL
+#: includes/common/mail.php:767
+#, php-format
+msgid ""
+"A new topic was posted in a password-protected discussion.\n"
+"\n"
+"Topic Link: %s\n"
+"\n"
+"-----------"
+msgstr ""
+
+#. translators: 1: Topic author name, 2: Topic content, 3: Topic URL
+#: includes/common/mail.php:788
+#, php-format
+msgid ""
+"%1$s wrote:\n"
+"\n"
+"%2$s\n"
+"\n"
+"Topic Link: %3$s\n"
+"\n"
+"-----------"
+msgstr ""
+
+#: includes/common/mail.php:965
+msgid "To unsubscribe, sign in and open Subscriptions in your profile."
+msgstr ""
+
+#: includes/common/mail.php:1047
+msgid "You are receiving this email because you subscribed to a forum."
+msgstr ""
+
+#: includes/common/mail.php:1615
+msgid "Forum subscription emails"
+msgstr ""
+
+#: includes/common/mail.php:1696
+msgid "The group “To” address is invalid. Until you correct it, bbPress sends emails individually."
+msgstr ""
+
+#: includes/common/mail.php:1701
+msgid "Forum notifications are more than 15 minutes overdue. Check that scheduled tasks are running on your site."
+msgstr ""
+
+#: includes/common/mail.php:1711
+msgid "Open test email settings"
+msgstr ""
+
+#: includes/common/mail.php:1711
+msgid "Review the group “To” address"
+msgstr ""
+
+#: includes/common/mail.php:1717
+msgid "No forum email scheduling or address issues detected"
+msgstr ""
+
+#: includes/common/mail.php:1717
+msgid "Forum subscription emails need attention"
+msgstr ""
+
+#: includes/common/mail.php:1723
+msgid "This check cannot confirm whether emails reach the inbox."
 msgstr ""
 
 #: includes/common/rest.php:51
@@ -4540,43 +4838,43 @@ msgstr ""
 msgid "Editable forum roles no longer exist."
 msgstr ""
 
-#: includes/core/options.php:337
+#: includes/core/options.php:339
 msgctxt "Site-wide forum status"
 msgid "Open"
 msgstr ""
 
-#: includes/core/options.php:338
+#: includes/core/options.php:340
 msgctxt "Site-wide forum status"
 msgid "Closed"
 msgstr ""
 
-#: includes/core/options.php:339
+#: includes/core/options.php:341
 msgctxt "Site-wide forum status"
 msgid "Frozen"
 msgstr ""
 
-#: includes/core/update.php:226
+#: includes/core/update.php:231
 msgid "General"
 msgstr ""
 
-#: includes/core/update.php:227
+#: includes/core/update.php:232
 msgid "General Discussion"
 msgstr ""
 
-#: includes/core/update.php:230
+#: includes/core/update.php:235
 msgid "Hello World!"
 msgstr ""
 
-#: includes/core/update.php:231
+#: includes/core/update.php:236
 msgid "This is the very first topic in these forums."
 msgstr ""
 
-#: includes/core/update.php:234
+#: includes/core/update.php:239
 msgid "And this is the very first reply."
 msgstr ""
 
 #. translators: %s: Number of pending upgrades.
-#: includes/core/update.php:660
+#: includes/core/update.php:665
 #, php-format
 msgid "%s pending upgrade"
 msgid_plural "%s pending upgrades"
@@ -5017,6 +5315,7 @@ msgstr ""
 
 #: includes/forums/template.php:919
 #: includes/topics/template.php:1870
+#: includes/users/subscriptions.php:248
 #: includes/users/template.php:1340
 msgid "Unsubscribe"
 msgstr ""
@@ -6239,6 +6538,26 @@ msgstr ""
 
 #: includes/users/signups.php:214
 msgid "<strong>Error</strong>: Invalid role."
+msgstr ""
+
+#: includes/users/subscriptions.php:243
+msgid "This unsubscribe link is invalid or expired."
+msgstr ""
+
+#: includes/users/subscriptions.php:247
+msgid "Confirm unsubscribe"
+msgstr ""
+
+#: includes/users/subscriptions.php:252
+msgid "Invalid unsubscribe request."
+msgstr ""
+
+#: includes/users/subscriptions.php:259
+msgid "Unable to unsubscribe. Please try again."
+msgstr ""
+
+#: includes/users/subscriptions.php:262
+msgid "You have unsubscribed."
 msgstr ""
 
 #: includes/users/template.php:729

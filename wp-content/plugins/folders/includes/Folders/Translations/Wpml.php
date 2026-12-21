@@ -85,8 +85,8 @@ class Wpml {
      * Read the WPML status and settings and hook into the folder count filters.
      *
      * Filters are only registered when WPML is active and a specific language
-     * (not "all") is selected. Also clears the cached folder counts when the
-     * admin language has changed since the user's last request.
+     * (not "all") is selected. Folder counts are cached per language (see
+     * {@see count_context()}), so a language switch needs no cache reset.
      *
      * @return void
      */
@@ -106,18 +106,6 @@ class Wpml {
 
             $this->sitepress = $sitepress;
             $this->post_translations = $sitepress->post_translations();
-
-            $user_id = get_current_user_id();
-
-            $current = apply_filters('wpml_current_language', null);
-            $previous = get_user_meta($user_id, '_icl_admin_language_last', true);
-            $previous = $previous ? $previous : 'all';
-            $current = $current ? $current : 'all';
-
-            if ($previous !== $current) {
-                delete_transient("premio_folders_without_trash");
-                update_user_meta($user_id, '_icl_admin_language_last', $current);
-            }
         }
 
         if ($this->isWPMLActive) {

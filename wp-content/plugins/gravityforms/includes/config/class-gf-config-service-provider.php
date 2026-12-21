@@ -120,13 +120,20 @@ class GF_Config_Service_Provider extends GF_Service_Provider {
 			}
 		}, 9999 );
 
+		add_action( 'enqueue_block_assets', function () use ( $container ) {
+			// Only localize during enqueue_block_assets if none of the other more specific events have been fired.
+			if ( is_admin() && ! self::$is_localized ) {
+				$container->get( self::CONFIG_COLLECTION )->handle();
+			}
+		}, 9999 );
+
 		add_action( 'gform_output_config', function ( $form_ids = null ) use ( $container ) {
 			$container->get( self::CONFIG_COLLECTION )->handle( true, $form_ids );
 			self::$is_localized = true;
 		} );
 
 		add_action( 'gform_post_enqueue_scripts', function ( $found_forms, $found_blocks, $post ) use ( $container ) {
-			$form_ids = array_column( $found_forms, 'formId' );
+			$form_ids = array_map( 'absint', array_keys( $found_forms ) );
 			$container->get( self::CONFIG_COLLECTION )->handle( true, array( 'form_ids' => $form_ids ) );
 			self::$is_localized = true;
 		}, 10, 3);

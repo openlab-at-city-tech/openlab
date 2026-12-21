@@ -167,7 +167,9 @@ class FoldersMedia {
                 $folder_post_type = 'attachment';
                 $post_type = 'attachment';
                 ob_start();
-                include_once FOLDERS_TEMPLATE_DIR . "folders" . WCP_DS . "sidebar.php";
+                // Not include_once: some plugins (e.g. ACF Pro) run wp_enqueue_media twice in
+                // one request, and the second run would localize an empty sidebar.
+                include FOLDERS_TEMPLATE_DIR . "folders" . WCP_DS . "sidebar.php";
                 $form_content = ob_get_clean();
                 wp_enqueue_script('folders-overlayscrollbars', FOLDERS_PLUGIN_URL . 'dist/js/overlayscrollbars.js', [], FOLDERS_VERSION, false);
                 wp_enqueue_style('folders-overlayscrollbars', FOLDERS_PLUGIN_URL . 'dist/css/overlayscrollbars.css', [], FOLDERS_VERSION);

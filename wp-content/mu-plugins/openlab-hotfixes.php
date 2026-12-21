@@ -75,21 +75,14 @@ add_action(
 
 		?>
 <style type="text/css">
-.plugins tr[data-plugin="gravityforms/gravityforms.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformsdropbox/dropbox.php"] td.plugin-update,
-.plugins tr[data-plugin="gf-image-choices/gf-image-choices.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformsquiz/quiz.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformssurvey/survey.php"] td.plugin-update,
-.plugins tr[data-plugin="gravityformszapier/zapier.php"] td.plugin-update {
+.plugins tr[data-plugin^="gravityforms"] td.plugin-update,
+.plugins tr[data-plugin="gf-image-choices/gf-image-choices.php"] td.plugin-update {
 	padding-bottom: 1px;
 }
 
-tr[data-plugin="gravityforms/gravityforms.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformsdropbox/dropbox.php"] td.plugin-update .update-message,
+tr[data-plugin^="gravityforms"] td.plugin-update .update-message,
 tr[data-plugin="gf-image-choices/gf-image-choices.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformsquiz/quiz.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformssurvey/survey.php"] td.plugin-update .update-message,
-tr[data-plugin="gravityformszapier/zapier.php"] td.plugin-update .update-message {
+tr[data-plugin^="gravityforms"] + tr.plugin-update-tr:not([data-plugin]) {
 	display: none;
 }
 

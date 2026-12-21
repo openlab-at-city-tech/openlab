@@ -187,6 +187,10 @@ abstract class GFAddOn {
 		$this->update_path();
 		$this->bootstrap();
 
+		if ( ! $this->_enable_rg_autoupgrade && $this->get_slug() === 'gravityformsabuseipdb' ) {
+			$this->_enable_rg_autoupgrade = true;
+		}
+
 		if ( $this->_enable_rg_autoupgrade ) {
 			require_once( 'class-gf-auto-upgrade.php' );
 			$is_gravityforms_supported = $this->is_gravityforms_supported( $this->_min_gravityforms_version );
@@ -453,6 +457,7 @@ abstract class GFAddOn {
 
 		// enqueues admin scripts
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ), 10, 0 );
+		add_action( 'enqueue_block_assets', array( $this, 'enqueue_scripts' ), 10, 0 );
 
 		// message enforcing min version of Gravity Forms
 		if ( isset( $this->_min_gravityforms_version ) && RG_CURRENT_PAGE == 'plugins.php' ) {
@@ -908,7 +913,7 @@ abstract class GFAddOn {
 	 * @uses GFAddOn::get_short_title()
 	 * @uses GFAddOn::plugin_settings_title()
 	 * @uses GFCommon::get_base_path()
-	 * @uses RGForms::add_settings_page()
+	 * @uses GFForms::add_settings_page()
 	 */
 	public function failed_requirements_init() {
 
@@ -960,7 +965,7 @@ abstract class GFAddOn {
 	}
 
 	/**
-	 * Override this function to add to add database update scripts or any other code to be executed when the Add-On version changes
+	 * Override this function to add database update scripts or any other code to be executed when the Add-On version changes.
 	 */
 	public function upgrade( $previous_version ) {
 		return;
@@ -1109,7 +1114,7 @@ abstract class GFAddOn {
 				'handle'   => 'gaddon_results_js',
 				'src'      => GFAddOn::get_gfaddon_base_url() . "/js/gaddon_results{$min}.js",
 				'version'  => GFCommon::$version,
-				'deps'     => array( 'jquery', 'sack', 'jquery-ui-resizable', 'gform_datepicker_init', 'google_charts', 'gform_field_filter' ),
+				'deps'     => array( 'jquery', 'sack', 'jquery-ui-resizable', 'google_charts', 'gform_field_filter' ),
 				'callback' => array( 'GFResults', 'localize_results_scripts' ),
 				'enqueue'  => array(
 					array( 'admin_page' => array( 'results' ) ),
@@ -3436,6 +3441,10 @@ abstract class GFAddOn {
 
 					// If form isn't set, use custom value. Otherwise, replace merge tags.
 					$field_value = empty( $form ) ? $generic_field['custom_value'] : GFCommon::replace_variables( $generic_field['custom_value'], $form, $entry, false, false, false, 'text' );
+					if ( ! empty( $form ) ) {
+						// Data-only mappings do not process shortcodes; preserve literal brackets and backslashes.
+						$field_value = str_replace( array( '&#91;', '&#93;', '&#92;' ), array( '[', ']', '\\' ), $field_value );
+					}
 
 				} else {
 
@@ -4597,6 +4606,7 @@ abstract class GFAddOn {
 	 * Override plugin_page() in order to provide a custom plugin page
 	 */
 	public function plugin_page_container() {
+		GFCommon::gf_root_wrapper_open();
 		?>
 		<div class="wrap">
 			<?php
@@ -4614,7 +4624,8 @@ abstract class GFAddOn {
 			$this->plugin_page();
 			?>
 		</div>
-	<?php
+		<?php
+		GFCommon::gf_root_wrapper_close();
 	}
 
 	/**
@@ -4674,6 +4685,7 @@ abstract class GFAddOn {
 		 */
 		$menu_position = apply_filters( 'gform_app_menu_position_' . $this->get_slug(), $menu_position );
 		$this->app_hook_suffix = add_menu_page( $this->get_short_title(), $this->get_short_title(), $has_full_access ? 'gform_full_access' : $min_cap, $parent_menu['name'], $callback, $this->get_app_menu_icon(), $menu_position );
+		$this->register_header_help_tab( $this->app_hook_suffix, $callback );
 
 		if ( method_exists( $this, 'load_screen_options' ) ) {
 			add_action( "load-$this->app_hook_suffix", array( $this, 'load_screen_options' ) );
@@ -4681,8 +4693,9 @@ abstract class GFAddOn {
 
 		// Adding submenu pages
 		foreach ( $menu_items as $menu_item ) {
-			$callback = isset( $menu_item['callback'] ) ? $menu_item['callback'] : array( $this, 'app_tab_page' );
-			add_submenu_page( $parent_menu['name'], $menu_item['label'], $menu_item['label'], $has_full_access || empty( $menu_item['permission'] ) ? 'gform_full_access' : $menu_item['permission'], $menu_item['name'], $callback );
+			$callback    = isset( $menu_item['callback'] ) ? $menu_item['callback'] : array( $this, 'app_tab_page' );
+			$hook_suffix = add_submenu_page( $parent_menu['name'], $menu_item['label'], $menu_item['label'], $has_full_access || empty( $menu_item['permission'] ) ? 'gform_full_access' : $menu_item['permission'], $menu_item['name'], $callback );
+			$this->register_header_help_tab( $hook_suffix, $callback );
 		}
 
 		if ( is_array( $addon_menus ) ) {
@@ -4692,9 +4705,28 @@ abstract class GFAddOn {
 		}
 
 		if ( $this->has_app_settings() ) {
-			add_submenu_page( $parent_menu['name'], esc_html__( 'Settings', 'gravityforms' ), esc_html__( 'Settings', 'gravityforms' ), $has_full_access ? 'gform_full_access' : $this->_capabilities_app_settings, $this->get_slug() . '_settings', array( $this, 'app_tab_page' ) );
+			$hook_suffix = add_submenu_page( $parent_menu['name'], esc_html__( 'Settings', 'gravityforms' ), esc_html__( 'Settings', 'gravityforms' ), $has_full_access ? 'gform_full_access' : $this->_capabilities_app_settings, $this->get_slug() . '_settings', array( $this, 'app_tab_page' ) );
+			$this->register_header_help_tab( $hook_suffix, array( $this, 'app_tab_page' ) );
 		}
 
+	}
+
+	/**
+	 * Registers the screen Help tab for add-on menu callbacks that use the tabbed app page.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param string|false $hook_suffix Hook suffix returned by add_menu_page() or add_submenu_page().
+	 * @param callable     $callback    Menu page callback.
+	 *
+	 * @return void
+	 */
+	private function register_header_help_tab( $hook_suffix, $callback ) {
+		if ( empty( $hook_suffix ) || ! is_array( $callback ) || ! isset( $callback[1] ) || 'app_tab_page' !== $callback[1] ) {
+			return;
+		}
+
+		add_action( 'load-' . $hook_suffix, array( 'GFForms', 'add_screen_help_tab' ) );
 	}
 
 	/**
@@ -5217,7 +5249,11 @@ abstract class GFAddOn {
 						</div>
 
 						<?php
-						$uninstall_button = '<input type="submit" name="uninstall" value="' . sprintf( esc_attr__( 'Uninstall %s', 'gravityforms' ), $this->get_short_title() ) . '" class="button" onclick="return confirm(\'' . esc_js( $this->uninstall_confirm_message() ) . '\');" onkeypress="return confirm(\'' . esc_js( $this->uninstall_confirm_message() ) . '\');"/>';
+						$uninstall_button = sprintf(
+							'<input type="submit" name="uninstall" value="%1$s" class="button" data-dialog-title="%1$s" data-dialog-confirm="%2$s" />',
+							sprintf( esc_attr__( 'Uninstall %s', 'gravityforms' ), $this->get_short_title() ),
+							esc_attr( $this->uninstall_confirm_message() )
+						);
 						echo $uninstall_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						?>
 
@@ -5527,7 +5563,13 @@ abstract class GFAddOn {
 					</div>
 					<div class="addon-uninstall-button">
 						<input id="addon" name="addon" type="hidden" value="<?php echo $this->get_short_title(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
-						<button type="submit" aria-label="<?php printf( esc_html__( 'Uninstall %s', 'gravityforms'), $this->get_short_title() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" name="uninstall_addon" value="uninstall" class="button uninstall-addon red" onclick="return confirm('<?php echo esc_js( $this->uninstall_confirm_message() ); ?>');" onkeypress="return confirm('<?php echo esc_js( $this->uninstall_confirm_message() ); ?>');">
+						<button type="submit"
+							aria-label="<?php printf( esc_html__( 'Uninstall %s', 'gravityforms' ), esc_attr( $this->get_short_title() ) ); ?>"
+							name="uninstall_addon"
+							value="uninstall"
+							class="button uninstall-addon red"
+							data-dialog-title="<?php printf( esc_attr__( 'Uninstall %s', 'gravityforms' ), esc_attr( $this->get_short_title() ) ); ?>"
+							data-dialog-confirm="<?php echo esc_attr( $this->uninstall_confirm_message() ); ?>">
 							<i class="dashicons dashicons-trash"></i>
 							<?php esc_attr_e( 'Uninstall', 'gravityforms' ); ?>
 						</button>
@@ -5558,8 +5600,14 @@ abstract class GFAddOn {
 					<div class="alert error">
 						<?php echo $this->uninstall_warning_message(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</div>
-
-					<button type="submit" name="uninstall" value="uninstall" class="button red" onclick="return confirm('<?php echo esc_js( $this->uninstall_confirm_message() ); ?>');" onkeypress="return confirm('<?php echo esc_js( $this->uninstall_confirm_message() ); ?>');"><?php esc_attr_e( 'Uninstall Add-On', 'gravityforms' ); ?></button>
+					<button type="submit"
+						name="uninstall"
+						value="uninstall"
+						class="button red"
+						data-dialog-title="<?php printf( esc_attr__( 'Uninstall %s Add-On', 'gravityforms' ), esc_attr( $this->get_short_title() ) ); ?>"
+						data-dialog-confirm="<?php echo esc_attr( $this->uninstall_confirm_message() ); ?>">
+						<?php esc_attr_e( 'Uninstall Add-On', 'gravityforms' ); ?>
+					</button>
 				</div>
 			</form>
 			<?php
@@ -5608,7 +5656,8 @@ abstract class GFAddOn {
 	}
 
 	public function uninstall_confirm_message() {
-		return sprintf( __( "Warning! ALL %s settings will be deleted. This cannot be undone. 'OK' to delete, 'Cancel' to stop", 'gravityforms' ), __( $this->get_short_title() ) );
+		/* translators: %s: Add-On name */
+		return sprintf( esc_html__( "Warning! ALL %s settings will be deleted. This cannot be undone. 'OK' to delete, 'Cancel' to stop.", 'gravityforms' ), esc_html( $this->get_short_title() ) );
 	}
 	/**
 	 * Not intended to be overridden or called directly by Add-Ons.
@@ -5710,6 +5759,7 @@ abstract class GFAddOn {
 	 *
 	 * @since Unknown
 	 * @since 2.4.15  Update to improve multisite updates.
+	 * @since 3.2.3 Moved API response minimum requirements check to GFAutoUpgrade.
 	 *
 	 * @param string $plugin_name The plugin filename.  Immediately overwritten.
 	 * @param array  $plugin_data An array of plugin data.
@@ -5724,43 +5774,6 @@ abstract class GFAddOn {
 			$message = $this->compatibility_message();
 			self::display_plugin_message( $message, 'error' );
 		}
-
-		if ( ! $this->_enable_rg_autoupgrade ) {
-			return;
-		}
-
-		GFForms::maybe_display_update_notification( $plugin_name, $plugin_data, $this->get_slug(), $this->_version );
-
-		// Check for Add-on minimum requirements.
-		$minimum_requirements = isset( $plugin_data['minimum_requirements'] ) && is_array( $plugin_data['minimum_requirements'] )
-				? $plugin_data['minimum_requirements']
-				: array();
-
-		$minimum_requirements_evaluation_result = GFCommon::evaluate_minimum_requirements( $minimum_requirements );
-		if ( $minimum_requirements_evaluation_result['block'] == true ) {
-			$plugin_name = $plugin_data['plugin'] ?? '';
-			if ( $plugin_name !== '' ) {
-				// Remove update notification if minimum requirements are not met.
-				add_filter( 'site_transient_update_plugins', function( $value ) use ( $plugin_name ) {
-					if ( isset( $value->response[ $plugin_name ] ) ) {
-						unset( $value->response[ $plugin_name ] );
-					}
-
-					return $value;
-				});
-			}
-
-			$message = $minimum_requirements_evaluation_result['message'];
-			if ( version_compare( $this->_version, $plugin_data['new_version'], '<' ) ) {
-				$details_url         = self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=' . urlencode( $this->_slug ) . '&section=changelog&TB_iframe=true&width=600&height=800' );
-				$message_link_text   = sprintf( esc_html__( 'View version %s details', 'gravityforms' ), $plugin_data['new_version'] );
-				$message_link        = sprintf( '<a href="%s" class="thickbox" title="%s">%s</a>', esc_url( $details_url ), esc_attr( $this->_title ), $message_link_text );
-				$message_new_version = sprintf( esc_html__( 'There is a new version of %s available. %s.', 'gravityforms' ), $this->_title, $message_link );
-				$message             = $message_new_version . ' ' . $message;
-			}
-
-			self::display_plugin_message( $message, 'warning' );
-		}
 	}
 
 	/**
@@ -5769,9 +5782,8 @@ abstract class GFAddOn {
 	 * Override this method to display a custom message.
 	 */
 	public function plugin_message() {
-		$message = sprintf( esc_html__( 'Gravity Forms %s is required. Activate it now or %spurchase it today!%s', 'gravityforms' ), $this->_min_gravityforms_version, "<a href='https://www.gravityforms.com'>", '</a>' );
-
-		return $message;
+		// translators: %1$s: The minimum Gravity Forms version required. %2$s: The installed Gravity Forms version.
+		return sprintf( esc_html__( 'Gravity Forms version %1$s or higher is required. You are currently using version %2$s. Please update Gravity Forms.', 'gravityforms' ), $this->_min_gravityforms_version, GFForms::$version );
 	}
 
 	/**
@@ -5794,17 +5806,21 @@ abstract class GFAddOn {
 	 *
 	 * @since Unknown
 	 * @since 2.9.23 Removed $is_error parameter, added $custom_style parameter.
+	 * @since 3.2.3 Added the optional $inactive param.
 	 *
-	 * @param string $message
-	 * @param string $custom_style
+	 * @param string $message      The message to output.
+	 * @param string $custom_style The message style. Should be 'error' or 'warning'.
+	 * @param bool   $inactive     Whether the add-on is inactive.
 	 */
-	public static function display_plugin_message( $message, $custom_style = '' ) {
+	public static function display_plugin_message( $message, $custom_style = '', $inactive = false ) {
+		$status = $inactive ? 'inactive' : 'active';
+
 		switch ( $custom_style ) {
 			case 'warning':
-				echo '<tr class="plugin-update-tr update active"><td colspan="4" class="plugin-update colspanchange"><div class="update-message notice inline notice-warning notice-alt"><p>' . $message . '</p></div></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<tr class="plugin-update-tr update ' . $status . '"><td colspan="4" class="plugin-update colspanchange"><div class="update-message notice inline notice-warning notice-alt"><p>' . $message . '</p></div></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				break;
 			case 'error':
-				echo '<tr class="plugin-update-tr update active"><td colspan="4" class="plugin-update colspanchange"><div class="update-message notice inline notice-error notice-alt"><p>' . $message . '</p></div></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<tr class="plugin-update-tr update ' . $status . '"><td colspan="4" class="plugin-update colspanchange"><div class="update-message notice inline notice-error notice-alt"><p>' . $message . '</p></div></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				break;
 		}
 	}
@@ -6076,27 +6092,27 @@ abstract class GFAddOn {
 	/**
 	 * Returns the combined value of the specified Address field.
 	 *
-	 * @param array $entry
-	 * @param string $field_id
+	 * @param array  $entry    The Entry Object.
+	 * @param string $field_id The ID of the Address field.
 	 *
 	 * @return string
 	 */
 	public function get_full_address( $entry, $field_id ) {
-
-		return GF_Fields::get( 'address' )->get_value_export( $entry, $field_id );
+		$field = GFAPI::get_field( rgar( $entry, 'form_id' ), $field_id );
+		return $field ? $field->get_value_export( $entry, $field_id ) : '';
 	}
 
 	/**
 	 * Returns the combined value of the specified Name field.
 	 *
-	 * @param array $entry
-	 * @param string $field_id
+	 * @param array  $entry    The Entry Object.
+	 * @param string $field_id The ID of the Name field.
 	 *
 	 * @return string
 	 */
 	public function get_full_name( $entry, $field_id ) {
-
-		return GF_Fields::get( 'name' )->get_value_export( $entry, $field_id );
+		$field = GFAPI::get_field( rgar( $entry, 'form_id' ), $field_id );
+		return $field ? $field->get_value_export( $entry, $field_id ) : '';
 	}
 
 	/**

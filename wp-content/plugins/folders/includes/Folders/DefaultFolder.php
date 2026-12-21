@@ -40,6 +40,11 @@ class DefaultFolder {
         }
 
         $folder_type = \Folders\Folders\Settings::get_folder_post_type($post_type);
+        // Folders were already given on insert (e.g. tax_input), keep them.
+        $assigned = wp_get_object_terms($post_ID, $folder_type, ['fields' => 'ids']);
+        if(!empty($assigned) && !is_wp_error($assigned)) {
+            return;
+        }
         if($last_status != "-1" && $last_status != "all") {
             $term = get_term_by('slug', $last_status, $folder_type);
             if (empty($term) || !is_object($term) || is_wp_error($term)) {

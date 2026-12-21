@@ -9,6 +9,15 @@ class GF_Field_Number extends GF_Field {
 
 	public $type = 'number';
 
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @var bool
+	 */
+	public $repeatable = true;
+
 	public function get_form_editor_field_title() {
 		return esc_attr__( 'Number', 'gravityforms' );
 	}
@@ -69,11 +78,18 @@ class GF_Field_Number extends GF_Field {
 		$value = $this->get_input_value_submission( 'input_' . $this->id, $this->inputName, $field_values, $get_from_post_global_var );
 
 		if ( is_array( $value ) ) {
-			$value = array_map( 'trim', $value );
-			foreach ( $value  as &$v ) {
-				$v = trim( $v );
-				$v = $this->clean_value( $v );
-			}
+			// Repeater rows stay in the entered format. Cleaning them here turns an invalid "1.5" into "15" before validation.
+			$trim_leaf = function( $leaf ) {
+				return is_string( $leaf ) ? trim( $leaf ) : $leaf;
+			};
+
+			$value = array_map( function( $row ) use ( $trim_leaf ) {
+				if ( is_array( $row ) ) {
+					return array_map( $trim_leaf, $row );
+				}
+
+				return $trim_leaf( $row );
+			}, $value );
 		} else {
 			if ( is_string( $value ) ) {
 				$value = trim( $value );
@@ -110,11 +126,16 @@ class GF_Field_Number extends GF_Field {
 	public function validate( $value, $form ) {
 
 		// The POST value has already been converted from currency or decimal_comma to decimal_dot and then cleaned in get_field_value().
+		// Repeater values are the exception: they are still in the format the user entered.
 		$value = GFCommon::maybe_add_leading_zero( $value );
 
-		// Raw value will be tested against the is_numeric() function to make sure it is in the right format.
-		// If the POST value is an array then the field is inside a repeater so use $value.
-		$raw_value = isset( $_POST[ 'input_' . $this->id ] ) && ! is_array( $_POST[ 'input_' . $this->id ] ) ? GFCommon::maybe_add_leading_zero( rgpost( 'input_' . $this->id ) ) : $value; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$is_repeater_value = isset( $_POST[ 'input_' . $this->id ] ) && is_array( $_POST[ 'input_' . $this->id ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( $is_repeater_value ) {
+			$raw_value = $value;
+			$value     = GFCommon::maybe_add_leading_zero( $this->clean_value( $value ) );
+		} else {
+			$raw_value = isset( $_POST[ 'input_' . $this->id ] ) ? GFCommon::maybe_add_leading_zero( rgpost( 'input_' . $this->id ) ) : $value; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		}
 
 		$has_raw_value         = ! rgblank( trim( $raw_value ) );
 		$requires_valid_number = $has_raw_value && ! $this->has_calculation();
@@ -254,12 +275,19 @@ class GF_Field_Number extends GF_Field {
 		$max_attr = is_numeric( $max ) ? "max='{$max}'" : '';
 
 		$include_thousands_sep = apply_filters( 'gform_include_thousands_sep_pre_format_number', $html_input_type == 'text', $this );
-		$value                 = GFCommon::format_number( $value, $this->numberFormat, rgar( $entry, 'currency' ), $include_thousands_sep );
+
+		// A top-level submission is cleaned before it is formatted, so an invalid decimal-comma value such as "1.5" redisplays as "15". Repeater rows are still in the entered format at this point.
+		$is_repeater_submission = ! $is_entry_detail && ! $is_form_editor && null !== $this->get_context_property( 'itemIndex' ) && rgpost( 'is_submit_' . $this->formId );
+		if ( $is_repeater_submission && is_string( $value ) ) {
+			$value = $this->clean_value( trim( $value ) );
+		}
+
+		$value = GFCommon::format_number( $value, $this->numberFormat, rgar( $entry, 'currency' ), $include_thousands_sep );
 
 		$placeholder_attribute = $this->get_field_placeholder_attribute();
 		$required_attribute    = $this->isRequired ? 'aria-required="true"' : '';
 		$invalid_attribute     = $this->failed_validation ? 'aria-invalid="true"' : 'aria-invalid="false"';
-		
+
 		$describedby_extra_id = '' == $instruction ? array() : array( "gfield_instruction_{$this->formId}_{$this->id}" );
 		$aria_describedby     = $this->get_aria_describedby( $describedby_extra_id );
 
@@ -327,7 +355,7 @@ class GF_Field_Number extends GF_Field {
 		 * @since 1.9.5
 		 *
 		 * @param bool            $include_thousands_sep If the modifier passed in the merge tag is not 'value', false. Otherwise, true.
-		 * @param GF_Field_Number $this                  An instance of this class.
+		 * @param GF_Field_Number $field                 An instance of this class.
 		 */
 		$include_thousands_sep = apply_filters( 'gform_include_thousands_sep_pre_format_number', $include_thousands_sep, $this );
 
@@ -336,13 +364,27 @@ class GF_Field_Number extends GF_Field {
 		return $url_encode ? urlencode( $formatted_value ) : $formatted_value;
 	}
 
-	public function get_value_save_entry( $value, $form, $input_name, $lead_id, $lead ) {
+	/**
+	 * Sanitize and format the value before it is saved to the Entry Object.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $value          The value to be saved.
+	 * @param array  $form           The Form object currently being processed.
+	 * @param string $input_name     The input name used when accessing the $_POST.
+	 * @param int    $entry_id        The ID of the entry currently being processed.
+	 * @param array  $entry           The entry currently being processed.
+	 * @param string $repeater_index The repeater index if the field is inside a repeater.
+	 *
+	 * @return array|string The sanitized and formatted input value to be saved.
+	 */
+	public function get_value_save_input( $value, $form, $input_name, $entry_id, $entry, $repeater_index = '' ) {
 		if ( $this->has_calculation() ) {
-			if ( empty( $lead ) ) {
-				$lead = GFFormsModel::get_lead( $lead_id );
+			if ( empty( $entry ) ) {
+				$entry = GFFormsModel::get_lead( $entry_id );
 			}
 
-			$value = GFCommon::calculate( $this, $form, $lead );
+			$value = GFCommon::calculate( $this, $form, $entry );
 
 			if ( $this->numberFormat !== 'currency' ) {
 				$value = GFCommon::round_number( $value, $this->calculationRounding );

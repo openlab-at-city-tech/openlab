@@ -42,12 +42,12 @@ $default_role = self::get_user_default_role($user_id);
                     <?php echo esc_html($first_name) ?>
                 </div>
                 <div class="text-grey500 text-sm" id="user-role-feature-<?php echo esc_attr($user_id) ?>">
-                    <?php echo sprintf($folderFeatures[$folder_access], $first_name) ?>
+                    <?php echo sprintf($folderFeatures[$folder_access], esc_html($first_name)) ?>
                 </div>
             </div>
         </div>
         <div class="relative group user-role-settings" id="user-menu-<?php echo esc_attr($user_id) ?>">
-            <div class="hidden" id="button-text-<?php echo esc_attr($user_id) ?>"><?php echo sprintf(esc_html__("Update permission for %s", 'folders'), $first_name) ?></div>
+            <div class="hidden" id="button-text-<?php echo esc_attr($user_id) ?>"><?php echo sprintf(esc_html__("Update permission for %s", 'folders'), esc_html($first_name)) ?></div>
             <?php if(in_array('administrator', $user_roles)) { ?>
                 <div class="text-grey900 flex gap-1 text-base font-medium items-center">
                     <?php esc_html_e('Admin', 'folders') ?>

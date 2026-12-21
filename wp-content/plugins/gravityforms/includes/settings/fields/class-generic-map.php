@@ -240,12 +240,23 @@ class Generic_Map extends Base {
 		// Prepare value, key fields.
 		$value_field            = $this->value_field;
 		$value_field['choices'] = rgar( $value_field, 'choices' ) ? $this->get_choices( $value_field['choices'] ) : array();
-		$key_field              = $this->key_field;
-		$key_field['choices']   = rgar( $key_field, 'choices' ) ? $this->get_choices( $key_field['choices'] ) : array();
+		$key_field            = $this->key_field;
+		$key_field['choices'] = rgar( $key_field, 'choices' ) ? $this->get_choices( $key_field['choices'] ) : array();
 		// Populate default choices only if the feed hasn't been saved yet.
 		if ( empty( rgget( 'fid' ) ) ) {
 			$key_field['choices'] = $this->populate_default_key_values( $key_field['choices'] );
 		}
+
+		// Standard dependencies are resolved here. Live dependencies stay in the
+		// choice list so the row can be shown or hidden in the browser.
+		$key_field['choices'] = $this->filter_choices_by_dependency( $key_field['choices'], true );
+
+		$mapping_value = $this->get_value();
+		if ( ! is_array( $mapping_value ) ) {
+			$mapping_value = array();
+		}
+		$mapping_value = $this->filter_mapping_by_dependency( $mapping_value );
+
 		// Prepare JS params.
 		$js_params = array(
 			'input'           => $input_name,
@@ -267,7 +278,7 @@ class Generic_Map extends Base {
 				<script type="text/javascript">document.addEventListener( "gform/admin/scripts_loaded", function() { window.gform.initializeFieldMap( \'%4$s\', %6$s ); } );</script></span>',
 			esc_attr( $this->get_container_classes() ),
 			$input_name, // Input name
-			esc_attr( wp_json_encode( $this->get_value() ? $this->get_value() : array() ) ), // Input value
+			esc_attr( wp_json_encode( $mapping_value ) ), // Input value
 			$container_name, // Container name
 			$this->get_error_icon(),
 			wp_json_encode( $js_params )// JS params
@@ -423,7 +434,6 @@ class Generic_Map extends Base {
 
 			// Get input type and available inputs.
 			$input_type = $field->get_input_type();
-			$inputs     = $field->get_entry_inputs();
 
 			// If field type is excluded, skip.
 			if ( ! empty( $excluded_types ) && in_array( $input_type, $excluded_types ) ) {
@@ -435,84 +445,11 @@ class Generic_Map extends Base {
 				continue;
 			}
 
-			// Handle fields with inputs.
-			if ( is_array( $inputs ) ) {
-
-				// Add full, selected choices.
-				switch ( $input_type ) {
-
-					case 'address':
-
-						$form_field_choices[] = array(
-							'label' => strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Full Address', 'gravityforms' ) . ')' ),
-							'value' => $field->id,
-							'type' => 'address'
-						);
-
-						break;
-
-					case 'name':
-
-						$form_field_choices[] = array(
-							'label' => strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Full Name', 'gravityforms' ) . ')' ),
-							'value' => $field->id,
-							'type' => 'name'
-						);
-
-						break;
-
-					case 'checkbox':
-
-						$form_field_choices[] = array(
-							'label' => strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Selected', 'gravityforms' ) . ')' ),
-							'value' => $field->id,
-							'type' => 'checkbox'
-						);
-
-						break;
-
-				}
-
-				// Add inputs as choices.
-				foreach ( $inputs as $input ) {
-					$form_field_choices[] = array(
-						'label' => strip_tags( GFCommon::get_label( $field, $input['id'] ) ),
-						'value' => $input['id'],
-						'type'  => $field['type'],
-					);
-				}
-
-				// Handle multi-column List fields.
-			} else if ( $input_type === 'list' && $field->enableColumns ) {
-
-				// Add choice for full List value.
-				$form_field_choices[] = array(
-					'label' => strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Full', 'gravityforms' ) . ')' ),
-					'value' => $field->id,
-					'type'  => 'list',
-				);
-
-				// Add choice for each column.
-				$col_index = 0;
-				foreach ( $field->choices as $column ) {
-					$form_field_choices[] = array(
-						'label' => strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html( rgar( $column, 'text' ) ) . ')' ),
-						'value' => $field->id . '.' . $col_index,
-						'type'  => 'list',
-					);
-					$col_index++;
-				}
-
-			} else if ( ! $field->displayOnly ) {
-
-				$form_field_choices[] = array(
-					'label' => strip_tags( GFCommon::get_label( $field ) ),
-					'value' => $field->id,
-					'type'  => $field['type'],
-				);
-
+			if ( $field->type === 'repeater' ) {
+				$this->add_repeater_field_value_choices( $form_field_choices, $field );
+			} else {
+				$this->add_field_value_choices( $form_field_choices, $field );
 			}
-
 		}
 
 		if ( count( $form_field_choices ) ) {
@@ -620,6 +557,157 @@ class Generic_Map extends Base {
 
 	}
 
+	/**
+	 * Recursively add nested repeater field choices.
+	 *
+	 * Adds the repeater itself as a choice, then its nested fields.
+	 * Nested field labels are prefixed with the immediate parent repeater label.
+	 * Required and excluded type filters are not applied to nested fields.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array     $form_field_choices Form field choices, passed by reference.
+	 * @param \GF_Field $repeater           The repeater field.
+	 * @param string    $label_prefix       Optional immediate parent repeater label.
+	 */
+	private function add_repeater_field_value_choices( &$form_field_choices, $repeater, $label_prefix = '' ) {
+		// Add the repeater itself as a choice.
+		$this->add_field_value_choices( $form_field_choices, $repeater, $label_prefix );
+
+		if ( empty( $repeater->fields ) || ! is_array( $repeater->fields ) ) {
+			return;
+		}
+
+		$parent_label = strip_tags( GFCommon::get_label( $repeater ) );
+
+		foreach ( $repeater->fields as $child ) {
+			if ( is_array( $child ) ) {
+				$child = GF_Fields::create( $child );
+			}
+
+			if ( ! is_object( $child ) ) {
+				continue;
+			}
+
+			if ( $child->type === 'repeater' ) {
+				$this->add_repeater_field_value_choices( $form_field_choices, $child, $parent_label );
+				continue;
+			}
+
+			$this->add_field_value_choices( $form_field_choices, $child, $parent_label );
+		}
+	}
+
+	/**
+	 * Add value choices for a single form field.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array     $form_field_choices Form field choices, passed by reference.
+	 * @param \GF_Field $field              The field to add choices for.
+	 * @param string    $label_prefix       Optional immediate parent repeater label.
+	 */
+	private function add_field_value_choices( &$form_field_choices, $field, $label_prefix = '' ) {
+		$input_type = $field->get_input_type();
+		$inputs     = $field->get_entry_inputs();
+
+		// Handle fields with inputs.
+		if ( is_array( $inputs ) ) {
+
+			// Add full, selected choices.
+			switch ( $input_type ) {
+
+				case 'address':
+
+					$form_field_choices[] = array(
+						'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Full Address', 'gravityforms' ) . ')' ), $label_prefix ),
+						'value' => $field->id,
+						'type'  => 'address',
+					);
+
+					break;
+
+				case 'name':
+
+					$form_field_choices[] = array(
+						'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Full Name', 'gravityforms' ) . ')' ), $label_prefix ),
+						'value' => $field->id,
+						'type'  => 'name',
+					);
+
+					break;
+
+				case 'checkbox':
+
+					$form_field_choices[] = array(
+						'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Selected', 'gravityforms' ) . ')' ), $label_prefix ),
+						'value' => $field->id,
+						'type'  => 'checkbox',
+					);
+
+					break;
+
+			}
+
+			// Add inputs as choices.
+			foreach ( $inputs as $input ) {
+				$form_field_choices[] = array(
+					'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field, $input['id'] ) ), $label_prefix ),
+					'value' => $input['id'],
+					'type'  => $field['type'],
+				);
+			}
+
+			// Handle multi-column List fields.
+		} else if ( $input_type === 'list' && $field->enableColumns ) {
+
+			// Add choice for full List value.
+			$form_field_choices[] = array(
+				'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html__( 'Full', 'gravityforms' ) . ')' ), $label_prefix ),
+				'value' => $field->id,
+				'type'  => 'list',
+			);
+
+			// Add choice for each column.
+			$col_index = 0;
+			foreach ( $field->choices as $column ) {
+				$form_field_choices[] = array(
+					'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field ) . ' (' . esc_html( rgar( $column, 'text' ) ) . ')' ), $label_prefix ),
+					'value' => $field->id . '.' . $col_index,
+					'type'  => 'list',
+				);
+				$col_index++;
+			}
+
+		} else if ( ! $field->displayOnly ) {
+
+			$form_field_choices[] = array(
+				'label' => $this->get_prefixed_choice_label( strip_tags( GFCommon::get_label( $field ) ), $label_prefix ),
+				'value' => $field->id,
+				'type'  => $field['type'],
+			);
+
+		}
+	}
+
+	/**
+	 * Prefix a choice label with the immediate parent repeater label when present.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param string $label        The field choice label.
+	 * @param string $label_prefix The immediate parent repeater label.
+	 *
+	 * @return string
+	 */
+	private function get_prefixed_choice_label( $label, $label_prefix = '' ) {
+		if ( $label_prefix === '' ) {
+			return $label;
+		}
+
+		return $label_prefix . ' → ' . $label;
+	}
+
 
 
 
@@ -676,6 +764,192 @@ class Generic_Map extends Base {
 	// # HELPER METHODS ------------------------------------------------------------------------------------------------
 
 	/**
+	 * Remove key choices that should not be shown or validated.
+	 *
+	 * Standard dependencies are evaluated on the server. When one is not met, the choice is removed.
+	 * Live dependencies stay in the list passed to the browser so the row can be shown or hidden
+	 * without another page load. Pass false for $include_live when collecting choices to validate.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param array $choices      Key field choices.
+	 * @param bool  $include_live Whether choices with a live dependency should be kept.
+	 *
+	 * @return array
+	 */
+	protected function filter_choices_by_dependency( $choices, $include_live ) {
+
+		$filtered = array();
+
+		foreach ( $choices as $choice ) {
+
+			if ( ! is_array( $choice ) ) {
+				$filtered[] = $choice;
+				continue;
+			}
+
+			if ( ! $this->should_include_choice( $choice, $include_live ) ) {
+				continue;
+			}
+
+			if ( rgar( $choice, 'choices' ) ) {
+				$choice['choices'] = $this->filter_choices_by_dependency( $choice['choices'], $include_live );
+
+				// Drop empty optgroups created by filtering out every child choice.
+				if ( empty( $choice['choices'] ) && ! rgar( $choice, 'name' ) && ! rgar( $choice, 'value' ) ) {
+					continue;
+				}
+			}
+
+			// The browser evaluates live dependencies from the registered settings script.
+			if ( $include_live ) {
+				unset( $choice['dependency'] );
+			}
+
+			$filtered[] = $choice;
+
+		}
+
+		return array_values( $filtered );
+
+	}
+
+	/**
+	 * Remove mapping rows whose choice is hidden by a standard dependency.
+	 *
+	 * Rows for live dependencies are kept so a mapped value is not discarded while the row is hidden.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param array $mapping Current mapping rows.
+	 *
+	 * @return array
+	 */
+	protected function filter_mapping_by_dependency( $mapping ) {
+
+		if ( ! is_array( $mapping ) ) {
+			return array();
+		}
+
+		$choices  = $this->get_choices_by_name( $this->get_choices( rgar( $this->key_field, 'choices', array() ) ) );
+		$filtered = array();
+
+		foreach ( $mapping as $row ) {
+
+			if ( ! is_array( $row ) ) {
+				$filtered[] = $row;
+				continue;
+			}
+
+			$key = rgar( $row, 'key' );
+			if ( $key && isset( $choices[ $key ] ) && ! $this->should_include_choice( $choices[ $key ], true ) ) {
+				continue;
+			}
+
+			$filtered[] = $row;
+
+		}
+
+		return array_values( $filtered );
+
+	}
+
+	/**
+	 * Index key choices by name, including nested choices.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param array $choices Key field choices.
+	 * @param array $map     Collected choices, keyed by name.
+	 *
+	 * @return array
+	 */
+	protected function get_choices_by_name( $choices, $map = array() ) {
+
+		foreach ( $choices as $choice ) {
+
+			if ( ! is_array( $choice ) ) {
+				continue;
+			}
+
+			$name = rgar( $choice, 'name', rgar( $choice, 'value' ) );
+			if ( $name ) {
+				$map[ $name ] = $choice;
+			}
+
+			if ( rgar( $choice, 'choices' ) ) {
+				$map = $this->get_choices_by_name( $choice['choices'], $map );
+			}
+
+		}
+
+		return $map;
+
+	}
+
+	/**
+	 * Whether a key choice should be included for display or validation.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param array $choice       Choice properties.
+	 * @param bool  $include_live Whether a live dependency keeps the choice included.
+	 *
+	 * @return bool
+	 */
+	protected function should_include_choice( $choice, $include_live ) {
+
+		if ( $include_live && $this->choice_has_live_dependency( $choice ) ) {
+			return true;
+		}
+
+		return $this->is_choice_dependency_met( $choice );
+
+	}
+
+	/**
+	 * Whether a choice dependency is evaluated in the browser.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param array $choice Choice properties.
+	 *
+	 * @return bool
+	 */
+	protected function choice_has_live_dependency( $choice ) {
+
+		return is_array( rgar( $choice, 'dependency' ) ) && ! empty( $choice['dependency']['live'] );
+
+	}
+
+	/**
+	 * Whether the choice dependency is currently met.
+	 *
+	 * Choices without a dependency are always included.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param array $choice Choice properties.
+	 *
+	 * @return bool
+	 */
+	protected function is_choice_dependency_met( $choice ) {
+
+		$dependency = rgar( $choice, 'dependency' );
+
+		if ( empty( $dependency ) ) {
+			return true;
+		}
+
+		if ( ! $this->settings || ! is_callable( array( $this->settings, 'is_dependency_met' ) ) ) {
+			return true;
+		}
+
+		return (bool) $this->settings->is_dependency_met( $dependency );
+
+	}
+
+	/**
 	 * Get choices that are required to be filled out.
 	 *
 	 * @since 2.5
@@ -690,6 +964,10 @@ class Generic_Map extends Base {
 		if ( ! $key_choices ) {
 			return array();
 		}
+
+		// Skip choices whose dependency is not met, including live dependencies.
+		// A hidden required choice should not fail validation.
+		$key_choices = $this->filter_choices_by_dependency( $key_choices, false );
 
 		// Merge sub-choices.
 		foreach ( $key_choices as &$key_choice ) {

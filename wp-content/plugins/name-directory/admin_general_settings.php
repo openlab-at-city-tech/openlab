@@ -326,8 +326,8 @@ class NameDirectoryGeneralSettingsPage
 	 */
 	public function radio_button_option($field)
 	{
-		printf('<label for"' . $field . '_yes"><input type="radio" id="' . $field . '_yes" name="name_directory_general_option[' . $field . ']" value="1" %s> %s</label> &nbsp;&nbsp; ', empty($this->options[$field]) ? '' : 'checked', __('Yes', 'name-directory'));
-		printf('<label for"' . $field . '_no"><input type="radio" id="' . $field . '_no" name="name_directory_general_option[' . $field . ']" value="0" %s> %s</label>',  empty($this->options[$field]) ? 'checked' : '', __('No', 'name-directory'));
+		printf('<label for="' . $field . '_yes"><input type="radio" id="' . $field . '_yes" name="name_directory_general_option[' . $field . ']" value="1" %s> %s</label> &nbsp;&nbsp; ', empty($this->options[$field]) ? '' : 'checked', __('Yes', 'name-directory'));
+		printf('<label for="' . $field . '_no"><input type="radio" id="' . $field . '_no" name="name_directory_general_option[' . $field . ']" value="0" %s> %s</label>',  empty($this->options[$field]) ? 'checked' : '', __('No', 'name-directory'));
 	}
 
     /**
@@ -335,7 +335,7 @@ class NameDirectoryGeneralSettingsPage
      */
     public function input_field_option($field)
     {
-        printf('<label for"' . $field . '_input"><input type="text" id="' . $field . '_input" name="name_directory_general_option[' . $field . ']" value="%s"></label>', esc_attr(empty($this->options[$field]) ? '' : $this->options[$field]));
+        printf('<label for="' . $field . '_input"><input type="text" id="' . $field . '_input" name="name_directory_general_option[' . $field . ']" value="%s"></label>', esc_attr(empty($this->options[$field]) ? '' : $this->options[$field]));
     }
 
     /**
@@ -346,7 +346,7 @@ class NameDirectoryGeneralSettingsPage
         printf('<select id="' . $field . '_select" name="name_directory_general_option[' . $field . ']">');
         foreach($options as $key => $value)
         {
-            printf('<option value="%s" %s>%s</option>', $key, ( ! empty($this->options[$field]) && $this->options[$field] == $key) ? 'selected' : '', $value);
+            printf('<option value="%s" %s>%s</option>', esc_attr($key), ( ! empty($this->options[$field]) && $this->options[$field] == $key) ? 'selected' : '', esc_html($value));
         }
         printf('</select>');
     }

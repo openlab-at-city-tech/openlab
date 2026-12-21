@@ -167,6 +167,16 @@ class blcParser extends blcModule {
 	}
 
 	/**
+	 * Normalize a replacement URL before saving the link record and its instances.
+	 *
+	 * @param string $url Replacement URL.
+	 * @return string
+	 */
+	public function normalize_edited_url( $url ) {
+		return $url;
+	}
+
+	/**
 	 * Change all links that have a certain URL to a new URL.
 	 *
 	 * @param string $content Look for links in this string.

@@ -13,7 +13,6 @@ add_action( 'wp_ajax_nopriv_eo_widget_agenda', 'eventorganiser_widget_agenda' );
 add_action( 'wp_ajax_eo_widget_agenda', 'eventorganiser_widget_agenda' );
 add_action( 'wp_ajax_nopriv_eo_widget_cal', 'eventorganiser_widget_cal' );
 add_action( 'wp_ajax_eo_widget_cal', 'eventorganiser_widget_cal' );
-add_action( 'wp_ajax_eo_toggle_addon_page', 'eventorganiser_ajax_toggle_addon_page' );
 
 
 /**
@@ -63,8 +62,11 @@ function eventorganiser_public_fullcalendar() {
 		'numberposts' => -1,
 		'group_events_by' => '',
 		'showpastevents' => true,
+		// 'readable' when the user is logged out returns private events with the author '0'.
+		// An event shouldn't ever have the author '0', but just in case, we will exclude those events
+		// from the public calendar.
 		'perm' => 'readable',
-		'post_status' => array( 'publish', 'private' )
+		'post_status' => current_user_can( 'read_private_events' ) ? array( 'publish', 'private' ) : 'publish',
 	);
 
 	//Retrieve events
@@ -302,6 +304,10 @@ function eventorganiser_public_fullcalendar() {
  *@ignore
 */
 function eventorganiser_admin_calendar() {
+		if ( ! current_user_can( 'edit_events' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to access this.', 'eventorganiser' ) ), 403 );
+		}
+
 		//request
 		$request = array(
 			'event_end_after'=>$_GET['start'],
@@ -322,12 +328,9 @@ function eventorganiser_admin_calendar() {
 			wp_send_json( $calendar[$key] );
 		}
 
-		//Create query
+		//Create query and retrieve events
 		$query_array = array_merge($presets, $request);
 		$query = new WP_Query($query_array );
-
-		//Retrieve events
-		$query->get_posts();
 		$eventsarray = array();
 
 		//Blog timezone
@@ -706,6 +709,10 @@ function eventorganiser_widget_agenda() {
 */
 function eventorganiser_search_venues() {
 
+	if ( ! current_user_can( 'edit_events' ) && ! current_user_can( 'manage_venues' ) ) {
+		wp_send_json_error( array( 'message' => __( 'You do not have permission to access this.', 'eventorganiser' ) ), 403 );
+	}
+
 	// Query the venues with the given term
 	$value  = stripslashes( trim( $_GET['term'] ) );
 	$limit  = empty( $value ) ? null : 10;
@@ -746,26 +753,6 @@ function eventorganiser_admin_cal_time_format(){
 	$user =wp_get_current_user();
 	$is12hour = update_user_meta($user->ID,'eofc_time_format',$is24);
 	exit();
-}
-
-/**
- * Toggle visibility of extensionpage.
- *
- *@since 2.3
- *@access private
- *@ignore
-*/
-function eventorganiser_ajax_toggle_addon_page(){
-
-	if( !isset( $_POST['hide_addon_page'] ) || !current_user_can( 'manage_options' ) )
-		exit();
-
-	$hide = (int) ( strtolower( $_POST['hide_addon_page'] ) == 'true' );
-	$options = eventorganiser_get_option( false );
-	$options['hide_addon_page'] = $hide;
-
-	update_option( 'eventorganiser_options', $options );
-	exit(1);
 }
 
 /**

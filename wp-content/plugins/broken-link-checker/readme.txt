@@ -2,8 +2,8 @@
 Contributors: managewp, wpmudev
 Tags: links, broken links, internal link, external link, broken images
 Requires at least: 5.2
-Tested up to: 7.1
-Stable tag: 2.4.15.1
+Tested up to: 7.2
+Stable tag: 2.4.15.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -21,21 +21,21 @@ With over 17 million downloads and 50,000+ broken links found daily, Broken Link
 ## TL;DR: Broken Link Checker’s Key Features at a Glance
 
 –   Automatic Link Monitoring: Scans your posts, pages, comments, and more.
-    
+
 –   Comprehensive Reports: Get breakdowns of broken links, with search and filtering options.
-    
+
 –   Quick Fixes: Edit, unlink, or ignore your broken links in seconds.
-    
+
 –   Cloud & Local Options: Choose cloud-based scans or use your server.
-    
+
 –   Custom Filters: Exclude post types, categories, and domains.
-    
+
 –   Crawl Everything: Pages, posts, even images and redirects. No URL is missed.
-    
+
 –   Broken Image Alerts: Catch missing visuals before anyone notices.
-    
+
 –   Multisite Support: Perfect for agencies managing multiple sites.
-    
+
 
 ## Why Broken Link Checker?
 
@@ -71,37 +71,37 @@ Handle broken links across multiple sites – not just one! Perfect for if you�
 
 With Broken Link Checker, you’ll have the flexibility to choose between a fast, cloud-based engine or a reliable, local solution. You can scan your site either way, and even switch between them without losing your saved settings.
 
-  
+
 
 Not sure which one is right for you? Here’s a quick breakdown to help you decide:
 
 ### Cloud-Based Engine:
 
 –   20x faster scans with zero server strain
-    
+
 –   Unlimited page & URL checks, perfect for large or multiple sites
-    
+
 –   Fewer errors and less chance of being blocked by external sites
-    
+
 –   Crawls everything: posts, pages, menus, categories, and more
-    
+
 –   Manage broken links across all your sites in one place
-    
+
 –   Edit and unlink broken links from your dashboard
-    
+
 
 ### Local Engine:
 
 –   Runs directly on your server, no external connection needed
-    
+
 –   Scans internal & external links in posts, pages, comments, and more
-    
+
 –   Edit links inline and get dashboard//email notifications
-    
+
 –   Customize how broken links appear and control SEO behavior
-    
+
 –   Filter and search links by URL, anchor text, and other fields
-    
+
 
 ## What Users are Saying About Broken Link Checker
 
@@ -126,42 +126,42 @@ Whether you're managing one site or many, I make it easy to catch link issues ea
 Like my fellow plugin heroes, I’m part of the WPMU DEV family, home to some of the most powerful site management tools in the WordPress world:
 
 –   [Smush](https://wordpress.org/plugins/wp-smushit/): Image compression & optimization
-    
+
 –   [Forminator](https://wordpress.org/plugins/forminator/): Forms, polls, quizzes & surveys
-    
+
 –   [Hummingbird](https://wordpress.org/plugins/hummingbird-performance/): Page speed & performance booster
-    
+
 –   [Hustle](https://wordpress.org/plugins/wordpress-popup/): Pop-ups, slide-ins & email opt-ins
-    
+
 –   [Defender](https://wordpress.org/plugins/defender-security/): Security, monitoring & hack protection
-    
+
 –   [SmartCrawl](https://wordpress.org/plugins/smartcrawl-seo/): SEO checker, analyzer & optimizer
-    
+
 
 Want to level up your WordPress skills? Dive into the [WPMU DEV Blog](https://wpmudev.com/blog/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blc-readme&utm_content=wpmu_dev_blog_link) for expert tutorials, tips, and inspiration.
 
 Thanks for checking me out. I'm here to help you build a stronger, smoother, more professional website.
 
 -Broken Link Checker
-    
+
 
 ### Broken Link Checker: Use Cases
-✔ You’re a content creator who wants to protect SEO rankings  
-✔ You run a blog with hundreds of posts and external links  
-✔ You manage client websites and want a clean, reliable backend  
-✔ You’re an agency looking to scale QA across multiple sites  
+✔ You’re a content creator who wants to protect SEO rankings
+✔ You run a blog with hundreds of posts and external links
+✔ You manage client websites and want a clean, reliable backend
+✔ You’re an agency looking to scale QA across multiple sites
 ✔ You want to automate error detection and save time
 
 ### Installation: Get Started in 5 Minutes
-Broken Link Checker is super simple to set up.  
+Broken Link Checker is super simple to set up.
 Install the plugin from the WordPress Plugin Directory or upload it manually.
 
 1.  Activate it through the 'Plugins' menu in WordPress
-    
+
 2.  Choose between cloud or local mode in the settings
-    
+
 3.  Start scanning, and fix broken links right from your dashboard
-    
+
 
 Need help? Check out the [full documentation on wpmudev.com](https://wpmudev.com/docs/wpmu-dev-plugins/broken-link-checker/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blc-readme&utm_content=fully_documented).
 
@@ -180,18 +180,18 @@ And hey, thanks for [using our free plugins](https://profiles.wordpress.org/wpmu
 Download Broken Link Checker and keep your site sharp, speedy, and SEO-friendly, no manual checking required.
 
  == Frequently Asked Questions ==
-=Is Broken Link Checker really free?=  
+=Is Broken Link Checker really free?=
 Yes! The plugin is completely free and includes all the core scanning features. The plugin works either locally on your own server, or 20x faster, better and more accurately on WPMU DEV cloud servers. The Local version only works in your site admin, while the Cloud version works in both your site admin and in your Hub.
 
 The cloud version requires a connection to WPMU DEV to access its API. However, you don’t need to be a premium WPMU DEV member to access the cloud version! You can create a free Hub account (with some restrictions) directly in the plugin while settings things up.
 
-=Does it work with custom post types and fields?=  
+=Does it work with custom post types and fields?=
 Absolutely. You can scan everything from custom fields to WooCommerce product links.
 
-=Can I use it on Multisite?=  
+=Can I use it on Multisite?=
 Yes, Broken Link Checker supports WordPress Multisite and gives you full flexibility.
 
-=Will it mess up my theme or content?=  
+=Will it mess up my theme or content?=
 Nope. The plugin doesn’t modify your content. It just finds the broken links and gives you options to manage them.
 
 = How can I report security issues or bugs? =
@@ -207,6 +207,11 @@ We take plugin security incredibly seriously; if you have a bug or vulnerability
 6. Local Broken Link Checker engine settings
 
 == Changelog ==
+
+= 2.4.15.2 =
+* Fix: The Local link checker now detects broken links in Divi Image, Button and Post Title modules and lets you edit or unlink them.
+* Fix: Fixed a server-side request forgery (SSRF) vulnerability in the Local link checker.
+* Fix: Fixed a cross-site scripting (XSS) vulnerability when highlighting or editing broken links.
 
 = 2.4.15.1 =
 * Improvement: Miscellaneous code improvements and bug fixes

@@ -102,9 +102,7 @@ class GF_Field_Post_Image extends GF_Field_Fileupload {
 		$description_style = ! $this->displayDescription && $is_admin ? $hidden_style : '';
 		$file_label_style  = $is_admin && ! ( $this->displayAlt || $this->displayTitle || $this->displayCaption || $this->displayDescription ) ? $hidden_style : '';
 
-		$form_sub_label_placement  = rgar( $form, 'subLabelPlacement' );
-		$field_sub_label_placement = $this->subLabelPlacement;
-		$is_sub_label_above        = $field_sub_label_placement == 'above' || ( empty( $field_sub_label_placement ) && $form_sub_label_placement == 'above' );
+		$is_sub_label_above = $this->is_sub_label_above( $form );
 
 		// Prepare accepted extensions message.
 		$extensions_message_id = 'gfield_upload_rules_' . $form_id . '_' . $id;
@@ -176,7 +174,21 @@ class GF_Field_Post_Image extends GF_Field_Fileupload {
 		return "<div class='ginput_complex$class_suffix ginput_container ginput_container_post_image gform-grid-row'>" . $upload . $alt_field . $title_field . $caption_field . $description_field . '</div>';
 	}
 
-	public function get_value_save_entry( $value, $form, $input_name, $lead_id, $lead ) {
+	/**
+	 * Sanitize and format the value before it is saved to the Entry Object.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $value          The value to be saved.
+	 * @param array  $form           The Form object currently being processed.
+	 * @param string $input_name     The input name used when accessing the $_POST.
+	 * @param int    $entry_id        The ID of the entry currently being processed.
+	 * @param array  $entry           The entry currently being processed.
+	 * @param string $repeater_index The repeater index if the field is inside a repeater.
+	 *
+	 * @return array|string The sanitized and formatted input value to be saved.
+	 */
+	public function get_value_save_input( $value, $form, $input_name, $entry_id, $entry, $repeater_index = '' ) {
 		$form_id = $form['id'];
 		$url     = $this->get_single_file_value( $form_id, $input_name );
 
@@ -281,8 +293,10 @@ class GF_Field_Post_Image extends GF_Field_Fileupload {
 	/**
 	 * Gets merge tag values.
 	 *
-	 * @since  Unknown
-	 * @since  2.5     Add alt text.
+	 * @since Unknown
+	 * @since 2.5     Add alt text.
+	 * @since 3.2.3 Parse stored image components before applying output and URL encoding.
+	 *
 	 * @access public
 	 *
 	 * @param array|string $value      The value of the input.
@@ -299,23 +313,34 @@ class GF_Field_Post_Image extends GF_Field_Fileupload {
 	 * @return string The processed merge tag.
 	 */
 	public function get_value_merge_tag( $value, $input_id, $entry, $form, $modifier, $raw_value, $url_encode, $esc_html, $format, $nl2br ) {
-		list( $url, $title, $caption, $description, $alt ) = array_pad( explode( '|:|', $value ), 5, false );
-		switch ( $modifier ) {
+		// Parse the stored carrier before output encoding can consume its separators.
+		list( $url, $title, $caption, $description, $alt ) = array_pad( explode( '|:|', $raw_value ), 5, '' );
+
+		$components = array_intersect( $this->get_modifiers(), array( 'alt', 'title', 'caption', 'description' ) );
+		$component  = empty( $components ) ? $modifier : reset( $components );
+		switch ( $component ) {
 			case 'alt' :
-				return $alt;
+				$value = $alt;
+				break;
 
 			case 'title' :
-				return $title;
+				$value = $title;
+				break;
 
 			case 'caption' :
-				return $caption;
+				$value = $caption;
+				break;
 
 			case 'description' :
-				return $description;
+				$value = $description;
+				break;
 
 			default :
-				return str_replace( ' ', '%20', $url );
+				$value = $url_encode ? $url : str_replace( ' ', '%20', $url );
+				$nl2br = false;
 		}
+
+		return GFCommon::format_variable_value( $value, $url_encode, $esc_html || ( $format === 'html' && ! $url_encode ), $format, $nl2br );
 	}
 
 	/**
