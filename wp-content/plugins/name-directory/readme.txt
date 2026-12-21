@@ -4,10 +4,10 @@ License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://ko-fi.com/jeroenpeters
 Tags: glossary, dictionary, index, directory, names
-Requires at least: 3.0.1
+Requires at least: 4.6
 Requires PHP: 5.3
-Tested up to: 7.1
-Stable tag: 1.34.3
+Tested up to: 7.2
+Stable tag: 1.35.0
 
 Name directory (glossary) with many options like multiple directories, integrated search, non-latin characters, recaptcha, HTML editor and many more.
 
@@ -263,6 +263,17 @@ The Patchstack team helps validate, triage and handle any security vulnerabiliti
 
 
 == Changelog ==
+
+= 1.35.0 | December 20, 2026 =
+ * Security: Fixed some stored XSS bugs, hardened security
+ * Security: Security changes to csv export/import
+ * Feature: "Allow shortcodes" is now enabled by default for names added by an admin, plus a new import option to allow shortcodes for imported names
+ * Bugfix: The random and single name shortcodes no longer throw errors, and quotes in directory names are no longer saved with a backslash
+ * Bugfix: No more PHP 8.2+ deprecation notices when importing a .csv file
+ * Enhancement: "Read more" now renders shortcodes (like [audio]) and handles descriptions containing HTML better
+ * Enhancement: The published toggle in the admin now follows the admin color scheme
+ * Enhancement: The search highlighting library (mark.js) is now included in the plugin instead of being loaded from a CDN
+ * Enhancement: Requires WordPress 4.6 or higher, compatible with PHP 5.3 again and tested with WordPress 7.2
 
 = 1.34.3 | October 1st, 2026 =
  * Security: Prevent new public submissions from executing shortcodes by default; shortcode execution can be enabled for trusted entries in the admin

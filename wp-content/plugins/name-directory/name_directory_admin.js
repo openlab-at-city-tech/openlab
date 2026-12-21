@@ -30,6 +30,12 @@ function name_directory_exportTableToCSV(table, filename)
         return cols.map(function (j, col) {
             var col = jQuery(col), text = col.text();
 
+            // Prevent spreadsheet formula injection (CSV injection) from submitted names
+            if (/^[=+\-@\t\r]/.test(text))
+            {
+                text = "'" + text;
+            }
+
             return text.replace(/"/g, '""'); // escape double quotes
 
         }).get().join(tmpColDelim);
@@ -76,8 +82,19 @@ jQuery(document).ready(function()
 
     if(jQuery(".name_directory_import_page #import-upload-form").length > 0)
     {
-        jQuery(".name_directory_import_page #import-upload-form").prepend("<p><input type='checkbox' name='use_utf8_import' value='1' id='use_utf8_import'> <label for='use_utf8_import'>" + name_directory_adminjs.use_utf8_import + "</label></p>");
-        jQuery(".name_directory_import_page #import-upload-form").prepend("<p><input type='checkbox' name='empty_dir_on_import' value='1' id='empty_on_import'> <label for='empty_on_import'>" + name_directory_adminjs.empty_directory_on_import + "</label></p>");
+        // Build the import options with .text(), so translated labels are never parsed as HTML
+        const import_form = jQuery(".name_directory_import_page #import-upload-form");
+        const import_options = [
+            ['shortcodes_enabled_on_import', 'shortcodes_enabled_on_import', name_directory_adminjs.shortcodes_enabled_on_import],
+            ['use_utf8_import', 'use_utf8_import', name_directory_adminjs.use_utf8_import],
+            ['empty_dir_on_import', 'empty_on_import', name_directory_adminjs.empty_directory_on_import]
+        ];
+        jQuery.each(import_options, function (i, option)
+        {
+            const checkbox = jQuery('<input type="checkbox" value="1">').attr({ 'name': option[0], 'id': option[1] });
+            const label = jQuery('<label>').attr('for', option[1]).text(option[2]);
+            import_form.prepend(jQuery('<p>').append(checkbox, ' ', label));
+        });
     }
 
     jQuery("#input_compact").on("click", function(e)
@@ -93,7 +110,7 @@ jQuery(document).ready(function()
         name_directory_savePreference("wp-plugin-nd-add_form", "extensive");
     });
 
-    jQuery('.namedirectory_confirmdelete').click(function()
+    jQuery('.namedirectory_confirmdelete').on('click', function()
     {
         let delete_directory = confirm(name_directory_adminjs.delete_question);
         if(delete_directory == false)

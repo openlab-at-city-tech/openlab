@@ -30,6 +30,9 @@ function name_directory_is_multibyte_supported()
  */
 function name_directory_get_first_char($name)
 {
+    /* Never trust the type of user input (i.e. ?param[]=x), PHP 8 throws a TypeError on arrays */
+    $name = is_scalar($name) ? (string)$name : '';
+
     if(name_directory_is_multibyte_supported())
     {
         $first_char = mb_strtoupper(mb_substr($name, 0, 1));
@@ -71,14 +74,44 @@ function name_directory_prepared_import_row($row, $published=1, $utf8_encode = f
         {
             if($utf8_encode == true)
             {
-                $row[$index] = utf8_encode(trim($row[$index]));
+                /* utf8_encode() is deprecated since PHP 8.2, mb_convert_encoding() does the same (ISO-8859-1 to UTF-8) */
+                if(function_exists('mb_convert_encoding'))
+                {
+                    $row[$index] = mb_convert_encoding(trim($row[$index]), 'UTF-8', 'ISO-8859-1');
+                }
+                else
+                {
+                    $row[$index] = utf8_encode(trim($row[$index]));
+                }
             }
 
             $prepared_row[$prop] = trim($row[$index]);
+
+            /* Undo the formula-injection prefix that the export adds, but keep names like 't Hofje intact */
+            if(preg_match("/^'[=+\-@\t\r]/", $prepared_row[$prop]))
+            {
+                $prepared_row[$prop] = substr($prepared_row[$prop], 1);
+            }
         }
     }
 
     return $prepared_row;
+}
+
+
+/**
+ * Capitalize the first character of a (translated) string, multibyte safe when possible
+ * @param string $string
+ * @return string
+ */
+function name_directory_ucfirst($string)
+{
+    if(name_directory_is_multibyte_supported())
+    {
+        return mb_strtoupper(mb_substr($string, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($string, 1, mb_strlen($string, 'UTF-8'), 'UTF-8');
+    }
+
+    return ucfirst($string);
 }
 
 
@@ -209,6 +242,11 @@ function name_directory_get_directory_names($directory, $name_filter = array())
     $sql_prepared_values[] = '1';
 
 
+    if(isset($name_filter['containing']) && ! is_string($name_filter['containing']))
+    {
+        unset($name_filter['containing']);
+    }
+
     if(! empty($name_filter['containing']))
     {
         if(name_directory_is_multibyte_supported())
@@ -240,14 +278,17 @@ function name_directory_get_directory_names($directory, $name_filter = array())
 
     if(! empty($name_filter['containing']))
     {
+        /* User input is passed as a prepared value, never as part of the query itself */
+        $regex_value = '^.*[^a-zA-Z0-9]*(' . preg_quote($name_filter['containing']) . ')[^a-zA-Z0-9]';
+
         $sql_query .= " AND ( ";
 
         if(! $use_regex){
             $sql_query .= " `name` LIKE %s";
             $sql_prepared_values[] = '%' . $wpdb->esc_like($name_filter['containing']) . '%';
         } else {
-            // Unsure if there is a better way to SQL prepare this REGEX parameter...
-            $sql_query .= " `name` REGEXP '^.*[^a-zA-Z0-9]*(" . esc_sql($name_filter['containing']) . ")[^a-zA-Z0-9]'";
+            $sql_query .= " `name` REGEXP %s";
+            $sql_prepared_values[] = $regex_value;
 
             $sql_query .= " OR `name` = %s";
             $sql_prepared_values[] = $name_filter['containing'];
@@ -261,8 +302,8 @@ function name_directory_get_directory_names($directory, $name_filter = array())
                 $sql_query .= " `description` LIKE %s";
                 $sql_prepared_values[] = '%' . $wpdb->esc_like($name_filter['containing']) . '%';
             } else {
-                // Unsure if there is a better way to SQL prepare this REGEX parameter...
-                $sql_query .= " `description` REGEXP '^.*[^a-zA-Z0-9]*(" . esc_sql($name_filter['containing']) . ")[^a-zA-Z0-9]'";
+                $sql_query .= " `description` REGEXP %s";
+                $sql_prepared_values[] = $regex_value;
 
                 $sql_query .= " OR `description` = %s";
                 $sql_prepared_values[] = $name_filter['containing'];
@@ -419,7 +460,7 @@ function name_directory_notify_admin_of_new_submission($directory_id, $input)
  */
 function name_directory_get_words($description, $words = 10)
 {
-    preg_match("/(?:\w+(?:\W+|$)){0,$words}/u", $description, $matches);
+    preg_match("/^\W*(?:\w+(?:\W+|$)){0,$words}/u", $description, $matches);
     return $matches[0];
 }
 
@@ -603,9 +644,13 @@ function name_directory_admin_pagination($num_of_pages, $pagenum, $total_names)
  */
 function name_directory_deep_sanitize_public_user_input($input, $allowed_tags = null) {
 
+    if( ! is_scalar( $input ) ) {
+        return '';
+    }
+
     $raw = trim( wp_unslash( (string)$input ) );
 
-    $decoded = html_entity_decode( $raw, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+    $decoded = html_entity_decode( $raw, defined('ENT_HTML5') ? ENT_QUOTES | ENT_HTML5 : ENT_QUOTES, 'UTF-8' );
 
     if( ! is_array( $allowed_tags ) ) {
         $allowed_tags = array('p' => array(), 'br' => array(), 'strong'=>array(), 'em'=>array());

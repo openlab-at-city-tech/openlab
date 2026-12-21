@@ -50,13 +50,35 @@ function name_directory_render_namebox($entry, $directory, $tag = 'strong')
         {
             $num_words = intval($directory['nr_words_description']);
             $short_desc = name_directory_get_words($print_description, $num_words);
-            $print_description = str_replace($short_desc, "", $print_description);
+
+            /* Never cut inside a HTML tag, otherwise the read-more markup could end up inside an attribute */
+            $last_tag_open = strrpos($short_desc, '<');
+            if($last_tag_open !== false && strpos($short_desc, '>', $last_tag_open) === false)
+            {
+                $tag_close = strpos($print_description, '>', strlen($short_desc));
+                $short_desc = ($tag_close === false) ? $print_description : substr($print_description, 0, $tag_close + 1);
+            }
+
+            /* Never cut inside a shortcode either, both parts are rendered separately */
+            $last_shortcode_open = strrpos($short_desc, '[');
+            if($shortcodes_enabled && $last_shortcode_open !== false && strpos($short_desc, ']', $last_shortcode_open) === false)
+            {
+                $shortcode_close = strpos($print_description, ']', strlen($short_desc));
+                $short_desc = ($shortcode_close === false) ? $print_description : substr($print_description, 0, $shortcode_close + 1);
+            }
+
+            $print_description = substr($print_description, strlen($short_desc));
             if(! empty($print_description))
             {
+                if($shortcodes_enabled)
+                {
+                    $short_desc = do_shortcode($short_desc);
+                    $print_description = do_shortcode($print_description);
+                }
                 echo '<div role="definition">
-                      <input type="checkbox" class="name_directory_readmore_state" id="name-' . htmlspecialchars($entry['id']) . '" />
+                      <input type="checkbox" class="name_directory_readmore_state" id="name-' . (int)$entry['id'] . '" />
                       <span class="name_directory_readmore_wrap">' . $short_desc . ' <span class="name_directory_readmore_target">' . $print_description .'</span></span>
-                      <label for="name-' . htmlspecialchars($entry['id']) . '" class="name_directory_readmore_trigger"></label>
+                      <label for="name-' . (int)$entry['id'] . '" class="name_directory_readmore_trigger"></label>
                     </div>';
             }
             else
@@ -115,7 +137,7 @@ function name_directory_show_submit_form($directory, $overview_url)
     if(! empty($name_directory_settings) && ! empty($name_directory_settings['enable_recaptcha']))
     {
         $recaptcha_enabled = true;
-        $recaptcha_html = "<div class='name_directory_forminput'><br><div class='g-recaptcha' data-sitekey='" . $name_directory_settings['recaptcha_sitekey'] . "'></div></div>";
+        $recaptcha_html = "<div class='name_directory_forminput'><br><div class='g-recaptcha' data-sitekey='" . esc_attr($name_directory_settings['recaptcha_sitekey']) . "'></div></div>";
     }
 
     /* If submissions are off, just return */
@@ -132,9 +154,9 @@ function name_directory_show_submit_form($directory, $overview_url)
     }
     else
     {
-        $name = ucfirst($directory_info['name_term_singular']);
-        $back_txt = sprintf(__('Back to %s directory', 'name-directory'), $directory_info['name_term_singular']);
-        $error_empty_txt = sprintf(__('Fill in at least a %s', 'name-directory'), $directory_info['name_term_singular']);
+        $name = esc_html(ucfirst($directory_info['name_term_singular']));
+        $back_txt = sprintf(__('Back to %s directory', 'name-directory'), esc_html($directory_info['name_term_singular']));
+        $error_empty_txt = sprintf(__('Fill in at least a %s', 'name-directory'), esc_html($directory_info['name_term_singular']));
     }
 
     $required = __('Required', 'name-directory');
@@ -142,7 +164,7 @@ function name_directory_show_submit_form($directory, $overview_url)
     $your_name = __('Submitter name', 'name-directory');
     if(! empty($directory_info['submitted_by_term']))
     {
-        $your_name = trim($directory_info['submitted_by_term']) . " (" . $your_name . ")";
+        $your_name = esc_html(trim($directory_info['submitted_by_term'])) . " (" . $your_name . ")";
     }
     $submit = __('Submit', 'name-directory');
 
@@ -165,9 +187,13 @@ function name_directory_show_submit_form($directory, $overview_url)
         }
         else
         {
-            $recaptcha_verify_response = file_get_contents(sprintf('https://www.google.com/recaptcha/api/siteverify?secret=%s&response=%s',
-                $name_directory_settings['recaptcha_secretkey'], $_POST['g-recaptcha-response']));
-            $recaptcha_response = json_decode($recaptcha_verify_response);
+            $recaptcha_verify_response = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', array(
+                'body' => array(
+                    'secret'   => $name_directory_settings['recaptcha_secretkey'],
+                    'response' => sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])),
+                ),
+            ));
+            $recaptcha_response = json_decode(wp_remote_retrieve_body($recaptcha_verify_response));
             if(! empty($recaptcha_response->success))
             {
                 $proceed_submission = true;
@@ -185,21 +211,23 @@ function name_directory_show_submit_form($directory, $overview_url)
         }
     }
 
-    if($proceed_submission === true && ! empty(name_directory_deep_sanitize_public_user_input(
-            isset($_POST['name_directory_name']) ? $_POST['name_directory_name'] : null, array())))
+    /* Store the cleaned name first, empty() on a function result requires PHP 5.5+ */
+    $submitted_name_clean = name_directory_deep_sanitize_public_user_input(
+            isset($_POST['name_directory_name']) ? $_POST['name_directory_name'] : null, array());
+
+    if($proceed_submission === true && ! empty($submitted_name_clean))
     {
-        $wpdb->get_results(
-            sprintf("SELECT `id` FROM `%s` WHERE `name` = '%s' AND `directory` = %d",
-                esc_sql($name_directory_table_directory_name),
-                esc_sql($_POST['name_directory_name']),
-                esc_sql(intval($directory)))
-        );
+        $wpdb->get_results($wpdb->prepare(
+            "SELECT `id` FROM `{$name_directory_table_directory_name}` WHERE `name` = %s AND `directory` = %d",
+            $submitted_name_clean,
+            intval($directory)
+        ));
 
         if($wpdb->num_rows > 0)
         {
             $result_class = 'form-result-error';
             $form_result = sprintf(__('Sorry, %s was already on the list so your submission was not sent.', 'name-directory'),
-                            '<i>' . esc_html($_POST['name_directory_name']) . '</i>');
+                            '<i>' . esc_html($submitted_name_clean) . '</i>');
         }
         else
         {
@@ -211,15 +239,15 @@ function name_directory_show_submit_form($directory, $overview_url)
 
             $db_success = $wpdb->insert(
                 $name_directory_table_directory_name,
-                [
+                array(
                     'directory'     => intval($directory),
-                    'name'          => name_directory_deep_sanitize_public_user_input($_POST['name_directory_name'], array()),
-                    'letter'        => name_directory_get_first_char($_POST['name_directory_name']),
-                    'description'   => name_directory_deep_sanitize_public_user_input($_POST['name_directory_description']),
+                    'name'          => $submitted_name_clean,
+                    'letter'        => name_directory_get_first_char($submitted_name_clean),
+                    'description'   => name_directory_deep_sanitize_public_user_input(isset($_POST['name_directory_description']) ? $_POST['name_directory_description'] : ''),
                     'published'     => $published,
-                    'submitted_by'  => name_directory_deep_sanitize_public_user_input($_POST['name_directory_submitter'], array()),
+                    'submitted_by'  => name_directory_deep_sanitize_public_user_input(isset($_POST['name_directory_submitter']) ? $_POST['name_directory_submitter'] : '', array()),
                     'shortcodes_enabled' => 0,
-                ],
+                ),
                 array('%d', '%s', '%s', '%s', '%d', '%s', '%d')
             );
 
@@ -253,7 +281,7 @@ function name_directory_show_submit_form($directory, $overview_url)
     }
     $form  = '<form method="post" name="name_directory_submit">';
     $form .= '<div class="name_directory_form_result ' . $result_class . '" ' . $alert_role . '>' . $form_result . '</div>';
-    $form .= '    <p><a href="' . $overview_url . '">' . $back_txt . '</a></p>';
+    $form .= '    <p><a href="' . esc_url($overview_url) . '">' . $back_txt . '</a></p>';
     $form .= '    <div class="name_directory_forminput">';
     $form .= '        <label for="name_directory_name">' . $name . ' <small>' . $required . '</small></label>';
     $form .= '        <br />';
@@ -299,18 +327,30 @@ function name_directory_show_directory($attributes)
 
     $name_directory_settings = get_option('name_directory_general_option');
 
+    /* Query parameters are user input, ignore anything that is not a plain string (i.e. ?param[]=x) */
+    $get_startswith = (isset($_GET['name_directory_startswith']) && is_string($_GET['name_directory_startswith'])) ? $_GET['name_directory_startswith'] : null;
+    $get_search_value = (isset($_GET['name-directory-search-value']) && is_string($_GET['name-directory-search-value'])) ? $_GET['name-directory-search-value'] : '';
+
     $name_filter = array();
-    if(! empty($_GET['name_directory_startswith']) && $_GET['name_directory_startswith'] == "latest")
+    if($get_startswith === "latest")
     {
         $name_filter['character'] = "latest";
     }
-    else if(isset($_GET['name_directory_startswith']) && isset($_GET['dir']) && ($_GET['dir'] == $dir))
+    else if($get_startswith !== null && isset($_GET['dir']) && ($_GET['dir'] == $dir))
     {
-        $name_filter['character'] = name_directory_get_first_char($_GET['name_directory_startswith']);
+        $name_filter['character'] = name_directory_get_first_char($get_startswith);
     }
-    else if(! empty($attributes['start_with']) && empty($_GET['name-directory-search-value']))
+    else if(! empty($attributes['start_with']) && empty($get_search_value))
     {
-        $name_filter['character'] = $attributes['start_with'];
+        /* Shortcode attributes can be set by contributors, so only accept 'latest' or a single character */
+        if($attributes['start_with'] === 'latest')
+        {
+            $name_filter['character'] = 'latest';
+        }
+        else
+        {
+            $name_filter['character'] = name_directory_get_first_char(sanitize_text_field($attributes['start_with']));
+        }
     }
 
     $str_all = __('All', 'name-directory');
@@ -327,9 +367,9 @@ function name_directory_show_directory($attributes)
         return false;
     }
 
-    if(! empty($_GET['name-directory-search-value']) && ! empty($_GET['dir']) && $_GET['dir'] == $dir)
+    if(! empty($get_search_value) && ! empty($_GET['dir']) && $_GET['dir'] == $dir)
     {
-        $raw_search_value = trim($_GET['name-directory-search-value']);
+        $raw_search_value = trim($get_search_value);
         $search_value = esc_html($raw_search_value);
         $search_value_js = esc_js($raw_search_value);
         $name_filter['containing'] = $raw_search_value;
@@ -358,17 +398,17 @@ function name_directory_show_directory($attributes)
 
     if(! empty($directory['show_title']))
     {
-        echo "<h3 class='name_directory_title'>" . $directory['name'] . "</h3>";
+        echo "<h3 class='name_directory_title'>" . esc_html($directory['name']) . "</h3>";
     }
 
     if(! empty($directory['show_all_names_on_index']))
     {
-        $show_all_link = '<a class="name_directory_startswith" href="' . $letter_url . $jump_location . '">' . $str_all . '</a> |';
+        $show_all_link = '<a class="name_directory_startswith" href="' . esc_url($letter_url . $jump_location) . '">' . $str_all . '</a> |';
     }
 
     if(! empty($directory['nr_most_recent']))
     {
-        $show_latest_link = ' <a class="name_directory_startswith" href="' . $letter_url . 'latest' . $jump_location . '">' . $str_latest . '</a> |';
+        $show_latest_link = ' <a class="name_directory_startswith" href="' . esc_url($letter_url . 'latest' . $jump_location) . '">' . $str_latest . '</a> |';
     }
 
     /* Prepare and print the index-letters */
@@ -399,7 +439,7 @@ function name_directory_show_directory($attributes)
             $extra_classes .= ' name_directory_empty';
         }
 
-        echo ' <a class="name_directory_startswith ' . $extra_classes . '" href="' . $letter_url . urlencode($index_letter) . $jump_location . '">' . strtoupper($index_letter) . '</a> ';
+        echo ' <a class="name_directory_startswith ' . $extra_classes . '" href="' . esc_url($letter_url . urlencode($index_letter) . $jump_location) . '">' . esc_html(strtoupper($index_letter)) . '</a> ';
     }
 
     if(! empty($directory['show_submit_form']))
@@ -410,10 +450,10 @@ function name_directory_show_directory($attributes)
         }
         else
         {
-            $submit_string =  sprintf(__('Submit a %s', 'name-directory'), $directory['name_term_singular']);
+            $submit_string =  sprintf(__('Submit a %s', 'name-directory'), esc_html($directory['name_term_singular']));
         }
 
-        echo " | <a href='" . name_directory_make_plugin_url('','name_directory_startswith', $dir) . "&show_submitform=true'>" . $submit_string . "</a>";
+        echo " | <a href='" . esc_url(name_directory_make_plugin_url('','name_directory_startswith', $dir) . "&show_submitform=true") . "'>" . $submit_string . "</a>";
     }
 
     if(! empty($directory['show_search_form']))
@@ -430,15 +470,15 @@ function name_directory_show_directory($attributes)
         echo "<form role='search' method='get' action='" . $jump_location . "'>";
         foreach($search_get_url as $key_name => $value)
         {
-            if(in_array($key_name, ['name_directory_startswith', 'dir']) || is_array($key_name) || is_array($value))
+            if(in_array($key_name, array('name_directory_startswith', 'dir')) || is_array($key_name) || is_array($value))
             {
                 continue;
             }
             echo "<input type='hidden' name='" . esc_attr($key_name) . "' value='" . esc_attr($value) . "' />";
         }
-        echo "<input type='search' autocomplete='off' aria-description='" . __('Directory names below will match your searchcriteria after submit', 'name-directory') . "' name='name-directory-search-value' id='name-directory-search-input-box' placeholder='" . __('Search for...', 'name-directory') . "' />";
+        echo "<input type='search' autocomplete='off' aria-description='" . esc_attr__('Directory names below will match your searchcriteria after submit', 'name-directory') . "' name='name-directory-search-value' id='name-directory-search-input-box' placeholder='" . esc_attr__('Search for...', 'name-directory') . "' />";
         echo "<input type='hidden' name='dir' value='" . (int)$directory['id'] . "' />";
-        echo "<input type='submit' id='name-directory-search-input-button' value='" . __('Search', 'name-directory') . "' />";
+        echo "<input type='submit' id='name-directory-search-input-button' value='" . esc_attr__('Search', 'name-directory') . "' />";
         echo "</form>";
     }
     echo '</div>';
@@ -450,9 +490,9 @@ function name_directory_show_directory($attributes)
             echo sprintf(__('There are currently %d names in this directory', 'name-directory'), $num_names);
         } else {
             if( $num_names == 1 ) {
-                echo sprintf(__('There is currently %d %s in this directory', 'name-directory'), $num_names, $directory['name_term_singular']);
+                echo sprintf(__('There is currently %d %s in this directory', 'name-directory'), $num_names, esc_html($directory['name_term_singular']));
             } else {
-                echo sprintf(__('There are currently %d %s in this directory', 'name-directory'), $num_names, $directory['name_term']);
+                echo sprintf(__('There are currently %d %s in this directory', 'name-directory'), $num_names, esc_html($directory['name_term']));
             }
         }
         echo '.';
@@ -463,20 +503,20 @@ function name_directory_show_directory($attributes)
             echo sprintf(__('There are %d names in this directory containing the search term %s.', 'name-directory'), $num_names, "<em>" . $search_value . "</em>");
         } else {
             if( $num_names == 1 ) {
-                echo sprintf(__('There is currently %d %s in this directory containing the search term %s.', 'name-directory'), $num_names, $directory['name_term_singular'], "<em>" . $search_value . "</em>");
+                echo sprintf(__('There is currently %d %s in this directory containing the search term %s.', 'name-directory'), $num_names, esc_html($directory['name_term_singular']), "<em>" . $search_value . "</em>");
             } else {
-                echo sprintf(__('There are currently %d %s in this directory containing the search term %s.', 'name-directory'), $num_names, $directory['name_term'], "<em>" . $search_value . "</em>");
+                echo sprintf(__('There are currently %d %s in this directory containing the search term %s.', 'name-directory'), $num_names, esc_html($directory['name_term']), "<em>" . $search_value . "</em>");
             }
         }
 
-        echo " <a href='" . get_permalink() . "'><small>" . __('Clear results', 'name-directory') . "</small></a>.<br />";
+        echo " <a href='" . esc_url(get_permalink()) . "'><small>" . __('Clear results', 'name-directory') . "</small></a>.<br />";
     }
     else if($directory['show_current_num_names'] && isset($name_filter['character']) && $name_filter['character'] == 'latest')
     {
         if(empty($directory['name_term'])) {
             echo sprintf(__('Showing %d most recent names in this directory', 'name-directory'), $num_names);
         } else {
-            echo sprintf(__('Showing %d most recent %s in this directory', 'name-directory'), $num_names, $directory['name_term']);
+            echo sprintf(__('Showing %d most recent %s in this directory', 'name-directory'), $num_names, esc_html($directory['name_term']));
         }
         echo '.';
     }
@@ -484,15 +524,15 @@ function name_directory_show_directory($attributes)
     {
         if(empty($directory['name_term'])) {
             if( $num_names == 1 ) {
-                echo sprintf(__('There is currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, strtolower(__('Name', 'name-directory')), $name_filter['character']);
+                echo sprintf(__('There is currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, strtolower(__('Name', 'name-directory')), esc_html($name_filter['character']));
             } else {
-                echo sprintf(__('There are currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, __('names', 'name-directory'), $name_filter['character']);
+                echo sprintf(__('There are currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, __('names', 'name-directory'), esc_html($name_filter['character']));
             }
         } else {
             if( $num_names == 1 ) {
-                echo sprintf(__('There is currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, $directory['name_term_singular'], $name_filter['character']);
+                echo sprintf(__('There is currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, esc_html($directory['name_term_singular']), esc_html($name_filter['character']));
             } else {
-                echo sprintf(__('There are currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, $directory['name_term'], $name_filter['character']);
+                echo sprintf(__('There are currently %d %s in this directory beginning with the letter %s.', 'name-directory'), $num_names, esc_html($directory['name_term']), esc_html($name_filter['character']));
             }
         }
     }
@@ -504,7 +544,7 @@ function name_directory_show_directory($attributes)
         if(empty($directory['name_term'])) {
             echo __('There are no entries in this directory at the moment', 'name-directory');
         } else {
-            echo sprintf(__('There are no %s in this directory at the moment', 'name-directory'), $directory['name_term']);
+            echo sprintf(__('There are no %s in this directory at the moment', 'name-directory'), esc_html($directory['name_term']));
         }
         echo '.</p>';
     }
@@ -516,7 +556,7 @@ function name_directory_show_directory($attributes)
             if(empty($directory['name_term'])) {
                 echo trim(__('Please select a letter from the index (above) to see entries', 'name-directory'));
             } else {
-                echo trim(sprintf(__('Please select a letter from the index (above) to see %s', 'name-directory'), $directory['name_term']));
+                echo trim(sprintf(__('Please select a letter from the index (above) to see %s', 'name-directory'), esc_html($directory['name_term'])));
             }
             echo '.</p>';
         }
@@ -542,7 +582,7 @@ function name_directory_show_directory($attributes)
                 if ($entry['letter'] !== $this_letter) {
                     $this_letter = $entry['letter'];
 
-                    echo '<div class="name_directory_character_header">' . $this_letter . '</div>';
+                    echo '<div class="name_directory_character_header">' . esc_html($this_letter) . '</div>';
                     if(! empty($directory['show_line_between_names']))
                     {
                         echo '<hr />';
@@ -579,7 +619,7 @@ function name_directory_show_directory($attributes)
     if(! empty($directory['show_submit_form']))
     {
         echo "<br /><br />
-              <a href='" . name_directory_make_plugin_url('','name_directory_startswith', $dir) . "&show_submitform=true' 
+              <a href='" . esc_url(name_directory_make_plugin_url('','name_directory_startswith', $dir) . "&show_submitform=true") . "' 
                     class='name_directory_submit_bottom_link'>" . $submit_string . "</a>";
     }
 
@@ -597,7 +637,7 @@ function name_directory_show_directory($attributes)
     if($highlight_search_term == true)
     {
 
-        wp_enqueue_script( 'name-directory-highlight', 'https://cdn.jsdelivr.net/mark.js/8.6.0/mark.min.js', array() );
+        wp_enqueue_script( 'name-directory-highlight', plugins_url('vendor/mark.min.js', __FILE__), array(), '8.6.0', true );
         wp_add_inline_script( 'name-directory-highlight', 'var markInstance = new Mark(document.querySelector(".name_directory_names"));
         markInstance.mark("' . $search_value_js . '");');
     }
@@ -633,7 +673,7 @@ function name_directory_show_random($attributes)
 
     if (! count($names))
     {
-        echo __('There are no entries in this directory at the moment', 'name-directory');
+        return esc_html__('There are no entries in this directory at the moment', 'name-directory');
     }
 
     $entry = $names[array_rand($names)];
@@ -666,6 +706,10 @@ function name_directory_show_single_name($attributes)
     ));
 
     $name_entry = name_directory_get_single_name($id);
+    if(empty($name_entry))
+    {
+        return '';
+    }
     $directory = name_directory_get_directory_properties($name_entry['directory']);
 
     ob_start();
