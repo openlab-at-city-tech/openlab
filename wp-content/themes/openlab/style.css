@@ -9689,14 +9689,14 @@ body form .checkbox-list-container {
   width: 10%;
 }
 /**styled selects**/
-.page-loading #sidebarCustomSelect {
+.page-loading .styled-select-parent {
   visibility: hidden;
 }
-#sidebarCustomSelect {
+.styled-select-parent {
   margin-bottom: 1em;
 }
 @media (min-width: 768px) {
-  #sidebarCustomSelect {
+  .styled-select-parent {
     min-height: 171px;
   }
 }
