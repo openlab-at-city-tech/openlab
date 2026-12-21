@@ -1,5 +1,7 @@
 <?php
 
+use Gravity_Forms\Gravity_Forms\Form_Display;
+
 if ( ! class_exists( 'GFForms' ) ) {
 	die();
 }
@@ -62,6 +64,43 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 * @var bool
 	 */
 	protected $_supports_state_validation = false;
+
+	/**
+	 * The state validation handler.
+	 *
+	 * @since 3.0
+	 *
+	 * @var null|Gravity_Forms\Gravity_Forms\Form_Display\State\State_Handler
+	 */
+	private static $state_handler;
+
+	/**
+	 * Whether there can be more than one of this field type per form.
+	 *
+	 * @since 3.0
+	 *
+	 * @var bool
+	 */
+	public $duplicatable = true;
+
+	/**
+	 * Whether this field allows links/URLs in the value.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @var bool
+	 */
+	public $noURLs = false;
+
+	/**
+	 * Whether the field can be used in a repeater.
+	 *
+	 * @since 3.0
+	 * @since 3.2.0 Changed default to false.
+	 *
+	 * @var bool
+	 */
+	public $repeatable = false;
 
 	public function __construct( $data = array() ) {
 		if ( empty( $data ) ) {
@@ -178,9 +217,20 @@ class GF_Field extends stdClass implements ArrayAccess {
 		return isset( $this->$key );
 	}
 
+	/**
+	 * Magic __set handler called when attempting to set an inaccessible or non-existing property.
+	 *
+	 * @since 1.9
+	 * @since 3.0.0 Updated to set a context property for adminonly_hidden instead of inputType.
+	 *
+	 * @param string $key   The property key.
+	 * @param mixed  $value The property value
+	 *
+	 * @return void
+	 */
 	public function __set( $key, $value ) {
-		switch( $key ) {
-			case '_context_properties' :
+		switch ( $key ) {
+			case '_context_properties':
 				_doing_it_wrong( '$field->_context_properties', 'Use $field->get_context_property() instead.', '2.3' );
 				break;
 			case 'adminOnly':
@@ -188,6 +238,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 				$this->visibility = $value ? 'administrative' : 'visible';
 				break;
 			default:
+				if ( $key === 'inputType' && $value === 'adminonly_hidden' ) {
+					$this->set_context_property( 'adminonly_hidden', true );
+					break;
+				}
 				$this->$key = $value;
 		}
 	}
@@ -203,16 +257,15 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 * @return bool|mixed
 	 */
 	public function &__get( $key ) {
-
 		switch ( $key ) {
-			case '_context_properties' :
+			case '_context_properties':
 				_doing_it_wrong( '$field->_context_properties', 'Use $field->get_context_property() instead.', '2.3' );
 				$value = false;
 
 				return $value;
-			case 'adminOnly' :
+			case 'adminOnly':
 				// intercept 3rd parties trying to get the adminOnly property and fetch visibility property instead
-				$value = $this->visibility == 'administrative'; // set and return variable to avoid notice
+				$value = $this->visibility === 'administrative'; // set and return variable to avoid notice
 
 				return $value;
 			case 'size':
@@ -226,6 +279,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 			default:
 				if ( ! isset( $this->$key ) ) {
 					$this->$key = '';
+				} elseif ( in_array( $this->$key, array( 'id', 'formId' ), true ) ) {
+					$value = absint( $this->$key );
+
+					return $value;
 				}
 		}
 
@@ -312,6 +369,82 @@ class GF_Field extends stdClass implements ArrayAccess {
 		return isset( $validations[ $input_id ] ) ? $validations[ $input_id ] : true;
 	}
 
+	/**
+	 * Builds an array of indices for navigating nested repeater POST data.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string|null $item_index Optional explicit repeater index (e.g., '_0_1_2').
+	 *
+	 * @return array|null Array of indices, or null if not in a repeater context.
+	 */
+	protected function get_repeater_indices( $item_index = null ) {
+		if ( $item_index !== null && $item_index !== '' && $item_index !== '{ID}' ) {
+			return explode( '_', ltrim( $item_index, '_' ) );
+		}
+
+		$current_index = $this->get_context_property( 'itemIndex' );
+
+		if ( $current_index === null || $current_index === '' || $current_index === '{ID}' ) {
+			return null;
+		}
+
+		$index_chain = $this->get_context_property( 'index_chain' );
+
+		if ( $index_chain !== null && $index_chain !== '' ) {
+			$indices   = explode( '-', $index_chain );
+			$indices[] = $current_index;
+			return $indices;
+		}
+
+		return array( $current_index );
+	}
+
+	/**
+	 * Navigates a nested array using the given indices.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param mixed $value   The value (may be nested array).
+	 * @param array $indices Array of indices to navigate.
+	 *
+	 * @return mixed The value at the specified path, or null if not found.
+	 */
+	protected function get_deep_value( $value, $indices ) {
+		foreach ( $indices as $index ) {
+			if ( is_array( $value ) && isset( $value[ $index ] ) ) {
+				$value = $value[ $index ];
+			} else {
+				return null;
+			}
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Clears value if price component is blank for price-enabled fields.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $value The field value in "label|price" format.
+	 *
+	 * @return string The original value or empty string if price is blank.
+	 */
+	protected function clear_blank_price_value( $value ) {
+		if ( ! $this->enablePrice ) {
+			return $value;
+		}
+
+		$ary   = rgexplode( '|', $value, 2, true );
+		$price = isset( $ary[1] ) ? $ary[1] : '';
+
+		if ( strlen( trim( $price ) ) <= 0 ) {
+			return '';
+		}
+
+		return $value;
+	}
 
 	/**
 	 * Get default properties for a field.
@@ -407,7 +540,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 			'group' => 'standard_fields',
 			'text'  => $this->get_form_editor_field_title(),
 			'icon'  => $this->get_form_editor_field_icon(),
-			'description' => $this->get_form_editor_field_description()
+			'description' => $this->get_form_editor_field_description(),
 		);
 	}
 
@@ -483,7 +616,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 		}
 
 		$validation_message_id = 'validation_message_' . $form_id . '_' . $this->id;
-		$validation_message = ( $this->failed_validation && ! empty( $this->validation_message ) ) ? sprintf( "<div id='%s' class='gfield_description validation_message gfield_validation_message'>%s</div>", $validation_message_id, $this->validation_message ) : '';
+		$validation_message    = ( $this->should_show_validation_error() && ! empty( $this->validation_message ) ) ? sprintf( "<div id='%s' class='gfield_description validation_message gfield_validation_message'>%s</div>", $validation_message_id, $this->validation_message ) : '';
 
 		$is_form_editor  = $this->is_form_editor();
 		$is_entry_detail = $this->is_entry_detail();
@@ -514,9 +647,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 		}
 
 		$field_content = sprintf(
-			"%s%s<$label_tag class='%s' $for_attribute>$legend_wrapper%s%s$legend_wrapper_close</$label_tag>%s%s{FIELD}%s%s$clear",
+			"%s%s<$label_tag id='%s' class='%s' $for_attribute>$legend_wrapper<span class='gform-field-label__text'>%s</span>%s$legend_wrapper_close</$label_tag>%s%s{FIELD}%s%s$clear",
 			$admin_buttons,
 			$admin_hidden_markup,
+			esc_attr( $this->get_field_label_id() ),
 			esc_attr( $this->get_field_label_class() ),
 			$field_label,
 			$required_div,
@@ -585,9 +719,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 			'aria-live'           => '',
 			'data-field-class'    => '',
 			'data-field-position' => '',
+			'data-group-id'       => '',
+			'data-field-span'     => '',
 		) );
 
-		$tabindex_string     = ( rgar( $atts, 'tabindex' ) ) === '' ?  '' : ' tabindex="' . esc_attr( $atts['tabindex'] ) . '"';
 		$disable_ajax_reload = $this->disable_ajax_reload();
 		$ajax_reload_id      = $disable_ajax_reload === 'skip' || $disable_ajax_reload === 'true' || $disable_ajax_reload === true ? 'true' : esc_attr( rgar( $atts, 'id' ) );
 		$is_form_editor      = $this->is_form_editor();
@@ -621,21 +756,22 @@ class GF_Field extends stdClass implements ArrayAccess {
 				$atts['aria-invalid'] = 'true';
 			}
 		}
-		return sprintf(
-			'<%1$s id="%2$s" class="%3$s" %4$s%5$s%6$s%7$s%8$s%9$s %10$s>%11$s{FIELD_CONTENT}</%1$s>',
-			$tag,
-			esc_attr( rgar( $atts, 'id' ) ),
-			esc_attr( rgar( $atts, 'class' ) ),
-			rgar( $atts, 'style' ) ? ' style="' . esc_attr( $atts['style'] ) . '"' : '',
-			( rgar( $atts, 'tabindex' ) ) === false ? '' : $tabindex_string,
-			rgar( $atts, 'aria-atomic' ) ? ' aria-atomic="' . esc_attr( $atts['aria-atomic'] ) . '"' : '',
-			rgar( $atts, 'aria-live' ) ? ' aria-live="' . esc_attr( $atts['aria-live'] ) . '"' : '',
-			rgar( $atts, 'data-field-class' ) ? ' data-field-class="' . esc_attr( $atts['data-field-class'] ) . '"' : '',
-			rgar( $atts, 'data-field-position' ) ? ' data-field-position="' . esc_attr( $atts['data-field-position'] ) . '"' : '',
-			rgar( $atts, 'aria-invalid' ) ? ' aria-invalid="true"' : '',
-			empty( $sidebar_message_content ) ? '' : '<span class="field-sidebar-message-content field-sidebar-message-content--type-' . $sidebar_message_type . ' hidden">' . \GFCommon::maybe_wp_kses( $sidebar_message_content ) . '</span>'
-		);
 
+		$id                  = esc_attr( rgar( $atts, 'id' ) );
+		$class               = esc_attr( rgar( $atts, 'class' ) );
+		$style               = rgar( $atts, 'style' ) ? ' style="' . esc_attr( $atts['style'] ) . '"' : '';
+		$tabindex            = rgar( $atts, 'tabindex' ) === false || rgar( $atts, 'tabindex' ) === '' ? '' : ' tabindex="' . esc_attr( $atts['tabindex'] ) . '"';
+		$aria_atomic         = rgar( $atts, 'aria-atomic' ) ? ' aria-atomic="' . esc_attr( $atts['aria-atomic'] ) . '"' : '';
+		$aria_live           = rgar( $atts, 'aria-live' ) ? ' aria-live="' . esc_attr( $atts['aria-live'] ) . '"' : '';
+		$data_field_class    = rgar( $atts, 'data-field-class' ) ? ' data-field-class="' . esc_attr( $atts['data-field-class'] ) . '"' : '';
+		$data_field_position = rgar( $atts, 'data-field-position' ) ? ' data-field-position="' . esc_attr( $atts['data-field-position'] ) . '"' : '';
+		$data_group_id       = rgar( $atts, 'data-group-id' ) ? ' data-group-id="' . esc_attr( $atts['data-group-id'] ) . '"' : '';
+		$data_field_span     = rgar( $atts, 'data-field-span' ) ? ' data-field-span="' . esc_attr( $atts['data-field-span'] ) . '"' : '';
+		$aria_invalid        = rgar( $atts, 'aria-invalid' ) ? ' aria-invalid="true"' : '';
+		$currency_format     = ( isset( $this->numberFormat ) && 'currency' === $this->numberFormat ) ? " data-currency-format='1'" : '';
+		$sidebar_message     = empty( $sidebar_message_content ) ? '' : '<span class="field-sidebar-message-content field-sidebar-message-content--type-' . $sidebar_message_type . ' hidden">' . \GFCommon::maybe_wp_kses( $sidebar_message_content ) . '</span>';
+
+		return "<{$tag} id=\"{$id}\" class=\"{$class}\"{$style}{$tabindex}{$aria_atomic}{$aria_live}{$data_field_class}{$data_field_position}{$data_group_id}{$data_field_span}{$aria_invalid}{$currency_format}>{$sidebar_message}{FIELD_CONTENT}</{$tag}>";
 	}
 
 	/**
@@ -673,6 +809,17 @@ class GF_Field extends stdClass implements ArrayAccess {
 		$class .= is_array( $this->inputs ) ? ' gfield_label_before_complex' : '';
 
 		return $class;
+	}
+
+	/**
+	 * Get field label ID.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @return string
+	 */
+	public function get_field_label_id() {
+		return 'gfield_label_' . $this->formId . '_' . $this->id;
 	}
 
 	/**
@@ -774,6 +921,9 @@ class GF_Field extends stdClass implements ArrayAccess {
 	/**
 	 * Used to determine the required validation result.
 	 *
+	 * @since 1.9
+	 * @since 3.0 Added value sanitization to ensure that values that are empty after sanitization are not considered valid.
+	 *
 	 * @param int $form_id The ID of the form currently being processed.
 	 *
 	 * @return bool
@@ -797,10 +947,18 @@ class GF_Field extends stdClass implements ArrayAccess {
 				}
 
 				if ( is_array( $value ) && ! empty( $value ) ) {
-					return false;
+					foreach ( $value as $v ) {
+						$v         = GFCommon::trim_deep( $v );
+						$sanitized = $this->sanitize_entry_value( (string) $v, $form_id );
+						if ( GFCommon::safe_strlen( trim( $sanitized ) ) > 0 ) {
+							return false;
+						}
+					}
+					continue;
 				}
 
-				if ( ! is_array( $value ) && strlen( trim( $value ) ) > 0 ) {
+				$sanitized = $this->sanitize_entry_value( $value, $form_id );
+				if ( GFCommon::safe_strlen( trim( $sanitized ) ) > 0 ) {
 					return false;
 				}
 			}
@@ -816,8 +974,9 @@ class GF_Field extends stdClass implements ArrayAccess {
 			if ( is_array( $value ) ) {
 				//empty if any of the inputs are empty (for inputs with the same name)
 				foreach ( $value as $input ) {
-					$input = GFCommon::trim_deep( $input );
-					if ( GFCommon::safe_strlen( $input ) <= 0 ) {
+					$input     = GFCommon::trim_deep( $input );
+					$sanitized = $this->sanitize_entry_value( (string) $input, $form_id );
+					if ( GFCommon::safe_strlen( $sanitized ) <= 0 ) {
 						return true;
 					}
 				}
@@ -825,11 +984,13 @@ class GF_Field extends stdClass implements ArrayAccess {
 				return false;
 			} elseif ( $this->enablePrice ) {
 				list( $label, $price ) = rgexplode( '|', $value, 2, true );
-				$is_empty = ( strlen( trim( $price ) ) <= 0 );
+				$sanitized_price       = $this->sanitize_entry_value( $price, $form_id );
+				$is_empty              = ( strlen( trim( $sanitized_price ) ) <= 0 );
 
 				return $is_empty;
 			} else {
-				$is_empty = ( strlen( trim( $value ) ) <= 0 ) || ( $this->type == 'post_category' && $value < 0 );
+				$sanitized = $this->sanitize_entry_value( $value, $form_id );
+				$is_empty  = ( strlen( trim( $sanitized ) ) <= 0 ) || ( $this->type === 'post_category' && $sanitized < 0 );
 
 				return $is_empty;
 			}
@@ -840,6 +1001,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 * Is the given value considered empty for this field.
 	 *
 	 * @since 2.4
+	 * @since 3.0 Added value sanitization to ensure that values that are empty after sanitization are not considered valid.
 	 *
 	 * @param $value
 	 *
@@ -849,34 +1011,52 @@ class GF_Field extends stdClass implements ArrayAccess {
 		if ( is_array( $this->inputs ) ) {
 			if ( $this->is_value_submission_array() ) {
 				foreach ( $this->inputs as $i => $input ) {
-					$v = isset( $value[ $i ] ) ?  $value[ $i ] : '';
-					if ( is_array( $v ) && ! empty( $v ) ) {
-						return false;
+					$v = isset( $value[ $i ] ) ? $value[ $i ] : '';
+
+					if ( is_array( $v ) ) {
+						foreach ( $v as $sub ) {
+							$sub       = GFCommon::trim_deep( $sub );
+							$sanitized = $this->sanitize_entry_value( (string) $sub, $this->formId );
+							if ( ! is_null( $sanitized ) && strlen( trim( $sanitized ) ) > 0 ) {
+								return false;
+							}
+						}
+						continue;
 					}
 
-					if ( ! is_array( $v ) && strlen( trim( $v ) ) > 0 ) {
+					$sanitized = $this->sanitize_entry_value( $v, $this->formId );
+					if ( ! is_null( $sanitized ) && strlen( trim( $sanitized ) ) > 0 ) {
 						return false;
 					}
 				}
 			} else {
 				foreach ( $this->inputs as $input ) {
 					$input_id = (string) $input['id'];
-					$v = isset( $value[ $input_id ] ) ?  $value[ $input_id ] : '';
-					if ( is_array( $v ) && ! empty( $v ) ) {
-						return false;
+					$v        = isset( $value[ $input_id ] ) ? $value[ $input_id ] : '';
+
+					if ( is_array( $v ) ) {
+						foreach ( $v as $sub ) {
+							$sub       = GFCommon::trim_deep( $sub );
+							$sanitized = $this->sanitize_entry_value( (string) $sub, $this->formId );
+							if ( ! is_null( $sanitized ) && strlen( trim( $sanitized ) ) > 0 ) {
+								return false;
+							}
+						}
+						continue;
 					}
 
-					if ( ! is_array( $v ) && strlen( trim( $v ) ) > 0 ) {
+					$sanitized = $this->sanitize_entry_value( $v, $this->formId );
+					if ( ! is_null( $sanitized ) && strlen( trim( $sanitized ) ) > 0 ) {
 						return false;
 					}
 				}
 			}
-
 		} elseif ( is_array( $value ) ) {
 			// empty if any of the inputs are empty (for inputs with the same name)
 			foreach ( $value as $input ) {
-				$input = GFCommon::trim_deep( $input );
-				if ( GFCommon::safe_strlen( $input ) <= 0 ) {
+				$input     = GFCommon::trim_deep( $input );
+				$sanitized = $this->sanitize_entry_value( (string) $input, $this->formId );
+				if ( GFCommon::safe_strlen( trim( $sanitized ) ) <= 0 ) {
 					return true;
 				}
 			}
@@ -906,6 +1086,76 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 */
 	public function validate( $value, $form ) {
 		//
+	}
+
+	/**
+	 * Uses regex to determine if the value contains a link or URL.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string|array $value The field value to be checked.
+	 *
+	 * @return bool
+	 */
+	public function value_contains_url( $value ) {
+		$value = $this->prepare_value_for_url_detection( $value );
+		if ( empty( $value ) || ! is_string( $value ) || is_numeric( $value ) ) {
+			return false;
+		}
+
+		$pattern = '/' .
+						// plain URLs: http://, https:// or www.
+						'(?:https?:\/\/|www\.)[^\s<>\)\]]+' .
+						'|' .
+						// HTML anchor tags with href="..." or href='...'
+						'<a\b[^>]*\bhref\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)[^>]*>' .
+						'|' .
+						// Markdown links: [text](url)
+						'\[[^\]]+\]\([^)]+\)' .
+					'/iu';
+
+		return preg_match( $pattern, $value ) === 1;
+	}
+
+	/**
+	 * Returns the string value to be used for URL detection.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string|array $value The value to be prepared for validation.
+	 *
+	 * @return string
+	 */
+	public function prepare_value_for_url_detection( $value ) {
+		if ( empty( $value ) || ! is_array( $value ) ) {
+			return $value;
+		}
+
+		return implode( ', ', array_filter( $value ) );
+	}
+
+	/**
+	 * Determines if Links/URLs should be detected.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @return bool
+	 */
+	public function should_detect_urls() {
+		return $this->noURLs;
+	}
+
+	/**
+	 * Whether this field should show a validation error in the markup.
+	 *
+	 * Repeater fields keep failed_validation for their subfields, and do not show the error class or message themselves.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @return bool
+	 */
+	public function should_show_validation_error() {
+		return (bool) $this->failed_validation;
 	}
 
 	/**
@@ -997,7 +1247,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 * @param int    $input_id      The input ID to obtain the property from.
 	 * @param string $property_name The property name to search for.
 	 *
-	 * @return null|string The property value if found. Otherwise, null.
+	 * @return null|string|array The property value if found. Otherwise, null.
 	 */
 	public function get_input_property( $input_id, $property_name ) {
 		$input = GFFormsModel::get_input( $this, $this->id . '.' . (string) $input_id );
@@ -1069,20 +1319,59 @@ class GF_Field extends stdClass implements ArrayAccess {
 	}
 
 	/**
+	 * Returns inputs structure for use in repeater fields.
+	 *
+	 * This method allows fields to provide different input structure when used inside
+	 * repeater fields vs standard entry processing. By default, it delegates to get_entry_inputs().
+	 *
+	 * @since 3.0.0
+	 * @return array|null Array of inputs or null if field has no inputs.
+	 */
+	public function get_repeater_inputs() {
+		return $this->get_entry_inputs();
+	}
+
+	/**
 	 * Sanitize and format the value before it is saved to the Entry Object.
 	 *
-	 * @param string $value      The value to be saved.
-	 * @param array  $form       The Form Object currently being processed.
-	 * @param string $input_name The input name used when accessing the $_POST.
-	 * @param int    $lead_id    The ID of the Entry currently being processed.
-	 * @param array  $lead       The Entry Object currently being processed.
+	 * @deprecated 3.0
+	 * @remove-in 4.0
+	 *
+	 * @param string $value          The value to be saved.
+	 * @param array  $form           The Form Object currently being processed.
+	 * @param string $input_name     The input name used when accessing the $_POST.
+	 * @param int    $lead_id        The ID of the Entry currently being processed.
+	 * @param array  $lead           The Entry Object currently being processed.
 	 *
 	 * @return array|string The safe value.
 	 */
 	public function get_value_save_entry( $value, $form, $input_name, $lead_id, $lead ) {
-		if ( rgblank( $value ) ) {
+		_deprecated_function( __METHOD__, '3.0.0', 'GF_Field::get_value_save_input()' );
+		return $this->get_value_save_input( $value, $form, $input_name, $lead_id, $lead, '' );
+	}
 
-			return '';
+	/**
+	 * Sanitize and format the value before it is saved to the Entry Object.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $value          The value to be saved.
+	 * @param array  $form           The Form Object currently being processed.
+	 * @param string $input_name     The input name used when accessing the $_POST.
+	 * @param int    $entry_id       The ID of the Entry currently being processed.
+	 * @param array  $entry          The Entry Object currently being processed.
+	 * @param string $repeater_index The repeater index if the field is inside a repeater.
+	 *
+	 * @return array|string The sanitized and formatted input value to be saved.
+	 */
+	public function get_value_save_input( $value, $form, $input_name, $entry_id, $entry, $repeater_index = '' ) {
+		// For backward compatibility, call get_value_save_entry() if it's been overridden by a child class.
+		$reflection = new ReflectionMethod( $this, 'get_value_save_entry' );
+		if ( $reflection->getDeclaringClass()->getName() !== 'GF_Field' ) {
+			$value = $this->get_value_save_entry( $value, $form, $input_name, $entry_id, $entry );
+		} elseif ( rgblank( $value ) ) {
+
+			$value = '';
 
 		} elseif ( is_array( $value ) ) {
 
@@ -1096,13 +1385,59 @@ class GF_Field extends stdClass implements ArrayAccess {
 
 			}
 
-			return implode( ',', $value );
+			$value = implode( ',', $value );
 
 		} else {
 
-			return $this->sanitize_entry_value( $value, $form['id'] );
+			$value = $this->sanitize_entry_value( $value, $form['id'] );
 
 		}
+
+		return $value;
+	}
+
+	/**
+	 * Sanitize and formats the post category field value before it is saved to the database.
+	 *
+	 * @since 3.0.3
+	 *
+	 * @param array|string $value The selected post categories.
+	 *
+	 * @return array|string
+	 */
+	public function prepare_post_category_value_save_input( $value ) {
+		if ( empty( $value ) ) {
+			return $value;
+		}
+
+		$clean_value  = array();
+		$return_array = is_array( $value );
+
+		if ( ! $return_array ) {
+			$value = array( $value );
+		}
+
+		foreach ( $value as $cat_id ) {
+			if ( rgblank( $cat_id ) ) {
+				continue;
+			}
+
+			$cat_id = (int) $cat_id;
+			$cat    = get_term( $cat_id, 'category' );
+
+			if ( ! $cat || is_wp_error( $cat ) || empty( $cat->name ) ) {
+				continue;
+			}
+
+			$clean_name = $this->sanitize_entry_value( $cat->name, $this->formId );
+			if ( empty( $clean_name ) ) {
+				continue;
+			}
+
+			$clean_value[] = $clean_name . ':' . $cat_id;
+		}
+
+		return $return_array ? $clean_value : rgar( $clean_value, 0, '' );
 	}
 
 	/**
@@ -1110,7 +1445,9 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 *
 	 * Return a value that is safe for the context specified by $format.
 	 *
-	 * @since  Unknown
+	 * @since Unknown
+	 * @since 3.2.3 Apply URL encoding after field-specific HTML formatting is rebuilt from raw values.
+	 *
 	 * @access public
 	 *
 	 * @param string|array $value      The field value. Depending on the location the merge tag is being used the following functions may have already been applied to the value: esc_html, nl2br, and urlencode.
@@ -1143,12 +1480,13 @@ class GF_Field extends stdClass implements ArrayAccess {
 					$return = esc_html( $value );
 				}
 			} else {
-				// The value contains HTML but the value was sanitized before saving.
 				if ( is_array( $raw_value ) ) {
 					$return = rgar( $raw_value, $input_id );
 				} else {
 					$return = $raw_value;
 				}
+
+				$return = wp_kses( $return, $this->get_entry_allowed_html( $allowable_tags ) );
 			}
 
 			if ( $nl2br ) {
@@ -1159,6 +1497,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 				} else {
 					$return = nl2br( $return );
 				}
+			}
+			// HTML-capable fields rebuild output from raw values rather than the already URL-encoded value.
+			if ( $url_encode && $allowable_tags !== false ) {
+				$return = urlencode( $return );
 			}
 		} else {
 			$return = $value;
@@ -1184,18 +1526,70 @@ class GF_Field extends stdClass implements ArrayAccess {
 		$allowable_tags = $this->get_allowable_tags( $form['id'] );
 
 		if ( $allowable_tags === false ) {
-			// The value is unsafe so encode the value.
+			// No html accepted and should be escaped completely.
 			$return = esc_html( $value );
 		} else {
-			// The value contains HTML but the value was sanitized before saving.
-			$return = $value;
+			$return = wp_kses( $value, $this->get_entry_allowed_html( $allowable_tags ) );
 		}
 
 		return $return;
 	}
 
 	/**
-	 * Returns the field value formatted for the {all_fields} merge tag (email output).
+	 * Returns the allowed HTML for entry values displayed as HTML.
+	 *
+	 * @since 3.1.2
+	 *
+	 * @param bool|string|array $allowable_tags The tags permitted by the field and form policy.
+	 *
+	 * @return array
+	 */
+	public function get_entry_allowed_html( $allowable_tags = true ) {
+		$allowed = wp_kses_allowed_html( 'post' );
+		if ( ! is_array( $allowed ) ) {
+			$allowed = array();
+		}
+
+		foreach ( $allowed as $tag => $attributes ) {
+			if ( ! is_array( $attributes ) ) {
+				$allowed[ $tag ] = array();
+				continue;
+			}
+
+			// wp_kses normally allows data-* attributes, so we explicitly remove them preventing stored entry values from activating admin behaviors such as data-dialog-confirm.
+			unset( $attributes['data-*'] );
+			$allowed[ $tag ] = $attributes;
+		}
+
+		if ( $allowable_tags === true ) {
+			return $allowed;
+		}
+
+		if ( is_string( $allowable_tags ) ) {
+			preg_match_all( '/<\s*([a-z][a-z0-9-]*)\b/i', $allowable_tags, $matches );
+			$allowable_tags = $matches[1];
+		}
+
+		if ( ! is_array( $allowable_tags ) ) {
+			$allowable_tags = array();
+		}
+
+		$allowed_tags = array();
+		foreach ( $allowable_tags as $tag ) {
+			$tag = strtolower( trim( $tag ) );
+			if ( ! preg_match( '/^[a-z][a-z0-9-]*$/', $tag ) ) {
+				continue;
+			}
+
+			// Explicitly listed custom tags are allowed without attributes.
+			$allowed_tags[ $tag ] = rgar( $allowed, $tag, array() );
+		}
+
+		return $allowed_tags;
+	}
+
+	/**
+	 * Returns the field value formatted for the {all_fields} merge tag.
 	 *
 	 * @since 2.9.31
 	 *
@@ -1262,8 +1656,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 				// The value is unsafe so encode the value.
 				$return = esc_html( $value );
 			} else {
-				// The value contains HTML but the value was sanitized before saving.
-				$return = $value;
+				$return = wp_kses( $value, $this->get_entry_allowed_html( $allowable_tags ) );
 			}
 		} else {
 			$return = $value;
@@ -1289,7 +1682,184 @@ class GF_Field extends stdClass implements ArrayAccess {
 			$input_id = $this->id;
 		}
 
-		return rgar( $entry, $input_id );
+		if ( $this->has_nested_value( $entry, $input_id ) ) {
+			$values = array();
+			foreach ( $this->get_nested_values( $entry, $this->nestingPath, $input_id ) as $value ) {
+				$formatted = $this->format_value_export( $value, $entry, $input_id, $use_text, $is_csv );
+				if ( is_array( $formatted ) || rgblank( $formatted ) ) {
+					continue;
+				}
+				$values[] = (string) $formatted;
+			}
+
+			return implode( ', ', $values );
+		}
+
+		return $this->format_value_export( $this->get_input_values( $entry, $input_id ), $entry, $input_id, $use_text, $is_csv );
+	}
+
+	/**
+	 * Get the raw field or input value(s) from an entry for export formatting.
+	 *
+	 * For a whole-field multi-input id, returns an array of sub-input values keyed by input id.
+	 * Otherwise returns the scalar value stored at $input_id.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array      $entry    The entry currently being processed.
+	 * @param string|int $input_id The field or input ID.
+	 *
+	 * @return mixed
+	 */
+	protected function get_input_values( $entry, $input_id ) {
+		$value = rgar( $entry, $input_id );
+
+		$entry_inputs = $this->get_entry_inputs();
+		if ( is_array( $entry_inputs ) && absint( $input_id ) == $input_id ) {
+			$value = array();
+			foreach ( $entry_inputs as $input ) {
+				$id = rgar( $input, 'id' );
+				if ( rgblank( $id ) ) {
+					continue;
+				}
+				$value[ $id ] = rgar( $entry, $id );
+			}
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Format a single raw field value for export. Ensures a string is returned.
+	 * Used for both top-level and nested (per-instance) export values.
+	 * Override in sub-classes to implement custom formatting.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param mixed      $value    The raw value for $input_id, or a nested item array for multi-input whole-field values.
+	 * @param array      $entry    The entry currently being processed.
+	 * @param string|int $input_id The field or input ID.
+	 * @param bool       $use_text When processing choice based fields should the choice text be returned instead of the value.
+	 * @param bool       $is_csv   Is the value going to be used in the .csv entries export?
+	 *
+	 * @return string|array
+	 */
+	protected function format_value_export( $value, $entry, $input_id = '', $use_text = false, $is_csv = false ) {
+		return is_array( $value ) ? '' : (string) $value;
+	}
+
+	/**
+	 * Whether export helpers should read this field via nestingPath.
+	 *
+	 * True when the field is nested and the entry does not already contain this field's
+	 * data at the top level (whole-field id, or any sub-input — as with synthetic mini-entries
+	 * from repeater recursion).
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array      $entry    The entry currently being processed.
+	 * @param string|int $input_id The field or input ID.
+	 *
+	 * @return bool
+	 */
+	protected function has_nested_value( $entry, $input_id ) {
+		if ( empty( $this->nestingPath ) || ! is_array( $this->nestingPath ) ) {
+			return false;
+		}
+
+		if ( array_key_exists( $input_id, $entry ) ) {
+			return false;
+		}
+
+		// Multi-input fields (Name, Address, etc.) store values under input ids on mini-entries.
+		if ( is_array( $this->inputs ) ) {
+			foreach ( $this->inputs as $input ) {
+				if ( array_key_exists( $input['id'], $entry ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Collect values for a nested field from hydrated repeater entry data.
+	 *
+	 * Walks nestingPath to the parent items and returns whatever is stored at $input_id
+	 * for each parent instance (scalars for nested fields, item arrays for nested repeaters).
+	 * When the whole field id is requested and the item only has sub-inputs (e.g. Name),
+	 * the item array is returned so format_value_export() can compose the value.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array      $entry         The entry currently being processed.
+	 * @param array      $nesting_path  Closest-parent-first repeater IDs from the field's nestingPath.
+	 * @param string|int $input_id      The field or input ID to collect.
+	 *
+	 * @return array
+	 */
+	protected function get_nested_values( $entry, $nesting_path, $input_id ) {
+		if ( empty( $nesting_path ) || ! is_array( $nesting_path ) ) {
+			return array();
+		}
+
+		$path        = array_reverse( array_values( $nesting_path ) );
+		$level_items = rgar( $entry, $path[0] );
+
+		if ( ! is_array( $level_items ) ) {
+			return array();
+		}
+
+		$path_count = count( $path );
+		for ( $i = 1; $i < $path_count; $i++ ) {
+			$next_id    = $path[ $i ];
+			$next_items = array();
+
+			foreach ( $level_items as $item ) {
+				if ( ! is_array( $item ) ) {
+					continue;
+				}
+
+				$nested = rgar( $item, $next_id );
+				if ( ! is_array( $nested ) ) {
+					continue;
+				}
+
+				foreach ( $nested as $nested_item ) {
+					$next_items[] = $nested_item;
+				}
+			}
+
+			$level_items = $next_items;
+		}
+
+		$values      = array();
+		$is_field_id = absint( $input_id ) == $input_id;
+		$prefix      = $input_id . '.';
+
+		foreach ( $level_items as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+
+			if ( array_key_exists( $input_id, $item ) ) {
+				$values[] = rgar( $item, $input_id );
+				continue;
+			}
+
+			// Whole-field id with only sub-inputs on the item (Name, Address, Checkbox).
+			if ( $is_field_id ) {
+				foreach ( array_keys( $item ) as $key ) {
+					if ( strpos( $key, $prefix ) === 0 ) {
+						$values[] = $item;
+						break;
+					}
+				}
+			}
+		}
+
+		return $values;
 	}
 
 	/**
@@ -1365,7 +1935,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 			$value .= ' (' . $price . ')';
 		}
 
-		return empty( $choice ) ? wp_strip_all_tags( $value ) : wp_kses_post( $value );
+		return empty( $choice ) ? wp_strip_all_tags( $value ) : wp_kses( $value, $this->get_entry_allowed_html() );
 	}
 
 	/**
@@ -1463,6 +2033,54 @@ class GF_Field extends stdClass implements ArrayAccess {
 		$placeholder_value = GFCommon::replace_variables_prepopulate( $placeholder );
 
 		return $placeholder_value;
+	}
+
+	/**
+	 * Convert an input mask pattern to a regex for validation.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $mask The input mask pattern.
+	 *
+	 * @return string The regex pattern.
+	 */
+	protected function mask_to_regex( $mask ) {
+		$regex    = '';
+		$optional = false;
+		$length   = strlen( $mask );
+
+		for ( $i = 0; $i < $length; $i++ ) {
+			$char = $mask[ $i ];
+
+			if ( $char === '?' ) {
+				$optional = true;
+				continue;
+			}
+
+			$pattern = '';
+			switch ( $char ) {
+				case '9':
+					$pattern = '[0-9]';
+					break;
+				case 'a':
+					$pattern = '[a-zA-Z]';
+					break;
+				case '*':
+					$pattern = '[a-zA-Z0-9]';
+					break;
+				default:
+					$pattern = preg_quote( $char, '/' );
+					break;
+			}
+
+			if ( $optional ) {
+				$pattern .= '?';
+			}
+
+			$regex .= $pattern;
+		}
+
+		return '/^' . $regex . '$/';
 	}
 
 	/**
@@ -1596,10 +2214,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 */
 	public function is_description_above( $form ) {
 		$field_description_setting = $this->descriptionPlacement;
-		$form_description_setting =  rgar( $form, 'descriptionPlacement' ) ? $form['descriptionPlacement'] : 'below';
-		$form_label_placement = rgar( $form, 'labelPlacement' ) ? $form['labelPlacement'] : 'top_label';
+		$form_description_setting  = rgar( $form, 'descriptionPlacement' ) ? $form['descriptionPlacement'] : 'below';
+		$form_label_placement      = rgar( $form, 'labelPlacement' ) ? $form['labelPlacement'] : 'top_label';
 
-		if( ! $field_description_setting ) {
+		if ( ! $field_description_setting ) {
 			$field_description_setting = $form_description_setting;
 		}
 
@@ -1607,11 +2225,11 @@ class GF_Field extends stdClass implements ArrayAccess {
 
 		$description_can_be_above = false;
 
-		if( $this->labelPlacement == 'top_label' || $this->labelPlacement == 'hidden_label' ) {
+		if ( $this->labelPlacement == 'top_label' || $this->labelPlacement == 'hidden_label' ) {
 			$description_can_be_above = true;
 		}
 
-		if( ! $this->labelPlacement && $form_label_placement == 'top_label' ) {
+		if ( ! $this->labelPlacement && $form_label_placement == 'top_label' ) {
 			$description_can_be_above = true;
 		}
 
@@ -1620,6 +2238,24 @@ class GF_Field extends stdClass implements ArrayAccess {
 		}
 
 		return $is_description_above;
+	}
+
+
+	/**
+	 * Determines if the field sub labels should be positioned above or below the input.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param array $form The form array.
+	 *
+	 * @return bool
+	 */
+	public function is_sub_label_above( $form ) {
+
+		$form_sub_label_placement  = rgar( $form, 'subLabelPlacement' );
+		$field_sub_label_placement = $this->subLabelPlacement;
+
+		return $field_sub_label_placement === 'above' || ( empty( $field_sub_label_placement ) && $form_sub_label_placement === 'above' );
 	}
 
 	/**
@@ -1634,12 +2270,8 @@ class GF_Field extends stdClass implements ArrayAccess {
 	public function is_validation_above( $form ) {
 		$form_validation_placement = rgar( $form, 'validationPlacement' );
 
-		$is_validation_above = $form_validation_placement == 'above';
-
-		return $is_validation_above;
+		return $form_validation_placement === 'above';
 	}
-
-
 
 	public function is_administrative() {
 		return $this->visibility == 'administrative';
@@ -1693,6 +2325,8 @@ class GF_Field extends stdClass implements ArrayAccess {
 				if ( isset( $button['data-type'] ) && $button['data-type'] == $this->type ) {
 					$button['data-icon'] = $this->get_form_editor_field_icon();
 					$button['data-description'] = $this->get_form_editor_field_description();
+					$button['data-duplicatable'] = $this->duplicatable;
+					$button['data-repeatable'] = $this->repeatable;
 					return $field_groups;
 				}
 			}
@@ -1708,8 +2342,8 @@ class GF_Field extends stdClass implements ArrayAccess {
 						'data-icon'       =>  empty($new_button['icon']) ? $this->get_form_editor_field_icon() : $new_button['icon'],
 						'data-description' => empty($new_button['description']) ? $this->get_form_editor_field_description() : $new_button['description'],
 						'data-type'  => $this->type,
-						'onclick'    => "StartAddField('{$this->type}');",
-						'onkeypress' => "StartAddField('{$this->type}');",
+						'data-duplicatable' => $this->duplicatable,
+						'data-repeatable'   => $this->repeatable,
 					);
 					break;
 				}
@@ -1730,18 +2364,8 @@ class GF_Field extends stdClass implements ArrayAccess {
 			return '';
 		}
 
-		$duplicate_disabled   = array(
-			'captcha',
-			'post_title',
-			'post_content',
-			'post_excerpt',
-			'total',
-			'shipping',
-			'creditcard',
-			'submit',
-		);
 		$duplicate_field_link = '';
-		if(  ! in_array( $this->type, $duplicate_disabled ) ) {
+		if( $this->duplicatable ) {
 			$duplicate_aria_action = __( 'duplicate this field', 'gravityforms' );
 			$duplicate_field_link = "
 				<button
@@ -1814,7 +2438,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 		$edit_field_link = apply_filters( 'gform_edit_field_link', $edit_field_link );
 
 		$drag_handle = '
-			<span class="gfield-field-action gfield-drag">
+			<span class="gfield-field-action gfield-drag" data-icon="' . esc_attr( $this->get_form_editor_field_icon() ) . '">
 				<i class="gform-icon gform-icon--drag-indicator"></i>
 				<span class="gfield-field-action__description">' . esc_html__( 'Move', 'gravityforms' ) . '</span>
 			</span>';
@@ -1848,7 +2472,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 		}
 
 		$admin_buttons = "
-			<div class='gfield-admin-icons gform-theme__disable'>
+			<div class='gfield-admin-icons gform-theme__disable' data-icon='{$this->get_form_editor_field_icon()}'>
 				{$drag_handle}
 				{$duplicate_field_link}
 				{$edit_field_link}
@@ -1883,9 +2507,11 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 * @return string HTML for required indicator.
 	 */
 	public function get_hidden_admin_markup() {
+		if ( ! $this->is_form_editor() ) {
+			return '';
+		}
 
-		 return '<div class="admin-hidden-markup"><i class="gform-icon gform-icon--hidden" aria-hidden="true" title="'. esc_attr( __( 'This field is hidden when viewing the form', 'gravityforms' ) ) .'"></i><span>'. esc_attr( __( 'This field is hidden when viewing the form', 'gravityforms' ) ) .'</span></div>';
-
+		return '<div class="admin-hidden-markup"><i class="gform-icon gform-icon--hidden" aria-hidden="true" title="' . esc_attr( __( 'This field is hidden when viewing the form', 'gravityforms' ) ) . '"></i><span>' . esc_attr( __( 'This field is hidden when viewing the form', 'gravityforms' ) ) . '</span></div>';
 	}
 
 	/**
@@ -1893,13 +2519,14 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 *
 	 * @since unknown
 	 * @since 2.5     Move conditions about the singleproduct and calculation fields to their own class.
+	 * @since 3.0     Made the params optional.
 	 *
 	 * @param bool   $force_frontend_label Should the frontend label be displayed in the admin even if an admin label is configured.
 	 * @param string $value                The field value. From default/dynamic population, $_POST, or a resumed incomplete submission.
 	 *
 	 * @return string
 	 */
-	public function get_field_label( $force_frontend_label, $value ) {
+	public function get_field_label( $force_frontend_label = true, $value = '' ) {
 		$label = $force_frontend_label ? $this->label : GFCommon::get_label( $this );
 
 		if ( '' === $label ) {
@@ -1959,16 +2586,121 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 * @return string The aria-describedby text or a blank string.
 	 */
 	public function maybe_add_aria_describedby( $input, $field_id, $form_id ) {
+		if ( $this->get_context_property( 'repeater_aria_labelledby_ids' ) && ! $this->get_context_property( 'repeater_aria_attributes_added' ) ) {
+			return $this->get_aria_describedby();
+		}
+
 		$first_input_for_field = $this->get_first_input_id( GFFormsModel::get_form_meta( $form_id ) );
 		$field_id_as_array     = explode( '_', $field_id );
 		$first_input_as_array  = explode( '_', $first_input_for_field );
 		$subelement_id         = end( $field_id_as_array ) . '.' . end( $first_input_as_array );
 
-		if ( $input['id'] === $subelement_id ) {
+		if ( rgar( $input, 'id' ) === $subelement_id ) {
+			return $this->get_aria_describedby();
+		}
+
+		if ( $this->is_first_input( $input ) ) {
 			return $this->get_aria_describedby();
 		}
 
 		return '';
+	}
+
+	/**
+	 * Returns the aria-labelledby attribute linking an input label and the fieldset legend.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param string $input_label_id The ID of the input's label element.
+	 *
+	 * @return string
+	 */
+	public function get_aria_labelledby( $input_label_id = '' ) {
+		$ids = array();
+
+		if ( ! empty( $input_label_id ) ) {
+			$ids[] = $input_label_id;
+		}
+
+		$ids[] = $this->get_field_label_id();
+
+		return 'aria-labelledby="' . esc_attr( implode( ' ', $ids ) ) . '"';
+	}
+
+	/**
+	 * Set the aria-labelledby attribute for an input if it is the first input in a fieldset.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array  $input          The current input.
+	 * @param string $field_id       The ID of the field we're working with.
+	 * @param int    $form_id        The ID of the form object.
+	 * @param string $input_label_id The ID of the input's label element.
+	 *
+	 * @return string The aria-labelledby attribute or a blank string.
+	 */
+	public function maybe_add_aria_labelledby( $input, $field_id, $form_id, $input_label_id = '' ) {
+		if ( $this->is_first_input( $input ) ) {
+			return $this->get_aria_labelledby( $input_label_id );
+		}
+
+		return '';
+	}
+
+	/**
+	 * Returns aria-describedby and aria-labelledby for the first input in a fieldset.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array  $input    The current input.
+	 * @param string $field_id The HTML field id prefix (e.g. input_1_6).
+	 *
+	 * @return string
+	 */
+	public function get_first_input_aria_labels( $input, $field_id = '' ) {
+		$input_label_id = '';
+		$input_id       = (string) rgar( $input, 'id' );
+
+		if ( $field_id && $input_id && false !== strpos( $input_id, '.' ) ) {
+			$sub_input_id   = substr( $input_id, strpos( $input_id, '.' ) + 1 );
+			$input_label_id = "{$field_id}_{$sub_input_id}_label";
+		}
+
+		$form_id = $this->formId;
+
+		return trim(
+			$this->maybe_add_aria_describedby( $input, $field_id, $form_id ) . ' ' .
+			$this->maybe_add_aria_labelledby( $input, $field_id, $form_id, $input_label_id )
+		);
+	}
+
+	/**
+	 * Determines whether the given input is the first visible input for this field.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param array $input The input currently being processed.
+	 *
+	 * @return bool
+	 */
+	public function is_first_input( $input ) {
+		if ( empty( $input['id'] ) ) {
+			return false;
+		}
+
+		if ( ! is_array( $this->inputs ) ) {
+			return true;
+		}
+
+		foreach ( $this->inputs as $field_input ) {
+			if ( ! empty( $field_input['isHidden'] ) ) {
+				continue;
+			}
+
+			return (string) $input['id'] === (string) rgar( $field_input, 'id' );
+		}
+
+		return false;
 	}
 
 	/**
@@ -2063,7 +2795,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 
 		$describedby_ids = is_array( $extra_ids ) ? $extra_ids : explode(' ', $extra_ids );
 
-		if ( $this->failed_validation ) {
+		if ( $this->should_show_validation_error() ) {
 			$describedby_ids[] = "validation_message_{$this->formId}_{$this->id}";
 		}
 
@@ -2071,12 +2803,55 @@ class GF_Field extends stdClass implements ArrayAccess {
 			$describedby_ids[] = "gfield_description_{$this->formId}_{$this->id}";
 		}
 
-		if ( empty( $describedby_ids ) ) {
-			return '';
+		return $this->get_aria_attributes_from_describedby_ids( $describedby_ids );
+
+	}
+
+	/**
+	 * Generates aria-describedby and context-specific aria-labelledby attributes which are used in the repeater field.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @param string|string[] $describedby_ids IDs to include in aria-describedby.
+	 *
+	 * @return string
+	 */
+	protected function get_aria_attributes_from_describedby_ids( $describedby_ids ) {
+		$attributes = array();
+
+		if ( is_string( $describedby_ids ) ) {
+			$describedby_ids = preg_split( '/\s+/', trim( $describedby_ids ) );
 		}
 
-		return 'aria-describedby="' . implode( ' ', $describedby_ids ) . '"';
+		$describedby_ids = is_array( $describedby_ids ) ? $describedby_ids : array();
 
+		$context_describedby_ids = $this->get_context_property( 'repeater_aria_describedby_ids' );
+		if ( is_array( $context_describedby_ids ) ) {
+			$describedby_ids = array_merge( $describedby_ids, $context_describedby_ids );
+		}
+
+		$describedby_ids = array_values( array_unique( array_filter( $describedby_ids ) ) );
+		if ( ! empty( $describedby_ids ) ) {
+			$attributes[] = 'aria-describedby="' . implode( ' ', $describedby_ids ) . '"';
+		}
+
+		$labelledby_ids = $this->get_context_property( 'repeater_aria_labelledby_ids' );
+		if ( is_array( $labelledby_ids ) && ! empty( $labelledby_ids ) ) {
+			$label_id   = $this->get_field_label_id();
+			$item_index = $this->get_context_property( 'itemIndex' );
+			if ( ! is_null( $item_index ) ) {
+				$label_id .= '-' . $item_index;
+			}
+			array_unshift( $labelledby_ids, $label_id );
+
+			$attributes[] = 'aria-labelledby="' . implode( ' ', array_values( array_unique( array_filter( $labelledby_ids ) ) ) ) . '"';
+		}
+
+		if ( ! empty( $context_describedby_ids ) || ! empty( $labelledby_ids ) ) {
+			$this->set_context_property( 'repeater_aria_attributes_added', true );
+		}
+
+		return implode( ' ', $attributes );
 	}
 
 
@@ -2106,7 +2881,60 @@ class GF_Field extends stdClass implements ArrayAccess {
 		$invalid     = empty( $invalid[ $input_id ] ) ? '' : $invalid[ $input_id ];
 		$describedby = empty( $describedby[ $input_id ] ) ? '' : $describedby[ $input_id ];
 
+		if ( $this->get_context_property( 'repeater_aria_labelledby_ids' ) && ! $this->get_context_property( 'repeater_aria_attributes_added' ) ) {
+			$describedby_ids = array();
+			if ( preg_match( '/aria-describedby=[\'"]([^\'"]*)[\'"]/', $describedby, $matches ) ) {
+				$describedby_ids = preg_split( '/\s+/', trim( $matches[1] ) );
+			}
+			$describedby = $this->get_aria_attributes_from_describedby_ids( $describedby_ids );
+		}
+
 		return "{$required} {$invalid} {$describedby}";
+	}
+
+	/**
+	 * Get the choice alignment for the given field.
+	 *
+	 * @since 2.9.0
+	 * @since 3.0 - moved from the GF_Field_Multiple_Choice class to the GF_Field class.
+	 *
+	 * @param object $field The field object.
+	 * @return string
+	 */
+	public function get_field_choice_alignment( $field ) {
+
+		if ( ! rgempty( 'choiceAlignment', $field ) ) {
+			return $field->choiceAlignment;
+		}
+
+		if ( ! empty( $field->enableDisplayInColumns ) ) {
+			return 'columns';
+		}
+
+		return $this->get_default_choice_alignment( $field );
+	}
+
+	/**
+	 * Get the default choice alignment for the multi_choice field.
+	 *
+	 * @since 2.9.0
+	 * @since 3.0 - moved from the GF_Field_Multiple_Choice class to the GF_Field class.
+	 *
+	 * @param object $field The field object.
+	 * @return string
+	 */
+	public function get_default_choice_alignment( $field) {
+		/*
+		 * Filter the default choice alignment.  Default is vertical.  Options are 'vertical' and 'horizontal'.
+		 *
+		 * @since 2.9.0
+		 *
+		 * @param string $default_choice_alignment The default choice alignment.
+		 * @param object $field                    The field.
+		 *
+		 * @return string
+		 */
+		return gf_apply_filters( array( 'gform_default_choice_alignment', $field->formId ), 'vertical', $field );
 	}
 
 
@@ -2144,6 +2972,132 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 */
 	public function is_state_validation_supported() {
 		return $this->_supports_state_validation && $this->validateState && ! $this->allowsPrepopulate;
+	}
+
+	/**
+	 * Indicates if state validation should be skipped if the submitted value is blank.
+	 *
+	 * @since 3.0
+	 *
+	 * @param string|int $key The field or input ID.
+	 *
+	 * @return bool
+	 */
+	public function skip_state_validation_if_blank( $key ) {
+		return false;
+	}
+
+	/**
+	 * Determines the if the field has been tampered with before submission.
+	 *
+	 * @since 3.0
+	 *
+	 * @param string|array $value The submitted value.
+	 *
+	 * @return bool
+	 */
+	public function is_state_valid( $value ) {
+		if ( ! $this->is_state_validation_supported() ) {
+			return true;
+		}
+
+		if ( empty( self::$state_handler ) ) {
+			require_once GFCommon::get_base_path() . '/form_display.php';
+			self::$state_handler = GFFormDisplay::get_state_handler();
+		}
+
+		return self::$state_handler->is_valid_field( $this, $this->get_value_for_state_validation( $value ) );
+	}
+
+	/**
+	 * Returns the validation message to be applied when the field has failed state validation.
+	 *
+	 * @since 3.0
+	 *
+	 * @return string
+	 */
+	public function get_state_validation_message() {
+		if ( is_array( $this->choices ) ) {
+			return esc_html__( 'Invalid selection. Please select from the available choices.', 'gravityforms' );
+		}
+
+		return esc_html__( 'Please enter a valid value.', 'gravityforms' );
+	}
+
+	/**
+	 * Gets a field choice value, including the price if enabled.
+	 *
+	 * @since 3.0
+	 *
+	 * @param array $choice The choice properties.
+	 *
+	 * @return string
+	 */
+	public function get_choice_option_value( $choice ) {
+		$value = rgar( $choice, 'value' );
+		$value = ! rgblank( $value ) || $this->enableChoiceValue || $this->type === 'post_category' ? $value : rgar( $choice, 'text' );
+
+		if ( ! $this->enablePrice ) {
+			return $value;
+		}
+
+		$price = rgempty( 'price', $choice ) ? 0 : GFCommon::to_number( rgar( $choice, 'price' ) );
+
+		return $value . '|' . $price;
+	}
+
+	/**
+	 * Prepares the array of choice values for the state hash.
+	 *
+	 * @since 3.0
+	 *
+	 * @param null|array $choices Optional. The choices to parse or null to use the field choices property.
+	 *
+	 * @return array
+	 */
+	protected function get_choices_for_state_hash( $choices = null ) {
+		if ( is_null( $choices ) ) {
+			$choices = $this->choices;
+		}
+
+		$values = array();
+		foreach ( $choices as $choice ) {
+			$option_value = $this->get_choice_option_value( $choice );
+			$values[]     = html_entity_decode( esc_attr( (string) $option_value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		}
+
+		return $values;
+	}
+
+	/**
+	 * Prepares the value that will be hashed on form display as part of the state.
+	 *
+	 * @since 3.0
+	 *
+	 * @param string|array $value The default value.
+	 *
+	 * @return null|array
+	 */
+	public function get_values_for_state_hash( $value ) {
+		return array( $this->id => $value );
+	}
+
+	/**
+	 * Returns the value to use when the state is validated.
+	 *
+	 * @since 3.0
+	 *
+	 * @param string|array $value The submitted value.
+	 *
+	 * @return array
+	 */
+	public function get_value_for_state_validation( $value ) {
+		$id = $this->id;
+		if ( ! is_array( $value ) ) {
+			$value = array( $id => $value );
+		}
+
+		return $value;
 	}
 
 	/**
@@ -2289,7 +3243,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 		if ( ! is_array( $this->inputs ) ) {
 			$default_value = $this->maybe_convert_choice_text_to_value( $this->defaultValue );
 
-			return $this->is_form_editor() ? $default_value : GFCommon::replace_variables_prepopulate( $default_value );
+			return $this->is_form_editor() ? $default_value : GFCommon::replace_variables_prepopulate( $default_value, false, false, false, false, false, 'html', false );
 		}
 
 		$value = array();
@@ -2297,7 +3251,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 		foreach ( $this->inputs as $input ) {
 			$default_value = $this->maybe_convert_choice_text_to_value( rgar( $input, 'defaultValue' ) );
 
-			$value[ strval( $input['id'] ) ] = $this->is_form_editor() ? $default_value : GFCommon::replace_variables_prepopulate( $default_value );
+			$value[ strval( $input['id'] ) ] = $this->is_form_editor() ? $default_value : GFCommon::replace_variables_prepopulate( $default_value, false, false, false, false, false, 'html', false );
 		}
 
 		return $value;
@@ -2432,7 +3386,7 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 */
 	public function sanitize_entry_value( $value, $form_id ) {
 
-		if ( is_array( $value ) ) {
+		if ( is_array( $value ) || rgblank( $value ) ) {
 			return '';
 		}
 
@@ -2441,7 +3395,8 @@ class GF_Field extends stdClass implements ArrayAccess {
 		if ( $allowable_tags === true ) {
 
 			// HTML is expected. Output will not be encoded so the value will stripped of scripts and some tags and encoded.
-			$return = wp_kses_post( $value );
+			$return = wp_kses( $value, $this->get_entry_allowed_html( $allowable_tags ) );
+			$this->post_entry_value_sanitization( $value, $return, 'wp_kses' );
 
 		} elseif ( $allowable_tags === false ) {
 
@@ -2450,14 +3405,31 @@ class GF_Field extends stdClass implements ArrayAccess {
 
 		} else {
 
-			// Some HTML is expected. Output will not be encoded so the value will stripped of scripts and some tags and encoded.
-			$value = wp_kses_post( $value );
-
-			// Strip all tags except those allowed by the gform_allowable_tags filter.
-			$return = strip_tags( $value, $allowable_tags );
+			// Some HTML is expected. Restrict both tags and attributes to the entry policy.
+			$return = wp_kses( $value, $this->get_entry_allowed_html( $allowable_tags ) );
+			$this->post_entry_value_sanitization( $value, $return, 'wp_kses' );
 		}
 
 		return $return;
+	}
+
+	/**
+	 * Post entry value sanitization. Logs a message if the value was sanitized during the entry save process.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $original_value  Original value before sanitization.
+	 * @param string $sanitized_value Value after sanitization.
+	 * @param string $method          The sanitization method used, e.g. 'wp_kses_post' or 'strip_tags'.
+	 *
+	 * @return void
+	 */
+	public function post_entry_value_sanitization( $original_value, $sanitized_value, $method ) {
+		if ( $sanitized_value === $original_value ) {
+			return;
+		}
+
+		GFCommon::log_debug( __METHOD__ . "(): Value was sanitized by {$method}() for {$this->label}(#{$this->id} - {$this->type})." );
 	}
 
 	/**
@@ -2469,6 +3441,8 @@ class GF_Field extends stdClass implements ArrayAccess {
 	 *
 	 */
 	public function sanitize_settings() {
+		$this->remove_nesting_path();
+
 		$this->id     = absint( $this->id );
 		$this->type   = wp_strip_all_tags( $this->type );
 		$this->formId = absint( $this->formId );
@@ -2481,6 +3455,10 @@ class GF_Field extends stdClass implements ArrayAccess {
 
 		if ( isset( $this->validateState ) ) {
 			$this->validateState = (bool) $this->validateState;
+		}
+
+		if ( isset( $this->noURLs ) ) {
+			$this->noURLs = (bool) $this->noURLs;
 		}
 
 		$this->allowsPrepopulate = (bool) $this->allowsPrepopulate;
@@ -2573,7 +3551,27 @@ class GF_Field extends stdClass implements ArrayAccess {
 
 		$this->sanitize_settings_choices();
 		$this->sanitize_settings_conditional_logic();
+	}
 
+	/**
+	 * Removes nestingPath from this field and from fields inside it. nestingPath is dynamically assigned when the form is loaded and shouldn't be saved.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @return void
+	 */
+	private function remove_nesting_path() {
+		unset( $this->nestingPath );
+
+		if ( ! is_array( $this->fields ) ) {
+			return;
+		}
+
+		foreach ( $this->fields as $field ) {
+			if ( $field instanceof GF_Field ) {
+				$field->remove_nesting_path();
+			}
+		}
 	}
 
 	/**
