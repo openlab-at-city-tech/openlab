@@ -43,7 +43,7 @@
 
 .table-striped > tbody > tr:nth-child(odd) > td,
 .table-striped > tbody > tr:nth-child(odd) > th {
-	background-color: #f0f0f0;
+	background-color: var(--openlab-color-surface-muted);
 }
 
 /* Column classes on table parts are names, not grid columns. */

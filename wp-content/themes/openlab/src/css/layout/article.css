@@ -1,0 +1,8 @@
+/*
+ * Line length for running text. Images, tables, and listings in the same
+ * article keep the full column width.
+ */
+.entry-content > :where(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6):not(.item-list),
+.doc-content > :where(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6) {
+	max-width: var(--openlab-width-text);
+}

@@ -1,60 +1,135 @@
 /*
  * Design tokens for OpenLab.
  *
+ * Change a size, space, or color here and the whole theme follows. These
+ * control the most:
+ *
+ * --openlab-font-size-base  every text size
+ * --openlab-space-unit      margins, padding, and gaps
+ * --openlab-control-height  inputs, selects, and buttons
+ * --openlab-width-max       the page, the navbar, and the footer
+ * --openlab-page-padding    the space at the left and right of the page
+ *
  * Sizes are in rem, so they follow the root font size. The root is the
  * browser default: 16px unless the user changes it. Do not set the root in
  * px, because that overrides the user's setting.
  *
- * Keep tokens out of LESS. LESS does the math inside clamp(), min(), and
- * max(), also in custom property values:
+ * Keep clamp(), min(), and max() out of LESS. LESS does the math inside them,
+ * also in custom property values:
  * clamp(1rem, 0.9rem + 0.5vw, 2rem) becomes clamp(1rem, 1.4rem, 2rem).
  */
 :root {
-	--openlab-width-max: 90rem; /* 1440px */
-	--openlab-gutter: 7.5px;
+	/* Layout */
+	--openlab-width-max: 100rem; /* 1600px */
+	--openlab-width-text: 42rem; /* About 80 characters of base text. */
+	--openlab-page-padding: clamp(1rem, 3vw, 3rem);
+	/* Lines up the contents of a full-width bar with the page below it. */
+	--openlab-page-inset: max(var(--openlab-page-padding), calc((100% - var(--openlab-width-max)) / 2 + var(--openlab-page-padding)));
+	--openlab-gutter: 0.5rem; /* Half the space between two columns. */
+	--openlab-navbar-height: 5rem;
 
-	--openlab-color-text: #333;
-	--openlab-color-text-muted: #777;
-	--openlab-color-text-input: #555;
+	/* Type */
+	--openlab-font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+	--openlab-font-family-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
+
+	--openlab-font-size-base: 1rem; /* 16px */
+	--openlab-font-size-x-small: calc(var(--openlab-font-size-base) * 0.75); /* 12px */
+	--openlab-font-size-small: calc(var(--openlab-font-size-base) * 0.875); /* 14px */
+	--openlab-font-size-medium: calc(var(--openlab-font-size-base) * 1.125); /* 18px */
+	--openlab-font-size-large: calc(var(--openlab-font-size-base) * 1.25); /* 20px */
+	--openlab-font-size-x-large: calc(var(--openlab-font-size-base) * 1.5); /* 24px */
+	--openlab-font-size-xx-large: calc(var(--openlab-font-size-base) * 2); /* 32px */
+
+	--openlab-font-size-h1: var(--openlab-font-size-x-large);
+	--openlab-font-size-h2: var(--openlab-font-size-large);
+	--openlab-font-size-h3: var(--openlab-font-size-medium);
+	--openlab-font-size-h4: var(--openlab-font-size-base);
+	--openlab-font-size-h5: var(--openlab-font-size-base);
+	--openlab-font-size-h6: var(--openlab-font-size-small);
+
+	--openlab-font-weight-normal: 400;
+	--openlab-font-weight-semibold: 600;
+	--openlab-font-weight-bold: 700;
+
+	--openlab-line-height-base: 1.5;
+	--openlab-line-height-heading: 1.25;
+
+	/* Space. Step n is n units. */
+	--openlab-space-unit: 0.25rem; /* 4px */
+	--openlab-space-1: var(--openlab-space-unit);
+	--openlab-space-2: calc(var(--openlab-space-unit) * 2);
+	--openlab-space-3: calc(var(--openlab-space-unit) * 3);
+	--openlab-space-4: calc(var(--openlab-space-unit) * 4);
+	--openlab-space-5: calc(var(--openlab-space-unit) * 5);
+	--openlab-space-6: calc(var(--openlab-space-unit) * 6);
+	--openlab-space-8: calc(var(--openlab-space-unit) * 8);
+	--openlab-space-10: calc(var(--openlab-space-unit) * 10);
+	--openlab-space-12: calc(var(--openlab-space-unit) * 12);
+	--openlab-space-16: calc(var(--openlab-space-unit) * 16);
+	/* The page title's margin, line, and padding. Sidebars start below it. */
+	--openlab-title-block-height: calc(var(--openlab-space-5) + var(--openlab-font-size-h1) * var(--openlab-line-height-heading) + var(--openlab-space-2));
+
+	/* Inputs, selects, and buttons */
+	--openlab-control-height: 2.5rem; /* 40px */
+	--openlab-control-height-small: 2rem; /* 32px */
+	--openlab-control-padding-x: var(--openlab-space-3);
+	/* Centers one line of base text in the control, inside its 1px borders. */
+	--openlab-control-padding-y: calc((var(--openlab-control-height) - var(--openlab-font-size-base) * var(--openlab-line-height-base)) / 2 - 1px);
+
+	/* Palette */
+	--openlab-color-black: #000;
+	--openlab-color-gray-90: #1e1e1e;
+	--openlab-color-gray-80: #333;
+	--openlab-color-gray-70: #444;
+	--openlab-color-gray-60: #666;
+	--openlab-color-gray-40: #999;
+	--openlab-color-gray-30: #bbb;
+	--openlab-color-gray-20: #ccc;
+	--openlab-color-gray-10: #ddd;
+	--openlab-color-gray-5: #f0f0f0;
+	--openlab-color-white: #fff;
+
+	--openlab-color-teal-darkest: #0c9486;
+	--openlab-color-teal-dark: #3ba49b;
+	--openlab-color-teal: #49cabe;
+	--openlab-color-teal-medium: #5cdacd;
+	--openlab-color-teal-bright: #63dfd2;
+	--openlab-color-teal-light: #e0f5f1;
+	--openlab-color-coral: #ff5959;
+	--openlab-color-coral-dark: #ee4242;
+	--openlab-color-orange: #ec6348;
+	--openlab-color-yellow: #f7e700;
+	--openlab-color-yellow-light: #fdf57d;
+	--openlab-color-red: #a20000;
+	--openlab-color-blue: #005fcc;
+
+	/* What colors are for. Use these before the palette. */
+	--openlab-color-text: var(--openlab-color-gray-80);
+	--openlab-color-text-muted: var(--openlab-color-gray-60);
+	--openlab-color-text-input: var(--openlab-color-gray-70);
 	--openlab-color-link-hover: #0d0d0d;
-	--openlab-color-accent: #63dfd2;
-	--openlab-color-focus: #005fcc;
-	--openlab-color-surface: #fff;
-	--openlab-color-surface-muted: #f5f5f5;
-	--openlab-color-surface-disabled: #eee;
-	--openlab-color-border: #ddd;
-	--openlab-color-border-light: #eee;
-	--openlab-color-border-input: #ccc;
-	--openlab-color-button-primary: #444;
+	--openlab-color-accent: var(--openlab-color-teal-bright);
 	--openlab-color-highlight: #428bca;
+	--openlab-color-danger: var(--openlab-color-red);
+	--openlab-color-notice-error: var(--openlab-color-yellow);
+	--openlab-color-notice-success: var(--openlab-color-teal-bright);
+	--openlab-color-surface: var(--openlab-color-white);
+	--openlab-color-surface-muted: var(--openlab-color-gray-5);
+	--openlab-color-surface-disabled: var(--openlab-color-gray-5);
+	--openlab-color-border: var(--openlab-color-gray-10);
+	--openlab-color-border-light: var(--openlab-color-gray-5);
+	--openlab-color-border-input: var(--openlab-color-gray-20);
+	--openlab-color-border-strong: var(--openlab-color-gray-30);
+	--openlab-color-button-primary: var(--openlab-color-gray-70);
+	--openlab-color-focus: var(--openlab-color-blue);
 
 	--openlab-focus-outline: 2px solid var(--openlab-color-focus);
 	--openlab-radius: 4px;
 	--openlab-radius-small: 3px;
+}
 
-	--openlab-font-family: 'Open Sans', Helvetica, Arial, sans-serif;
-	--openlab-font-family-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
-
-	--openlab-font-size-x-small: 0.75rem; /* 12px */
-	--openlab-font-size-small: 0.8125rem; /* 13px */
-	--openlab-font-size-base: 0.875rem; /* 14px */
-	--openlab-font-size-medium: 1rem; /* 16px */
-	--openlab-font-size-large: 1.125rem; /* 18px */
-	--openlab-font-size-x-large: 1.5rem; /* 24px */
-	--openlab-font-size-xx-large: 2rem; /* 32px */
-
-	--openlab-line-height-base: calc(20 / 14);
-	--openlab-line-height-heading: 1.25;
-
-	/* Step n is n × 0.25rem (4px). */
-	--openlab-space-1: 0.25rem;
-	--openlab-space-2: 0.5rem;
-	--openlab-space-3: 0.75rem;
-	--openlab-space-4: 1rem;
-	--openlab-space-5: 1.25rem;
-	--openlab-space-6: 1.5rem;
-	--openlab-space-8: 2rem;
-	--openlab-space-10: 2.5rem;
-	--openlab-space-12: 3rem;
-	--openlab-space-16: 4rem;
+@media (max-width: 767px) {
+	:root {
+		--openlab-navbar-height: 4rem;
+	}
 }

@@ -302,9 +302,11 @@
  * breakpoint divs that OpenLab.nav.isBreakpoint() reads.
  *
  * The .oplb-bs prefix keeps these rules off the rest of the page and lets
- * them win over a member site theme's element styles. Sizes are in px
- * because member site themes set the root font size anywhere from 10px
- * to 22px.
+ * them win over a member site theme's element styles.
+ *
+ * Member sites don't load the theme's tokens, so give each token a px
+ * fallback. Don't use rem: member site themes set the root font size
+ * anywhere from 10px to 22px.
  */
 .oplb-bs *,
 .oplb-bs *::before,
@@ -349,11 +351,11 @@
 }
 
 .oplb-bs h2 {
-	font-size: 18px;
+	font-size: var(--openlab-font-size-h2, 20px);
 }
 
 .oplb-bs h3 {
-	font-size: 24px;
+	font-size: var(--openlab-font-size-h3, 18px);
 }
 
 .oplb-bs p {
@@ -693,6 +695,8 @@
 }
 .oplb-bs#openlab-footer .container-fluid {
   max-width: var(--openlab-width-max, 1155px);
+  padding-right: var(--openlab-page-padding, 16px);
+  padding-left: var(--openlab-page-padding, 16px);
 }
 .oplb-bs#openlab-footer .semibold {
   font-weight: 600;
@@ -711,7 +715,7 @@
 }
 .oplb-bs#openlab-footer p,
 .oplb-bs#openlab-footer a {
-  font-size: 12px;
+  font-size: var(--openlab-font-size-small, 14px);
 }
 .oplb-bs#openlab-footer p,
 .oplb-bs#openlab-footer a,
@@ -719,25 +723,20 @@
 .oplb-bs#openlab-footer h2,
 .oplb-bs#openlab-footer h3 {
   letter-spacing: inherit;
-  line-height: 1.42852 !important;
+  line-height: 1.5 !important;
   text-shadow: none !important;
   text-transform: none;
   border: none !important;
 }
 .oplb-bs#openlab-footer .footer-wrapper {
   color: #333333 !important;
-  font-family: "Open Sans", Helvetica, Arial, sans-serif !important;
-  font-size: 14px !important;
-  line-height: 1.42857 !important;
+  font-family: var(--openlab-font-family, "Open Sans", Helvetica, Arial, sans-serif) !important;
+  font-size: var(--openlab-font-size-base, 16px) !important;
+  line-height: 1.5 !important;
   background: #f0f0f0 !important;
   margin: 0 auto !important;
   padding-top: 30px !important;
   width: 100% !important;
-}
-@media (max-width: 767px) {
-  .oplb-bs#openlab-footer .footer-wrapper {
-    width: 95% !important;
-  }
 }
 .oplb-bs#openlab-footer .row h2,
 .oplb-bs#openlab-footer .ol-toolbar-row h2,
@@ -755,7 +754,7 @@
 .oplb-bs#openlab-footer .row h3,
 .oplb-bs#openlab-footer .ol-toolbar-row h3,
 .oplb-bs#openlab-footer .ol-footer-row h3 {
-  font-size: 13px;
+  font-size: var(--openlab-font-size-small, 14px);
   text-decoration: underline;
 }
 .oplb-bs#openlab-footer .col-logos {
@@ -793,7 +792,7 @@
     font-size: 18px;
   }
   .oplb-bs#openlab-footer .col-logos h2 span:last-child {
-    font-size: 11px;
+    font-size: var(--openlab-font-size-small, 14px);
   }
   .oplb-bs#openlab-footer .col-logos a.citytech-logo {
     width: 9%;
@@ -803,7 +802,7 @@
     min-width: 74px;
   }
   .oplb-bs#openlab-footer .col-logos p {
-    font-size: 11px;
+    font-size: var(--openlab-font-size-small, 14px);
     margin-bottom: 8px;
     width: 100%;
   }
@@ -840,11 +839,11 @@
   margin-left: 0;
   padding-left: 0;
   list-style-type: none;
-  font-size: 13px;
+  font-size: var(--openlab-font-size-small, 14px);
 }
 .oplb-bs#openlab-footer .col-copyright li {
   font-style: italic !important;
-  line-height: 1.42852 !important;
+  line-height: 1.5 !important;
   margin-bottom: 5px !important;
 }
 .oplb-bs#openlab-footer .col-copyright img {
@@ -863,7 +862,7 @@
 .oplb-bs#openlab-footer .horiz-bar-wrapper .horiz-bar {
   background: none repeat scroll 0 0 #bbbbbb;
   margin-left: 35%;
-  padding-top: 135px;
+  padding-top: 160px;
   width: 1px;
 }
 @media (max-width: 767px) {
@@ -884,7 +883,7 @@
   .oplb-bs#openlab-footer .row-copyright p,
   .oplb-bs#openlab-footer .row-copyright span,
   .oplb-bs#openlab-footer .row-copyright a {
-    font-size: 8px;
+    font-size: var(--openlab-font-size-x-small, 12px);
   }
 }
 @media (max-width: 767px) {

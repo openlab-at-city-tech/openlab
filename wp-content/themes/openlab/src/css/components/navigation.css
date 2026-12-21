@@ -16,7 +16,7 @@
 .nav > li > a {
 	position: relative;
 	display: block;
-	padding: 10px 15px;
+	padding: var(--openlab-space-3) var(--openlab-space-4);
 }
 
 .nav > li > a:hover,
@@ -43,13 +43,13 @@
 
 .container > .navbar-header,
 .container-fluid > .navbar-header {
-	margin-right: -7px;
-	margin-left: -7px;
+	margin-right: calc(var(--openlab-gutter) * -1);
+	margin-left: calc(var(--openlab-gutter) * -1);
 }
 
 .navbar-nav {
-	padding-left: 28px;
-	margin: 15px -7px;
+	padding-left: var(--openlab-space-6);
+	margin: var(--openlab-space-4) calc(var(--openlab-gutter) * -1);
 }
 
 .navbar-nav > li > a {
@@ -88,7 +88,7 @@
 .pagination > li > span {
 	position: relative;
 	float: left;
-	padding: 6px var(--openlab-space-3);
+	padding: var(--openlab-space-2) var(--openlab-space-3);
 	margin-left: -1px;
 	line-height: var(--openlab-line-height-base);
 	color: var(--openlab-color-text);
@@ -126,7 +126,7 @@
 .pagination > .active > a:focus,
 .pagination > .active > span:focus {
 	z-index: 2;
-	color: #fff;
+	color: var(--openlab-color-white);
 	cursor: default;
 	background-color: var(--openlab-color-highlight);
 	border-color: var(--openlab-color-highlight);

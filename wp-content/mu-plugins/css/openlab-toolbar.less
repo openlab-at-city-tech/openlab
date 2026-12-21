@@ -529,6 +529,8 @@ body.wp-admin #wpadminbar {
 		}
 		.container-fluid {
 			max-width: var(--openlab-width-max, 1155px);
+			padding-right: var(--openlab-page-padding, 16px);
+			padding-left: var(--openlab-page-padding, 16px);
 		}
 		.semibold {
 			font-weight: 600;
@@ -547,7 +549,7 @@ body.wp-admin #wpadminbar {
 		}
 		p,
 		a {
-			font-size: 12px;
+			font-size: var(--openlab-font-size-small, 14px);
 		}
 		p,
 		a,
@@ -555,23 +557,20 @@ body.wp-admin #wpadminbar {
 		h2,
 		h3 {
 			letter-spacing: inherit;
-			line-height: 1.42852 !important;
+			line-height: 1.5 !important;
 			text-shadow: none !important;
 			text-transform: none;
 			border: none !important;
 		}
 		.footer-wrapper {
 			color: #333333 !important;
-			font-family: "Open Sans", Helvetica, Arial, sans-serif !important;
-			font-size: 14px !important;
-			line-height: 1.42857 !important;
+			font-family: var(--openlab-font-family, "Open Sans", Helvetica, Arial, sans-serif) !important;
+			font-size: var(--openlab-font-size-base, 16px) !important;
+			line-height: 1.5 !important;
 			background: #f0f0f0 !important;
 			margin: 0 auto !important;
 			padding-top: 30px !important;
 			width: 100% !important;
-			@media (max-width: @screen-xs-max) {
-				width: 95% !important;
-			}
 		}
 		.row,
 		.ol-toolbar-row,
@@ -584,7 +583,7 @@ body.wp-admin #wpadminbar {
 				}
 			}
 			h3 {
-				font-size: 13px;
+				font-size: var(--openlab-font-size-small, 14px);
 				text-decoration: underline;
 			}
 		}
@@ -624,7 +623,7 @@ body.wp-admin #wpadminbar {
 						display: block;
 						font-size: 18px;
 						&:last-child {
-							font-size: 11px;
+							font-size: var(--openlab-font-size-small, 14px);
 						}
 					}
 				}
@@ -638,7 +637,7 @@ body.wp-admin #wpadminbar {
 					}
 				}
 				p {
-					font-size: 11px;
+					font-size: var(--openlab-font-size-small, 14px);
 					margin-bottom: 8px;
 					width: 100%;
 				}
@@ -675,11 +674,11 @@ body.wp-admin #wpadminbar {
 				margin-left: 0;
 				padding-left: 0;
 				list-style-type: none;
-				font-size: 13px;
+				font-size: var(--openlab-font-size-small, 14px);
 			}
 			li {
 				font-style: italic !important;
-				line-height: 1.42852 !important;
+				line-height: 1.5 !important;
 				margin-bottom: 5px !important;
 			}
 			img {
@@ -696,7 +695,7 @@ body.wp-admin #wpadminbar {
 			.horiz-bar {
 				background: none repeat scroll 0 0 @30gray;
 				margin-left: 35%;
-				padding-top: 135px;
+				padding-top: 160px;
 				width: 1px;
 			}
 			@media (max-width: @screen-xs-max) {
@@ -711,7 +710,7 @@ body.wp-admin #wpadminbar {
 			a {
 				color: @80gray;
 				@media (max-width: @screen-xs-max) {
-					font-size: 8px;
+					font-size: var(--openlab-font-size-x-small, 12px);
 				}
 			}
 			@media (max-width: @screen-xs-max) {

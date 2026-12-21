@@ -18,7 +18,7 @@
 	font-size: 75%;
 	font-weight: bold;
 	line-height: 1;
-	color: #fff;
+	color: var(--openlab-color-white);
 	text-align: center;
 	white-space: nowrap;
 	vertical-align: baseline;
@@ -27,7 +27,7 @@
 
 a.label:hover,
 a.label:focus {
-	color: #fff;
+	color: var(--openlab-color-white);
 	text-decoration: none;
 	cursor: pointer;
 }
@@ -65,12 +65,12 @@ a.thumbnail.active {
 }
 
 .thumbnail .caption {
-	padding: 9px;
+	padding: var(--openlab-space-2);
 	color: var(--openlab-color-text);
 }
 
 .alert {
-	padding: 15px;
+	padding: var(--openlab-space-4);
 	margin-bottom: var(--openlab-space-5);
 	border: 1px solid transparent;
 	border-radius: var(--openlab-radius);
@@ -87,13 +87,13 @@ a.thumbnail.active {
 }
 
 .alert > p + p {
-	margin-top: 5px;
+	margin-top: var(--openlab-space-1);
 }
 
 .list-group-item {
 	position: relative;
 	display: block;
-	padding: 10px 15px;
+	padding: var(--openlab-space-3) var(--openlab-space-4);
 	margin-bottom: -1px;
 	background-color: var(--openlab-color-surface);
 	border: 1px solid var(--openlab-color-border);
@@ -121,7 +121,7 @@ a.thumbnail.active {
 .list-group-item.active:hover,
 .list-group-item.active:focus {
 	z-index: 2;
-	color: #fff;
+	color: var(--openlab-color-white);
 	background-color: var(--openlab-color-highlight);
 	border-color: var(--openlab-color-highlight);
 }

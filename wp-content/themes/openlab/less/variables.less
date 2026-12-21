@@ -1,63 +1,11 @@
-// Website colors
-@magenta: #ff5959;
-@cyan: #63dfd2;
-@focusOutlineColor: #005fcc;
-@aqua: #49cabe;
-@lightTeal: #e0f5f1;
-@medTeal: #5cdacd;
-@darkTeal: #3ba49b;
-@darkestTeal: #0c9486;
-@green: #63db98;
-@yellow: #f7e700;
-@orange: #ec6348;
-@black: #000000;
-@90gray: #1e1e1e;
-@80gray: #333333;
-@70gray: #444444;
-@60gray: #666666;
-@40gray: #999999;
-@30gray: #bbbbbb;
-@10gray: #dddddd;
-@5gray: #f0f0f0;
-@white: #ffffff;
-
-@header-margin: 20px 0 15px 0;
-// For type other than p tags.
-@type-margin: 10px 0 15px 0;
-@border-radius-top: 4px 4px 0 0;
-@border-radius-bottom: 0 0 4px 4px;
-@border-radius-left: 4px 0 0 4px;
-@border-radius-right: 0 4px 4px 0;
-@border-light-gray: 1px solid @10gray;
-
-@focusOutline: 2px solid @focusOutlineColor;
-
-// Values that style.less shares with the base styles in src/css.
+// Media queries can't read custom properties, so the breakpoints stay here.
+// Everything else is a token in src/css/tokens.css.
 @screen-xxs-max: 479px;
 @screen-xs-min: 480px;
 @screen-xs-max: 767px;
 @screen-sm-min: 768px;
 @screen-sm-max: 991px;
 @screen-md-max: 1199px;
-
-@font-family-sans-serif: 'Open Sans', Helvetica, Arial, sans-serif;
-@font-size-base: 14px;
-@font-size-small: 12px;
-@font-size-h2: 18px;
-@font-size-h5: 16px;
-@line-height-base: 1.428571429;
-@headings-line-height: 1.25;
-@link-color: @80gray;
-@blockquote-border-color: @10gray;
-@border-radius-base: 4px;
-
-@panel-default-text: #333333;
-@panel-default-heading-bg: #f5f5f5;
-@panel-default-border: #ddd;
-
-@normal: 400;
-@semibold: 600;
-@bold: 700;
 
 .clearfix() {
 	&:before,

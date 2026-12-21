@@ -1,11 +1,8 @@
 /*
  * Panels: a bordered box with an optional .panel-heading and a .panel-body.
  * A .table placed directly in a panel follows its rounded corners.
- *
- * The Docs comment form uses the panel look without the classes.
  */
-.panel,
-.bp-docs #comments .comment-respond {
+.panel {
 	margin-bottom: var(--openlab-space-5);
 	background-color: var(--openlab-color-surface);
 	border: 1px solid transparent;
@@ -14,11 +11,11 @@
 }
 
 .panel-body {
-	padding: 15px;
+	padding: var(--openlab-space-4);
 }
 
 .panel-heading {
-	padding: 10px 15px;
+	padding: var(--openlab-space-3) var(--openlab-space-4);
 	border-top-left-radius: var(--openlab-radius-small);
 	border-top-right-radius: var(--openlab-radius-small);
 }
@@ -74,8 +71,7 @@
 	border-top: 0;
 }
 
-.panel-default,
-.bp-docs #comments .comment-respond {
+.panel-default {
 	border-color: var(--openlab-color-border);
 }
 

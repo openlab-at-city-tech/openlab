@@ -1,0 +1,51 @@
+/*
+ * bbPress and BuddyPress Docs markup that can't take the component classes.
+ */
+#bbpress-forums #bbp-cancel-reply-to-link,
+.bp-docs #comments .comment-respond #submit {
+	position: relative;
+	display: inline-block;
+	padding: var(--openlab-control-padding-y) var(--openlab-control-padding-x);
+	margin-bottom: 0;
+	font-size: var(--openlab-font-size-base);
+	font-weight: normal;
+	line-height: var(--openlab-line-height-base);
+	text-align: center;
+	white-space: nowrap;
+	vertical-align: middle;
+	cursor: pointer;
+	border: 1px solid transparent;
+	border-radius: var(--openlab-radius);
+}
+
+#bbpress-forums #bbp-cancel-reply-to-link {
+	color: var(--openlab-color-text);
+	background-color: var(--openlab-color-surface);
+	border-color: var(--openlab-color-border-input);
+}
+
+.bp-docs #comments .comment-respond #submit {
+	color: var(--openlab-color-white);
+	background-color: var(--openlab-color-button-primary);
+	border-color: var(--openlab-color-gray-80);
+}
+
+.bp-docs #comments .comment-respond {
+	margin-bottom: var(--openlab-space-5);
+	background-color: var(--openlab-color-surface);
+	border: 1px solid var(--openlab-color-border);
+	border-radius: var(--openlab-radius);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.bp-docs #comments .comment-respond .comment-form-comment textarea {
+	display: block;
+	width: 100%;
+	padding: var(--openlab-control-padding-y) var(--openlab-control-padding-x);
+	font-size: var(--openlab-font-size-base);
+	line-height: var(--openlab-line-height-base);
+	color: var(--openlab-color-text-input);
+	background-color: var(--openlab-color-surface);
+	border: 1px solid var(--openlab-color-border-input);
+	border-radius: var(--openlab-radius);
+}

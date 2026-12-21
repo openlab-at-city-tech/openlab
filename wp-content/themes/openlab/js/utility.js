@@ -1766,7 +1766,7 @@ OpenLab.utility = (function ($) {
 						loader: 'none',
 						fx: 'simpleFade',
 						playPause: true,
-						height: '295px',
+						height: Math.max( 295, $( '.row-home-top .login' ).outerHeight() || 0 ) + 'px',
 						navigation: true,
 						navigationHover: false,
 						mobileNavHover: false,

@@ -1,16 +1,11 @@
 /*
  * Buttons: .btn with .btn-default, .btn-primary, or .btn-link, sized with
  * .btn-xs or stretched with .btn-block.
- *
- * The bbPress cancel link and the Docs comment submit button share these
- * styles without the classes.
  */
-.btn,
-#bbpress-forums #bbp-cancel-reply-to-link,
-.bp-docs #comments .comment-respond #submit {
+.btn {
 	position: relative;
 	display: inline-block;
-	padding: 6px var(--openlab-space-3);
+	padding: var(--openlab-control-padding-y) var(--openlab-control-padding-x);
 	margin-bottom: 0;
 	font-size: var(--openlab-font-size-base);
 	font-weight: normal;
@@ -63,8 +58,7 @@ fieldset[disabled] .btn {
 	box-shadow: none;
 }
 
-.btn-default,
-#bbpress-forums #bbp-cancel-reply-to-link {
+.btn-default {
 	color: var(--openlab-color-text);
 	background-color: var(--openlab-color-surface);
 	border-color: var(--openlab-color-border-input);
@@ -75,8 +69,8 @@ fieldset[disabled] .btn {
 .btn-default:active,
 .btn-default.active {
 	color: var(--openlab-color-accent);
-	background-color: #e6e6e6;
-	border-color: #adadad;
+	background-color: var(--openlab-color-surface-muted);
+	border-color: var(--openlab-color-gray-40);
 }
 
 .btn-default.disabled,
@@ -98,11 +92,10 @@ fieldset[disabled] .btn-default.active {
 	border-color: var(--openlab-color-border-input);
 }
 
-.btn-primary,
-.bp-docs #comments .comment-respond #submit {
-	color: #fff;
+.btn-primary {
+	color: var(--openlab-color-white);
 	background-color: var(--openlab-color-button-primary);
-	border-color: #373737;
+	border-color: var(--openlab-color-gray-80);
 }
 
 .btn-primary:hover,
@@ -110,8 +103,8 @@ fieldset[disabled] .btn-default.active {
 .btn-primary:active,
 .btn-primary.active {
 	color: var(--openlab-color-accent);
-	background-color: #2b2b2b;
-	border-color: #191919;
+	background-color: var(--openlab-color-gray-90);
+	border-color: var(--openlab-color-black);
 }
 
 .btn-primary.disabled,
@@ -130,7 +123,7 @@ fieldset[disabled] .btn-primary:active,
 .btn-primary[disabled].active,
 fieldset[disabled] .btn-primary.active {
 	background-color: var(--openlab-color-button-primary);
-	border-color: #373737;
+	border-color: var(--openlab-color-gray-80);
 }
 
 .btn-link {
@@ -171,9 +164,9 @@ fieldset[disabled] .btn-link:focus {
 }
 
 .btn-xs {
-	padding: 1px 5px;
+	padding: 1px var(--openlab-space-1);
 	font-size: var(--openlab-font-size-x-small);
-	line-height: 1.5;
+	line-height: var(--openlab-line-height-base);
 	border-radius: var(--openlab-radius-small);
 }
 
@@ -183,7 +176,7 @@ fieldset[disabled] .btn-link:focus {
 }
 
 .btn-block + .btn-block {
-	margin-top: 5px;
+	margin-top: var(--openlab-space-1);
 }
 
 input[type="submit"].btn-block,

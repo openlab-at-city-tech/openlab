@@ -3,9 +3,11 @@
  * breakpoint divs that OpenLab.nav.isBreakpoint() reads.
  *
  * The .oplb-bs prefix keeps these rules off the rest of the page and lets
- * them win over a member site theme's element styles. Sizes are in px
- * because member site themes set the root font size anywhere from 10px
- * to 22px.
+ * them win over a member site theme's element styles.
+ *
+ * Member sites don't load the theme's tokens, so give each token a px
+ * fallback. Don't use rem: member site themes set the root font size
+ * anywhere from 10px to 22px.
  */
 .oplb-bs *,
 .oplb-bs *::before,
@@ -50,11 +52,11 @@
 }
 
 .oplb-bs h2 {
-	font-size: 18px;
+	font-size: var(--openlab-font-size-h2, 20px);
 }
 
 .oplb-bs h3 {
-	font-size: 24px;
+	font-size: var(--openlab-font-size-h3, 18px);
 }
 
 .oplb-bs p {
