@@ -117,17 +117,6 @@ class Polylang {
             add_filter('premio_folders_count_context', [$this, 'count_context']);
         }
 
-        $user_id = get_current_user_id();
-        $current = function_exists('pll_current_language') ? pll_current_language() : '';
-        $previous = get_user_meta($user_id, '_admin_lang_last', true);
-        $previous = $previous ? $previous : 'all';
-        $current = $current ? $current : 'all';
-
-        if ($previous !== $current) {
-            delete_transient("premio_folders_without_trash");
-            update_user_meta($user_id, '_admin_lang_last', $current);
-        }
-
     }//end init()
 
     /**

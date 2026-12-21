@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, replace media, pages folders, media library
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 Plugin URI: https://premio.io/downloads/folders/
 License: GPLv3
 
@@ -21,9 +21,9 @@ Folders is a WordPress plugin that enables users to organize all of their Pages,
 
 = 💪 How Folders Plugin Can Help You =
 
-Use Folders plugin to organize your WordPress content:
+Use the Folders plugin to organize your WordPress content:
 
-* Keep your media files organized in folders including photos, videos, music, main website pages, and blog posts. You can also organize media library files in multiple folders. 
+* Keep media files organized in folders including photos, videos, music, main website pages, and blog posts. You can also organize media library files in multiple folders. 
 * Web developers: keep your clients’ website pages in proper order. Mark a folder with a star or give it a unique name for clients to understand what is important. 
 * Bloggers: manage your own content with ease with this file manager plugin. Organize photos and content by topics, categories, and/or dates. 
 * Quickly upload pages, media, and content to your WordPress and easily organize them into directories. 
@@ -223,6 +223,12 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 == Changelog ==
+
+= 3.3.2 =
+Fixed a missing folder sidebar in the media picker and improved its layout on mobile.
+Fixed existing folders appearing empty after an update.
+Fixed folder item counts when switching languages with WPML.
+Fixed WooCommerce Quick Edit fields clearing after saving and kept newly uploaded product images selected in the media picker.
 
 = 3.3.1 =
 Fixed an issue where folder assignments made through Quick Edit were not saved correctly.

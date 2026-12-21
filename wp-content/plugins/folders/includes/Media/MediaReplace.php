@@ -1059,7 +1059,7 @@ class MediaReplace
             $update_query = "UPDATE {$post_table} SET post_content = %s WHERE ID = %d";
             foreach ($this->replace_items as $args) {
                 if ($args['search'] != $args['replace']) {
-                    $sql_query = $wpdb->prepare($query, "%" . $args['search'] . "%");
+                    $sql_query = $wpdb->prepare($query, "%" . $wpdb->esc_like($args['search']) . "%");
                     $results = $wpdb->get_results($sql_query, ARRAY_A);
                     if (!empty($results)) {
                         foreach ($results as $row) {
@@ -1090,10 +1090,22 @@ class MediaReplace
      */
     function findAndReplaceContent($content, $search, $replace, $depth = false)
     {
+        $was_serialized = false;
         if ($depth === false && is_serialized($content)) {
             $unserialized = @unserialize(trim($content), array('allowed_classes' => false));
+            if ($this->hasIncompleteObject($unserialized)) {
+                // Objects come back as __PHP_Incomplete_Class and cannot be
+                // modified (PHP throws an Error). Replace inside the serialized
+                // string instead, keeping the string lengths correct.
+                return $this->replaceInSerializedString($content, $search, $replace);
+            }
             if ($unserialized !== false || trim($content) === 'b:0;') {
                 $content = $unserialized;
+                $was_serialized = true;
+            } else {
+                // Invalid serialized data: a plain str_replace would corrupt
+                // the length prefixes, so only replace if it can be done safely.
+                return $this->replaceInSerializedString($content, $search, $replace);
             }
         }
 
@@ -1125,11 +1137,95 @@ class MediaReplace
 
         if ($isJson && $depth === false) {
             $content = wp_json_encode($content, JSON_UNESCAPED_SLASHES);
-        } else if ($depth === false && (is_array($content) || is_object($content))) {
-            $content = maybe_serialize($content);
+        }
+
+        if ($depth === false) {
+            if ($was_serialized) {
+                // Always restore the serialization layer the value was stored
+                // with. Scalars matter too: WordPress double-serializes strings
+                // that look serialized (e.g. a user's first_name), and returning
+                // the bare inner string would let it be unserialized later as
+                // attacker-controlled data.
+                $content = serialize($content);
+            } else if (is_array($content) || is_object($content)) {
+                $content = maybe_serialize($content);
+            }
         }
 
         return $content;
+    }
+
+    /**
+     * Check whether unserialized data contains an object whose class was not loaded.
+     *
+     * @param mixed $data Unserialized data.
+     * @return bool
+     */
+    function hasIncompleteObject($data)
+    {
+        if (is_object($data)) {
+            return true;
+        }
+        if (is_array($data)) {
+            foreach ($data as $value) {
+                if ($this->hasIncompleteObject($value)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Search and replace inside a PHP-serialized string without unserializing it.
+     *
+     * Walks the serialized data token by token, replaces inside every string
+     * value and rewrites the `s:<length>` prefix so the result stays valid.
+     * Returns the original content untouched if it cannot be parsed safely.
+     *
+     * @param string $content Serialized string.
+     * @param string $search  Text to find.
+     * @param string $replace Replacement text.
+     * @return string
+     */
+    function replaceInSerializedString($content, $search, $replace)
+    {
+        $length = strlen($content);
+        $out = '';
+        $i = 0;
+        while ($i < $length) {
+            $char = $content[$i];
+            $at_token = ($i === 0) || in_array($content[$i - 1], array(';', '{', '}'), true);
+            if ($at_token && $char === 's' && preg_match('/\Gs:(\d+):"/', $content, $m, 0, $i)) {
+                $str_len = (int) $m[1];
+                $start = $i + strlen($m[0]);
+                if ($start + $str_len + 2 > $length || substr($content, $start + $str_len, 2) !== '";') {
+                    return $content;
+                }
+                $value = str_replace($search, $replace, substr($content, $start, $str_len));
+                $out .= 's:' . strlen($value) . ':"' . $value . '";';
+                $i = $start + $str_len + 2;
+                continue;
+            }
+            if ($at_token && $char === 'C' && preg_match('/\GC:\d+:"[^"]*":(\d+):\{/', $content, $m, 0, $i)) {
+                // Custom-serialized object: opaque payload, copy it through unchanged.
+                $block = strlen($m[0]) + (int) $m[1] + 1;
+                if ($i + $block > $length) {
+                    return $content;
+                }
+                $out .= substr($content, $i, $block);
+                $i += $block;
+                continue;
+            }
+            $out .= $char;
+            $i++;
+        }
+
+        // Only accept the result if it is still valid serialized data.
+        if (@unserialize($out, array('allowed_classes' => false)) === false && trim($out) !== 'b:0;') {
+            return $content;
+        }
+        return $out;
     }
 
     /**
@@ -1189,7 +1285,7 @@ class MediaReplace
             $update_query = "UPDATE {$post_table} SET option_value = %s WHERE option_id = %d";
             foreach ($this->replace_items as $args) {
                 if ($args['search'] != $args['replace']) {
-                    $sql_query = $wpdb->prepare($query, "%" . $args['search'] . "%");
+                    $sql_query = $wpdb->prepare($query, "%" . $wpdb->esc_like($args['search']) . "%");
                     $results = $wpdb->get_results($sql_query, ARRAY_A);
                     if (!empty($results)) {
                         foreach ($results as $row) {
@@ -1242,7 +1338,7 @@ class MediaReplace
                 $update_query = "UPDATE {$post_table} SET {$table['search_key']} = %s WHERE {$table['primary_key']} = %d";
                 foreach ($this->replace_items as $args) {
                     if ($args['search'] != $args['replace']) {
-                        $sql_query = $wpdb->prepare($query, "%" . $args['search'] . "%");
+                        $sql_query = $wpdb->prepare($query, "%" . $wpdb->esc_like($args['search']) . "%");
                         $results = $wpdb->get_results($sql_query, ARRAY_A);
                         if (!empty($results)) {
                             foreach ($results as $row) {
