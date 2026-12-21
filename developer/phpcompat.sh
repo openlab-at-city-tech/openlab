@@ -52,7 +52,6 @@ ignores=(
   'wp-content/plugins/wp-simile-timeline'
 #  'wp-content/plugins/wp-live-preview-links'
 #  'wp-content/plugins/wp-security-scan'
-  'wp-content/themes/weaver/wvr-includes/wvr-fileio.php'
 #  'wp-content/themes/bridge/includes/recaptchalib.php'
 #  'wp-content/themes/classipress/includes/lib/recaptchalib.php'
 #  'wp-content/themes/nelo-for-tags'
