@@ -4,8 +4,8 @@ define(['jquery', 'backbone', 'underscore', 'models/Assignment', 'views/StudentV
                 id: 'base-modal',
                 className: 'modal fade',
                 events: {
-                    'hidden.modal': 'editCancel',
-                    'shown.modal': 'focusInput',
+                    'hidden.bs.modal': 'editCancel',
+                    'shown.bs.modal': 'focusInput',
                     'keyup': 'keyPressHandler',
                     'click #edit-assignment-save': 'submitForm',
                     'submit #edit-assignment-form': 'editSave'

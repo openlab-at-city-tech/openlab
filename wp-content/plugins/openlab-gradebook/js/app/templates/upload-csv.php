@@ -9,16 +9,15 @@
 
         </div>
         <div class="modal-body">
-            <div class="file-input">
-                <input id="upload-csv-input" type="file" name="upload-csv" accept=".csv,text/csv">
-            </div>
+            <input id="upload-csv-input" type="file" class="file" name="upload-csv"
+                data-allowed-file-extensions='["csv"]'>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-default"
                 data-dismiss="modal"><?php esc_html_e('Close', 'openlab-gradebook')?></button>
             <button id="uploadExternal" tabindex="500" title="Upload selected files"
                 class="btn btn-primary fileinput-upload fileinput-upload-button"><i
-                    class="dashicons dashicons-upload" aria-hidden="true"></i> <span class="hidden-xs">Upload</span></button>
+                    class="glyphicon glyphicon-upload"></i> <span class="hidden-xs">Upload</span></button>
         </div>
     </div>
 </div>

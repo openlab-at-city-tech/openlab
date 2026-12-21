@@ -3,16 +3,17 @@ define([
 	"backbone",
 	"underscore",
 	"models/User",
-	"models/UserList"
-], function($, Backbone, _, User, UserList) {
+	"models/UserList",
+	"bootstrap3-typeahead"
+], function($, Backbone, _, User, UserList, typeahead) {
 	var CommentView = Backbone.View.extend({
 		id: "base-modal",
 		className: "modal fade",
 		events: {
-			"hidden.modal": "editCancel",
+			"hidden.bs.modal": "editCancel",
 			"click #edit-comment": "editSave",
 			"click #clear-comment": "clearComment",
-			"shown.modal": "focusInput"
+			"shown.bs.modal": "focusInput"
 		},
 		initialize: function(options) {
 			this.model = options.model;

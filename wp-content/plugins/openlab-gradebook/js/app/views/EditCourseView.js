@@ -1,10 +1,10 @@
-define(['jquery', 'backbone', 'underscore', 'models/User', 'models/Course', 'app/ui'],
+define(['jquery', 'backbone', 'underscore', 'models/User', 'models/Course', 'bootstrap'],
         function ($, Backbone, _, User, Course) {
             EditCourseView = Backbone.View.extend({
                 id: 'base-modal',
                 className: 'modal fade',
                 events: {
-                    'hidden.modal': 'editCancel',
+                    'hidden.bs.modal': 'editCancel',
                     'keyup': 'keyPressHandler',
                     'click #edit-course-save': 'submitForm',
                     'submit #edit-course-form': 'editSave'

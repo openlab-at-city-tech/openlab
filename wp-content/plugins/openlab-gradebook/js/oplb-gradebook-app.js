@@ -8,10 +8,18 @@ oplbgb_require_config = {
 		"jquery-ui": oplbGradebook.depLocations.jqueryui,
 		backbone: oplbGradebook.depLocations.backbone,
 		underscore: oplbGradebook.depLocations.underscore,
+		bootstrap: "lib/bootstrap/js/bootstrap.min",
 		chart: "lib/chart/Chart.min",
+		"bootstrap3-typeahead": "lib/bootstrap3-typeahead/bootstrap3-typeahead.min",
 		jscrollpane: "lib/jscrollpane/jscrollpane.dist",
-		waypoints: "lib/waypoints/noframework.waypoints.min.js",
+		bootstrapfileinput: "lib/bootstrap-fileinput/bootstrap-fileinput.dist",
+		waypoints: "lib/bootstrap-fileinput/bootstrap-fileinput.dist.js",
         csselementqueries: "lib/css-element-queries/css.element.queries.dist"
+	},
+	shim: {
+		bootstrap: {
+			deps: ["jquery"]
+		}
 	}
 };
 
@@ -78,9 +86,10 @@ var loggingSync = function(method, model, options){
 }
 Backbone.sync = loggingSync;
 
-require(["jquery", "router/GradeBookRouter", "app/ui"], function(
+require(["jquery", "router/GradeBookRouter", "bootstrap"], function(
 	$,
-	GradeBookRouter
+	GradeBookRouter,
+	bootstrap
 ) {
 	$.fn.serializeObject = function() {
 		var o = {};

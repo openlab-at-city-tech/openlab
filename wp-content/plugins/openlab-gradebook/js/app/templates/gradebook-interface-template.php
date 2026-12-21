@@ -64,8 +64,8 @@ if (count($z)) {
                                             <% if(role === 'instructor') { %>
                                                 <span class="arrow-placement">
                                                     <span class="arrow-wrapper">
-                                                        <span class="gb-sort-up" aria-hidden="true"></span>
-                                                        <span class="gb-sort-down" aria-hidden="true"></span>
+                                                        <span class="glyphicon glyphicon-triangle-top" aria-hidden="true"></span>
+                                                        <span class="glyphicon glyphicon-triangle-bottom" aria-hidden="true"></span>
                                                     </span>
                                                 </span>
                                             <% } %>
@@ -80,8 +80,8 @@ if (count($z)) {
                                         <% if(role === 'instructor') { %>
                                             <span class="arrow-placement">
                                                 <span class="arrow-wrapper">
-                                                    <span class="gb-sort-up" aria-hidden="true"></span>
-                                                    <span class="gb-sort-down" aria-hidden="true"></span>
+                                                    <span class="glyphicon glyphicon-triangle-top" aria-hidden="true"></span>
+                                                    <span class="glyphicon glyphicon-triangle-bottom" aria-hidden="true"></span>
                                                 </span>
                                             </span>
                                         <% } %>
@@ -96,8 +96,8 @@ if (count($z)) {
                                         <% if(role === 'instructor') { %>
                                             <span class="arrow-placement">
                                                 <span class="arrow-wrapper">
-                                                    <span class="gb-sort-up" aria-hidden="true"></span>
-                                                    <span class="gb-sort-down" aria-hidden="true"></span>
+                                                    <span class="glyphicon glyphicon-triangle-top" aria-hidden="true"></span>
+                                                    <span class="glyphicon glyphicon-triangle-bottom" aria-hidden="true"></span>
                                                 </span>
                                             </span>
                                         <% } %>
@@ -111,8 +111,8 @@ if (count($z)) {
                                         <% if(role === 'instructor') { %>
                                             <span class="arrow-placement">
                                                 <span class="arrow-wrapper">
-                                                    <span class="gb-sort-up" aria-hidden="true"></span>
-                                                    <span class="gb-sort-down" aria-hidden="true"></span>
+                                                    <span class="glyphicon glyphicon-triangle-top" aria-hidden="true"></span>
+                                                    <span class="glyphicon glyphicon-triangle-bottom" aria-hidden="true"></span>
                                                 </span>
                                             </span>
                                         <% } %>

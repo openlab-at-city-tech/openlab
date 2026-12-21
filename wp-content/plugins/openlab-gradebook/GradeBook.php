@@ -122,14 +122,16 @@ function enqueue_oplb_gradebook_scripts() {
     $style_ver = filemtime(plugin_dir_path(__FILE__).'GradeBook.css');
 
 	wp_register_style('jquery_ui_css', $app_base . '/lib/jquery-ui/jquery-ui.css', array(), $dep_ver, false);
-	wp_register_style('OplbGradeBook_css', plugins_url('GradeBook.css', __FILE__), array('oplb_gradebook_base_css', 'jquery_ui_css'), $style_ver, false);
-	wp_register_style('oplb_gradebook_base_css', plugins_url('css/base.css', __FILE__), array(), filemtime(plugin_dir_path(__FILE__).'css/base.css'), false);
+	wp_register_style('OplbGradeBook_css', plugins_url('GradeBook.css', __FILE__), array('bootstrap_css', 'jquery_ui_css'), $style_ver, false);
+	wp_register_style('bootstrap_css', $app_base . '/lib/bootstrap/css/bootstrap.css', array(), $dep_ver, false);
     wp_register_script('jscrollpane-js', $app_base . '/lib/jscrollpane/jscrollpane.dist.js', array('jquery'), $dep_ver, true);
-    wp_register_script('waypoints-js', $app_base . '/lib/waypoints/noframework.waypoints.min.js', array('jquery'), $dep_ver, true);
+    wp_register_script('bootstrap-fileinput-js', $app_base . '/lib/waypoints/noframework.waypoints.min.js', array('jquery'), $dep_ver, true);
+    wp_register_script('waypoints-js', $app_base . '/lib/bootstrap-fileinput/bootstrap-fileinput.dist.js', array('jquery'), $dep_ver, true);
 	wp_register_script('css-element-queries-js', $app_base . '/lib/css-element-queries/css.element.queries.dist.js', array('jquery'), $dep_ver, true);
 	wp_register_script('requirejs', $app_base . '/require.js', array('jquery', 'media-views'), $app_ver, true);
 	wp_enqueue_style('OplbGradeBook_css');
     wp_enqueue_script('jscrollpane-js');
+    wp_enqueue_script('bootstrap-fileinput-js');
     wp_enqueue_script('waypoints-js');
 	wp_enqueue_script('css-element-queries-js');
 	wp_enqueue_script('requirejs');
