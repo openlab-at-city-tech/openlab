@@ -15,25 +15,7 @@ module.exports = function (grunt) {
                 dest: 'js/dist/vendor.js'
             },
         },
-        less: {
-            development: {
-                options: {
-                    compress: false, //compression seems to be stripping out the stylesheet comments, which we need
-                    optimization: 2
-                },
-                files: {
-                    "style.css": "style.less", // destination file and source file
-                }
-            }
-        },
         watch: {
-            styles: {
-                files: ['*.less'], // which files to watch
-                tasks: ['less'],
-                options: {
-                    nospawn: true
-                }
-            },
             scripts: {
                 files: ['js/*.js'],
                 tasks: ['concat'],
@@ -43,9 +25,8 @@ module.exports = function (grunt) {
             }
         }
     });
-    grunt.loadNpmTasks('grunt-contrib-less');
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-concat');
     grunt.loadNpmTasks('grunt-contrib-watch');
-    grunt.registerTask('default', ['concat', 'less'/*, 'watch'*/]);
+    grunt.registerTask('default', ['concat']);
 };

@@ -4,8 +4,9 @@
   "main": "Gruntfile.js",
   "private": true,
   "scripts": {
-    "build": "npm run build:less && npm run build:css",
+    "build": "npm run build:css && npm run build:less && npm run build:toolbar",
     "build:less": "lessc style.less style.css",
+    "build:toolbar": "lessc ../../mu-plugins/css/openlab-toolbar.less ../../mu-plugins/css/openlab-toolbar.css",
     "build:css": "node bin/build-css.mjs",
     "watch:css": "node --watch-path=src/css bin/build-css.mjs"
   },
@@ -15,7 +16,6 @@
     "browserslist": "^4.29.6",
     "grunt": "^1.4.1",
     "grunt-contrib-concat": "^1.0.1",
-    "grunt-contrib-less": "^3.0.0",
     "grunt-contrib-uglify": "^5.0.1",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-htmlclean": "^2.7.18",
