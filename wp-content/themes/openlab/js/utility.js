@@ -553,7 +553,6 @@ OpenLab.utility = (function ($) {
 			};
 
 			// Determine mutual exclusion based on which select changed
-			var excludeUnitType = '';
 			var $schoolSelect = $form.find( 'select[data-unittype="school"]' );
 			var $officeSelect = $form.find( 'select[data-unittype="office"]' );
 
@@ -568,11 +567,9 @@ OpenLab.utility = (function ($) {
 
 				// If a school or office was selected (not empty and not "all"), disable and clear the other
 				if ( changedUnitType === 'school' && !isNoSelection( changedValue ) ) {
-					excludeUnitType = 'office';
 					$officeSelect.val( '' ).prop( 'disabled', true );
 					topLevelChanged = true;
 				} else if ( changedUnitType === 'office' && !isNoSelection( changedValue ) ) {
-					excludeUnitType = 'school';
 					$schoolSelect.val( '' ).prop( 'disabled', true );
 					topLevelChanged = true;
 				} else if ( changedUnitType === 'school' || changedUnitType === 'office' ) {
@@ -587,35 +584,18 @@ OpenLab.utility = (function ($) {
 				var officeValue = $officeSelect.val();
 
 				if ( !isNoSelection( schoolValue ) ) {
-					excludeUnitType = 'office';
 					$officeSelect.prop( 'disabled', true );
 				} else if ( !isNoSelection( officeValue ) ) {
-					excludeUnitType = 'school';
 					$schoolSelect.prop( 'disabled', true );
 				}
 			}
 
-			// Build selectedSlugs from the selected units (excluding the disabled type)
-			// Note: both empty string and "all" are treated as "no selection" and don't add to filter
-			var $selectedUnits = $form.find( '.academic-unit:selected' );
-			$selectedUnits.each(
-				function( k, v ) {
-					// Skip empty values and "all" - they mean "no filter"
-					if ( !v.value || v.value === '' || v.value === 'all' ) {
-						return;
-					}
-
-					var $option = $( v );
-					var optionUnitType = $option.data( 'academic-unit-type' );
-
-					// Skip if this is the excluded unit type
-					if ( excludeUnitType !== '' && optionUnitType === excludeUnitType ) {
-						return;
-					}
-
-					selectedSlugs.push( v.value );
+			// Only schools and offices are parents. A department must never filter its own options.
+			$schoolSelect.add( $officeSelect ).each( function() {
+				if ( ! this.disabled && ! isNoSelection( this.value ) ) {
+					selectedSlugs.push( this.value );
 				}
-			);
+			} );
 
 			// Rebuild options for each academic unit selector based on selected parents
 			var $academicUnitSelectors = $form.find( '.academic-unit-type-select select' );
