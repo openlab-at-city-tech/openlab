@@ -5,7 +5,7 @@
   --openlab-page-inset: max(var(--openlab-page-padding), calc((100% - var(--openlab-width-max)) / 2 + var(--openlab-page-padding)));
   --openlab-gutter: .5rem;
   --openlab-navbar-height: 5rem;
-  --openlab-font-family: "Open Sans", Helvetica, Arial, sans-serif;
+  --openlab-font-family: "Inclusive Sans", Helvetica, Arial, sans-serif;
   --openlab-font-family-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
   --openlab-font-size-base: 1rem;
   --openlab-font-size-x-small: calc(var(--openlab-font-size-base) * .75);

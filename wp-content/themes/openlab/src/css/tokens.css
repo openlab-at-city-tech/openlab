@@ -29,7 +29,8 @@
 	--openlab-navbar-height: 5rem;
 
 	/* Type */
-	--openlab-font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+	/* mu-plugins/openlab-sitewide-footer.php loads the font. Change the name in both. */
+	--openlab-font-family: 'Inclusive Sans', Helvetica, Arial, sans-serif;
 	--openlab-font-family-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
 
 	--openlab-font-size-base: 1rem; /* 16px */

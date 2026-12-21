@@ -72,10 +72,6 @@ function openlab_load_scripts() {
         wp_register_script( 'wicg-inert', $stylesheet_dir_uri . '/js/inert.min.js', array( 'inert-dependencies' ), '3.1.2', false );
         wp_enqueue_script( 'wicg-inert' );
 
-        //google fonts
-        wp_register_style('google-open-sans', set_url_scheme('http://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic'), array(), '2014', 'all');
-        wp_enqueue_style('google-open-sans');
-
         wp_register_style('camera-js-styles', $stylesheet_dir_uri . '/css/camera.css', array(), '20130604', 'all');
         wp_enqueue_style('camera-js-styles');
 

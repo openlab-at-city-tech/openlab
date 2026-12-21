@@ -2136,8 +2136,8 @@ body #ubpfattach-message.error,
 body .bp-template-notice.err,
 body .bbp-template-notice.err,
 body #ubpfattach-message.err {
-  background: var(--openlab-color-yellow);
-  border-color: var(--openlab-color-yellow);
+  background: var(--openlab-color-notice-error);
+  border-color: var(--openlab-color-notice-error);
 }
 body .bp-template-notice.err,
 body .bbp-template-notice.err,
@@ -2148,8 +2148,8 @@ body #ubpfattach-message.err {
 body .bp-template-notice.updated,
 body .bbp-template-notice.updated,
 body #ubpfattach-message.updated {
-  background: var(--openlab-color-accent);
-  border-color: var(--openlab-color-accent);
+  background: var(--openlab-color-notice-success);
+  border-color: var(--openlab-color-notice-success);
 }
 body .bp-template-notice.margin-bottom,
 body .bbp-template-notice.margin-bottom,
@@ -2157,7 +2157,7 @@ body #ubpfattach-message.margin-bottom {
   margin-bottom: var(--openlab-space-4);
 }
 body .bbp-template-notice {
-  background: var(--openlab-color-yellow);
+  background: var(--openlab-color-notice-error);
 }
 body .bbp-template-notice.info {
   background: none;
@@ -2202,8 +2202,8 @@ body #register-page .error {
   border-radius: var(--openlab-radius);
   margin-bottom: var(--openlab-space-4);
   margin-top: var(--openlab-space-1);
-  background: var(--openlab-color-yellow);
-  border-color: var(--openlab-color-yellow);
+  background: var(--openlab-color-notice-error);
+  border-color: var(--openlab-color-notice-error);
 }
 body #register-page .has-error .error {
   padding: 0;
@@ -4998,8 +4998,8 @@ body.single-event #content .eo-event-venue-map {
   border-radius: var(--openlab-radius);
   margin-bottom: var(--openlab-space-4);
   margin-top: var(--openlab-space-1);
-  background: var(--openlab-color-yellow);
-  border-color: var(--openlab-color-yellow);
+  background: var(--openlab-color-notice-error);
+  border-color: var(--openlab-color-notice-error);
 }
 .field-visibility-settings {
   margin-bottom: var(--openlab-space-4);
@@ -5311,10 +5311,10 @@ body.single-help .entry-content h6 {
   border-radius: var(--openlab-radius);
 }
 .wpcf7 .wpcf7-response-output.wpcf7-validation-errors {
-  background: var(--openlab-color-yellow);
+  background: var(--openlab-color-notice-error);
 }
 .wpcf7 .wpcf7-response-output.wpcf7-mail-sent-ok {
-  background: var(--openlab-color-accent);
+  background: var(--openlab-color-notice-success);
 }
 .wpcf7 .wpcf7-not-valid-tip {
   display: none;
@@ -5777,8 +5777,8 @@ p.private-membership-indicator {
 .group-validate-form .error-container {
   font-weight: 400;
   border-radius: var(--openlab-radius);
-  background: var(--openlab-color-yellow);
-  border-color: var(--openlab-color-yellow);
+  background: var(--openlab-color-notice-error);
+  border-color: var(--openlab-color-notice-error);
 }
 .group-validate-form .error-container ul {
   padding: 0;
